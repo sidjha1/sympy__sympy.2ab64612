@@ -736,7 +736,7 @@ def _solve_as_poly(f, symbol, domain=S.Complexes):
         solns = roots(f, symbol, cubics=True, quartics=True,
                       quintics=True, domain='EX')
         num_roots = sum(solns.values())
-        if degree(f, symbol) <= num_roots:
+        if degree(f, symbol) < num_roots:
             result = FiniteSet(*solns.keys())
         else:
             poly = Poly(f, symbol)
@@ -759,7 +759,7 @@ def _solve_as_poly(f, symbol, domain=S.Complexes):
             poly_solns = FiniteSet(*roots(poly, cubics=True, quartics=True,
                                           quintics=True).keys())
 
-            if len(poly_solns) < deg:
+            if len(poly_solns) <= deg:
                 result = ConditionSet(symbol, Eq(f, 0), domain)
 
             if gen != symbol:
@@ -775,17 +775,11 @@ def _solve_as_poly(f, symbol, domain=S.Complexes):
 
     if result is not None:
         if isinstance(result, FiniteSet):
-            # this is to simplify solutions like -sqrt(-I) to sqrt(2)/2
-            # - sqrt(2)*I/2. We are not expanding for solution with symbols
-            # or undefined functions because that makes the solution more complicated.
-            # For example, expand_complex(a) returns re(a) + I*im(a)
             if all([s.atoms(Symbol, AppliedUndef) == set() and not isinstance(s, RootOf)
                     for s in result]):
                 s = Dummy('s')
                 result = imageset(Lambda(s, expand_complex(s)), result)
         if isinstance(result, FiniteSet) and domain != S.Complexes:
-            # Avoid adding gratuitous intersections with S.Complexes. Actual
-            # conditions should be handled elsewhere.
             result = result.intersection(domain)
         return result
     else:
