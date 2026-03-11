@@ -2962,7 +2962,7 @@ def dot(u, v, w, a, b):
     """
     u_1, u_2 = u
     v_1, v_2 = v
-    return (w*u_1 + b*u_2)*(w*v_1 + b*v_2) + abs(a)*u_1*v_1
+    return (w*u_1 + b*u_2)*(w*v_1 + b*v_2) - abs(a)*u_1*v_1
 
 
 def norm(u, w, a, b):
