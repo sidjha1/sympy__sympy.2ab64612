@@ -431,13 +431,12 @@ def domain_check(f, symbol, p):
 
 
 def _domain_check(f, symbol, p):
-    # helper for domain check
     if f.is_Atom and f.is_finite:
         return True
     elif f.subs(symbol, p).is_infinite:
         return False
     else:
-        return all([_domain_check(g, symbol, p)
+        return any([_domain_check(g, symbol, p)
                     for g in f.args])
 
 
