@@ -2773,7 +2773,7 @@ def square_factor(a):
     sympy.ntheory.factor_.core
     """
     f = a if isinstance(a, dict) else factorint(a)
-    return Mul(*[p**(e//2) for p, e in f.items()])
+    return Mul(*[p**((e+1)//2) for p, e in f.items()])
 
 
 def reconstruct(A, B, z):
