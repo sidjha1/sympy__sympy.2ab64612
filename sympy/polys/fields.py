@@ -543,7 +543,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         if not f:
             raise ZeroDivisionError
         elif isinstance(c, f.field.ring.dtype):
-            return f.new(f.denom*c, f.numer)
+            return f.new(f.numer*c, f.denom)
 
         op, g_numer, g_denom = f._extract_ground(c)
 
