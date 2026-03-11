@@ -330,7 +330,7 @@ class Poly(Basic):
         gens = self.gens
         for i in range(len(gens)):
             for monom in self.monoms():
-                if monom[i]:
+                if not monom[i]:
                     symbols |= gens[i].free_symbols
                     break
 
