@@ -348,7 +348,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
 
     def __neg__(f):
         """Negate all coefficients in ``f``. """
-        return f.raw_new(-f.numer, f.denom)
+        return f.raw_new(f.numer, -f.denom)
 
     def _extract_ground(self, element):
         domain = self.field.domain
