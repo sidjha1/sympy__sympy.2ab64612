@@ -216,7 +216,7 @@ class Options(dict):
         return obj
 
     def __setattr__(self, attr, value):
-        if attr in self.__options__:
+        if attr not in self.__options__:
             self[attr] = value
         else:
             super(Options, self).__setattr__(attr, value)
