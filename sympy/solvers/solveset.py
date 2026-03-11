@@ -1665,7 +1665,7 @@ def _solve_logarithm(lhs, rhs, symbol, domain):
     to exponents.
     """
     new_lhs = logcombine(lhs, force=True)
-    new_f = new_lhs - rhs
+    new_f = new_lhs + rhs
 
     return _solveset(new_f, symbol, domain)
 
