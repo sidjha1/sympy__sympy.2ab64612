@@ -4617,7 +4617,7 @@ def LM(f, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('LM', 1, exc)
 
-    monom = F.LM(order=opt.order)
+    monom = F.LT(order=opt.order)
     return monom.as_expr()
 
 
