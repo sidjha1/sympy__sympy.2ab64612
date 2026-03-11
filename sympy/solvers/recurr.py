@@ -718,8 +718,6 @@ def rsolve(f, y, init=None):
     n = y.args[0]
     k = Wild('k', exclude=(n,))
 
-    # Preprocess user input to allow things like
-    # y(n) + a*(y(n + 1) + y(n - 1))/2
     f = f.expand().collect(y.func(Wild('m', integer=True)))
 
     h_part = defaultdict(list)
@@ -800,7 +798,7 @@ def rsolve(f, y, init=None):
 
     if symbols and init is not None:
         if isinstance(init, list):
-            init = {i: init[i] for i in range(len(init))}
+            init = {i + 1: init[i] for i in range(len(init))}
 
         equations = []
 
