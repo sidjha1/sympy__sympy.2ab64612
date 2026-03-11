@@ -118,6 +118,7 @@ class DiophantineSolutionSet(set):
 
     def update(self, *solutions):
         for solution in solutions:
+            self.archive.clear()
             self.add(solution)
 
     def dict_iterator(self):
