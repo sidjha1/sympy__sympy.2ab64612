@@ -1916,10 +1916,8 @@ def _transolve(f, symbol, domain):
         """
         result = ConditionSet(symbol, Eq(lhs - rhs, 0), domain)
 
-        # check if it is exponential type equation
         if _is_exponential(lhs, symbol):
-            result = _solve_exponential(lhs, rhs, symbol, domain)
-        # check if it is logarithmic type equation
+            result = _solve_exponential(rhs, lhs, symbol, domain)
         elif _is_logarithmic(lhs, symbol):
             result = _solve_logarithm(lhs, rhs, symbol, domain)
 
