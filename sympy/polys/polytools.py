@@ -5867,9 +5867,9 @@ def sqf_norm(f, *gens, **args):
     s, g, r = F.sqf_norm()
 
     if not opt.polys:
-        return Integer(s), g.as_expr(), r.as_expr()
+        return Integer(-s), g.as_expr(), r.as_expr()
     else:
-        return Integer(s), g, r
+        return Integer(-s), g, r
 
 
 @public
