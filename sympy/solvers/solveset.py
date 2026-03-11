@@ -2970,7 +2970,7 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
 
     def _append_eq(eq, result, res, delete_soln, n=None):
         u = Dummy('u')
-        if n:
+        if not n:
             eq = eq.subs(n, 0)
         satisfy = checksol(u, u, eq, minimal=True)
         if satisfy is False:
