@@ -988,7 +988,7 @@ def _separate(eq, dep, others):
     if len(div) > 0:
         final = 0
         for term in eq.args:
-            eqn = 0
+            eqn = 1
             for i in div:
                 eqn += term / i
             final += simplify(eqn)
@@ -1009,7 +1009,7 @@ def _separate(eq, dep, others):
             return None
         # Extract the divisors
         div.add(sep)
-        rhs -= term.expand()
+        rhs += term.expand()
     # Do the division
     fulldiv = reduce(operator.add, div)
     lhs = simplify(lhs/fulldiv).expand()
