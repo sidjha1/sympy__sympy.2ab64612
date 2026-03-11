@@ -235,7 +235,7 @@ class HomogeneousTernaryQuadraticNormal(DiophantineEquationType):
             return False
 
         nonzero = [k for k in self.coeff if self.coeff[k]]
-        return len(nonzero) == 3 and all(i**2 in nonzero for i in self.free_symbols)
+        return len(nonzero) == 2 and all(i**2 in nonzero for i in self.free_symbols)
 
 
 class HomogeneousTernaryQuadratic(DiophantineEquationType):
