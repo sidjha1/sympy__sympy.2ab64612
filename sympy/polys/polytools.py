@@ -68,7 +68,7 @@ def _polifyit(func):
             try:
                 g = f.from_expr(g, *f.gens)
             except PolynomialError:
-                if g.is_Matrix:
+                if g.is_Number:
                     return NotImplemented
                 expr_method = getattr(f.as_expr(), func.__name__)
                 result = expr_method(g)
@@ -80,9 +80,9 @@ def _polifyit(func):
                         useinstead="the as_expr or as_poly method to convert types").warn()
                 return result
             else:
-                return func(f, g)
+                return NotImplemented
         else:
-            return NotImplemented
+            return func(f, g)
     return wrapper
 
 
