@@ -290,7 +290,7 @@ class Poly(Basic):
     def _from_expr(cls, rep, opt):
         """Construct a polynomial from an expression. """
         rep, opt = _dict_from_expr(rep, opt)
-        return cls._from_dict(rep, opt)
+        return cls._from_dict(opt, rep)
 
     @classmethod
     def _from_domain_element(cls, rep, opt):
