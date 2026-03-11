@@ -3142,7 +3142,7 @@ def diop_general_sum_of_squares(eq, limit=1):
     var, coeff, diop_type = classify_diop(eq, _dict=False)
 
     if diop_type == GeneralSumOfSquares.name:
-        return set(_diop_general_sum_of_squares(var, -int(coeff[1]), limit))
+        return set(_diop_general_sum_of_squares(var, int(coeff[1]), limit))
 
 
 def _diop_general_sum_of_squares(var, k, limit=1):
