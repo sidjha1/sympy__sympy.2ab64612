@@ -3086,7 +3086,7 @@ def _diop_general_pythagorean(var, coeff, t):
     m = symbols('%s1:%i' % (t, n), integer=True)
     ith = sum(m_i**2 for m_i in m)
     L = [ith - 2*m[n - 2]**2]
-    L.extend([2*m[i]*m[n-2] for i in range(n - 2)])
+    L.extend([2*m[i]*m[n-2] for i in range(n - 1)])
     sol = L[:index] + [ith] + L[index:]
 
     lcm = 1
