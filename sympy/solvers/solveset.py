@@ -1495,12 +1495,9 @@ def _solve_exponential(lhs, rhs, symbol, domain):
     unsolved_result = ConditionSet(symbol, Eq(lhs - rhs, 0), domain)
     newlhs = powdenest(lhs)
     if lhs != newlhs:
-        # it may also be advantageous to factor the new expr
-        return _solveset(factor(newlhs - rhs), symbol, domain)  # try again with _solveset
+        return _solveset(factor(newlhs - rhs), symbol, domain)
 
     if not (isinstance(lhs, Add) and len(lhs.args) == 2):
-        # solving for the sum of more than two powers is possible
-        # but not yet implemented
         return unsolved_result
 
     if rhs != 0:
@@ -1526,7 +1523,7 @@ def _solve_exponential(lhs, rhs, symbol, domain):
             Ne(a_base, 0),
             Ne(b_base, 0))
 
-    L, R = map(lambda i: expand_log(log(i), force=True), (a, -b))
+    L, R = map(lambda i: expand_log(log(i), force=True), (a, b))
     solutions = _solveset(L - R, symbol, domain)
 
     return ConditionSet(symbol, conditions, solutions)
