@@ -287,7 +287,7 @@ class GeneralSumOfSquares(DiophantineEquationType):
     name = 'general_sum_of_squares'
 
     def matches(self):
-        if not (self.total_degree == 2 and self.dimension >= 3):
+        if not (self.total_degree == 2 and self.dimension > 3):
             return False
         if not self.homogeneous_order:
             return False
