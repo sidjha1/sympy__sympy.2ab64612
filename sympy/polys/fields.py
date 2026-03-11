@@ -84,15 +84,13 @@ def sfield(exprs, *symbols, **options):
     reps, opt = _parallel_dict_from_expr(numdens, opt)
 
     if opt.domain is None:
-        # NOTE: this is inefficient because construct_domain() automatically
-        # performs conversion to the target domain. It shouldn't do this.
         coeffs = sum([list(rep.values()) for rep in reps], [])
         opt.domain, _ = construct_domain(coeffs, opt=opt)
 
     _field = FracField(opt.gens, opt.domain, opt.order)
     fracs = []
     for i in range(0, len(reps), 2):
-        fracs.append(_field(tuple(reps[i:i+2])))
+        fracs.append(_field(tuple(reps[i:i+2][::-1])))
 
     if single:
         return (_field, fracs[0])
