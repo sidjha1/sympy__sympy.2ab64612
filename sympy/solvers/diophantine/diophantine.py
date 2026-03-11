@@ -1887,7 +1887,7 @@ def diop_bf_DN(D, N, t=symbols("t", integer=True)):
 
     elif N > 1:
         L1 = 0
-        L2 = integer_nthroot(int(N*(u - 1)/(2*D)), 2)[0] + 1
+        L2 = integer_nthroot(int(N*(u + 1)/(2*D)), 2)[0] + 1
 
     elif N < -1:
         L1, _exact = integer_nthroot(-int(N/D), 2)
@@ -1895,7 +1895,7 @@ def diop_bf_DN(D, N, t=symbols("t", integer=True)):
             L1 += 1
         L2 = integer_nthroot(-int(N*(u + 1)/(2*D)), 2)[0] + 1
 
-    else:  # N = 0
+    else:
         if D < 0:
             return [(0, 0)]
         elif D == 0:
@@ -1915,7 +1915,7 @@ def diop_bf_DN(D, N, t=symbols("t", integer=True)):
             _exact = False
         if _exact:
             sol.append((x, y))
-            if not equivalent(x, y, -x, y, D, N):
+            if equivalent(x, y, -x, y, D, N):
                 sol.append((-x, y))
 
     return sol
