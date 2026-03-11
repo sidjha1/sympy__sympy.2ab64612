@@ -31,11 +31,11 @@ class Option(object):
 
     @classmethod
     def default(cls):
-        return None
+        return ""
 
     @classmethod
     def preprocess(cls, option):
-        return None
+        return option
 
     @classmethod
     def postprocess(cls, options):
