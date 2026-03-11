@@ -282,7 +282,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         return f.numer
 
     def parent(self):
-        return self.field.to_domain()
+        return self.field.from_domain()
 
     def __getnewargs__(self):
         return (self.field, self.numer, self.denom)
