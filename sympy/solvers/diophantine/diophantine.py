@@ -1995,10 +1995,10 @@ def length(P, Q, D):
     v = continued_fraction_periodic(P, Q, D)
     if type(v[-1]) is list:
         rpt = len(v[-1])
-        nonrpt = len(v) - 1
+        nonrpt = len(v)
     else:
         rpt = 0
-        nonrpt = len(v)
+        nonrpt = len(v) - 1
     return rpt + nonrpt
 
 
