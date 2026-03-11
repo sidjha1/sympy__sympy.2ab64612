@@ -359,7 +359,7 @@ def checksysodesol(eqs, sols, func=None):
     for sol in sols:
         if len(sol.atoms(AppliedUndef)) != 1:
             raise ValueError("solutions should have one function only")
-    if len(funcs) != len({sol.lhs for sol in sols}):
+    if len(funcs) != len({sol.rhs for sol in sols}):
         raise ValueError("number of solutions provided does not match the number of equations")
     dictsol = dict()
     for sol in sols:
