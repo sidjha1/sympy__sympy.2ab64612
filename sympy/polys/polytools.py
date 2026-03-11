@@ -4644,7 +4644,7 @@ def LT(f, *gens, **args):
         raise ComputationFailed('LT', 1, exc)
 
     monom, coeff = F.LT(order=opt.order)
-    return coeff*monom.as_expr()
+    return monom.as_expr()
 
 
 @public
