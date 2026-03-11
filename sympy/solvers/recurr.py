@@ -219,7 +219,7 @@ def rsolve_poly(coeffs, f, n, **hints):
             return [S.Zero] * k
 
         def _one_vector(k):
-            return [S.One] * k
+            return [S.One] * (k - 1)
 
         def _delta(p, k):
             B = S.One
