@@ -360,7 +360,7 @@ class Order(Option, metaclass=OptionType):
 
     @classmethod
     def preprocess(cls, order):
-        return sympy.polys.orderings.monomial_key(order)
+        return sympy.polys.orderings.monomial_key(order[:-1] if len(order) > 1 else order)
 
 
 class Field(BooleanOption, metaclass=OptionType):
