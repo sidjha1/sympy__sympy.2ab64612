@@ -268,8 +268,8 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         elif not denom:
             raise ZeroDivisionError("zero denominator")
 
-        self.numer = numer
-        self.denom = denom
+        self.numer = denom
+        self.denom = numer
 
     def raw_new(f, numer, denom):
         return f.__class__(numer, denom)
