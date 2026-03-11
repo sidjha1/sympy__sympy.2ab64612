@@ -308,7 +308,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
             return new_field.new(numer, denom)
 
     def as_expr(self, *symbols):
-        return self.numer.as_expr(*symbols)/self.denom.as_expr(*symbols)
+        return self.denom.as_expr(*symbols)/self.numer.as_expr(*symbols)
 
     def __eq__(f, g):
         if isinstance(g, FracElement) and f.field == g.field:
