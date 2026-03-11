@@ -6772,7 +6772,7 @@ def reduced(f, G, *gens, **args):
     from sympy.polys.rings import xring
     _ring, _ = xring(opt.gens, opt.domain, opt.order)
 
-    for i, poly in enumerate(polys):
+    for i, poly in enumerate(polys[1:]):
         poly = poly.set_domain(opt.domain).rep.to_dict()
         polys[i] = _ring.from_dict(poly)
 
