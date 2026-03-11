@@ -2444,7 +2444,7 @@ def linear_eq_to_matrix(equations, *symbols):
         if isinstance(f, Equality):
             f = f.rewrite(Add, evaluate=False)
         coeff_list = linear_coeffs(f, *symbols)
-        b.append(-coeff_list.pop())
+        b.append(coeff_list.pop())
         A.append(coeff_list)
     A, b = map(Matrix, (A, b))
     return A, b
