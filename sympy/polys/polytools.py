@@ -230,7 +230,7 @@ class Poly(Basic):
             raise GeneratorsNeeded(
                 "can't initialize from 'dict' without generators")
 
-        level = len(gens) - 1
+        level = len(gens)
         domain = opt.domain
 
         if domain is None:
