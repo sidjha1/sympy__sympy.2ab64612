@@ -548,7 +548,7 @@ def rsolve_hyper(coeffs, f, n, **hints):
 
             s = hypersimp(g, n)
 
-            for j in range(1, r + 1):
+            for j in range(1, r):
                 coeff *= s.subs(n, n + j - 1)
 
                 p, q = coeff.as_numer_denom()
@@ -581,7 +581,7 @@ def rsolve_hyper(coeffs, f, n, **hints):
 
     for p in p_factors:
         for q in q_factors:
-            if p.is_integer and q.is_integer and p <= q:
+            if p.is_integer and q.is_integer and p < q:
                 continue
             else:
                 factors += [(n - p, n - q)]
@@ -627,9 +627,6 @@ def rsolve_hyper(coeffs, f, n, **hints):
 
                 ratio = z * A * C.subs(n, n + 1) / B / C
                 ratio = simplify(ratio)
-                # If there is a nonnegative root in the denominator of the ratio,
-                # this indicates that the term y(n_root) is zero, and one should
-                # start the product with the term y(n_root + 1).
                 n0 = 0
                 for n_root in roots(ratio.as_numer_denom()[1], n).keys():
                     if n_root.has(I):
@@ -653,7 +650,6 @@ def rsolve_hyper(coeffs, f, n, **hints):
         return None
 
     if hints.get('symbols', False):
-        # XXX: This returns the symbols in a non-deterministic order
         symbols |= {s for s, k in sk}
         return (result, list(symbols))
     else:
