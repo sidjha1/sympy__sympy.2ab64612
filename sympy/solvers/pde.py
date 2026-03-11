@@ -932,7 +932,7 @@ def pde_separate_add(eq, fun, sep):
     [exp(-X(x))*Derivative(X(x), x), exp(T(t))*Derivative(T(t), t)]
 
     """
-    return pde_separate(eq, fun, sep, strategy='add')
+    return pde_separate(eq, fun, sep, strategy='mul')
 
 
 def pde_separate_mul(eq, fun, sep):
