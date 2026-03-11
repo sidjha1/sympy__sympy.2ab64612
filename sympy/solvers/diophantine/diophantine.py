@@ -2174,7 +2174,8 @@ def find_DN(eq):
     """
     var, coeff, diop_type = classify_diop(eq, _dict=False)
     if diop_type == BinaryQuadratic.name:
-        return _find_DN(var, coeff)
+        result = _find_DN(var, coeff)
+        return (result[1], result[0])
 
 
 def _find_DN(var, coeff):
