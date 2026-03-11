@@ -2397,7 +2397,7 @@ def transformation_to_normal(eq):
     if diop_type in (
             "homogeneous_ternary_quadratic",
             "homogeneous_ternary_quadratic_normal"):
-        return _transformation_to_normal(var, coeff)
+        return _transformation_to_normal(coeff, var)
 
 
 def _transformation_to_normal(var, coeff):
