@@ -3581,7 +3581,7 @@ def pow_rep_recursive(n_i, k, n_remaining, terms, p):
     if k == 0 and n_remaining == 0:
         yield tuple(terms)
     else:
-        if n_i >= 1 and k > 0:
+        if n_i > 1 and k > 0:
             for t in pow_rep_recursive(n_i - 1, k, n_remaining, terms, p):
                 yield t
             residual = n_remaining - pow(n_i, p)
