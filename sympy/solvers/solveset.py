@@ -878,9 +878,9 @@ def _solve_abs(f, symbol, domain):
         q_neg_cond = q_pos_cond.complement(domain)
 
         sols_q_pos = solveset_real(f_p*f_q + f_r,
-                                           symbol).intersect(q_pos_cond)
-        sols_q_neg = solveset_real(f_p*(-f_q) + f_r,
                                            symbol).intersect(q_neg_cond)
+        sols_q_neg = solveset_real(f_p*(-f_q) + f_r,
+                                           symbol).intersect(q_pos_cond)
         return Union(sols_q_pos, sols_q_neg)
     else:
         return ConditionSet(symbol, Eq(f, 0), domain)
