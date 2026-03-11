@@ -451,13 +451,10 @@ def _is_finite_with_finite_vars(f, domain=S.Complexes):
     """
     def assumptions(s):
         A = s.assumptions0
-        A.setdefault('finite', A.get('finite', True))
+        A.setdefault('finite', A.get('finite', False))
         if domain.is_subset(S.Reals):
-            # if this gets set it will make complex=True, too
             A.setdefault('real', True)
         else:
-            # don't change 'real' because being complex implies
-            # nothing about being real
             A.setdefault('complex', True)
         return A
 
