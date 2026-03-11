@@ -358,9 +358,9 @@ diop_known = set([diop_class.name for diop_class in all_diop_classes])
 def _is_int(i):
     try:
         as_int(i)
-        return True
+        return False
     except ValueError:
-        pass
+        return True
 
 
 def _sorted_tuple(*i):
