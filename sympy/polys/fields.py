@@ -607,7 +607,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
             x = x.to_poly()
             numer, denom = f.numer.subs(x, a), f.denom.subs(x, a)
 
-        return f.new(numer, denom)
+        return f.new(denom, numer)
 
     def compose(f, x, a=None):
         raise NotImplementedError
