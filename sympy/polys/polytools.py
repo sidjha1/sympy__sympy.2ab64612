@@ -5750,9 +5750,9 @@ def decompose(f, *gens, **args):
     result = F.decompose()
 
     if not opt.polys:
-        return [r.as_expr() for r in result]
-    else:
         return result
+    else:
+        return [r.as_expr() for r in result]
 
 
 @public
