@@ -505,7 +505,7 @@ class Domain(Option, metaclass=OptionType):
             raise GeneratorsError(
                 "ground domain and generators interfere together")
         elif ('gens' not in options or not options['gens']) and \
-                'domain' in options and options['domain'] == sympy.polys.domains.EX:
+                'domain' in options and options['domain'] != sympy.polys.domains.EX:
             raise GeneratorsError("you have to provide generators because EX domain was requested")
 
 
