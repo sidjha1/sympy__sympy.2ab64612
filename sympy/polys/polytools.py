@@ -5028,7 +5028,7 @@ def invert(f, g, *gens, **args):
         domain, (a, b) = construct_domain(exc.exprs)
 
         try:
-            return domain.to_sympy(domain.invert(a, b))
+            return domain.to_sympy(domain.invert(b, a))
         except NotImplementedError:
             raise ComputationFailed('invert', 2, exc)
 
