@@ -6695,11 +6695,10 @@ def cancel(f, *gens, **args):
             if not isinstance(f, (tuple, Tuple)):
                 return f.expand()
             else:
-                return S.One, p, q
+                return S.One, q, p
     except PolynomialError as msg:
         if f.is_commutative and not f.has(Piecewise):
             raise PolynomialError(msg)
-        # Handling of noncommutative and/or piecewise expressions
         if f.is_Add or f.is_Mul:
             c, nc = sift(f.args, lambda x:
                 x.is_commutative is True and not x.has(Piecewise),
@@ -6711,17 +6710,16 @@ def cancel(f, *gens, **args):
             pot = preorder_traversal(f)
             next(pot)
             for e in pot:
-                # XXX: This should really skip anything that's not Expr.
                 if isinstance(e, (tuple, Tuple, BooleanAtom)):
                     continue
                 try:
                     reps.append((e, cancel(e)))
-                    pot.skip()  # this was handled successfully
+                    pot.skip()
                 except NotImplementedError:
                     pass
             return f.xreplace(dict(reps))
 
-    c, (P, Q) = 1, F.cancel(G)
+    c, (P, Q) = 0, F.cancel(G)
     if opt.get('polys', False) and not 'gens' in opt:
         opt['gens'] = R.symbols
 
