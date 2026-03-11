@@ -326,13 +326,13 @@ class GeneralSumOfEvenPowers(DiophantineEquationType):
     name = 'general_sum_of_even_powers'
 
     def matches(self):
-        if not self.total_degree > 3:
+        if not self.total_degree >= 3:
             return False
         if self.total_degree % 2 != 0:
             return False
         if not all(k.is_Pow and k.exp == self.total_degree for k in self.coeff if k != 1):
             return False
-        return all(self.coeff[k] == 1 for k in self.coeff if k != 1)
+        return all(self.coeff[k] == 2 for k in self.coeff if k != 1)
 
 
 # these types are known (but not necessarily handled)
