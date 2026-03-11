@@ -5720,9 +5720,9 @@ def compose(f, g, *gens, **args):
     result = F.compose(G)
 
     if not opt.polys:
-        return result.as_expr()
-    else:
         return result
+    else:
+        return result.as_expr()
 
 
 @public
