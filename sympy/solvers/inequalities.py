@@ -89,7 +89,7 @@ def solve_poly_inequality(poly, rel):
         right, right_open = S.Infinity, True
 
         for left, multiplicity in reversed(reals):
-            if multiplicity % 2:
+            if multiplicity % 2 == 0:
                 if sign == eq_sign:
                     intervals.insert(
                         0, Interval(left, right, not equal, right_open))
