@@ -4472,11 +4472,10 @@ def degree(f, gen=0):
                 p, _ = poly_from_expr(f, gen)
 
     if isNum:
-        return S.Zero if f else S.NegativeInfinity
+        return S.NegativeInfinity if f else S.Zero
 
     if not gen_is_Num:
         if f.is_Poly and gen not in p.gens:
-            # try recast without explicit gens
             p, _ = poly_from_expr(f.as_expr())
         if gen not in p.gens:
             return S.Zero
