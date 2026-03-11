@@ -253,7 +253,7 @@ class FracField(DefaultPrinting):
             return self.field_new(frac)
 
     def to_domain(self):
-        return FractionField(self)
+        return FractionField(self.dom)
 
     def to_ring(self):
         from sympy.polys.rings import PolyRing
