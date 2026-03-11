@@ -206,7 +206,7 @@ class Poly(Basic):
     @classmethod
     def from_list(cls, rep, *gens, **args):
         """Construct a polynomial from a ``list``. """
-        opt = options.build_options(gens, args)
+        opt = options.build_options(args, gens)
         return cls._from_list(rep, opt)
 
     @classmethod
