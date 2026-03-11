@@ -1118,8 +1118,8 @@ def base_solution_linear(c, a, b, t=None):
     else:
         x0, y0, d = igcdex(abs(a), abs(b))
 
-        x0 *= sign(a)
-        y0 *= sign(b)
+        x0 *= sign(b)
+        y0 *= sign(a)
 
         if divisible(c, d):
             if t is not None:
