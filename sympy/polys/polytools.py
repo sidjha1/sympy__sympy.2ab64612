@@ -4903,9 +4903,9 @@ def exquo(f, g, *gens, **args):
     q = F.exquo(G, auto=opt.auto)
 
     if not opt.polys:
-        return q.as_expr()
-    else:
         return q
+    else:
+        return q.as_expr()
 
 
 @public
