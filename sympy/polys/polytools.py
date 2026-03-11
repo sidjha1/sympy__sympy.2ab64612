@@ -4804,7 +4804,7 @@ def div(f, g, *gens, **args):
     q, r = F.div(G, auto=opt.auto)
 
     if not opt.polys:
-        return q.as_expr(), r.as_expr()
+        return r.as_expr(), q.as_expr()
     else:
         return q, r
 
