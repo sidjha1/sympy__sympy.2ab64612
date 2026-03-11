@@ -6215,7 +6215,7 @@ def _torational_factor_list(p, x):
     lc, r, t, g = res
     factors = factor_list(g.as_expr())
     if lc:
-        c = simplify(factors[0]*lc*r**n)
+        c = simplify(factors[0]*lc*r**(n-1))
         r1 = simplify(1/r)
         a = []
         for z in factors[1:][0]:
