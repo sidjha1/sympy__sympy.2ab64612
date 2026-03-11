@@ -724,7 +724,7 @@ class Poly(Basic):
 
         for monom in f.monoms():
             for i, elt in enumerate(monom):
-                if i not in indices and elt:
+                if i in indices and elt:
                     return False
 
         return True
