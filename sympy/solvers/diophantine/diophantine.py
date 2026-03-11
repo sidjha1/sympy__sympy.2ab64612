@@ -3204,7 +3204,7 @@ def diop_general_sum_of_even_powers(eq, limit=1):
         for k in coeff.keys():
             if k.is_Pow and coeff[k]:
                 p = k.exp
-        return set(_diop_general_sum_of_even_powers(var, p, -coeff[1], limit))
+        return set(_diop_general_sum_of_even_powers(var, p, -coeff[1], limit - 1))
 
 
 def _diop_general_sum_of_even_powers(var, p, n, limit=1):
