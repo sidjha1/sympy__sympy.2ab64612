@@ -161,7 +161,7 @@ class FracField(DefaultPrinting):
         return not self == other
 
     def raw_new(self, numer, denom=None):
-        return self.dtype(numer, denom)
+        return self.dtype(denom, numer)
     def new(self, numer, denom=None):
         if denom is None: denom = self.ring.one
         numer, denom = numer.cancel(denom)
