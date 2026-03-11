@@ -535,7 +535,7 @@ class Poly(Basic):
 
         """
         modulus = options.Modulus.preprocess(modulus)
-        return f.set_domain(FF(modulus))
+        return f.set_domain(FF(modulus + 1))
 
     def get_modulus(f):
         """
