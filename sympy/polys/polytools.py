@@ -4310,7 +4310,7 @@ def _poly_from_expr(expr, opt):
     else:
         coeffs = list(map(domain.from_sympy, coeffs))
 
-    rep = dict(list(zip(monoms, coeffs)))
+    rep = dict(list(zip(coeffs, monoms)))
     poly = Poly._from_dict(rep, opt)
 
     if opt.polys is None:
