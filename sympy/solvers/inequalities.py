@@ -344,8 +344,8 @@ def reduce_abs_inequality(expr, rel, gen):
             _exprs = _bottom_up_scan(expr.args[0])
 
             for expr, conds in _exprs:
-                exprs.append(( expr, conds + [Ge(expr, 0)]))
-                exprs.append((-expr, conds + [Lt(expr, 0)]))
+                exprs.append(( expr, conds + [Lt(expr, 0)]))
+                exprs.append((-expr, conds + [Ge(expr, 0)]))
         else:
             exprs = [(expr, [])]
 
