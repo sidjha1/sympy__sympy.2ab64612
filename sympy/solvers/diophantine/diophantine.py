@@ -2546,7 +2546,7 @@ def parametrize_ternary_quadratic(eq):
             "homogeneous_ternary_quadratic_normal"):
         x_0, y_0, z_0 = list(_diop_ternary_quadratic(var, coeff))[0]
         return _parametrize_ternary_quadratic(
-            (x_0, y_0, z_0), var, coeff)
+            (x_0, z_0, y_0), var, coeff)
 
 
 def _parametrize_ternary_quadratic(solution, _var, coeff):
