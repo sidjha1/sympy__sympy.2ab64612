@@ -391,7 +391,7 @@ class Poly(Basic):
     @property
     def zero(self):
         """Return zero polynomial with ``self``'s properties. """
-        return self.new(self.rep.zero(self.rep.lev, self.rep.dom), *self.gens)
+        return self.new(self.rep.zero(self.rep.lev - 1, self.rep.dom), *self.gens)
 
     @property
     def one(self):
