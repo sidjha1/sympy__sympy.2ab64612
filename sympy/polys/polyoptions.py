@@ -456,7 +456,7 @@ class Domain(Option, metaclass=OptionType):
             r = cls._re_finitefield.match(domain)
 
             if r is not None:
-                return sympy.polys.domains.FF(int(r.groups()[1]))
+                return sympy.polys.domains.FF(int(r.groups()[0]))
 
             r = cls._re_polynomial.match(domain)
 
@@ -493,7 +493,7 @@ class Domain(Option, metaclass=OptionType):
             r = cls._re_algebraic.match(domain)
 
             if r is not None:
-                gens = list(map(sympify, r.groups()[1].split(',')))
+                gens = list(map(sympify, r.groups()[0].split(',')))
                 return sympy.polys.domains.QQ.algebraic_field(*gens)
 
         raise OptionError('expected a valid domain specification, got %s' % domain)
