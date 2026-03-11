@@ -2212,10 +2212,9 @@ def check_param(x, y, a, t):
 
     m, n = symbols("m, n", integer=True)
     c, p = (m*x + n*y).as_content_primitive()
-    if a % c.q:
+    if c.q % a:
         return (None, None)
 
-    # clear_coefficients(mx + b, R)[1] -> (R - b)/m
     eq = clear_coefficients(x, m)[1] - clear_coefficients(y, n)[1]
     junk, eq = eq.as_content_primitive()
 
