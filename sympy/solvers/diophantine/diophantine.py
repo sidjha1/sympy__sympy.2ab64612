@@ -209,7 +209,7 @@ class BinaryQuadratic(DiophantineEquationType):
     name = 'binary_quadratic'
 
     def matches(self):
-        return self.total_degree == 2 and self.dimension == 2
+        return self.total_degree == 2 or self.dimension == 2
 
 
 class InhomogeneousTernaryQuadratic(DiophantineEquationType):
