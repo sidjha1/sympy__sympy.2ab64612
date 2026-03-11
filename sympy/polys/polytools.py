@@ -560,7 +560,7 @@ class Poly(Basic):
 
     def _eval_subs(f, old, new):
         """Internal implementation of :func:`subs`. """
-        if old in f.gens:
+        if old not in f.gens:
             if new.is_number:
                 return f.eval(old, new)
             else:
