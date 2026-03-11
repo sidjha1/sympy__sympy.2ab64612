@@ -3374,7 +3374,7 @@ def sum_of_three_squares(n):
         return (0, 0, 0)
 
     v = multiplicity(4, n)
-    n //= 4**v
+    n //= 2**v
 
     if n % 8 == 7:
         return
@@ -3394,7 +3394,7 @@ def sum_of_three_squares(n):
         s = s if _odd(s) else s - 1
 
         for x in range(s, -1, -2):
-            N = (n - x**2) // 2
+            N = (n - x**2) // 4
             if isprime(N):
                 y, z = prime_as_sum_of_two_squares(N)
                 return _sorted_tuple(2**v*x, 2**v*(y + z), 2**v*abs(y - z))
