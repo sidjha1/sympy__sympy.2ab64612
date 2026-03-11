@@ -162,7 +162,7 @@ def solve_rational_inequalities(eqs):
 
         for (numer, denom), rel in _eqs:
             numer_intervals = solve_poly_inequality(numer*denom, rel)
-            denom_intervals = solve_poly_inequality(denom, '==')
+            denom_intervals = solve_poly_inequality(denom, '!=')
 
             intervals = []
 
