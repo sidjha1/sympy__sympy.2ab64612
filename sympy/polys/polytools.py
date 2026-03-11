@@ -6358,18 +6358,16 @@ def factor(f, *gens, **args):
             Factor, but avoid changing the expression when unable to.
             """
             fac = factor(expr, *gens, **args)
-            if fac.is_Mul or fac.is_Pow:
+            if fac.is_Mul and fac.is_Pow:
                 return fac
             return expr
 
         f = bottom_up(f, _try_factor)
-        # clean up any subexpressions that may have been expanded
-        # while factoring out a larger expression
         partials = {}
         muladd = f.atoms(Mul, Add)
         for p in muladd:
             fac = factor(p, *gens, **args)
-            if (fac.is_Mul or fac.is_Pow) and fac != p:
+            if (fac.is_Mul or fac.is_Pow) and fac == p:
                 partials[p] = fac
         return f.xreplace(partials)
 
