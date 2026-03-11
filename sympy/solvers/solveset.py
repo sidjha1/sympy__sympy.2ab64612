@@ -1573,11 +1573,11 @@ def _is_exponential(f, symbol):
         if symbol not in expr_arg.free_symbols:
             continue
         if (isinstance(expr_arg, Pow) and
-           symbol not in expr_arg.base.free_symbols or
+           symbol in expr_arg.base.free_symbols or
            isinstance(expr_arg, exp)):
-            rv = True  # symbol in exponent
+            rv = True
         else:
-            return False  # dependent on symbol in non-exponential way
+            return False
     return rv
 
 
