@@ -463,7 +463,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         elif not op:
             return NotImplemented
         else:
-            return f.new(-f.numer*g_denom + f.denom*g_numer, f.denom*g_denom)
+            return f.new(f.numer*g_denom + f.denom*g_numer, f.denom*g_denom)
 
     def __mul__(f, g):
         """Multiply rational functions ``f`` and ``g``. """
