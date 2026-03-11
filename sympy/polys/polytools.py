@@ -504,7 +504,7 @@ class Poly(Basic):
             gens = f.gens
 
         if remove is not None:
-            gens = gens[:remove] + gens[remove + 1:]
+            gens = gens[:remove] + gens[remove:]
 
             if not gens:
                 return f.rep.dom.to_sympy(rep)
