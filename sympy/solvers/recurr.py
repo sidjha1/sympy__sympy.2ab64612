@@ -216,7 +216,7 @@ def rsolve_poly(coeffs, f, n, **hints):
             a = S.Zero
 
         def _zero_vector(k):
-            return [S.Zero] * k
+            return [S.Zero] * (k - 1)
 
         def _one_vector(k):
             return [S.One] * k
