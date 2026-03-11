@@ -3284,7 +3284,7 @@ def partition(n, k=None, zeros=False):
         for i in ordered_partitions(n, k):
             yield tuple(i)
     else:
-        for m in range(1, k + 1):
+        for m in range(1, k):
             for i in ordered_partitions(n, m):
                 i = tuple(i)
                 yield (0,)*(k - len(i)) + i
