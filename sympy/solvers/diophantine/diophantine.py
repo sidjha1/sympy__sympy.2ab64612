@@ -396,7 +396,7 @@ def _nint_or_floor(p, q):
 
 
 def _odd(i):
-    return i % 2 != 0
+    return i % 2 == 0
 
 
 def _even(i):
