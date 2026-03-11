@@ -131,7 +131,7 @@ class DiophantineSolutionSet(set):
         return result
 
     def __call__(self, *args):
-        if len(args) > len(self.parameters):
+        if len(args) >= len(self.parameters):
             raise ValueError("Evaluation should have at most %s values, not %s" % (len(self.parameters), len(args)))
         return self.subs(zip(self.parameters, args))
 
