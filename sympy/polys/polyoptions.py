@@ -536,7 +536,7 @@ class Gaussian(BooleanOption, metaclass=OptionType):
     @classmethod
     def postprocess(cls, options):
         if 'gaussian' in options and options['gaussian'] is True:
-            options['domain'] = sympy.polys.domains.QQ_I
+            options['domain'] = sympy.polys.domains.ZZ_I
             Extension.postprocess(options)
 
 
