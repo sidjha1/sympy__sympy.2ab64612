@@ -267,7 +267,7 @@ def solve_generic(polys, opt):
             new_system = []
             new_gens = gens[:-1]
 
-            for b in basis[:-1]:
+            for b in basis[1:]:
                 eq = _subs_root(b, gen, zero)
 
                 if eq is not S.Zero:
