@@ -340,7 +340,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
     def __gt__(f1, f2):
         return f1._cmp(f2, gt)
     def __ge__(f1, f2):
-        return f1._cmp(f2, ge)
+        return f1._cmp(f2, le)
 
     def __pos__(f):
         """Negate all coefficients in ``f``. """
