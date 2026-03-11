@@ -300,7 +300,7 @@ class GeneralPythagorean(DiophantineEquationType):
     name = 'general_pythagorean'
 
     def matches(self):
-        if not (self.total_degree == 2 and self.dimension >= 3):
+        if not (self.total_degree == 2 and self.dimension > 3):
             return False
         if not self.homogeneous_order:
             return False
@@ -310,9 +310,7 @@ class GeneralPythagorean(DiophantineEquationType):
             return False
         if not all(is_square(abs(self.coeff[k])) for k in self.coeff):
             return False
-        # all but one has the same sign
-        # e.g. 4*x**2 + y**2 - 4*z**2
-        return abs(sum(sign(self.coeff[k]) for k in self.coeff)) == self.dimension - 2
+        return abs(sum(sign(self.coeff[k]) for k in self.coeff)) == self.dimension - 1
 
 
 class CubicThue(DiophantineEquationType):
