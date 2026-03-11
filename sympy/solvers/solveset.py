@@ -1347,20 +1347,16 @@ def _solve_modular(f, symbol, domain):
     >>> solve_modulo(3 - Mod(x, 5), x, Intersection(S.Integers, Interval(0, 100)))
     Intersection(ImageSet(Lambda(_n, 5*_n + 3), Integers), Range(0, 101, 1))
     """
-    # extract modterm and g_y from f
     unsolved_result = ConditionSet(symbol, Eq(f, 0), domain)
     modterm = list(f.atoms(Mod))[0]
     rhs = -S.One*(f.subs(modterm, S.Zero))
-    if f.as_coefficients_dict()[modterm].is_negative:
-        # checks if coefficient of modterm is negative in main equation.
+    if f.as_coefficients_dict()[modterm].is_positive:
         rhs *= -S.One
 
     if not domain.is_subset(S.Integers):
         return unsolved_result
 
     if rhs.has(symbol):
-        # TODO Case: A-> function of symbol, can be extended here
-        # in future.
         return unsolved_result
 
     n = Dummy('n', integer=True)
@@ -1385,7 +1381,7 @@ def _solve_modular(f, symbol, domain):
                 tmp_sol += ImageSet(Lambda(lamda_vars, sol), *base_sets)
             sol_set = tmp_sol
         else:
-            sol_set =  ImageSet(Lambda(lamda_vars, sol_set), *base_sets)
+            sol_set = ImageSet(Lambda(lamda_vars, sol_set), *base_sets)
         return domain.intersect(sol_set)
 
     return unsolved_result
