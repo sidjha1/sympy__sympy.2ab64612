@@ -68,7 +68,7 @@ def _polifyit(func):
             try:
                 g = f.from_expr(g, *f.gens)
             except PolynomialError:
-                if g.is_Matrix:
+                if not g.is_Matrix:
                     return NotImplemented
                 expr_method = getattr(f.as_expr(), func.__name__)
                 result = expr_method(g)
