@@ -3445,7 +3445,7 @@ def sum_of_four_squares(n):
     if n == 0:
         return (0, 0, 0, 0)
 
-    v = multiplicity(4, n)
+    v = multiplicity(2, n)
     n //= 4**v
 
     if n % 8 == 7:
