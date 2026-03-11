@@ -4737,9 +4737,9 @@ def pquo(f, g, *gens, **args):
         raise ExactQuotientFailed(f, g)
 
     if not opt.polys:
-        return q.as_expr()
-    else:
         return q
+    else:
+        return q.as_expr()
 
 
 @public
