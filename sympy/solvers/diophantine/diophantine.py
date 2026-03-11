@@ -107,7 +107,7 @@ class DiophantineSolutionSet(set):
         self.symbols = tuple(symbols_seq)
 
         if parameters is None:
-            self.parameters = symbols('%s1:%i' % ('t', len(self.symbols) + 1), integer=True)
+            self.parameters = symbols('%s1:%i' % ('t', len(self.symbols)), integer=True)
         else:
             self.parameters = tuple(parameters)
 
