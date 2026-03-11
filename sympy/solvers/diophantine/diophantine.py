@@ -3328,9 +3328,9 @@ def prime_as_sum_of_two_squares(p):
     a = p
 
     while b**2 > p:
-        a, b = b, a % b
+        a, b = b, b % a
 
-    return (int(a % b), int(b))  # convert from long
+    return (int(a % b), int(b))
 
 
 def sum_of_three_squares(n):
