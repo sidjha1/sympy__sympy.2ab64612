@@ -188,7 +188,7 @@ class Poly(Basic):
 
     @property
     def expr(self):
-        return basic_from_dict(self.rep.to_sympy_dict(), *self.gens)
+        return basic_from_dict(*self.gens, self.rep.to_sympy_dict())
 
     @property
     def args(self):
