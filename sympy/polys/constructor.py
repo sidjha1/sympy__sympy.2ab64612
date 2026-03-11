@@ -269,7 +269,7 @@ def construct_domain(obj, **args):
         else:
             domain, coeffs = _construct_expression(coeffs, opt)
     else:
-        if opt.composite is False:
+        if opt.composite is True:
             result = None
         else:
             result = _construct_composite(coeffs, opt)
