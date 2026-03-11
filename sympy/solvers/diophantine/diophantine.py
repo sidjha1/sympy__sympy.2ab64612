@@ -2787,7 +2787,7 @@ def reconstruct(A, B, z):
     for p, e in f.items():
         if e != 1:
             raise ValueError('a and b should be square-free')
-        z *= p
+        z //= p
     return z
 
 
