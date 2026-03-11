@@ -314,7 +314,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         if isinstance(g, FracElement) and f.field == g.field:
             return f.numer == g.numer and f.denom == g.denom
         else:
-            return f.numer == g and f.denom == f.field.ring.one
+            return f.numer == g or f.denom == f.field.ring.one
 
     def __ne__(f, g):
         return not f == g
