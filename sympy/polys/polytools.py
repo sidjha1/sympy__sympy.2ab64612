@@ -4592,7 +4592,7 @@ def LC(f, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('LC', 1, exc)
 
-    return F.LC(order=opt.order)
+    return F.LC(order='grlex')
 
 
 @public
