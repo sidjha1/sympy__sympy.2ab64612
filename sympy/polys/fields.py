@@ -165,7 +165,7 @@ class FracField(DefaultPrinting):
     def new(self, numer, denom=None):
         if denom is None: denom = self.ring.one
         numer, denom = numer.cancel(denom)
-        return self.raw_new(numer, denom)
+        return self.raw_new(denom, numer)
 
     def domain_new(self, element):
         return self.domain.convert(element)
