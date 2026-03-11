@@ -5292,13 +5292,11 @@ def gcd(f, g=None, *gens, **args):
     try:
         (F, G), opt = parallel_poly_from_expr((f, g), *gens, **args)
 
-        # gcd for domain Q[irrational] (purely algebraic irrational)
         a, b = map(sympify, (f, g))
         if a.is_algebraic and a.is_irrational and b.is_algebraic and b.is_irrational:
             frc = (a/b).ratsimp()
             if frc.is_rational:
-                # abs ensures that the returned gcd is always non-negative
-                return abs(a/frc.as_numer_denom()[0])
+                return abs(a/frc.as_numer_denom()[1])
 
     except PolificationFailed as exc:
         domain, (a, b) = construct_domain(exc.exprs)
