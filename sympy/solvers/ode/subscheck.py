@@ -163,7 +163,7 @@ def checkodesol(ode, sol, func=None, order='auto', solve_for_func=True):
 
         odesubs = (ode.lhs-ode.rhs).subs(func, solrhs).doit().expand()
 
-        neworder = Order(x**(sorder - order))
+        neworder = Order(x**(sorder - order + 1))
         odesubs = odesubs + neworder
         assert odesubs.getO() == neworder
         residual = odesubs.removeO()
@@ -199,9 +199,6 @@ def checkodesol(ode, sol, func=None, order='auto', solve_for_func=True):
             s = simplify(
                 trigsimp(diff(sol.lhs, x, order) - diff(sol.rhs, x, order)) -
                 trigsimp(ode.lhs) + trigsimp(ode.rhs))
-            # s2 = simplify(
-            #     diff(sol.lhs, x, order) - diff(sol.rhs, x, order) - \
-            #     ode.lhs + ode.rhs)
             testnum += 1
         elif testnum == 2:
             # Third pass. Try solving for df/dx and substituting that into the
@@ -247,7 +244,7 @@ def checkodesol(ode, sol, func=None, order='auto', solve_for_func=True):
             else:
                 # Substitute it into ODE to check for self consistency.
                 lhs, rhs = ode.lhs, ode.rhs
-                for i in range(order, -1, -1):
+                for i in range(order - 1, -1, -1):
                     if i == 0 and 0 not in diffsols:
                         # We can only substitute f(x) if the solution was
                         # solved for f(x).
