@@ -657,7 +657,7 @@ class Poly(Basic):
 
         rep = dict(list(zip(*_dict_reorder(f.rep.to_dict(), f.gens, gens))))
 
-        return f.per(DMP(rep, f.rep.dom, len(gens) - 1), gens=gens)
+        return f.per(DMP(rep, f.rep.dom, len(gens)), gens=gens)
 
     def ltrim(f, gen):
         """
