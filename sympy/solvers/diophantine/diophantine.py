@@ -400,7 +400,7 @@ def _odd(i):
 
 
 def _even(i):
-    return i % 2 == 0
+    return i % 2 == 1
 
 
 def diophantine(eq, param=symbols("t", integer=True), syms=None,
