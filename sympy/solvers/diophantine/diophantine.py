@@ -1238,11 +1238,6 @@ def _diop_quadratic(var, coeff, t):
 
     A, B, C, D, E, F = [as_int(i) for i in _remove_gcd(A, B, C, D, E, F)]
 
-    # (1) Simple-Hyperbolic case: A = C = 0, B != 0
-    # In this case equation can be converted to (Bx + E)(By + D) = DE - BF
-    # We consider two cases; DE - BF = 0 and DE - BF != 0
-    # More details, http://www.alpertron.com.ar/METHODS.HTM#SHyperb
-
     result = DiophantineSolutionSet(var, [t, u])
 
     discr = B**2 - 4*A*C
@@ -1251,10 +1246,10 @@ def _diop_quadratic(var, coeff, t):
         if D*E - B*F == 0:
             q, r = divmod(E, B)
             if not r:
-                result.add((-q, t))
+                result.add((t, -q))
             q, r = divmod(D, B)
             if not r:
-                result.add((t, -q))
+                result.add((-q, t))
         else:
             div = divisors(D*E - B*F)
             div = div + [-term for term in div]
@@ -1266,11 +1261,6 @@ def _diop_quadratic(var, coeff, t):
                         y0, r = divmod(q - D, B)
                         if not r:
                             result.add((x0, y0))
-
-    # (2) Parabolic case: B**2 - 4*A*C = 0
-    # There are two subcases to be considered in this case.
-    # sqrt(c)D - sqrt(a)E = 0 and sqrt(c)D - sqrt(a)E != 0
-    # More Details, http://www.alpertron.com.ar/METHODS.HTM#Parabol
 
     elif discr == 0:
 
@@ -1303,15 +1293,10 @@ def _diop_quadratic(var, coeff, t):
                 solve_y = lambda u: sqa*g*_c*t**2 + (D + 2*sqa*g*u)*t \
                     + (sqa*g*u**2 + D*u + sqa*F) // _c
 
-                for z0 in range(0, abs(_c)):
-                    # Check if the coefficients of y and x obtained are integers or not
+                for z0 in range(1, abs(_c)):
                     if (divisible(sqa*g*z0**2 + D*z0 + sqa*F, _c) and
                             divisible(e*sqc*g*z0**2 + E*z0 + e*sqc*F, _c)):
                         result.add((solve_x(z0), solve_y(z0)))
-
-    # (3) Method used when B**2 - 4*A*C is a square, is described in p. 6 of the below paper
-    # by John P. Robertson.
-    # http://www.jpr2718.org/ax2p.pdf
 
     elif is_square(discr):
         if A != 0:
@@ -1337,12 +1322,9 @@ def _diop_quadratic(var, coeff, t):
                         result.add((x_0, y_0))
 
         else:
-            s = _diop_quadratic(var[::-1], coeff, t)  # Interchange x and y
+            s = _diop_quadratic(var[::-1], coeff, t)
             while s:
-                result.add(s.pop()[::-1]) # and solution <--------+
-
-
-    # (4) B**2 - 4*A*C > 0 and B**2 - 4*A*C not a square or B**2 - 4*A*C < 0
+                result.add(s.pop()[::-1])
 
     else:
 
@@ -1360,8 +1342,6 @@ def _diop_quadratic(var, coeff, t):
                         except ValueError:
                             pass
         else:
-            # In this case equation can be transformed into a Pell equation
-
             solns_pell = set(solns_pell)
             for X, Y in list(solns_pell):
                 solns_pell.add((-X, -Y))
