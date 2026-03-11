@@ -468,11 +468,10 @@ def differentiate_finite(expr, *symbols,
     g(x + dx(x)/2 + dx(x + dx(x)/2)/2)/dx(x + dx(x)/2))*f(x + dx(x)/2)/dx(x)
 
     """
-    # Key-word only arguments only available in Python 3
     points = kwargs.pop('points', 1)
     x0 = kwargs.pop('x0', None)
     wrt = kwargs.pop('wrt', None)
-    evaluate = kwargs.pop('evaluate', False)
+    evaluate = kwargs.pop('evaluate', True)
     if any(term.is_Derivative for term in list(preorder_traversal(expr))):
         evaluate = False
     if kwargs:
@@ -491,4 +490,4 @@ def differentiate_finite(expr, *symbols,
         return DFexpr.replace(
             lambda arg: isinstance(arg, Subs),
             lambda arg: arg.expr.as_finite_difference(
-                    points=points, x0=arg.point[0], wrt=arg.variables[0]))
+                    points=points, x0=arg.point[-1], wrt=arg.variables[0]))
