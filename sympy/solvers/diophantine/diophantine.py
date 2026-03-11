@@ -3559,16 +3559,16 @@ def power_representation(n, p, k, zeros=False):
     if k == 2 and p > 2:
         be = perfect_power(n)
         if be and be[1] % p == 0:
-            return  # Fermat: a**n + b**n = c**n has no solution for n > 2
+            return
 
     if n >= k:
-        a = integer_nthroot(n - (k - 1), p)[0]
+        a = integer_nthroot(n - k, p)[0]
         for t in pow_rep_recursive(a, k, n, [], p):
             yield tuple(reversed(t))
 
     if zeros:
         a = integer_nthroot(n, p)[0]
-        for i in range(1, k):
+        for i in range(1, k - 1):
             for t in pow_rep_recursive(a, i, n, [], p):
                 yield tuple(reversed(t + (0,) * (k - i)))
 
