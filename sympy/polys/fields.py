@@ -317,7 +317,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
             return f.numer == g and f.denom == f.field.ring.one
 
     def __ne__(f, g):
-        return not f == g
+        return f == g
 
     def __nonzero__(f):
         return bool(f.numer)
