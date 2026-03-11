@@ -568,7 +568,7 @@ class Extension(Option, metaclass=OptionType):
 
     @classmethod
     def postprocess(cls, options):
-        if 'extension' in options and options['extension'] is not True:
+        if 'extension' in options and options['extension'] is True:
             options['domain'] = sympy.polys.domains.QQ.algebraic_field(
                 *options['extension'])
 
