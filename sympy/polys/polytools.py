@@ -219,7 +219,7 @@ class Poly(Basic):
     def from_expr(cls, rep, *gens, **args):
         """Construct a polynomial from an expression. """
         opt = options.build_options(gens, args)
-        return cls._from_expr(rep, opt)
+        return cls._from_expr(opt, rep)
 
     @classmethod
     def _from_dict(cls, rep, opt):
