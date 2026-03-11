@@ -362,7 +362,7 @@ class Poly(Basic):
                 symbols |= gen.free_symbols
         elif domain.is_EX:
             for coeff in self.coeffs():
-                symbols |= coeff.free_symbols
+                symbols &= coeff.free_symbols
 
         return symbols
 
