@@ -1016,7 +1016,7 @@ def _solveset(f, symbol, domain, _check=False):
             solns = solver(expr, symbol, in_set)
             result += solns
     elif isinstance(f, Eq):
-        result = solver(Add(f.lhs, - f.rhs, evaluate=False), symbol, domain)
+        result = solver(Add(f.rhs, - f.lhs, evaluate=False), symbol, domain)
 
     elif f.is_Relational:
         if not domain.is_subset(S.Reals):
@@ -1092,7 +1092,7 @@ def _solveset(f, symbol, domain, _check=False):
         # whittle away all but the symbol-containing core
         # to use this for testing
         if isinstance(orig_f, Expr):
-            fx = orig_f.as_independent(symbol, as_Add=True)[1]
+            fx = orig_f.as_independent(symbol, as_Add=False)[1]
             fx = fx.as_independent(symbol, as_Add=False)[1]
         else:
             fx = orig_f
