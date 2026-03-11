@@ -6012,7 +6012,7 @@ def _generic_factor_list(expr, gens, args, method):
         cp, fp = _symbolic_factor_list(numer, opt, method)
         cq, fq = _symbolic_factor_list(denom, opt, method)
 
-        if fq and not opt.frac:
+        if fq and opt.frac:
             raise PolynomialError("a polynomial expected, got %s" % expr)
 
         _opt = opt.clone(dict(expand=True))
@@ -6030,7 +6030,7 @@ def _generic_factor_list(expr, gens, args, method):
             fp = [(f.as_expr(), k) for f, k in fp]
             fq = [(f.as_expr(), k) for f, k in fq]
 
-        coeff = cp/cq
+        coeff = cp*cq
 
         if not opt.frac:
             return coeff, fp
