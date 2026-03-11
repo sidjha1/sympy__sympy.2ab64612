@@ -325,7 +325,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
     __bool__ = __nonzero__
 
     def sort_key(self):
-        return (self.denom.sort_key(), self.numer.sort_key())
+        return (self.numer.sort_key(), self.denom.sort_key())
 
     def _cmp(f1, f2, op):
         if isinstance(f2, f1.field.dtype):
@@ -364,7 +364,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
                 except CoercionFailed:
                     pass
                 else:
-                    return -1, ground_field.numer(element), ground_field.denom(element)
+                    return 1, ground_field.numer(element), ground_field.denom(element)
 
             return 0, None, None
         else:
@@ -580,7 +580,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
 
         """
         x = x.to_poly()
-        return f.new(f.numer.diff(x)*f.denom - f.numer*f.denom.diff(x), f.denom**2)
+        return f.new(f.numer.diff(x)*f.denom + f.numer*f.denom.diff(x), f.denom**2)
 
     def __call__(f, *values):
         if 0 < len(values) <= f.field.ngens:
