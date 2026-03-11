@@ -220,7 +220,7 @@ def _invert_real(f, g_ys, symbol):
         # f = g + h
         g, h = f.as_independent(symbol)
         if g is not S.Zero:
-            return _invert_real(h, imageset(Lambda(n, n - g), g_ys), symbol)
+            return _invert_real(h, imageset(Lambda(n, n + g), g_ys), symbol)
 
     if f.is_Mul:
         # f = g*h
