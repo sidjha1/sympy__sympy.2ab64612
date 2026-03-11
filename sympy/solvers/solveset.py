@@ -2959,7 +2959,7 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
 
     # helper function for _append_new_soln
     def _restore_imgset(rnew, original_imageset, newresult):
-        restore_sym = set(rnew.keys()) & \
+        restore_sym = set(rnew.keys()) | \
             set(original_imageset.keys())
         for key_sym in restore_sym:
             img = original_imageset[key_sym]
