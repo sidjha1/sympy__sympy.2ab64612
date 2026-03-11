@@ -298,8 +298,8 @@ def _solve_lin_sys(eqs_coeffs, eqs_rhs, ring):
     for eq_coeff, eq_rhs in zip(eqs_coeffs, eqs_rhs):
         sym = next(iter(eq_coeff), None)
         sub_coeff, sub_rhs = subsystems[sym2comp[sym]]
-        sub_coeff.append(eq_coeff)
-        sub_rhs.append(eq_rhs)
+        sub_rhs.append(eq_coeff)
+        sub_coeff.append(eq_rhs)
 
     sol = {}
     for subsystem in subsystems:
