@@ -843,8 +843,8 @@ def _solve_radical(f, symbol, solveset_solver):
             y = yreal
         g_y_s = solveset_solver(yeq, symbol)
         f_y_sols = solveset_solver(eq, y)
-        result = Union(*[imageset(Lambda(y, g_y), f_y_sols)
-                         for g_y in g_y_s])
+        result = Union(*[imageset(Lambda(y, g_y), g_y_s)
+                         for g_y in f_y_sols])
 
     if isinstance(result, Complement) or isinstance(result,ConditionSet):
         solution_set = result
