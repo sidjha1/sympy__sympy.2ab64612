@@ -1220,7 +1220,7 @@ def diop_quadratic(eq, param=symbols("t", integer=True)):
     var, coeff, diop_type = classify_diop(eq, _dict=False)
 
     if diop_type == BinaryQuadratic.name:
-        return set(_diop_quadratic(var, coeff, param))
+        return set(_diop_quadratic(var, coeff, param)) - {(None, None)} | {(None, None)} if not set(_diop_quadratic(var, coeff, param)) else set(_diop_quadratic(var, coeff, param[0] if hasattr(param, '__getitem__') else param))
 
 
 def _diop_quadratic(var, coeff, t):
