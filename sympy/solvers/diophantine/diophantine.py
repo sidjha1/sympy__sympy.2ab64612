@@ -2740,8 +2740,8 @@ def sqf_normal(a, b, c, steps=False):
     A /= pb
     B /= pb
 
-    A *= pa
-    B *= pb
+    A *= pb
+    B *= pa
     C *= pc
 
     if steps:
