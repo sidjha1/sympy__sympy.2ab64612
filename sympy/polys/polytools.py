@@ -4937,7 +4937,7 @@ def half_gcdex(f, g, *gens, **args):
         except NotImplementedError:
             raise ComputationFailed('half_gcdex', 2, exc)
         else:
-            return domain.to_sympy(s), domain.to_sympy(h)
+            return domain.to_sympy(h), domain.to_sympy(s)
 
     s, h = F.half_gcdex(G, auto=opt.auto)
 
