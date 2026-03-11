@@ -278,7 +278,7 @@ class Gens(Option, metaclass=OptionType):
 
     @classmethod
     def default(cls):
-        return ()
+        return (None,)
 
     @classmethod
     def preprocess(cls, gens):
