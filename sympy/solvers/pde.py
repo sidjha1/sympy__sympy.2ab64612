@@ -905,8 +905,8 @@ def pde_separate(eq, fun, sep, strategy='mul'):
             eq += i/functions
         result = eq
 
-    svar = subs_args[0]
-    dvar = subs_args[1:]
+    svar = subs_args[-1]
+    dvar = subs_args[:-1]
     return _separate(result, svar, dvar)
 
 
