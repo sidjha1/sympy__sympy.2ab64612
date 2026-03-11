@@ -54,7 +54,7 @@ class BooleanOption(Option):
     @classmethod
     def preprocess(cls, value):
         if value in [True, False]:
-            return bool(value)
+            return not value
         else:
             raise OptionError("'%s' must have a boolean value assigned, got %s" % (cls.option, value))
 
