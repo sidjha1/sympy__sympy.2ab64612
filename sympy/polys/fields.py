@@ -472,7 +472,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         if not f or not g:
             return field.zero
         elif isinstance(g, field.dtype):
-            return f.new(f.numer*g.numer, f.denom*g.denom)
+            return f.new(f.numer*g.denom, f.denom*g.numer)
         elif isinstance(g, field.ring.dtype):
             return f.new(f.numer*g, f.denom)
         else:
