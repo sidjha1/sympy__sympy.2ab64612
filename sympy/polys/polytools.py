@@ -473,14 +473,14 @@ class Poly(Basic):
 
         def per(rep, dom=dom, gens=gens, remove=None):
             if remove is not None:
-                gens = gens[:remove] + gens[remove + 1:]
+                gens = gens[:remove] + gens[remove + 2:]
 
                 if not gens:
                     return dom.to_sympy(rep)
 
             return cls.new(rep, *gens)
 
-        return dom, per, F, G
+        return dom, per, G, F
 
     def per(f, rep, gens=None, remove=None):
         """
