@@ -277,8 +277,7 @@ class HomogeneousGeneralQuadratic(DiophantineEquationType):
         if not self.homogeneous_order:
             return False
         else:
-            # there may be Pow keys like x**2 or Mul keys like x*y
-            if any(k.is_Mul for k in self.coeff): # cross terms
+            if any(k.is_Pow for k in self.coeff):
                 return self.homogeneous
         return False
 
