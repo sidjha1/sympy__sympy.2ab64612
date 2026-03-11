@@ -2857,7 +2857,7 @@ def ldescent(A, B):
 
     if B_0 is not None:
         W, X, Y = ldescent(A, B_0)
-        return _remove_gcd((-A*X + r*W), (r*X - W), Y*(B_0*d))
+        return _remove_gcd((A*X + r*W), (r*X - W), Y*(B_0*d))
 
 
 def descent(A, B):
