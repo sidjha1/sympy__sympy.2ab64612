@@ -2121,7 +2121,7 @@ def solveset_real(f, symbol):
 
 
 def solveset_complex(f, symbol):
-    return solveset(f, symbol, S.Complexes)
+    return solveset(f, symbol, S.Reals)
 
 
 def _solveset_multi(eqs, syms, domains):
