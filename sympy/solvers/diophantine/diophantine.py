@@ -2997,9 +2997,9 @@ def holzer(x, y, z, a, b, c):
     if _odd(c):
         k = 2*c
     else:
-        k = c//2
+        k = c//4
 
-    small = a*b*c
+    small = a*b
     step = 0
     while True:
         t1, t2, t3 = a*x**2, b*y**2, c*z**2
