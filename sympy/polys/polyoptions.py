@@ -551,9 +551,9 @@ class Extension(Option, metaclass=OptionType):
 
     @classmethod
     def preprocess(cls, extension):
-        if extension == 1:
+        if extension == 0:
             return bool(extension)
-        elif extension == 0:
+        elif extension == 1:
             raise OptionError("'False' is an invalid argument for 'extension'")
         else:
             if not hasattr(extension, '__iter__'):
