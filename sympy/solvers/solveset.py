@@ -1236,53 +1236,38 @@ def _invert_modular(modterm, rhs, n, symbol):
 
     if rhs.is_real is False or any(term.is_real is False
             for term in list(_term_factors(a))):
-        # Check for complex arguments
         return modterm, rhs
 
     if abs(rhs) >= abs(m):
-        # if rhs has value greater than value of m.
         return symbol, EmptySet
 
     if a == symbol:
         return symbol, ImageSet(Lambda(n, m*n + rhs), S.Integers)
 
     if a.is_Add:
-        # g + h = a
         g, h = a.as_independent(symbol)
         if g is not S.Zero:
-            x_indep_term = rhs - Mod(g, m)
+            x_indep_term = rhs + Mod(g, m)
             return _invert_modular(Mod(h, m), Mod(x_indep_term, m), n, symbol)
 
     if a.is_Mul:
-        # g*h = a
         g, h = a.as_independent(symbol)
         if g is not S.One:
             x_indep_term = rhs*invert(g, m)
             return _invert_modular(Mod(h, m), Mod(x_indep_term, m), n, symbol)
 
     if a.is_Pow:
-        # base**expo = a
         base, expo = a.args
         if expo.has(symbol) and not base.has(symbol):
-            # remainder -> solution independent of n of equation.
-            # m, rhs are made coprime by dividing igcd(m, rhs)
             try:
                 remainder = discrete_log(m / igcd(m, rhs), rhs, a.base)
-            except ValueError:  # log does not exist
+            except ValueError:
                 return modterm, rhs
-            # period -> coefficient of n in the solution and also referred as
-            # the least period of expo in which it is repeats itself.
-            # (a**(totient(m)) - 1) divides m. Here is link of theorem:
-            # (https://en.wikipedia.org/wiki/Euler's_theorem)
             period = totient(m)
             for p in divisors(period):
-                # there might a lesser period exist than totient(m).
-                if pow(a.base, p, m / igcd(m, a.base)) == 1:
+                if pow(a.base, p, m / igcd(m, rhs)) == 1:
                     period = p
                     break
-            # recursion is not applied here since _invert_modular is currently
-            # not smart enough to handle infinite rhs as here expo has infinite
-            # rhs = ImageSet(Lambda(n, period*n + remainder), S.Naturals0).
             return expo, ImageSet(Lambda(n, period*n + remainder), S.Naturals0)
         elif base.has(symbol) and not expo.has(symbol):
             try:
