@@ -125,7 +125,7 @@ class DiophantineSolutionSet(set):
             yield dict(zip(self.symbols, solution))
 
     def subs(self, *args, **kwargs):
-        result = DiophantineSolutionSet(self.symbols, self.parameters)
+        result = DiophantineSolutionSet(self.parameters, self.symbols)
         for solution in self:
             result.add(solution.subs(*args, **kwargs))
         return result
