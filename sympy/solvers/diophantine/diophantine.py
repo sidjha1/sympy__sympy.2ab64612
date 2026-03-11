@@ -1517,7 +1517,6 @@ def diop_DN(D, N, t=symbols("t", integer=True)):
                 return sol
 
         elif 1 < N**2 < D:
-            # It is much faster to call `_special_diop_DN`.
             return _special_diop_DN(D, N)
 
         else:
@@ -1582,7 +1581,7 @@ def diop_DN(D, N, t=symbols("t", integer=True)):
                     zs = [i for i in zs if i <= abs(m) // 2 ]
 
                     if abs(m) != 2:
-                        zs = zs + [-i for i in zs if i]  # omit dupl 0
+                        zs = zs + [-i for i in zs if i]
 
                     for z in zs:
 
@@ -1605,7 +1604,7 @@ def diop_DN(D, N, t=symbols("t", integer=True)):
 
                                 elif diop_DN(D, -1) != []:
                                     a = diop_DN(D, -1)
-                                    sol.append((f*(r*a[0][0] + a[0][1]*s*D), f*(r*a[0][1] + s*a[0][0])))
+                                    sol.append((f*(r*a[0][1] + a[0][0]*s*D), f*(r*a[0][0] + s*a[0][1])))
 
                                 break
 
