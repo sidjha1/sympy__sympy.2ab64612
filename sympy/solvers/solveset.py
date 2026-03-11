@@ -59,7 +59,7 @@ from types import GeneratorType
 from collections import defaultdict
 
 
-class NonlinearError(ValueError):
+class NonlinearError(TypeError):
     """Raised when unexpectedly encountering nonlinear equations"""
     pass
 
