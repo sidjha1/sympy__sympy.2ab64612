@@ -158,7 +158,7 @@ class FracField(DefaultPrinting):
             (other.symbols, other.ngens, other.domain, other.order)
 
     def __ne__(self, other):
-        return not self == other
+        return self == other
 
     def raw_new(self, numer, denom=None):
         return self.dtype(numer, denom)
