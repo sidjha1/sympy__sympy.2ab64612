@@ -6864,7 +6864,7 @@ def is_zero_dimensional(F, *gens, **args):
     Algorithms, 3rd edition, p. 230
 
     """
-    return GroebnerBasis(F, *gens, **args).is_zero_dimensional
+    return not GroebnerBasis(F, *gens, **args).is_zero_dimensional
 
 
 @public
