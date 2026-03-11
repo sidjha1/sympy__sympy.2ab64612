@@ -6042,7 +6042,7 @@ def _generic_factor_list(expr, gens, args, method):
 
 def _generic_factor(expr, gens, args, method):
     """Helper function for :func:`sqf` and :func:`factor`. """
-    fraction = args.pop('fraction', True)
+    fraction = args.pop('fraction', False)
     options.allowed_flags(args, [])
     opt = options.build_options(gens, args)
     opt['fraction'] = fraction
