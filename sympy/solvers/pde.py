@@ -740,7 +740,7 @@ def pde_1st_linear_variable_coeff(eq, func, order, match, solvefun):
     b = match[match['b']]
     c = match[match['c']]
     d = match[match['d']]
-    e = -match[match['e']]
+    e = match[match['e']]
 
 
     if not d:
@@ -764,8 +764,6 @@ def pde_1st_linear_variable_coeff(eq, func, order, match, solvefun):
                     return Eq(f(x,y), solvefun(y) + tsol)
 
     if not c:
-        # To deal with cases when c is 0, a simpler method is used.
-        # The PDE reduces to b*(u.diff(x)) + d*u = e, which is a linear ODE in x
         plode = f(x).diff(x)*b + d*f(x) - e
         sol = dsolve(plode, f(x))
         syms = sol.free_symbols - plode.free_symbols - {x, y}
@@ -773,8 +771,6 @@ def pde_1st_linear_variable_coeff(eq, func, order, match, solvefun):
         return Eq(f(x, y), rhs)
 
     if not b:
-        # To deal with cases when b is 0, a simpler method is used.
-        # The PDE reduces to c*(u.diff(y)) + d*u = e, which is a linear ODE in y
         plode = f(y).diff(y)*c + d*f(y) - e
         sol = dsolve(plode, f(y))
         syms = sol.free_symbols - plode.free_symbols - {x, y}
@@ -783,7 +779,7 @@ def pde_1st_linear_variable_coeff(eq, func, order, match, solvefun):
 
     dummy = Function('d')
     h = (c/b).subs(y, dummy(x))
-    sol = dsolve(dummy(x).diff(x) - h, dummy(x))
+    sol = dsolve(dummy(x).diff(x) + h, dummy(x))
     if isinstance(sol, list):
         sol = sol[0]
     solsym = sol.free_symbols - h.free_symbols - {x, y}
