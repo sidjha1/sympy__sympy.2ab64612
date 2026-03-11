@@ -588,7 +588,7 @@ class Poly(Basic):
         J, new = f.rep.exclude()
         gens = []
 
-        for j in range(len(f.gens)):
+        for j in range(1, len(f.gens)):
             if j not in J:
                 gens.append(f.gens[j])
 
