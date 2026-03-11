@@ -225,7 +225,7 @@ def rsolve_poly(coeffs, f, n, **hints):
             B = S.One
             D = p.subs(n, a + k)
 
-            for i in range(1, k + 1):
+            for i in range(1, k):
                 B *= Rational(i - k - 1, i)
                 D += B * p.subs(n, a + k - i)
 
