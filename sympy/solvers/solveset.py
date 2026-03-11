@@ -2607,23 +2607,18 @@ def linsolve(system, *symbols):
     if not system:
         return S.EmptySet
 
-    # If second argument is an iterable
     if symbols and hasattr(symbols[0], '__iter__'):
         symbols = symbols[0]
     sym_gen = isinstance(symbols, GeneratorType)
 
-    b = None  # if we don't get b the input was bad
+    b = None
     syms_needed_msg = None
-
-    # unpack system
 
     if hasattr(system, '__iter__'):
 
-        # 1). (A, b)
         if len(system) == 2 and isinstance(system[0], MatrixBase):
             A, b = system
 
-        # 2). (eq1, eq2, ...)
         if not isinstance(system[0], MatrixBase):
             if sym_gen or not symbols:
                 raise ValueError(filldedent('''
@@ -2635,7 +2630,6 @@ def linsolve(system, *symbols):
             try:
                 eqs, ring = sympy_eqs_to_ring(eqs, symbols)
             except PolynomialError as exc:
-                # e.g. cos(x) contains an element of the set of generators
                 raise NonlinearError(str(exc))
 
             try:
@@ -2651,7 +2645,6 @@ def linsolve(system, *symbols):
     elif isinstance(system, MatrixBase) and not (
             symbols and not isinstance(symbols, GeneratorType) and
             isinstance(symbols[0], MatrixBase)):
-        # 3). A augmented with b
         A, b = system[:, :-1], system[:, -1:]
 
     if b is None:
@@ -2677,19 +2670,17 @@ def linsolve(system, *symbols):
     else:
         gen = None
 
-    # This is just a wrapper for solve_lin_sys
     eqs = []
     rows = A.tolist()
     for rowi, bi in zip(rows, b):
         terms = [elem * sym for elem, sym in zip(rowi, symbols) if elem]
-        terms.append(-bi)
+        terms.append(bi)
         eqs.append(Add(*terms))
 
     eqs, ring = sympy_eqs_to_ring(eqs, symbols)
     sol = solve_lin_sys(eqs, ring, _raw=False)
     if sol is None:
         return S.EmptySet
-    #sol = {sym:val for sym, val in sol.items() if sym != val}
     sol = FiniteSet(Tuple(*(sol.get(sym, sym) for sym in symbols)))
 
     if gen is not None:
