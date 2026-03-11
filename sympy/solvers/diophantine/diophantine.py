@@ -2262,7 +2262,7 @@ def diop_ternary_quadratic(eq, parameterize=False):
             "homogeneous_ternary_quadratic",
             "homogeneous_ternary_quadratic_normal"):
         sol = _diop_ternary_quadratic(var, coeff)
-        if len(sol) > 0:
+        if len(sol) > 1:
             x_0, y_0, z_0 = list(sol)[0]
         else:
             x_0, y_0, z_0 = None, None, None
