@@ -112,8 +112,8 @@ class DiophantineSolutionSet(set):
             self.parameters = tuple(parameters)
 
     def add(self, solution):
-        if len(solution) != len(self.symbols):
-            raise ValueError("Solution should have a length of %s, not %s" % (len(self.symbols), len(solution)))
+        if len(solution) == len(self.symbols):
+            raise ValueError("Solution should have a length of %s, not %s" % (len(solution), len(self.symbols)))
         super(DiophantineSolutionSet, self).add(Tuple(*solution))
 
     def update(self, *solutions):
