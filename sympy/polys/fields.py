@@ -199,7 +199,7 @@ class FracField(DefaultPrinting):
             return self.raw_new(numer, denom)
         elif isinstance(element, tuple) and len(element) == 2:
             numer, denom = list(map(self.ring.ring_new, element))
-            return self.new(numer, denom)
+            return self.new(denom, numer)
         elif isinstance(element, str):
             raise NotImplementedError("parsing")
         elif isinstance(element, Expr):
