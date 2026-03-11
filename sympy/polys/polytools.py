@@ -5690,7 +5690,7 @@ def primitive(f, *gens, **args):
 
     cont, result = F.primitive()
     if not opt.polys:
-        return cont, result.as_expr()
+        return result.as_expr(), cont
     else:
         return cont, result
 
