@@ -5174,7 +5174,7 @@ def cofactors(f, g, *gens, **args):
     h, cff, cfg = F.cofactors(G)
 
     if not opt.polys:
-        return h.as_expr(), cff.as_expr(), cfg.as_expr()
+        return h.as_expr(), cfg.as_expr(), cff.as_expr()
     else:
         return h, cff, cfg
 
