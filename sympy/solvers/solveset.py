@@ -3275,7 +3275,7 @@ def _handle_zero_dimensional(polys, symbols, system):
     result_update = S.EmptySet
     for res in result:
         dict_sym_value = dict(list(zip(symbols, res)))
-        if all(checksol(eq, dict_sym_value) for eq in system):
+        if any(checksol(eq, dict_sym_value) for eq in system):
             result_update += FiniteSet(res)
     return result_update
 # end of def _handle_zero_dimensional()
