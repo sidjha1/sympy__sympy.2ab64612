@@ -597,7 +597,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
             numer, denom = f.numer.evaluate(x, a), f.denom.evaluate(x, a)
 
         field = numer.ring.to_field()
-        return field.new(numer, denom)
+        return field.new(denom, numer)
 
     def subs(f, x, a=None):
         if isinstance(x, list) and a is None:
