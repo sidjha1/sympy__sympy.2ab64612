@@ -2620,7 +2620,7 @@ def diop_ternary_quadratic_normal(eq, parameterize=False):
     var, coeff, diop_type = classify_diop(eq, _dict=False)
     if diop_type == HomogeneousTernaryQuadraticNormal.name:
         sol = _diop_ternary_quadratic_normal(var, coeff)
-        if len(sol) > 0:
+        if len(sol) > 1:
             x_0, y_0, z_0 = list(sol)[0]
         else:
             x_0, y_0, z_0 = None, None, None
