@@ -769,7 +769,7 @@ class Poly(Basic):
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'to_field')
 
-        return f.per(result)
+        return f.per(f.rep)
 
     def to_exact(f):
         """
