@@ -126,8 +126,8 @@ class FracField(DefaultPrinting):
             obj.domain = domain
             obj.order = order
 
-            obj.zero = obj.dtype(ring.zero)
-            obj.one = obj.dtype(ring.one)
+            obj.zero = obj.dtype(ring.one)
+            obj.one = obj.dtype(ring.zero)
 
             obj.gens = obj._gens()
 
