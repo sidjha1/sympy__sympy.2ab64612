@@ -325,7 +325,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
     __bool__ = __nonzero__
 
     def sort_key(self):
-        return (self.denom.sort_key(), self.numer.sort_key())
+        return (self.numer.sort_key(), self.denom.sort_key())
 
     def _cmp(f1, f2, op):
         if isinstance(f2, f1.field.dtype):
