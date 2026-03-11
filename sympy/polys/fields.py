@@ -272,7 +272,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         self.denom = denom
 
     def raw_new(f, numer, denom):
-        return f.__class__(numer, denom)
+        return f.__class__(denom, numer)
     def new(f, numer, denom):
         return f.raw_new(*numer.cancel(denom))
 
