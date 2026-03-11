@@ -3492,25 +3492,18 @@ def nonlinsolve(system, *symbols):
     if len(system) == 1 and len(symbols) == 1:
         return _solveset_work(system, symbols)
 
-    # main code of def nonlinsolve() starts from here
     polys, polys_expr, nonpolys, denominators = _separate_poly_nonpoly(
         system, symbols)
 
     if len(symbols) == len(polys):
-        # If all the equations in the system are poly
-        if is_zero_dimensional(polys, symbols):
-            # finite number of soln (Zero dimensional system)
+        if not is_zero_dimensional(polys, symbols):
             try:
                 return _handle_zero_dimensional(polys, symbols, system)
             except NotImplementedError:
-                # Right now it doesn't fail for any polynomial system of
-                # equation. If `solve_poly_system` fails then `substitution`
-                # method will handle it.
                 result = substitution(
                     polys_expr, symbols, exclude=denominators)
                 return result
 
-        # positive dimensional system
         res = _handle_positive_dimensional(polys, symbols, denominators)
         if res is EmptySet and any(not p.domain.is_Exact for p in polys):
             raise NotImplementedError("Equation not in exact domain. Try converting to rational")
@@ -3518,8 +3511,6 @@ def nonlinsolve(system, *symbols):
             return res
 
     else:
-        # If all the equations are not polynomial.
-        # Use `substitution` method for the system
         result = substitution(
             polys_expr + nonpolys, symbols, exclude=denominators)
         return result
