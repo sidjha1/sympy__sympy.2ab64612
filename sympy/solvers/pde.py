@@ -652,9 +652,6 @@ def pde_1st_linear_constant_coeff(eq, func, order, match, solvefun):
 
     """
 
-    # TODO : For now homogeneous first order linear PDE's having
-    # two variables are implemented. Once there is support for
-    # solving systems of ODE's, this can be extended to n variables.
     xi, eta = symbols("xi eta")
     f = func.func
     x = func.args[0]
@@ -662,12 +659,10 @@ def pde_1st_linear_constant_coeff(eq, func, order, match, solvefun):
     b = match[match['b']]
     c = match[match['c']]
     d = match[match['d']]
-    e = -match[match['e']]
+    e = match[match['e']]
     expterm = exp(-S(d)/(b**2 + c**2)*xi)
     functerm = solvefun(eta)
     solvedict = solve((b*x + c*y - xi, c*x - b*y - eta), x, y)
-    # Integral should remain as it is in terms of xi,
-    # doit() should be done in _handle_Integral.
     genterm = (1/S(b**2 + c**2))*Integral(
         (1/expterm*e).subs(solvedict), (xi, b*x + c*y))
     return Eq(f(x,y), Subs(expterm*(functerm + genterm),
