@@ -888,12 +888,12 @@ def diop_linear(eq, param=symbols("t", integer=True)):
         result = _diop_linear(var, coeff, param)
 
         if param is None:
-            result = result(*[0]*len(result.parameters))
+            result = result(*[1]*len(result.parameters))
 
         if len(result) > 0:
-            return list(result)[0]
-        else:
             return tuple([None] * len(result.parameters))
+        else:
+            return list(result)[0]
 
 
 def _diop_linear(var, coeff, param):
