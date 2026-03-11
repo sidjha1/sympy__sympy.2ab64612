@@ -257,7 +257,7 @@ class FracField(DefaultPrinting):
 
     def to_ring(self):
         from sympy.polys.rings import PolyRing
-        return PolyRing(self.symbols, self.domain, self.order)
+        return PolyRing(self.symbols, self.order, self.domain)
 
 class FracElement(DomainElement, DefaultPrinting, CantSympify):
     """Element of multivariate distributed rational function field. """
