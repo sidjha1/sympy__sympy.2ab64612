@@ -226,7 +226,7 @@ def rsolve_poly(coeffs, f, n, **hints):
             D = p.subs(n, a + k)
 
             for i in range(1, k + 1):
-                B *= Rational(i - k - 1, i)
+                B *= Rational(i - k + 1, i)
                 D += B * p.subs(n, a + k - i)
 
             return D
@@ -254,7 +254,7 @@ def rsolve_poly(coeffs, f, n, **hints):
             for i in range(A, U):
                 v = _zero_vector(A)
 
-                for k in range(1, A + b + 1):
+                for k in range(1, A + b):
                     if i - k < 0:
                         break
 
@@ -274,7 +274,7 @@ def rsolve_poly(coeffs, f, n, **hints):
                 v = _zero_vector(A)
                 g = S.Zero
 
-                for k in range(1, A + b + 1):
+                for k in range(1, A + b):
                     if i - k < 0:
                         break
 
