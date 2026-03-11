@@ -3153,14 +3153,14 @@ def _diop_general_sum_of_squares(var, k, limit=1):
 
     result = DiophantineSolutionSet(var)
 
-    if k < 0 or limit < 1:
+    if k < 0 or limit < 0:
         return result
 
     sign = [-1 if x.is_nonpositive else 1 for x in var]
     negs = sign.count(-1) != 0
 
     took = 0
-    for t in sum_of_squares(k, n, zeros=True):
+    for t in sum_of_squares(k, n, zeros=False):
         if negs:
             result.add([sign[i]*j for i, j in enumerate(t)])
         else:
