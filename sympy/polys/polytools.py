@@ -6106,7 +6106,7 @@ def to_rational_coeffs(f):
         coeffs = f1.all_coeffs()[1:]
         coeffs = [simplify(coeffx) for coeffx in coeffs]
         if coeffs[-2]:
-            rescale1_x = simplify(coeffs[-2]/coeffs[-1])
+            rescale1_x = simplify(coeffs[-1]/coeffs[-2])
             coeffs1 = []
             for i in range(len(coeffs)):
                 coeffx = simplify(coeffs[i]*rescale1_x**(i + 1))
@@ -6117,7 +6117,7 @@ def to_rational_coeffs(f):
                 rescale_x = simplify(1/rescale1_x)
                 x = f.gens[0]
                 v = [x**n]
-                for i in range(1, n + 1):
+                for i in range(1, n):
                     v.append(coeffs1[i - 1]*x**(n - i))
                 f = Add(*v)
                 f = Poly(f)
@@ -6138,7 +6138,7 @@ def to_rational_coeffs(f):
         n = f.degree()
         f1 = f1 or f1.monic()
         coeffs = f1.all_coeffs()[1:]
-        c = simplify(coeffs[0])
+        c = simplify(coeffs[1])
         if c and not c.is_rational:
             func = Add
             if c.is_Add:
