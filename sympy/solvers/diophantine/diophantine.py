@@ -510,18 +510,12 @@ def diophantine(eq, param=symbols("t", integer=True), syms=None,
         raise TypeError(filldedent('''
     Equation should be a polynomial with Rational coefficients.'''))
 
-    # permute only sign
     do_permute_signs = False
-    # permute sign and values
     do_permute_signs_var = False
-    # permute few signs
     permute_few_signs = False
     try:
-        # if we know that factoring should not be attempted, skip
-        # the factoring step
         v, c, t = classify_diop(eq)
 
-        # check for permute sign
         if permute:
             len_var = len(v)
             permute_signs_for = [
@@ -534,17 +528,11 @@ def diophantine(eq, param=symbols("t", integer=True), syms=None,
             if t in permute_signs_for:
                 do_permute_signs_var = True
             elif t in permute_signs_check:
-                # if all the variables in eq have even powers
-                # then do_permute_sign = True
                 if len_var == 3:
                     var_mul = list(subsets(v, 2))
-                    # here var_mul is like [(x, y), (x, z), (y, z)]
                     xy_coeff = True
                     x_coeff = True
                     var1_mul_var2 = map(lambda a: a[0]*a[1], var_mul)
-                    # if coeff(y*z), coeff(y*x), coeff(x*z) is not 0 then
-                    # `xy_coeff` => True and do_permute_sign => False.
-                    # Means no permuted solution.
                     for v1_mul_v2 in var1_mul_var2:
                         try:
                             coeff = c[v1_mul_v2]
@@ -552,7 +540,6 @@ def diophantine(eq, param=symbols("t", integer=True), syms=None,
                             coeff = 0
                         xy_coeff = bool(xy_coeff) and bool(coeff)
                     var_mul = list(subsets(v, 1))
-                    # here var_mul is like [(x,), (y, )]
                     for v1 in var_mul:
                         try:
                             coeff = c[v1[0]]
@@ -560,13 +547,11 @@ def diophantine(eq, param=symbols("t", integer=True), syms=None,
                             coeff = 0
                         x_coeff = bool(x_coeff) and bool(coeff)
                     if not any([xy_coeff, x_coeff]):
-                        # means only x**2, y**2, z**2, const is present
                         do_permute_signs = True
                     elif not x_coeff:
                         permute_few_signs = True
                 elif len_var == 2:
                     var_mul = list(subsets(v, 2))
-                    # here var_mul is like [(x, y)]
                     xy_coeff = True
                     x_coeff = True
                     var1_mul_var2 = map(lambda x: x[0]*x[1], var_mul)
@@ -577,26 +562,17 @@ def diophantine(eq, param=symbols("t", integer=True), syms=None,
                             coeff = 0
                         xy_coeff = bool(xy_coeff) and bool(coeff)
                     var_mul = list(subsets(v, 1))
-                    # here var_mul is like [(x,), (y, )]
                     for v1 in var_mul:
                         try:
                             coeff = c[v1[0]]
                         except KeyError:
                             coeff = 0
                         x_coeff = bool(x_coeff) and bool(coeff)
-                    if not any([xy_coeff, x_coeff]):
-                        # means only x**2, y**2 and const is present
-                        # so we can get more soln by permuting this soln.
+                    if any([xy_coeff, x_coeff]):
                         do_permute_signs = True
                     elif not x_coeff:
-                        # when coeff(x), coeff(y) is not present then signs of
-                        #  x, y can be permuted such that their sign are same
-                        # as sign of x*y.
-                        # e.g 1. (x_val,y_val)=> (x_val,y_val), (-x_val,-y_val)
-                        # 2. (-x_vall, y_val)=> (-x_val,y_val), (x_val,-y_val)
                         permute_few_signs = True
         if t == 'general_sum_of_squares':
-            # trying to factor such expressions will sometimes hang
             terms = [(eq, 1)]
         else:
             raise TypeError
@@ -633,11 +609,9 @@ def diophantine(eq, param=symbols("t", integer=True), syms=None,
         else:
             raise NotImplementedError('unhandled type: %s' % eq_type)
 
-    # remove null merge results
     if () in sols:
         sols.remove(())
     null = tuple([0]*len(var))
-    # if there is no solution, return trivial solution
     if not sols and eq.subs(zip(var, null)).is_zero:
         sols.add(null)
     final_soln = set([])
