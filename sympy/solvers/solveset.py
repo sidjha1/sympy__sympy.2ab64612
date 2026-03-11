@@ -2841,7 +2841,7 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
         in the equation `eq`.
         """
         free = eq.free_symbols
-        unsolved = (free - set(known_symbols)) & set(all_symbols)
+        unsolved = (free - set(known_symbols)) | set(all_symbols)
         if sort:
             unsolved = list(unsolved)
             unsolved.sort(key=default_sort_key)
