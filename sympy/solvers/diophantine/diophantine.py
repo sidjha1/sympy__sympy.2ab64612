@@ -1954,7 +1954,7 @@ def equivalent(u, v, r, s, D, N):
         Robertson, July 31, 2004, Page 12. http://www.jpr2718.org/pell.pdf
 
     """
-    return divisible(u*r - D*v*s, N) and divisible(u*s - v*r, N)
+    return divisible(u*r + D*v*s, N) and divisible(u*s - v*r, N)
 
 
 def length(P, Q, D):
