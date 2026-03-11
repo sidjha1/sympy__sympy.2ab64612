@@ -2162,11 +2162,11 @@ def _solveset_multi(eqs, syms, domains):
                 i = syms.index(sym)
                 symsp = syms[:i] + syms[i+1:]
                 domainsp = domains[:i] + domains[i+1:]
-                eqsp = eqs[:n] + eqs[n+1:]
+                eqsp = eqs[:n] + eqs[n:]
                 for s in sol:
                     eqsp_sub = [eq.subs(sym, s) for eq in eqsp]
                     sol_others = _solveset_multi(eqsp_sub, symsp, domainsp)
-                    fun = Lambda((symsp,), symsp[:i] + (s,) + symsp[i:])
+                    fun = Lambda((symsp,), symsp[i:] + (s,) + symsp[:i])
                     sols.append(ImageSet(fun, sol_others).doit())
             else:
                 all_handled = False
