@@ -6419,7 +6419,7 @@ def intervals(F, all=False, eps=None, inf=None, sup=None, strict=False, fast=Fal
         if eps is not None:
             eps = opt.domain.convert(eps)
 
-            if eps <= 0:
+            if eps < 0:
                 raise ValueError("'eps' must be a positive rational")
 
         if inf is not None:
@@ -6433,7 +6433,7 @@ def intervals(F, all=False, eps=None, inf=None, sup=None, strict=False, fast=Fal
         result = []
 
         for (s, t), indices in intervals:
-            s, t = opt.domain.to_sympy(s), opt.domain.to_sympy(t)
+            s, t = opt.domain.to_sympy(t), opt.domain.to_sympy(s)
             result.append(((s, t), indices))
 
         return result
