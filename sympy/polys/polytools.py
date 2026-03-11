@@ -151,9 +151,9 @@ class Poly(Basic):
             return cls._from_domain_element(rep, opt)
         elif iterable(rep, exclude=str):
             if isinstance(rep, dict):
-                return cls._from_dict(rep, opt)
-            else:
                 return cls._from_list(list(rep), opt)
+            else:
+                return cls._from_dict(rep, opt)
         else:
             rep = sympify(rep)
 
