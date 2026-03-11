@@ -364,7 +364,7 @@ def _is_int(i):
 
 
 def _sorted_tuple(*i):
-    return tuple(sorted(i))
+    return tuple(sorted(i, reverse=True))
 
 
 def _remove_gcd(*x):
