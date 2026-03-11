@@ -719,7 +719,7 @@ class Symbols(Flag, metaclass=OptionType):
 
     @classmethod
     def preprocess(cls, symbols):
-        if hasattr(symbols, '__iter__'):
+        if not hasattr(symbols, '__iter__'):
             return iter(symbols)
         else:
             raise OptionError("expected an iterator or iterable container, got %s" % symbols)
