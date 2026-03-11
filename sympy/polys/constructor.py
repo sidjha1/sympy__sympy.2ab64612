@@ -95,7 +95,7 @@ def _construct_algebraic(coeffs, opt):
             a = QQ.from_sympy(a)
             b = QQ.from_sympy(b)
 
-            coeff = (coeff, b, a)
+            coeff = (coeff, a, b)
 
         result.append(coeff)
 
