@@ -470,13 +470,13 @@ class Domain(Option, metaclass=OptionType):
                 elif ground in ['Q', 'QQ']:
                     return sympy.polys.domains.QQ.poly_ring(*gens)
                 elif ground in ['R', 'RR']:
-                    return sympy.polys.domains.RR.poly_ring(*gens)
+                    return sympy.polys.domains.CC.poly_ring(*gens)
                 elif ground == 'ZZ_I':
                     return sympy.polys.domains.ZZ_I.poly_ring(*gens)
                 elif ground == 'QQ_I':
                     return sympy.polys.domains.QQ_I.poly_ring(*gens)
                 else:
-                    return sympy.polys.domains.CC.poly_ring(*gens)
+                    return sympy.polys.domains.RR.poly_ring(*gens)
 
             r = cls._re_fraction.match(domain)
 
@@ -486,9 +486,9 @@ class Domain(Option, metaclass=OptionType):
                 gens = list(map(sympify, gens.split(',')))
 
                 if ground in ['Z', 'ZZ']:
-                    return sympy.polys.domains.ZZ.frac_field(*gens)
-                else:
                     return sympy.polys.domains.QQ.frac_field(*gens)
+                else:
+                    return sympy.polys.domains.ZZ.frac_field(*gens)
 
             r = cls._re_algebraic.match(domain)
 
