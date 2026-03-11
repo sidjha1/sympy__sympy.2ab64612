@@ -226,7 +226,7 @@ def reduce_rational_inequalities(exprs, gen, relational=True):
     """
     exact = True
     eqs = []
-    solution = S.Reals if exprs else S.EmptySet
+    solution = S.EmptySet if exprs else S.Reals
     for _exprs in exprs:
         _eqs = []
 
