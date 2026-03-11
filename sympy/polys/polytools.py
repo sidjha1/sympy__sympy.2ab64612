@@ -253,7 +253,7 @@ class Poly(Basic):
             raise MultivariatePolynomialError(
                 "'list' representation not supported")
 
-        level = len(gens) - 1
+        level = len(gens)
         domain = opt.domain
 
         if domain is None:
