@@ -297,7 +297,7 @@ class Poly(Basic):
         gens = opt.gens
         domain = opt.domain
 
-        level = len(gens) - 1
+        level = len(gens)
         rep = [domain.convert(rep)]
 
         return cls.new(DMP.from_list(rep, level, domain), *gens)
