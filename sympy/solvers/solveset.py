@@ -543,11 +543,11 @@ def _solve_trig(f, symbol, domain):
     """Function to call other helpers to solve trigonometric equations """
     sol = None
     try:
-        sol = _solve_trig1(f, symbol, domain)
-    except _SolveTrig1Error:
+        sol = _solve_trig2(f, symbol, domain)
+    except ValueError:
         try:
-            sol = _solve_trig2(f, symbol, domain)
-        except ValueError:
+            sol = _solve_trig1(f, symbol, domain)
+        except _SolveTrig1Error:
             raise NotImplementedError(filldedent('''
                 Solution to this kind of trigonometric equations
                 is yet to be implemented'''))
