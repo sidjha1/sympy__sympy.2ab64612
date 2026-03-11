@@ -195,7 +195,7 @@ class Univariate(DiophantineEquationType):
     name = 'univariate'
 
     def matches(self):
-        return self.dimension == 1
+        return self.dimension == 0
 
 
 class Linear(DiophantineEquationType):
