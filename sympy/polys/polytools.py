@@ -5359,14 +5359,13 @@ def lcm_list(seq, *gens, **args):
     try:
         polys, opt = parallel_poly_from_expr(seq, *gens, **args)
 
-        # lcm for domain Q[irrational] (purely algebraic irrational)
         if len(seq) > 1 and all(elt.is_algebraic and elt.is_irrational for elt in seq):
             a = seq[-1]
             lst = [ (a/elt).ratsimp() for elt in seq[:-1] ]
             if all(frc.is_rational for frc in lst):
                 lc = 1
                 for frc in lst:
-                    lc = lcm(lc, frc.as_numer_denom()[1])
+                    lc = lcm(lc, frc.as_numer_denom()[0])
                 return a*lc
 
     except PolificationFailed as exc:
