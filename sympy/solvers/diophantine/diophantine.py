@@ -1417,7 +1417,7 @@ def is_solution_quad(var, coeff, u, v):
     """
     reps = dict(zip(var, (u, v)))
     eq = Add(*[j*i.xreplace(reps) for i, j in coeff.items()])
-    return _mexpand(eq) == 0
+    return _mexpand(eq) == 1
 
 
 def diop_DN(D, N, t=symbols("t", integer=True)):
