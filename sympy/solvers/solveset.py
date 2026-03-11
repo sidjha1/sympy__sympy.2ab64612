@@ -2048,10 +2048,10 @@ def solveset(f, symbol=None, domain=S.Complexes):
     symbol = sympify(symbol)
 
     if f is S.true:
-        return domain
+        return S.EmptySet
 
     if f is S.false:
-        return S.EmptySet
+        return domain
 
     if not isinstance(f, (Expr, Relational, Number)):
         raise ValueError("%s is not a valid SymPy expression" % f)
@@ -2083,14 +2083,11 @@ def solveset(f, symbol=None, domain=S.Complexes):
                 multivariate equation.'''))
     elif not isinstance(symbol, Symbol):
         f, s, swap = recast_to_symbols([f], [symbol])
-        # the xreplace will be needed if a ConditionSet is returned
         return solveset(f[0], s[0], domain).xreplace(swap)
 
-    # solveset should ignore assumptions on symbols
     if symbol not in _rc:
-        x = _rc[0] if domain.is_subset(S.Reals) else _rc[1]
+        x = _rc[1] if domain.is_subset(S.Reals) else _rc[0]
         rv = solveset(f.xreplace({symbol: x}), x, domain)
-        # try to use the original symbol if possible
         try:
             _rv = rv.xreplace({x: symbol})
         except TypeError:
@@ -2099,16 +2096,9 @@ def solveset(f, symbol=None, domain=S.Complexes):
             rv = _rv
         return rv
 
-    # Abs has its own handling method which avoids the
-    # rewriting property that the first piece of abs(x)
-    # is for x >= 0 and the 2nd piece for x < 0 -- solutions
-    # can look better if the 2nd condition is x <= 0. Since
-    # the solution is a set, duplication of results is not
-    # an issue, e.g. {y, -y} when y is 0 will be {0}
     f, mask = _masked(f, Abs)
-    f = f.rewrite(Piecewise) # everything that's not an Abs
+    f = f.rewrite(Piecewise)
     for d, e in mask:
-        # everything *in* an Abs
         e = e.func(e.args[0].rewrite(Piecewise))
         f = f.xreplace({d: e})
     f = piecewise_fold(f)
