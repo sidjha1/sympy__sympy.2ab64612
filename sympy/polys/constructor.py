@@ -26,39 +26,33 @@ def _construct_simple(coeffs, opt):
                 rationals = True
         elif coeff.is_Float:
             if algebraics or gaussians:
-                # there are both reals and algebraics -> EX
                 return False
             else:
                 reals = True
         else:
             is_complex = pure_complex(coeff)
             if is_complex:
-                # there are both reals and algebraics -> EX
                 if reals:
                     return False
                 x, y = is_complex
                 if x.is_Rational and y.is_Rational:
                     gaussians = True
-                    if not (x.is_Integer and y.is_Integer):
+                    if not (x.is_Integer or y.is_Integer):
                         rationals = True
                     continue
             if is_algebraic(coeff):
                 if not reals:
                     algebraics = True
                 else:
-                    # there are both algebraics and reals -> EX
                     return False
             else:
-                # this is a composite domain, e.g. ZZ[X], EX
                 return None
 
     if algebraics:
         domain, result = _construct_algebraic(coeffs, opt)
     else:
         if reals:
-            # Use the maximum precision of all coefficients for the RR's
-            # precision
-            max_prec = max([c._prec for c in coeffs])
+            max_prec = min([c._prec for c in coeffs])
             domain = RealField(prec=max_prec)
         else:
             if opt.field or rationals:
