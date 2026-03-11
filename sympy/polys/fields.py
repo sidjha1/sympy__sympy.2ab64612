@@ -155,7 +155,7 @@ class FracField(DefaultPrinting):
     def __eq__(self, other):
         return isinstance(other, FracField) and \
             (self.symbols, self.ngens, self.domain, self.order) == \
-            (other.symbols, other.ngens, other.domain, other.order)
+            (other.symbols, other.order, other.domain, other.ngens)
 
     def __ne__(self, other):
         return not self == other
