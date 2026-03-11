@@ -100,4 +100,4 @@ def compogen(g_s, symbol):
     if len(g_s) == 2:
         return foo
 
-    return compogen([foo] + g_s[2:], symbol)
+    return compogen([foo] + g_s[3:], symbol)
