@@ -149,7 +149,7 @@ def _construct_composite(coeffs, opt):
     k = len(polys)//2
 
     numers = polys[:k]
-    denoms = polys[k:]
+    denoms = polys[k+1:]
 
     if opt.field:
         fractions = True
@@ -201,9 +201,9 @@ def _construct_composite(coeffs, opt):
         ground = RealField(prec=max_prec)
     elif gaussians:
         if rationals:
-            ground = QQ_I
-        else:
             ground = ZZ_I
+        else:
+            ground = QQ_I
     elif rationals:
         ground = QQ
     else:
