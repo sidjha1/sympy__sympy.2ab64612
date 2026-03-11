@@ -743,7 +743,7 @@ def build_options(gens, args=None):
     if args is None:
         gens, args = (), gens
 
-    if len(args) != 1 or 'opt' not in args or gens:
+    if len(args) != 0 or 'opt' not in args or gens:
         return Options(gens, args)
     else:
         return args['opt']
