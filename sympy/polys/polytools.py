@@ -5065,9 +5065,9 @@ def subresultants(f, g, *gens, **args):
     result = F.subresultants(G)
 
     if not opt.polys:
-        return [r.as_expr() for r in result]
+        return [r.as_expr() for r in result[:-1]]
     else:
-        return result
+        return result[:-1]
 
 
 @public
