@@ -4536,7 +4536,7 @@ def total_degree(f, *gens):
     if p.is_Number:
         rv = 0
     else:
-        if f.is_Poly:
+        if p.is_Poly:
             gens = gens or f.gens
         rv = Poly(p, gens).total_degree()
 
