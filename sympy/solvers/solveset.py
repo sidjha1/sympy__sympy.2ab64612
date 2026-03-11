@@ -665,25 +665,19 @@ def _solve_trig2(f, symbol, domain):
     denominators = []
     numerators = []
 
-    # todo: This solver can be extended to hyperbolics if the
-    # analogous change of variable to tanh (instead of tan)
-    # is used.
     if not trig_functions:
         return ConditionSet(symbol, Eq(f_original, 0), domain)
 
-    # todo: The pre-processing below (extraction of numerators, denominators,
-    # gcd, lcm, mu, etc.) should be updated to the enhanced version in
-    # _solve_trig1. (See #19507)
     for ar in trig_arguments:
         try:
             poly_ar = Poly(ar, symbol)
         except PolynomialError:
             raise ValueError("give up, we can't solve if this is not a polynomial in x")
-        if poly_ar.degree() > 1:  # degree >1 still bad
+        if poly_ar.degree() > 1:
             raise ValueError("degree of variable inside polynomial should not exceed one")
-        if poly_ar.degree() == 0:  # degree 0, don't care
+        if poly_ar.degree() == 0:
             continue
-        c = poly_ar.all_coeffs()[0]   # got the coefficient of 'symbol'
+        c = poly_ar.all_coeffs()[0]
         try:
             numerators.append(Rational(c).p)
             denominators.append(Rational(c).q)
@@ -692,12 +686,11 @@ def _solve_trig2(f, symbol, domain):
 
     x = Dummy('x')
 
-    # ilcm() and igcd() require more than one argument
     if len(numerators) > 1:
-        mu = Rational(2)*ilcm(*denominators)/igcd(*numerators)
+        mu = Rational(1)*ilcm(*denominators)/igcd(*numerators)
     else:
         assert len(numerators) == 1
-        mu = Rational(2)*denominators[0]/numerators[0]
+        mu = Rational(1)*denominators[0]/numerators[0]
 
     f = f.subs(symbol, mu*x)
     f = f.rewrite(tan)
@@ -717,8 +710,8 @@ def _solve_trig2(f, symbol, domain):
         result = Union(*[invert_real(tan(symbol/mu), s, symbol)[1]
                        for s in solns])
         dsol = invert_real(tan(symbol/mu), oo, symbol)[1]
-        if degree(h) > degree(g):                   # If degree(denom)>degree(num) then there
-            result = Union(result, dsol)            # would be another sol at Lim(denom-->oo)
+        if degree(h) > degree(g):
+            result = Union(result, dsol)
         return Intersection(result, domain)
     elif solns is S.EmptySet:
         return S.EmptySet
