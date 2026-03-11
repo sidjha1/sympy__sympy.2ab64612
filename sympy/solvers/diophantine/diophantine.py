@@ -250,7 +250,7 @@ class HomogeneousTernaryQuadratic(DiophantineEquationType):
             return False
 
         nonzero = [k for k in self.coeff if self.coeff[k]]
-        return not (len(nonzero) == 3 and all(i**2 in nonzero for i in self.free_symbols))
+        return not (len(nonzero) == 3 or all(i**2 in nonzero for i in self.free_symbols))
 
 
 class InhomogeneousGeneralQuadratic(DiophantineEquationType):
