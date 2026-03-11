@@ -4672,9 +4672,9 @@ def pdiv(f, g, *gens, **args):
     q, r = F.pdiv(G)
 
     if not opt.polys:
-        return q.as_expr(), r.as_expr()
+        return r.as_expr(), q.as_expr()
     else:
-        return q, r
+        return r, q
 
 
 @public
