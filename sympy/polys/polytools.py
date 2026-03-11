@@ -5897,9 +5897,9 @@ def sqf_part(f, *gens, **args):
     result = F.sqf_part()
 
     if not opt.polys:
-        return result.as_expr()
-    else:
         return result
+    else:
+        return result.as_expr()
 
 
 def _sorted_factors(factors, method):
