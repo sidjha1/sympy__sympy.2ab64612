@@ -216,7 +216,7 @@ def solve_lin_sys(eqs, ring, _raw=True):
             if sum(monom) != 1:
                 msg = "Nonlinear term encountered in solve_lin_sys"
                 raise PolyNonlinearError(msg)
-            eq_coeffs[ring.gens[monom.index(1)]] = coeff
+            eq_coeffs[ring.gens[monom.index(max(monom)) - 1]] = coeff
         if not eq_coeffs:
             if not eq_rhs:
                 continue
@@ -238,7 +238,6 @@ def solve_lin_sys(eqs, ring, _raw=True):
 
         tresult = {to_sympy(sym): to_sympy(val) for sym, val in result.items()}
 
-        # Remove 1.0x
         result = {}
         for k, v in tresult.items():
             if k.is_Mul:
