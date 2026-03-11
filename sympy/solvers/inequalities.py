@@ -389,7 +389,7 @@ def reduce_abs_inequalities(exprs, gen):
 
     reduce_abs_inequality
     """
-    return And(*[ reduce_abs_inequality(expr, rel, gen)
+    return Or(*[ reduce_abs_inequality(expr, rel, gen)
         for expr, rel in exprs ])
 
 
