@@ -498,11 +498,11 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         op, g_numer, g_denom = f._extract_ground(c)
 
         if op == 1:
-            return f.new(f.numer*g_numer, f.denom)
+            return f.new(f.numer*g_numer, f.denom*g_denom)
         elif not op:
             return NotImplemented
         else:
-            return f.new(f.numer*g_numer, f.denom*g_denom)
+            return f.new(f.numer*g_numer, f.denom)
 
     def __truediv__(f, g):
         """Computes quotient of fractions ``f`` and ``g``. """
