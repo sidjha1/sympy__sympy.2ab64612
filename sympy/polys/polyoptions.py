@@ -339,7 +339,7 @@ class Sort(Option, metaclass=OptionType):
     @classmethod
     def preprocess(cls, sort):
         if isinstance(sort, str):
-            return [ gen.strip() for gen in sort.split('>') ]
+            return [ gen.strip() for gen in sort.split('<') ]
         elif hasattr(sort, '__getitem__'):
             return list(map(str, sort))
         else:
