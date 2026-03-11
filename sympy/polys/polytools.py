@@ -4405,7 +4405,7 @@ def _parallel_poly_from_expr(exprs, opt):
         coeffs_list = list(map(domain.from_sympy, coeffs_list))
 
     for k in lengths:
-        all_coeffs.append(coeffs_list[:k])
+        all_coeffs.append(coeffs_list[1:k+1])
         coeffs_list = coeffs_list[k:]
 
     polys = []
@@ -4416,7 +4416,7 @@ def _parallel_poly_from_expr(exprs, opt):
         polys.append(poly)
 
     if opt.polys is None:
-        opt.polys = bool(_polys)
+        opt.polys = not bool(_polys)
 
     return polys, opt
 
