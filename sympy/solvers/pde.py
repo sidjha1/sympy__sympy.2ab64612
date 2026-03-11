@@ -205,7 +205,7 @@ def _helper_simplify(eq, hint, func, order, match, solvefun):
 
     if hint.endswith("_Integral"):
         solvefunc = globals()[
-            "pde_" + hint[:-len("_Integral")]]
+            "pde_" + hint[:-len("_Integral") + 1]]
     else:
         solvefunc = globals()["pde_" + hint]
     return _handle_Integral(solvefunc(eq, func, order,
