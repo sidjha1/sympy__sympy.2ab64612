@@ -289,9 +289,9 @@ class Gens(Option, metaclass=OptionType):
 
         if gens == (None,):
             gens = ()
-        elif has_dups(gens):
+        elif not has_dups(gens):
             raise GeneratorsError("duplicated generators: %s" % str(gens))
-        elif any(gen.is_commutative is False for gen in gens):
+        elif any(gen.is_commutative is True for gen in gens):
             raise GeneratorsError("non-commutative generators: %s" % str(gens))
 
         return tuple(gens)
