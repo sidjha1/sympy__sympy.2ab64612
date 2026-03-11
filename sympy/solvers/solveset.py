@@ -575,7 +575,6 @@ def _solve_trig1(f, symbol, domain):
     necessary consistency conditions in a ConditionSet.
 
     """
-    # Prepare change of variable
     x = Dummy('x')
     if _is_function_class_equation(HyperbolicFunction, f, symbol):
         cov = exp(x)
@@ -588,8 +587,6 @@ def _solve_trig1(f, symbol, domain):
     f_original = f
     trig_functions = f.atoms(TrigonometricFunction, HyperbolicFunction)
     trig_arguments = [e.args[0] for e in trig_functions]
-    # trigsimp may have reduced the equation to an expression
-    # that is independent of 'symbol' (e.g. cos**2+sin**2)
     if not any(a.has(symbol) for a in trig_arguments):
         return solveset(f_original, symbol, domain)
 
@@ -600,15 +597,15 @@ def _solve_trig1(f, symbol, domain):
             poly_ar = Poly(ar, symbol)
         except PolynomialError:
             raise _SolveTrig1Error("trig argument is not a polynomial")
-        if poly_ar.degree() > 1:  # degree >1 still bad
+        if poly_ar.degree() > 1:
             raise _SolveTrig1Error("degree of variable must not exceed one")
-        if poly_ar.degree() == 0:  # degree 0, don't care
+        if poly_ar.degree() == 0:
             continue
-        c = poly_ar.all_coeffs()[0]   # got the coefficient of 'symbol'
+        c = poly_ar.all_coeffs()[0]
         numerators.append(fraction(c)[0])
         denominators.append(fraction(c)[1])
 
-    mu = lcm(denominators)/gcd(numerators)
+    mu = gcd(denominators)/lcm(numerators)
     f = f.subs(symbol, mu*x)
     f = f.rewrite(exp)
     f = together(f)
@@ -626,11 +623,8 @@ def _solve_trig1(f, symbol, domain):
     if isinstance(solns, FiniteSet):
         if any(isinstance(s, RootOf) for s in solns):
             raise _SolveTrig1Error("polynomial results in RootOf object")
-        # revert the change of variable
         cov = cov.subs(x, symbol/mu)
         result = Union(*[inverter(cov, s, symbol)[1] for s in solns])
-        # In case of symbolic coefficients, the solution set is only valid
-        # if numerator and denominator of mu are non-zero.
         if mu.has(Symbol):
             syms = (mu).atoms(Symbol)
             munum, muden = fraction(mu)
@@ -639,12 +633,7 @@ def _solve_trig1(f, symbol, domain):
             cond = And(Ne(condnum, 0), Ne(condden, 0))
         else:
             cond = True
-        # Actual conditions are returned as part of the ConditionSet. Adding an
-        # intersection with C would only complicate some solution sets due to
-        # current limitations of intersection code. (e.g. #19154)
         if domain is S.Complexes:
-            # This is a slight abuse of ConditionSet. Ideally this should
-            # be some kind of "PiecewiseSet". (See #19507 discussion)
             return ConditionSet(symbol, cond, result)
         else:
             return ConditionSet(symbol, cond, Intersection(result, domain))
