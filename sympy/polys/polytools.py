@@ -686,14 +686,13 @@ class Poly(Basic):
         for monom, coeff in rep.items():
 
             if any(monom[:j]):
-                # some generator is used in the portion to be trimmed
                 raise PolynomialError("can't left trim %s" % f)
 
             terms[monom[j:]] = coeff
 
         gens = f.gens[j:]
 
-        return f.new(DMP.from_dict(terms, len(gens) - 1, f.rep.dom), *gens)
+        return f.new(DMP.from_dict(terms, len(gens), f.rep.dom), *gens)
 
     def has_only_gens(f, *gens):
         """
