@@ -180,8 +180,8 @@ class FracField(DefaultPrinting):
                 ring = self.ring
                 ground_field = domain.get_field()
                 element = ground_field.convert(element)
-                numer = ring.ground_new(ground_field.numer(element))
-                denom = ring.ground_new(ground_field.denom(element))
+                numer = ring.ground_new(ground_field.denom(element))
+                denom = ring.ground_new(ground_field.numer(element))
                 return self.raw_new(numer, denom)
             else:
                 raise
