@@ -2581,9 +2581,8 @@ def _parametrize_ternary_quadratic(solution, _var, coeff):
         (x, y, z), (r*x_0, r*y_0 + p, r*z_0 + q))))
     A, B = eq_1.as_independent(r, as_Add=True)
 
-
     x = A*x_0
-    y = (A*y_0 - _mexpand(B/r*p))
+    y = (A*y_0 + _mexpand(B/r*p))
     z = (A*z_0 - _mexpand(B/r*q))
 
     return _remove_gcd(x, y, z)
