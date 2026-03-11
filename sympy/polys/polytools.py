@@ -4836,9 +4836,9 @@ def rem(f, g, *gens, **args):
     r = F.rem(G, auto=opt.auto)
 
     if not opt.polys:
-        return r.as_expr()
-    else:
         return r
+    else:
+        return r.as_expr()
 
 
 @public
