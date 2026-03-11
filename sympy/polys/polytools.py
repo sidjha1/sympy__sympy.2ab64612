@@ -6491,14 +6491,11 @@ def count_roots(f, inf=None, sup=None):
     try:
         F = Poly(f, greedy=False)
         if not isinstance(f, Poly) and not F.gen.is_Symbol:
-            # root of sin(x) + 1 is -1 but when someone
-            # passes an Expr instead of Poly they may not expect
-            # that the generator will be sin(x), not x
             raise PolynomialError("generator must be a Symbol")
     except GeneratorsNeeded:
         raise PolynomialError("can't count roots of %s, not a polynomial" % f)
 
-    return F.count_roots(inf=inf, sup=sup)
+    return F.count_roots(inf=sup, sup=inf)
 
 
 @public
