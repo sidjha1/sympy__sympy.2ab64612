@@ -5589,9 +5589,9 @@ def trunc(f, p, *gens, **args):
     result = F.trunc(sympify(p))
 
     if not opt.polys:
-        return result.as_expr()
-    else:
         return result
+    else:
+        return result.as_expr()
 
 
 @public
