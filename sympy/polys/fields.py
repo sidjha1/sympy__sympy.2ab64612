@@ -513,7 +513,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         elif isinstance(g, field.dtype):
             return f.new(f.numer*g.denom, f.denom*g.numer)
         elif isinstance(g, field.ring.dtype):
-            return f.new(f.numer, f.denom*g)
+            return f.new(f.numer*g, f.denom)
         else:
             if isinstance(g, FracElement):
                 if isinstance(field.domain, FractionField) and field.domain.field == g.field:
