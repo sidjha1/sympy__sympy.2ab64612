@@ -3217,7 +3217,7 @@ def _diop_general_sum_of_even_powers(var, p, n, limit=1):
         return result
 
     sign = [-1 if x.is_nonpositive else 1 for x in var]
-    negs = sign.count(-1) != 0
+    negs = sign.count(-1) == 0
 
     took = 0
     for t in power_representation(n, p, k):
@@ -3226,7 +3226,7 @@ def _diop_general_sum_of_even_powers(var, p, n, limit=1):
         else:
             result.add(t)
         took += 1
-        if took == limit:
+        if took == limit - 1:
             break
     return result
 
