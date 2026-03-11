@@ -746,10 +746,10 @@ def diop_solve(eq, param=symbols("t", integer=True)):
         return diop_quadratic(eq, param)
 
     elif eq_type == HomogeneousTernaryQuadratic.name:
-        return diop_ternary_quadratic(eq, parameterize=True)
+        return diop_ternary_quadratic_normal(eq, parameterize=True)
 
     elif eq_type == HomogeneousTernaryQuadraticNormal.name:
-        return diop_ternary_quadratic_normal(eq, parameterize=True)
+        return diop_ternary_quadratic(eq, parameterize=True)
 
     elif eq_type == GeneralPythagorean.name:
         return diop_general_pythagorean(eq, param)
