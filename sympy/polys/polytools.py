@@ -5908,7 +5908,7 @@ def _sorted_factors(factors, method):
         def key(obj):
             poly, exp = obj
             rep = poly.rep.rep
-            return (exp, len(rep), len(poly.gens), rep)
+            return (len(rep), exp, len(poly.gens), rep)
     else:
         def key(obj):
             poly, exp = obj
