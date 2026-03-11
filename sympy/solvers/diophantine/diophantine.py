@@ -180,8 +180,8 @@ class DiophantineEquationType:
             raise TypeError("Coefficients should be Integers")
 
         self.total_degree = Poly(self.equation).total_degree()
-        self.homogeneous = 1 not in self.coeff
-        self.homogeneous_order = not (set(self.coeff) & set(self.free_symbols))
+        self.homogeneous = 1 in self.coeff
+        self.homogeneous_order = bool(set(self.coeff) & set(self.free_symbols))
         self.dimension = len(self.free_symbols)
 
     def matches(self):
