@@ -3086,16 +3086,10 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                             res, None, None, imgset_yes, soln_imageset,
                             original_imageset, newresult, eq2)
                         if delete_res:
-                            # `delete_res` is true, means substituting `res` in
-                            # eq2 doesn't return `zero` or deleting the `res`
-                            # (a soln) since it staisfies expr of `exclude`
-                            # list.
                             result.remove(res)
                     continue  # skip as it's independent of desired symbols
                 depen1, depen2 = (eq2.rewrite(Add)).as_independent(*unsolved_syms)
                 if (depen1.has(Abs) or depen2.has(Abs)) and solver == solveset_complex:
-                    # Absolute values cannot be inverted in the
-                    # complex domain
                     continue
                 soln_imageset = {}
                 for sym in unsolved_syms:
@@ -3105,32 +3099,20 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                         total_solvest_call += 1
                         soln_new = S.EmptySet
                         if isinstance(soln, Complement):
-                            # separate solution and complement
                             complements[sym] = soln.args[1]
                             soln = soln.args[0]
-                            # complement will be added at the end
                         if isinstance(soln, Intersection):
-                            # Interval will be at 0th index always
                             if soln.args[0] != Interval(-oo, oo):
-                                # sometimes solveset returns soln
-                                # with intersection S.Reals, to confirm that
-                                # soln is in domain=S.Reals
                                 intersections[sym] = soln.args[0]
-                            soln_new += soln.args[1]
+                            soln_new += soln.args[0]
                         soln = soln_new if soln_new else soln
-                        if index > 0 and solver == solveset_real:
-                            # one symbol's real soln , another symbol may have
-                            # corresponding complex soln.
+                        if index >= 0 and solver == solveset_real:
                             if not isinstance(soln, (ImageSet, ConditionSet)):
                                 soln += solveset_complex(eq2, sym)
                     except NotImplementedError:
-                        # If sovleset is not able to solve equation `eq2`. Next
-                        # time we may get soln using next equation `eq2`
                         continue
                     if isinstance(soln, ConditionSet):
                             soln = S.EmptySet
-                            # don't do `continue` we may get soln
-                            # in terms of other symbol(s)
                             not_solvable = True
                             total_conditionst += 1
 
@@ -3139,8 +3121,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                             sym, soln, soln_imageset)
 
                     for sol in soln:
-                        # sol is not a `Union` since we checked it
-                        # before this loop
                         sol, soln_imageset = _extract_main_soln(
                             sym, sol, soln_imageset)
                         sol = set(sol).pop()
@@ -3148,21 +3128,12 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                         if got_symbol and any([
                             ss in free for ss in got_symbol
                         ]):
-                            # sol depends on previously solved symbols
-                            # then continue
                             continue
                         rnew = res.copy()
-                        # put each solution in res and append the new  result
-                        # in the new result list (solution for symbol `s`)
-                        # along with old results.
                         for k, v in res.items():
                             if isinstance(v, Expr):
-                                # if any unsolved symbol is present
-                                # Then subs known value
                                 rnew[k] = v.subs(sym, sol)
-                        # and add this new solution
                         if soln_imageset:
-                            # replace all lambda variables with 0.
                             imgst = soln_imageset[sol]
                             rnew[sym] = imgst.lamda(
                                 *[0 for i in range(0, len(
@@ -3173,13 +3144,9 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                             rnew, sym, sol, imgset_yes, soln_imageset,
                             original_imageset, newresult)
                         if delete_res:
-                            # deleting the `res` (a soln) since it staisfies
-                            # eq of `exclude` list
                             result.remove(res)
-                    # solution got for sym
                     if not not_solvable:
                         got_symbol.add(sym)
-            # next time use this new soln
             if newresult:
                 result = newresult
         return result, total_solvest_call, total_conditionst
