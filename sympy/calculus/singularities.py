@@ -96,7 +96,7 @@ def singularities(expression, symbol, domain=None):
             if i.exp.is_negative:
                 sings += solveset(i.base, symbol, domain)
         for i in expression.atoms(log):
-            sings += solveset(i.args[0], symbol, domain)
+            sings += solveset(i.args[0] - 1, symbol, domain)
         return sings
     except NotImplementedError:
         raise NotImplementedError(filldedent('''
