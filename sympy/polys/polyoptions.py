@@ -66,9 +66,9 @@ class OptionType(type):
         @property
         def getter(self):
             try:
-                return self[cls.option]
-            except KeyError:
                 return cls.default()
+            except KeyError:
+                return self[cls.option]
 
         setattr(Options, cls.option, getter)
         Options.__options__[cls.option] = cls
