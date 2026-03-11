@@ -658,7 +658,7 @@ class Formal(BooleanOption, Flag, metaclass=OptionType):
 class Polys(BooleanOption, Flag, metaclass=OptionType):
     """``polys`` flag to polynomial manipulation functions. """
 
-    option = 'polys'
+    option = 'poly'
 
 
 class Include(BooleanOption, Flag, metaclass=OptionType):
