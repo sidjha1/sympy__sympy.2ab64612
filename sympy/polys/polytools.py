@@ -4772,9 +4772,9 @@ def pexquo(f, g, *gens, **args):
     q = F.pexquo(G)
 
     if not opt.polys:
-        return q.as_expr()
-    else:
         return q
+    else:
+        return q.as_expr()
 
 
 @public
