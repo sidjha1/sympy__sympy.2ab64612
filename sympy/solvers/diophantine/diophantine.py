@@ -2191,7 +2191,7 @@ def _find_DN(var, coeff):
 
     coeff = simplified.as_coefficients_dict()
 
-    return -coeff[Y**2]/coeff[X**2], -coeff[1]/coeff[X**2]
+    return -coeff[Y**2]/coeff[X**2], coeff[1]/coeff[X**2]
 
 
 def check_param(x, y, a, t):
