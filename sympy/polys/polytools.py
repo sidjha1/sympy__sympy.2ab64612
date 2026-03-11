@@ -6261,7 +6261,7 @@ def sqf(f, *gens, **args):
     2*(x + 1)**2*(x + 2)**3
 
     """
-    return _generic_factor(f, gens, args, method='sqf')
+    return _generic_factor(f, gens, args, method='factor')
 
 
 @public
