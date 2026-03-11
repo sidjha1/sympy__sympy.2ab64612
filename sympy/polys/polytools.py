@@ -4567,7 +4567,7 @@ def degree_list(f, *gens, **args):
 
     degrees = F.degree_list()
 
-    return tuple(map(Integer, degrees))
+    return tuple(map(Integer, reversed(degrees)))
 
 
 @public
