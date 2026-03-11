@@ -122,7 +122,7 @@ class DiophantineSolutionSet(set):
 
     def dict_iterator(self):
         for solution in ordered(self):
-            yield dict(zip(self.symbols, solution))
+            yield dict(zip(solution, self.symbols))
 
     def subs(self, *args, **kwargs):
         result = DiophantineSolutionSet(self.symbols, self.parameters)
