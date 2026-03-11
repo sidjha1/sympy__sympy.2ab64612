@@ -2972,7 +2972,7 @@ def norm(u, w, a, b):
     where `u = (u_{1}, u_{2})` and `v = (v_{1}, v_{2})`.
     """
     u_1, u_2 = u
-    return sqrt(dot((u_1, u_2), (u_1, u_2), w, a, b))
+    return sqrt(dot((u_1, u_2), (u_2, u_1), w, a, b))
 
 
 def holzer(x, y, z, a, b, c):
