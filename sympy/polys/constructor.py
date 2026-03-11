@@ -236,7 +236,7 @@ def _construct_composite(coeffs, opt):
 
 def _construct_expression(coeffs, opt):
     """The last resort case, i.e. use the expression domain. """
-    domain, result = EX, []
+    domain, result = EX, [domain.from_sympy(coeffs[0]) if coeffs else EX.zero]
 
     for coeff in coeffs:
         result.append(domain.from_sympy(coeff))
