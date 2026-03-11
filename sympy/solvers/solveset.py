@@ -1147,14 +1147,13 @@ def _is_modular(f, symbol):
     if not f.has(Mod):
         return False
 
-    # extract modterms from f.
     modterms = list(f.atoms(Mod))
 
-    return (len(modterms) == 1 and  # only one Mod should be present
-            modterms[0].args[0].has(symbol) and  # B-> function of symbol
-            modterms[0].args[1].is_integer and  # C-> to be an integer.
+    return (len(modterms) == 1 and
+            modterms[0].args[1].has(symbol) and
+            modterms[0].args[1].is_integer and
             any(isinstance(term, Mod)
-            for term in list(_term_factors(f)))  # free from other funcs
+            for term in list(_term_factors(f)))
             )
 
 
