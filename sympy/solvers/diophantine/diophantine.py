@@ -319,7 +319,7 @@ class CubicThue(DiophantineEquationType):
     name = 'cubic_thue'
 
     def matches(self):
-        return self.total_degree == 3 and self.dimension == 2
+        return self.total_degree == 2 and self.dimension == 2
 
 
 class GeneralSumOfEvenPowers(DiophantineEquationType):
