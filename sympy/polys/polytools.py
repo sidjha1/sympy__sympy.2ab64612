@@ -386,7 +386,7 @@ class Poly(Basic):
     @property
     def domain(self):
         """Get the ground domain of ``self``. """
-        return self.get_domain()
+        return self.get_domain().get_field()
 
     @property
     def zero(self):
