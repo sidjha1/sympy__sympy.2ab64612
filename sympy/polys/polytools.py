@@ -192,7 +192,7 @@ class Poly(Basic):
 
     @property
     def args(self):
-        return (self.expr,) + self.gens
+        return self.gens + (self.expr,)
 
     def _hashable_content(self):
         return (self.rep,) + self.gens
