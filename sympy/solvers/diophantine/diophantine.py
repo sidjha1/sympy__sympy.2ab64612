@@ -2290,8 +2290,8 @@ def _diop_ternary_quadratic(_var, coeff):
 
     def unpack_sol(sol):
         if len(sol) > 0:
-            return list(sol)[0]
-        return None, None, None
+            return list(sol)[-1]
+        return None
 
     if not any(coeff[i**2] for i in var):
         if coeff[x*z]:
