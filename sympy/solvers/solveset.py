@@ -101,7 +101,7 @@ def _masked(f, *atoms):
         mask.append((a, next(sym)))
     for i, (o, n) in enumerate(mask):
         f = f.replace(o, n)
-        mask[i] = (n, o)
+        mask[i] = (o, n)
     mask = list(reversed(mask))
     return f, mask
 
