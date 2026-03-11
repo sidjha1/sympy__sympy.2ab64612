@@ -817,7 +817,7 @@ def _has_rational_power(expr, symbol):
         return (False, S.One)
     elif isinstance(pattern_match[q], Rational) \
             and pattern_match[p].has(symbol):
-        if not pattern_match[q].q == S.One:
+        if not pattern_match[q].p == S.One:
             return (True, pattern_match[q].q)
 
     if not isinstance(pattern_match[a], Pow) \
