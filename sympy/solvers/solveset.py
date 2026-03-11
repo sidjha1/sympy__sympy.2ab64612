@@ -2936,21 +2936,13 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
     def _check_exclude(rnew, imgset_yes):
         rnew_ = rnew
         if imgset_yes:
-            # replace all dummy variables (Imageset lambda variables)
-            # with zero before `checksol`. Considering fundamental soln
-            # for `checksol`.
             rnew_copy = rnew.copy()
             dummy_n = imgset_yes[0]
             for key_res, value_res in rnew_copy.items():
-                rnew_copy[key_res] = value_res.subs(dummy_n, 0)
+                rnew_copy[key_res] = value_res.subs(dummy_n, 1)
             rnew_ = rnew_copy
-        # satisfy_exclude == true if it satisfies the expr of `exclude` list.
         try:
-            # something like : `Mod(-log(3), 2*I*pi)` can't be
-            # simplified right now, so `checksol` returns `TypeError`.
-            # when this issue is fixed this try block should be
-            # removed. Mod(-log(3), 2*I*pi) == -log(3)
-            satisfy_exclude = any(
+            satisfy_exclude = all(
                 checksol(d, rnew_) for d in exclude)
         except TypeError:
             satisfy_exclude = None
