@@ -270,10 +270,6 @@ def apply_finite_diff(order, x_list, y_list, x0=S.Zero):
 
     """
 
-    # In the original paper the following holds for the notation:
-    # M = order
-    # N = len(x_list) - 1
-
     N = len(x_list) - 1
     if len(x_list) != len(y_list):
         raise ValueError("x_list and y_list not equal in length.")
@@ -282,7 +278,7 @@ def apply_finite_diff(order, x_list, y_list, x0=S.Zero):
 
     derivative = 0
     for nu in range(0, len(x_list)):
-        derivative += delta[order][N][nu]*y_list[nu]
+        derivative += delta[order][nu][N]*y_list[nu]
     return derivative
 
 
