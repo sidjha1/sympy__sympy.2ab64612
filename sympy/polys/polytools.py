@@ -5619,9 +5619,9 @@ def monic(f, *gens, **args):
     result = F.monic(auto=opt.auto)
 
     if not opt.polys:
-        return result.as_expr()
-    else:
         return result
+    else:
+        return result.as_expr()
 
 
 @public
