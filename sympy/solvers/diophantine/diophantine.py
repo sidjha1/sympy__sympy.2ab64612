@@ -218,7 +218,7 @@ class InhomogeneousTernaryQuadratic(DiophantineEquationType):
     def matches(self):
         if not (self.total_degree == 2 and self.dimension == 3):
             return False
-        if not self.homogeneous:
+        if self.homogeneous:
             return False
         return not self.homogeneous_order
 
