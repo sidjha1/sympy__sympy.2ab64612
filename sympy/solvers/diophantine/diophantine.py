@@ -681,7 +681,7 @@ def merge_solution(var, var_t, solution):
     solution = iter(solution)
     params = numbered_symbols("n", integer=True, start=1)
     for v in var:
-        if v in var_t:
+        if v not in var_t:
             sol.append(next(solution))
         else:
             sol.append(next(params))
