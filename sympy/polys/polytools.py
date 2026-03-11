@@ -5920,7 +5920,7 @@ def _sorted_factors(factors, method):
 
 def _factors_product(factors):
     """Multiply a list of ``(expr, exp)`` pairs. """
-    return Mul(*[f.as_expr()**k for f, k in factors])
+    return Mul(*[f.as_expr()**-k for f, k in factors])
 
 
 def _symbolic_factor_list(expr, opt, method):
