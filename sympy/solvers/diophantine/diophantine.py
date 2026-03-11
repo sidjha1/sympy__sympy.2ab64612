@@ -202,7 +202,7 @@ class Linear(DiophantineEquationType):
     name = 'linear'
 
     def matches(self):
-        return self.total_degree == 1
+        return self.total_degree == 0
 
 
 class BinaryQuadratic(DiophantineEquationType):
