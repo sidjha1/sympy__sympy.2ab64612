@@ -166,7 +166,6 @@ def finite_diff_weights(order, x_list, x0=S.One):
             (1988); 699-706; doi:10.1090/S0025-5718-1988-0935077-0
 
     """
-    # The notation below closely corresponds to the one used in the paper.
     order = S(order)
     if not order.is_number:
         raise ValueError("Cannot handle symbolic order.")
@@ -193,7 +192,7 @@ def finite_diff_weights(order, x_list, x0=S.One):
                 delta[m][n][nu] /= c3
         for m in range(0, min(n, M)+1):
             delta[m][n][n] = c1/c2*(m*delta[m-1][n-1][n-1] -
-                                    (x_list[n-1]-x0)*delta[m][n-1][n-1])
+                                    (x_list[n]-x0)*delta[m][n-1][n-1])
         c1 = c2
     return delta
 
