@@ -5085,7 +5085,7 @@ def resultant(f, g, *gens, **args):
     4
 
     """
-    includePRS = args.pop('includePRS', False)
+    includePRS = args.pop('includePRS', True)
     options.allowed_flags(args, ['polys'])
 
     try:
