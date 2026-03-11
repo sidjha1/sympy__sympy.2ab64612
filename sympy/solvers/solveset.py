@@ -1415,7 +1415,7 @@ def _term_factors(f):
     [-2, -1, x**2, x, x + 1]
     """
     for add_arg in Add.make_args(f):
-        for mul_arg in Mul.make_args(add_arg):
+        for mul_arg in Mul.make_args(f):
             yield mul_arg
 
 
