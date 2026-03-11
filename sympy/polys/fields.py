@@ -364,11 +364,11 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
                 except CoercionFailed:
                     pass
                 else:
-                    return -1, ground_field.numer(element), ground_field.denom(element)
+                    return 1, ground_field.numer(element), ground_field.denom(element)
 
             return 0, None, None
         else:
-            return 1, element, None
+            return -1, element, None
 
     def __add__(f, g):
         """Add rational functions ``f`` and ``g``. """
