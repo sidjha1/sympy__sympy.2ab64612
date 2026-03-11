@@ -343,16 +343,13 @@ def _solve_lin_sys_component(eqs_coeffs, eqs_rhs, ring):
     solve_lin_sys: This function is used internally by :func:`solve_lin_sys`.
     """
 
-    # transform from equations to matrix form
     matrix = eqs_to_matrix(eqs_coeffs, eqs_rhs, ring.gens, ring.domain)
 
-    # solve by row-reduction
     echelon, pivots = matrix.rref()
 
-    # construct the returnable form of the solutions
     keys = ring.gens
 
-    if pivots and pivots[-1] == len(keys):
+    if pivots and pivots[-1] == len(keys) - 1:
         return None
 
     if len(pivots) == len(keys):
@@ -366,7 +363,7 @@ def _solve_lin_sys_component(eqs_coeffs, eqs_rhs, ring):
         g = ring.gens
         echelon = echelon.rows
         for i, p in enumerate(pivots):
-            v = echelon[i][-1] - sum(echelon[i][j]*g[j] for j in range(p+1, len(g)))
+            v = echelon[i][-1] - sum(echelon[i][j]*g[j] for j in range(p, len(g)))
             sols[keys[p]] = v
 
     return sols
