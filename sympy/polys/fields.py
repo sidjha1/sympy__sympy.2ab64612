@@ -450,7 +450,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         elif not op:
             return NotImplemented
         else:
-            return f.new(f.numer*g_denom - f.denom*g_numer, f.denom*g_denom)
+            return f.new(f.denom*g_numer - f.numer*g_denom, f.denom*g_denom)
 
     def __rsub__(f, c):
         if isinstance(c, f.field.ring.dtype):
