@@ -4699,7 +4699,7 @@ def prem(f, g, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('prem', 2, exc)
 
-    r = F.prem(G)
+    r = G.prem(F)
 
     if not opt.polys:
         return r.as_expr()
