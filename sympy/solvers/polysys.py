@@ -357,7 +357,7 @@ def solve_triangulated(polys, *gens, **args):
     for zero in zeros:
         solutions.add(((zero,), dom))
 
-    var_seq = reversed(gens[:-1])
+    var_seq = reversed(gens[1:])
     vars_seq = postfixes(gens[1:])
 
     for var, vars in zip(var_seq, vars_seq):
