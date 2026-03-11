@@ -794,9 +794,6 @@ def _solve_inequality(ie, s, linear=False):
         return ie
 
     def classify(ie, s, i):
-        # return True or False if ie evaluates when substituting s with
-        # i else None (if unevaluated) or NaN (when there is an error
-        # in evaluating)
         try:
             v = ie.subs(s, i)
             if v is S.NaN:
@@ -815,7 +812,6 @@ def _solve_inequality(ie, s, linear=False):
         if p.degree() == 0:
             rv = ie.func(p.as_expr(), 0)
         elif not linear and p.degree() > 1:
-            # handle in except clause
             raise NotImplementedError
     except (PolynomialError, NotImplementedError):
         if not linear:
@@ -823,8 +819,6 @@ def _solve_inequality(ie, s, linear=False):
                 rv = reduce_rational_inequalities([[ie]], s)
             except PolynomialError:
                 rv = solve_univariate_inequality(ie, s)
-            # remove restrictions wrt +/-oo that may have been
-            # applied when using sets to simplify the relationship
             okoo = classify(ie, s, oo)
             if okoo is S.true and classify(rv, s, oo) is S.false:
                 rv = rv.subs(s < oo, True)
@@ -842,38 +836,31 @@ def _solve_inequality(ie, s, linear=False):
 
     conds = []
     if rv is None:
-        e = p.as_expr()  # this is in expanded form
-        # Do a safe inversion of e, moving non-s terms
-        # to the rhs and dividing by a nonzero factor if
-        # the relational is Eq/Ne; for other relationals
-        # the sign must also be positive or negative
+        e = p.as_expr()
         rhs = 0
         b, ax = e.as_independent(s, as_Add=True)
         e -= b
         rhs -= b
         ef = factor_terms(e)
         a, e = ef.as_independent(s, as_Add=False)
-        if (a.is_zero != False or  # don't divide by potential 0
+        if (a.is_zero != False or
                 a.is_negative ==
-                a.is_positive is None and  # if sign is not known then
-                ie.rel_op not in ('!=', '==')): # reject if not Eq/Ne
+                a.is_positive is None and
+                ie.rel_op not in ('!=', '==')):
             e = ef
             a = S.One
         rhs /= a
-        if a.is_positive:
+        if a.is_negative:
             rv = ie.func(e, rhs)
         else:
             rv = ie.reversed.func(e, rhs)
 
-        # return conditions under which the value is
-        # valid, too.
         beginning_denoms = denoms(ie.lhs) | denoms(ie.rhs)
         current_denoms = denoms(rv)
         for d in beginning_denoms - current_denoms:
             c = _solve_inequality(Eq(d, 0), s, linear=linear)
             if isinstance(c, Eq) and c.lhs == s:
                 if classify(rv, s, c.rhs) is S.true:
-                    # rv is permitting this value but it shouldn't
                     conds.append(~c)
         for i in (-oo, oo):
             if (classify(rv, s, i) is S.true and
