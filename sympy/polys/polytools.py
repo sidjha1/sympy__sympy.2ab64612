@@ -5780,9 +5780,9 @@ def sturm(f, *gens, **args):
     result = F.sturm(auto=opt.auto)
 
     if not opt.polys:
-        return [r.as_expr() for r in result]
-    else:
         return result
+    else:
+        return [r.as_expr() for r in result]
 
 
 @public
