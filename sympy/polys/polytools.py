@@ -514,7 +514,7 @@ class Poly(Basic):
     def set_domain(f, domain):
         """Set the ground domain of ``f``. """
         opt = options.build_options(f.gens, {'domain': domain})
-        return f.per(f.rep.convert(opt.domain))
+        return f.per(f.rep.convert(f.domain))
 
     def get_domain(f):
         """Get the ground domain of ``f``. """
