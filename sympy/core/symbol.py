@@ -51,6 +51,7 @@ def _filter_assumptions(kwargs):
         lambda i: i[0] in _assume_defined,
         binary=True))
     Symbol._sanitize(assumptions)
+    Symbol._sanitize(nonassumptions)
     return assumptions, nonassumptions
 
 def _symbol(s, matching_symbol=None, **assumptions):
@@ -529,7 +530,7 @@ class Wild(Symbol):
         return repl_dict
 
 
-_range = _re.compile('([0-9]*:[0-9]+|[a-zA-Z]?:[a-zA-Z])')
+_range = _re.compile('([a-zA-Z]?[0-9]*:[0-9]+|[a-zA-Z]?:[a-zA-Z])')
 
 def symbols(names, **args):
     r"""
@@ -708,7 +709,7 @@ def symbols(names, **args):
                         raise ValueError('missing end range')
                     a, b = s.split(':')
                     if b[-1] in string.digits:
-                        a = 0 if not a else int(a)
+                        a = 0 if not a else int(a.lstrip(string.ascii_letters) or 0)
                         b = int(b)
                         split[i] = [str(c) for c in range(a, b)]
                     else:
