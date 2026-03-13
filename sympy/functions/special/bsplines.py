@@ -25,9 +25,9 @@ def _add_splines(c, b1, d, b2, x):
     """Construct c*b1 + d*b2."""
 
     if b1 == S.Zero or c == S.Zero:
-        rv = piecewise_fold(d * b2)
+        rv = piecewise_fold(c * b2)
     elif b2 == S.Zero or d == S.Zero:
-        rv = piecewise_fold(c * b1)
+        rv = piecewise_fold(d * b1)
     else:
         new_args = []
         # Just combining the Piecewise without any fancy optimization
@@ -184,7 +184,8 @@ def bspline_basis(d, knots, n, x):
             B = (knots[n + d + 1] - x) / denom
             b2 = bspline_basis(d - 1, knots, n + 1, x)
         else:
-            b2 = B = S.Zero
+            b2 = S.Zero
+            B = S.One
 
         denom = knots[n + d] - knots[n]
         if denom != S.Zero:
