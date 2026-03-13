@@ -29,7 +29,8 @@ class PythonPrinter(ReprPrinter, StrPrinter):
         func = expr.func.__name__
         if not hasattr(sympy, func) and not func in self.functions:
             self.functions.append(func)
-        return StrPrinter._print_Function(self, expr)
+        args = ', '.join(str(arg) for arg in expr.args)
+        return '%s(%s)' % (func, args)
 
     # procedure (!) for defining symbols which have be defined in print_python()
     def _print_Symbol(self, expr):
@@ -52,7 +53,13 @@ def python(expr, **settings):
     result = ''
     # Returning found symbols and functions
     renamings = {}
+    func_arg_names = set(
+        str(arg) for node in expr.atoms(sympy.Function)
+        for arg in node.args
+    )
     for symbolname in printer.symbols:
+        if symbolname in func_arg_names:
+            continue
         newsymbolname = symbolname
         # Escape symbol names that are reserved python keywords
         if kw.iskeyword(newsymbolname):
