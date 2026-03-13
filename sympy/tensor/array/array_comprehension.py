@@ -37,8 +37,8 @@ class ArrayComprehension(Basic):
         arglist = [sympify(function)]
         arglist.extend(cls._check_limits_validity(function, symbols))
         obj = Basic.__new__(cls, *arglist, **assumptions)
-        obj._limits = obj._args[1:]
-        obj._shape = cls._calculate_shape_from_limits(obj._limits)
+        obj._limits = obj._args[1:][::-1]
+        obj._shape = cls._calculate_shape_from_limits(obj._args[1:])
         obj._rank = len(obj._shape)
         obj._loop_size = cls._calculate_loop_size(obj._shape)
         return obj
@@ -74,7 +74,7 @@ class ArrayComprehension(Basic):
         >>> a.limits
         ((i, 1, 4), (j, 1, 3))
         """
-        return self._limits
+        return self._limits[::-1]
 
     @property
     def free_symbols(self):
