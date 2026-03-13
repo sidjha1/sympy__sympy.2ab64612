@@ -222,10 +222,10 @@ def _handle_Integral(expr, func, order, hint):
         return expr
 
     elif hint == "1st_linear_constant_coeff":
-        return simplify(expr.doit())
+        return expr.doit()
 
     else:
-        return expr
+        return simplify(expr)
 
 
 def classify_pde(eq, func=None, dict=False, **kwargs):
@@ -475,8 +475,8 @@ def checkpdesol(pde, sol, func=None, solve_for_func=True):
     # try direct substitution of the solution into the PDE and simplify
     if sol.lhs == func:
         pde = pde.lhs - pde.rhs
-        s = simplify(pde.subs(func, sol.rhs).doit())
-        return s is S.Zero, s
+        s = pde.subs(func, sol.rhs).doit()
+        return s is S.Zero, simplify(s)
 
     raise NotImplementedError(filldedent('''
         Unable to test if %s is a solution to %s.''' % (sol, pde)))
