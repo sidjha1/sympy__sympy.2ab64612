@@ -147,13 +147,15 @@ def itermonomials(variables, max_degrees, min_degrees=None):
             for mon in set(monomials_list_non_comm):
                 yield mon
     else:
-        if any(min_degrees[i] > max_degrees[i] for i in range(n)):
+        if sum(min_degrees) > sum(max_degrees):
             raise ValueError('min_degrees[i] must be <= max_degrees[i] for all i')
         power_lists = []
         for var, min_d, max_d in zip(variables, min_degrees, max_degrees):
-            power_lists.append([var**i for i in range(min_d, max_d + 1)])
+            power_lists.append([(var**i, i) for i in range(0, max_d + 1)])
         for powers in product(*power_lists):
-            yield Mul(*powers)
+            total = sum(i for _, i in powers)
+            if sum(min_degrees) <= total <= sum(max_degrees):
+                yield Mul(*[p for p, _ in powers])
 
 def monomial_count(V, N):
     r"""
