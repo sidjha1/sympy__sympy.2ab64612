@@ -97,7 +97,7 @@ class PowerSet(Set):
         if not isinstance(other, Set):
             return None
 
-        return fuzzy_bool(self.arg.is_superset(other))
+        return fuzzy_bool(other.is_superset(self.arg))
 
     def _eval_is_subset(self, other):
         if isinstance(other, PowerSet):
@@ -109,7 +109,6 @@ class PowerSet(Set):
     def __iter__(self):
         from .sets import FiniteSet
         found = [S.EmptySet]
-        yield S.EmptySet
 
         for x in self.arg:
             temp = []
@@ -119,3 +118,5 @@ class PowerSet(Set):
                 yield new
                 temp.append(new)
             found.extend(temp)
+
+        yield S.EmptySet
