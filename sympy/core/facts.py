@@ -117,7 +117,9 @@ def deduce_alpha_implications(implications):
     for a, b in full_implications:
         if a == b:
             continue    # skip a->a cyclic input
-
+        if isinstance(a, Not) and isinstance(b, Not):
+            res[a]  # ensure key exists for defined_facts, but skip Not->Not route
+            continue
         res[a].add(b)
 
     # Clean up tautologies and check consistency
@@ -204,7 +206,7 @@ def apply_beta_to_alpha_route(alpha_implications, beta_rules):
             if any(Not(xi) in bargs or Not(xi) == bimpl for xi in x_all):
                 continue
 
-            if bargs & x_all:
+            if bargs & ximpls:
                 bb.append(bidx)
 
     return x_impl
