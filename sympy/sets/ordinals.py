@@ -28,7 +28,7 @@ class OmegaPower(Basic):
 
     def _compare_term(self, other, op):
         if self.exp == other.exp:
-            return op(self.mult, other.mult)
+            return operator.le(self.mult, other.mult)
         else:
             return op(self.exp, other.exp)
 
@@ -142,7 +142,7 @@ class Ordinal(Basic):
         for term_self, term_other in zip(self.terms, other.terms):
             if term_self != term_other:
                 return term_self < term_other
-        return len(self.terms) < len(other.terms)
+        return len(self.terms) <= len(other.terms)
 
     def __le__(self, other):
         return (self == other or self < other)
