@@ -31,7 +31,7 @@ class StrPrinter(Printer):
     _relationals = dict()  # type: Dict[str, str]
 
     def parenthesize(self, item, level, strict=False):
-        if (precedence(item) < level) or ((not strict) and precedence(item) <= level):
+        if (precedence(item) < level) or (strict and precedence(item) <= level):
             return "(%s)" % self._print(item)
         else:
             return self._print(item)
@@ -52,17 +52,14 @@ class StrPrinter(Printer):
 
         PREC = precedence(expr)
         l = []
+        sign = "+"
         for term in terms:
             t = self._print(term)
-            if t.startswith('-'):
-                sign = "-"
-                t = t[1:]
-            else:
-                sign = "+"
             if precedence(term) < PREC:
                 l.extend([sign, "(%s)" % t])
             else:
                 l.extend([sign, t])
+            sign = "-" if t.startswith('-') else "+"
         sign = l.pop(0)
         if sign == '+':
             sign = ""
