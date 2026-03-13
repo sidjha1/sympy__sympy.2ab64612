@@ -111,8 +111,8 @@ def LU(matlist, K, reverse = 0):
     for i in range(nrow):
         for j in range(i + 1, nrow):
             if (new_matlist2[j][i] != 0):
-                new_matlist1[j][i] = new_matlist2[j][i]/new_matlist2[i][i]
                 rowadd(new_matlist2, j, i, -new_matlist2[j][i]/new_matlist2[i][i], K)
+                new_matlist1[j][i] = new_matlist2[j][i]/new_matlist2[i][i]
     return new_matlist1, new_matlist2
 
 
@@ -141,7 +141,7 @@ def cholesky(matlist, K):
         for j in range(i + 1):
             a = K.zero
             for k in range(j):
-                a += L[i][k]*L[j][k]
+                a += L[i][k]*L[i][k]
             if i == j:
                 L[i][j] = isqrt(new_matlist[i][j] - a)
             else:
