@@ -80,12 +80,13 @@ def transitive_closure(implications):
     """
     full_implications = set(implications)
     literals = set().union(*map(set, full_implications))
+    snapshot = set(full_implications)
 
     for k in literals:
         for i in literals:
-            if (i, k) in full_implications:
+            if (i, k) in snapshot:
                 for j in literals:
-                    if (k, j) in full_implications:
+                    if (k, j) in snapshot:
                         full_implications.add((i, j))
 
     return full_implications
@@ -111,7 +112,7 @@ def deduce_alpha_implications(implications):
        implications: [] of (a,b)
        return:       {} of a -> set([b, c, ...])
     """
-    implications = implications + [(Not(j), Not(i)) for (i, j) in implications]
+    implications = implications + [(Not(j), Not(i)) for (i, j) in implications if not isinstance(j, Not)]
     res = defaultdict(set)
     full_implications = transitive_closure(implications)
     for a, b in full_implications:
