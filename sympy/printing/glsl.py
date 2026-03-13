@@ -99,8 +99,8 @@ class GLSLPrinter(CodePrinter):
             if line == '' or line == '\n':
                 pretty.append(line)
                 continue
-            level -= decrease[n]
             pretty.append("%s%s" % (tab*level, line))
+            level -= decrease[n]
             level += increase[n]
         return pretty
 
@@ -109,7 +109,7 @@ class GLSLPrinter(CodePrinter):
         mat_transpose = self._settings['mat_transpose']
         glsl_types = self._settings['glsl_types']
         column_vector = (mat.rows == 1) if mat_transpose else (mat.cols == 1)
-        A = mat.transpose() if mat_transpose != column_vector else mat
+        A = mat.transpose() if mat_transpose == column_vector else mat
 
         if A.cols == 1:
             return self._print(A[0]);
