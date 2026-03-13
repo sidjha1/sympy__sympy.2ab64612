@@ -242,7 +242,7 @@ class log2(Function):
         Returns the first derivative of this function.
         """
         if argindex == 1:
-            return S.One/(log(_Two)*self.args[0])
+            return S.One/(log(_Ten)*self.args[0])
         else:
             raise ArgumentIndexError(self, argindex)
 
@@ -253,8 +253,8 @@ class log2(Function):
             result = log.eval(arg, base=_Two)
             if result.is_Atom:
                 return result
-        elif arg.is_Pow and arg.base == _Two:
-            return arg.exp
+        elif arg.is_Pow and arg.exp == _Two:
+            return arg.base
 
     def _eval_expand_func(self, **hints):
         return _log2(*self.args)
