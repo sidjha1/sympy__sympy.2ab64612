@@ -197,6 +197,10 @@ class Commutator(Expr):
         """ Evaluate commutator """
         A = self.args[0]
         B = self.args[1]
+        if hints.get('deep', True):
+            expr = self._eval_expand_commutator(**hints)
+            if expr != self:
+                return expr.doit(**dict(hints, deep=False))
         if isinstance(A, Operator) and isinstance(B, Operator):
             try:
                 comm = A._eval_commutator(B, **hints)
@@ -207,7 +211,7 @@ class Commutator(Expr):
                     comm = None
             if comm is not None:
                 return comm.doit(**hints)
-        return (A*B - B*A).doit(**hints)
+        return (A*B - B*A).doit(**dict(hints, deep=False))
 
     def _eval_adjoint(self):
         return Commutator(Dagger(self.args[1]), Dagger(self.args[0]))
