@@ -16,7 +16,7 @@ class PythonPrinter(ReprPrinter, StrPrinter):
     def __init__(self, settings=None):
         super(PythonPrinter, self).__init__(settings)
         self.symbols = []
-        self.functions = []
+        self.functions = {}
 
         # Create print methods for classes that should use StrPrinter instead
         # of ReprPrinter.
@@ -28,7 +28,7 @@ class PythonPrinter(ReprPrinter, StrPrinter):
     def _print_Function(self, expr):
         func = expr.func.__name__
         if not hasattr(sympy, func) and not func in self.functions:
-            self.functions.append(func)
+            self.functions[expr.func.__class__.__name__] = func
         return StrPrinter._print_Function(self, expr)
 
     # procedure (!) for defining symbols which have be defined in print_python()
