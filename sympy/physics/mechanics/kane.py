@@ -209,7 +209,7 @@ class KanesMethod(object):
             self._k_nh = (vel - self._f_nh).jacobian(self.u)
             # If no acceleration constraints given, calculate them.
             if not acc:
-                _f_dnh = (self._k_nh.diff(dynamicsymbols._t) * self.u +
+                _f_dnh = (self._k_nh.diff(dynamicsymbols._t) * self.u -
                           self._f_nh.diff(dynamicsymbols._t))
                 if self._qdot_u_map is not None:
                     _f_dnh = msubs(_f_dnh, self._qdot_u_map)
@@ -227,7 +227,7 @@ class KanesMethod(object):
             # to independent speeds as: udep = Ars*uind, neglecting the C term.
             B_ind = self._k_nh[:, :p]
             B_dep = self._k_nh[:, p:o]
-            self._Ars = -B_dep.LUsolve(B_ind)
+            self._Ars = B_dep.LUsolve(B_ind)
         else:
             self._f_nh = Matrix()
             self._k_nh = Matrix()
@@ -255,8 +255,8 @@ class KanesMethod(object):
             k_ku = (msubs(kdeqs, qdot_zero) - f_k).jacobian(u)
             k_kqdot = (msubs(kdeqs, u_zero) - f_k).jacobian(qdot)
 
-            f_k = k_kqdot.LUsolve(f_k)
-            k_ku = k_kqdot.LUsolve(k_ku)
+            f_k = k_kqdot.LUsolve(-f_k)
+            k_ku = k_kqdot.LUsolve(-k_ku)
             k_kqdot = eye(len(qdot))
 
             self._qdot_u_map = solve_linear_system_LU(
