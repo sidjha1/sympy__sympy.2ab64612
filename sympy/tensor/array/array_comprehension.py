@@ -97,11 +97,11 @@ class ArrayComprehension(Basic):
         {k}
         """
         expr_free_sym = self.function.free_symbols
+        bound_syms = set(self.variables)
         for var, inf, sup in self._limits:
-            expr_free_sym.discard(var)
             curr_free_syms = inf.free_symbols.union(sup.free_symbols)
             expr_free_sym = expr_free_sym.union(curr_free_syms)
-        return expr_free_sym
+        return expr_free_sym - bound_syms
 
     @property
     def variables(self):
@@ -117,7 +117,7 @@ class ArrayComprehension(Basic):
         >>> a.variables
         [i, j]
         """
-        return [l[0] for l in self._limits]
+        return [l[0] for l in self._limits[1:]]
 
     @property
     def bound_symbols(self):
