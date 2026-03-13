@@ -4380,6 +4380,8 @@ def _parallel_poly_from_expr(exprs, opt):
     if not opt.gens:
         raise PolificationFailed(opt, origs, exprs, True)
 
+    opt = opt.clone({'gens': _sort_gens(opt.gens, opt=opt)})
+
     for k in opt.gens:
         if isinstance(k, Piecewise):
             raise PolynomialError("Piecewise generators do not make sense")

@@ -243,7 +243,7 @@ def _parallel_dict_from_expr_no_gens(exprs, opt):
         def _is_coeff(factor):
             return factor.is_number
 
-    gens, reprs = set([]), []
+    gens, reprs = {}, []
 
     for expr in exprs:
         terms = []
@@ -267,17 +267,18 @@ def _parallel_dict_from_expr_no_gens(exprs, opt):
                         base, exp = decompose_power_rat(factor)
 
                     elements[base] = elements.setdefault(base, 0) + exp
-                    gens.add(base)
+                    gens[base] = None
 
             terms.append((coeff, elements))
 
         reprs.append(terms)
 
-    gens = _sort_gens(gens, opt=opt)
     k, indices = len(gens), {}
 
     for i, g in enumerate(gens):
         indices[g] = i
+
+    gens = _sort_gens(gens, opt=opt)
 
     polys = []
 
