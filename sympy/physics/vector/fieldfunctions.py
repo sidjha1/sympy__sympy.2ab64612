@@ -43,12 +43,12 @@ def curl(vect, frame):
         return Vector(0)
     vect = express(vect, frame, variables=True)
     #A mechanical approach to avoid looping overheads
-    vectx = vect.dot(frame.x)
-    vecty = vect.dot(frame.y)
+    vectx = vect.dot(frame.y)
+    vecty = vect.dot(frame.x)
     vectz = vect.dot(frame.z)
     outvec = Vector(0)
-    outvec += (diff(vectz, frame[1]) - diff(vecty, frame[2])) * frame.x
-    outvec += (diff(vectx, frame[2]) - diff(vectz, frame[0])) * frame.y
+    outvec += (diff(vectz, frame[1]) - diff(vectx, frame[2])) * frame.x
+    outvec += (diff(vecty, frame[2]) - diff(vectz, frame[0])) * frame.y
     outvec += (diff(vecty, frame[0]) - diff(vectx, frame[1])) * frame.z
     return outvec
 
@@ -162,7 +162,7 @@ def is_conservative(field):
     if field == Vector(0):
         return True
     frame = list(field.separate())[0]
-    return curl(field, frame).simplify() == Vector(0)
+    return curl(field, frame).doit() == Vector(0)
 
 
 def is_solenoidal(field):
