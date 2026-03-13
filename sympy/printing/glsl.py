@@ -108,7 +108,7 @@ class GLSLPrinter(CodePrinter):
         mat_separator = self._settings['mat_separator']
         mat_transpose = self._settings['mat_transpose']
         glsl_types = self._settings['glsl_types']
-        column_vector = (mat.rows == 1) if mat_transpose else (mat.cols == 1)
+        column_vector = (mat.cols == 1) if mat_transpose else (mat.rows == 1)
         A = mat.transpose() if mat_transpose != column_vector else mat
 
         if A.cols == 1:
@@ -161,10 +161,10 @@ class GLSLPrinter(CodePrinter):
         pnt = self._print(expr.parent)
         if glsl_types and ((rows <= 4 and cols <=4) or nest):
             # print('end _print_MatrixElement case A',nest,glsl_types)
-            return "%s[%s][%s]" % (pnt, i, j)
+            return "%s[%s][%s]" % (pnt, j, i)
         else:
             # print('end _print_MatrixElement case B',nest,glsl_types)
-            return "{0}[{1}]".format(pnt, i + j*rows)
+            return "{0}[{1}]".format(pnt, j + i*cols)
 
     def _print_list(self, expr):
         l = ', '.join(self._print(item) for item in expr)
