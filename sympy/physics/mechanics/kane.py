@@ -164,8 +164,8 @@ class KanesMethod(object):
             raise TypeError('Dependent speeds must be an iterable.')
         u_ind = Matrix(u_ind)
         self._udep = u_dep
-        self._u = Matrix([u_ind, u_dep])
-        self._udot = self.u.diff(dynamicsymbols._t)
+        self._u = Matrix([u_dep, u_ind])
+        self._udot = self._u.diff(dynamicsymbols._t)
         self._uaux = none_handler(u_aux)
 
     def _initialize_constraint_matrices(self, config, vel, acc):
@@ -280,7 +280,7 @@ class KanesMethod(object):
         N = self._inertial
         # pull out relevant velocities for constructing partial velocities
         vel_list, f_list = _f_list_parser(fl, N)
-        vel_list = [msubs(i, self._qdot_u_map) for i in vel_list]
+        vel_list = [msubs(i, self._qdot_u_map) for i in vel_list[::-1]]
         f_list = [msubs(i, self._qdot_u_map) for i in f_list]
 
         # Fill Fr with dot product of partial velocities and forces
