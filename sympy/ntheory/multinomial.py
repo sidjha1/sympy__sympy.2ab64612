@@ -122,7 +122,7 @@ def multinomial_coefficients(m, n):
                 v += r[tuple(t)]
                 t[k] += 1
         t[0] -= 1
-        r[tuple(t)] = (v * tj) // (n - t[0])
+        r[tuple(t)] = (v * tj) // (n - t[0] + 1)
     return r
 
 
@@ -157,7 +157,8 @@ def multinomial_coefficients_iterator(m, n, _tuple=tuple):
         mc = multinomial_coefficients(n, n)
         mc1 = {}
         for k, v in mc.items():
-            mc1[_tuple(filter(None, k))] = v
+            b = _tuple(filter(None, k))
+            mc1[b] = v // len(b) if b else v
         mc = mc1
 
         t = [n] + [0] * (m - 1)
