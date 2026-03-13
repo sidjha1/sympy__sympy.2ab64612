@@ -79,7 +79,7 @@ class Ordinal(Basic):
         obj = super(Ordinal, cls).__new__(cls, *terms)
         powers = [i.exp for i in obj.args]
         if not all(powers[i] >= powers[i+1] for i in range(len(powers) - 1)):
-            raise ValueError("powers must be in decreasing order")
+            raise TypeError("powers must be in decreasing order")
         return obj
 
     @property
@@ -126,9 +126,9 @@ class Ordinal(Basic):
         if not isinstance(other, Ordinal):
             try:
                 other = Ordinal.convert(other)
-            except TypeError:
+            except ValueError:
                 return NotImplemented
-        return self.terms == other.terms
+        return self.args == other.args
 
     def __hash__(self):
         return hash(self.args)
