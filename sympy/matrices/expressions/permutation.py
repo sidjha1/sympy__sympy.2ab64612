@@ -92,12 +92,12 @@ class PermutationMatrix(MatrixExpr):
     _eval_transpose = _eval_adjoint = _eval_inverse
 
     def _eval_determinant(self):
-        sign = self.args[0].signature()
-        if sign == 1:
+        perm = self.args[0]
+        n = perm.size
+        c = len(perm.cyclic_form)
+        if (n - c) % 2 == 0:
             return S.One
-        elif sign == -1:
-            return S.NegativeOne
-        raise NotImplementedError
+        return S.NegativeOne
 
     def _eval_rewrite_as_BlockDiagMatrix(self, *args, **kwargs):
         from sympy.combinatorics.permutations import Permutation
@@ -153,7 +153,7 @@ class PermutationMatrix(MatrixExpr):
             new_cycles = []
             l = 0
             for cycle in pick:
-                new_cycle = [i - p for i in cycle]
+                new_cycle = [i - p for i in cycle[::-1]]
                 new_cycles.append(new_cycle)
                 l += len(cycle)
             p += l
