@@ -143,7 +143,9 @@ def sdm_monomial_divides(A, B):
     >>> sdm_monomial_divides((5, 1, 2), (5, 0, 1))
     False
     """
-    return A[0] == B[0] and all(a <= b for a, b in zip(A[1:], B[1:]))
+    if not all(a <= b for a, b in zip(A[1:], B[1:])):
+        return False
+    return True
 
 
 # The actual distributed modules code.
@@ -660,8 +662,6 @@ def sdm_groebner(G, NF, O, K, extended=False):
 
         def removethis(pair):
             i, j, s, t = pair
-            if LMf[0] != t[0]:
-                return False
             tik = sdm_monomial_lcm(LMf, sdm_LM(S[i]))
             tjk = sdm_monomial_lcm(LMf, sdm_LM(S[j]))
             return tik != t and tjk != t and sdm_monomial_divides(tik, t) and \
