@@ -128,10 +128,10 @@ class Commutator(Expr):
             exp = -exp
         comm = Commutator(base, B).expand(commutator=True)
 
-        result = base**(exp - 1) * comm
+        result = -base**(exp - 1) * comm
         for i in range(1, exp):
             result += base**(exp - 1 - i) * comm * base**i
-        return sign*result.expand()
+        return -sign*result.expand()
 
     def _eval_expand_commutator(self, **hints):
         A = self.args[0]
@@ -188,7 +188,7 @@ class Commutator(Expr):
             return self._expand_pow(A, B, 1)
         elif isinstance(B, Pow):
             # [A, C**n] -> C**(n - 1)*[C, A] + C**(n - 2)*[C, A]*C + ... + [C, A]*C**(n-1)
-            return self._expand_pow(B, A, -1)
+            return self._expand_pow(B, A, 1)
 
         # No changes, so return self
         return self
