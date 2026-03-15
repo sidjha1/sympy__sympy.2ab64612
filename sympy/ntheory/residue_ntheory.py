@@ -510,19 +510,6 @@ def _sqrt_mod1(a, p, n):
     m = r // 2
     a1 = a >> r
     if p == 2:
-        if n - r == 1:
-            pnm1 = 1 << (n - m + 1)
-            pm1 = 1 << (m + 1)
-            def _iter1():
-                k = 1 << (m + 2)
-                i = 1 << m
-                while i < pnm1:
-                    j = i
-                    while j < pn:
-                        yield j
-                        j += k
-                    i += pm1
-            return _iter1()
         if n - r == 2:
             res = _sqrt_mod_prime_power(a1, p, n - r)
             if res is None:
@@ -534,15 +521,10 @@ def _sqrt_mod1(a, p, n):
                     i = 0
                     while i < pn:
                         x = (r << m) + i
-                        if x not in s:
-                            s.add(x)
-                            yield x
                         i += pnm
             return _iter2()
         if n - r > 2:
             res = _sqrt_mod_prime_power(a1, p, n - r)
-            if res is None:
-                return None
             pnm1 = 1 << (n - m - 1)
             def _iter3():
                 s = set()
