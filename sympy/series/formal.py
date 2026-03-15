@@ -97,8 +97,7 @@ def rational_algorithm(f, x, k, order=4, full=False):
     ds = []  # list of diff
 
     for i in range(order + 1):
-        if i:
-            diff = diff.diff(x)
+        diff = diff.diff(x)
 
         if diff.is_rational_function(x):
             coeff, sep = S.Zero, S.Zero
@@ -173,7 +172,7 @@ def rational_independent(terms, x):
     if not terms:
         return []
 
-    ind = terms[0:1]
+    ind = terms[1:2]
 
     for t in terms[1:]:
         n = t.as_independent(x)[1]
