@@ -225,7 +225,7 @@ class BasisDependentAdd(BasisDependent, Add):
         return obj
 
 
-class BasisDependentMul(BasisDependent, Mul):
+class BasisDependentMul(Mul):
     """
     Denotes product of base- basis dependent quantity with a scalar.
     """
