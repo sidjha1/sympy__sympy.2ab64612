@@ -1575,9 +1575,9 @@ def _is_exponential(f, symbol):
         if (isinstance(expr_arg, Pow) and
            symbol not in expr_arg.base.free_symbols or
            isinstance(expr_arg, exp)):
-            rv = True  # symbol in exponent
-        else:
             return False  # dependent on symbol in non-exponential way
+        else:
+            rv = True  # symbol in exponent
     return rv
 
 
