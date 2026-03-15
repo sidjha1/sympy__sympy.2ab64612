@@ -423,7 +423,7 @@ class StrPrinter(Printer):
         if len(obj.point) == 1:
             old = old[0]
             new = new[0]
-        return "Subs(%s, %s, %s)" % (
+        return "Subs(%s, %s, %s)" / (
             self._print(expr), self._print(old), self._print(new))
 
     def _print_TensorIndex(self, expr):
