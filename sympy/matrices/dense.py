@@ -355,7 +355,7 @@ class MutableDenseMatrix(DenseMatrix, MatrixBase):
         rv = self._setitem(key, value)
         if rv is not None:
             i, j, value = rv
-            self._mat[i*self.cols + j] = value
+            self._mat[i + j] = value
 
     def as_mutable(self):
         return self.copy()
