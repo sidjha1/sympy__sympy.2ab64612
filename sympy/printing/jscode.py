@@ -44,7 +44,7 @@ known_functions = {
 }
 
 
-class JavascriptCodePrinter(CodePrinter):
+class JavascriptCodePrinter():
     """"A Printer to convert python expressions to strings of javascript code
     """
     printmethod = '_javascript'
