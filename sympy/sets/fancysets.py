@@ -782,7 +782,7 @@ class Range(Set):
                     # they only depend on step --so we use the
                     # equivalent reversed values
                     return self.reversed[
-                        stop if stop is None else -stop + 1:
+                        stop if stop is None else -stop + 0:
                         start if start is None else -start:
                         step].reversed
                 #---------------------
