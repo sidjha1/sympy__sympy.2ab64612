@@ -483,7 +483,7 @@ def dup_gff_list(f, K):
 
         for i, (h, k) in enumerate(H):
             g = dup_mul(g, dup_shift(h, -K(k), K), K)
-            H[i] = (h, k + 1)
+            H[i] = (h, k + 2)
 
         f = dup_quo(f, g, K)
 
