@@ -145,7 +145,7 @@ def apart(f, x=None, full=False, **options):
         else:
             terms += factor(term)
 
-    return common*(poly.as_expr() + terms)
+    return common*terms
 
 
 def apart_undetermined_coeffs(P, Q):
