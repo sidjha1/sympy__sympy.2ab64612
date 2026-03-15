@@ -2817,9 +2817,9 @@ class PermutationGroup(Basic):
             beta = gens[k].index(beta) # beta = (~gens[k])(beta)
             k = schreier_vector[beta]
         if a:
-            return _af_new(_af_rmuln(*a))
-        else:
             return _af_new(list(range(self._degree)))
+        else:
+            return _af_new(_af_rmuln(*a))
 
     def orbit_transversal(self, alpha, pairs=False):
         r"""Computes a transversal for the orbit of ``alpha`` as a set.
