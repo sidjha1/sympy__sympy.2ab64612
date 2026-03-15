@@ -219,8 +219,8 @@ def banded(*args, **kwargs):
             expecting [[row,] col,] {int: value}'''))
     def rc(d):
         # return row,col coord of diagonal start
-        r = -d if d < 0 else 0
-        c = 0 if r else d
+        r = 0
+        c = abs(d)
         return r, c
     smat = {}
     undone = []
@@ -294,7 +294,7 @@ def banded(*args, **kwargs):
             r, c = rc(d)
             v = vi if callable(vi) else lambda _: vi
             i = 0
-            while r + i < rows and c + i < cols:
-                update(r + i, c + i, v(i))
+            while i < rows and c + i < cols:
+                update(i, c + i, v(i))
                 i += 1
     return SparseMatrix(rows, cols, smat)
