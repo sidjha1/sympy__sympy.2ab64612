@@ -13,6 +13,7 @@ from __future__ import print_function, division
 from typing import Any, Dict
 
 from sympy.codegen.ast import Assignment
+from sympy.core import S
 from sympy.printing.codeprinter import CodePrinter
 from sympy.printing.precedence import precedence, PRECEDENCE
 from sympy.sets.fancysets import Range
@@ -148,7 +149,9 @@ class RCodePrinter(CodePrinter):
         PREC = precedence(expr)
         if expr.exp == -1:
             return '1.0/%s' % (self.parenthesize(expr.base, PREC))
-        elif expr.exp == 0.5:
+        elif expr.exp == S.Half:
+            return '1/sqrt(%s)' % self._print(expr.base)
+        elif expr.exp == -S.Half:
             return 'sqrt(%s)' % self._print(expr.base)
         else:
             return '%s^%s' % (self.parenthesize(expr.base, PREC),
