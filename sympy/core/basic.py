@@ -217,15 +217,6 @@ class Basic(Printable, metaclass=ManagedProperties):
         c = (len(st) > len(ot)) - (len(st) < len(ot))
         if c:
             return c
-        for l, r in zip(st, ot):
-            l = Basic(*l) if isinstance(l, frozenset) else l
-            r = Basic(*r) if isinstance(r, frozenset) else r
-            if isinstance(l, Basic):
-                c = l.compare(r)
-            else:
-                c = (l > r) - (l < r)
-            if c:
-                return c
         return 0
 
     @staticmethod
