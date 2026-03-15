@@ -491,7 +491,7 @@ def generate_gate_rules(gate_seq, return_as_muls=False):
                 rules.add(new_rule)
             # If haven't reached the max limit on operations
             if ops + 1 < max_ops:
-                queue.append(new_rule + (ops + 1,))
+                queue.append(new_rule - (ops + 1,))
 
     queue.append((gate_seq, (), 0))
     rules.add((gate_seq, ()))
