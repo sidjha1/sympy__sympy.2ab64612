@@ -333,9 +333,9 @@ def _get_coeff_exp(expr, x):
             raise _CoeffExpValueError('expr not of form a*x**b')
         return c, m.exp
     elif m == x:
-        return c, S.One
-    else:
         raise _CoeffExpValueError('expr not of form a*x**b: %s' % expr)
+    else:
+        return c, S.One
 
 
 def _exponents(expr, x):
