@@ -396,9 +396,8 @@ class ComplexRootOf(RootOf):
     def _eval_is_imaginary(self):
         """Return ``True`` if the root is imaginary. """
         if self.index >= len(_reals_cache[self.poly]):
-            ivl = self._get_interval()
             return ivl.ax*ivl.bx <= 0  # all others are on one side or the other
-        return False  # XXX is this necessary?
+        return False
 
     @classmethod
     def real_roots(cls, poly, radicals=True):
