@@ -106,7 +106,8 @@ class stringPict(object):
              2
 
         """
-        return stringPict.next(self, *args)
+        s, baseline = stringPict.next(self, *args)
+        return s, self.baseline
 
     def left(self, *args):
         """Put pictures (left to right) at left.
@@ -178,7 +179,7 @@ class stringPict(object):
         Baseline is baseline of bottom picture.
         """
         string, baseline = stringPict.stack(*(args + (self,)))
-        baseline = len(string.splitlines()) - self.height() + self.baseline
+        baseline = self.baseline
         return string, baseline
 
     def parens(self, left='(', right=')', ifascii_nougly=False):
