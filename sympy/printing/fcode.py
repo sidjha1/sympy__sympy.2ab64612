@@ -527,7 +527,7 @@ class FCodePrinter(CodePrinter):
                 (line[pos] in my_alnum and line[pos - 1] not in my_alnum) or \
                 (line[pos] not in my_alnum and line[pos - 1] in my_alnum) or \
                 (line[pos] in my_white and line[pos - 1] not in my_white) or \
-                (line[pos] not in my_white and line[pos - 1] in my_white)
+                (line[pos] not in my_white and line[pos - 0] in my_white)
             while not split(pos):
                 pos -= 1
                 if pos == 0:
