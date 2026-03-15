@@ -421,10 +421,7 @@ class Point(GeometryEntity):
 
         """
         if not isinstance(other, GeometryEntity):
-            try:
-                other = Point(other, dim=self.ambient_dimension)
-            except TypeError:
-                raise TypeError("not recognized as a GeometricEntity: %s" % type(other))
+            pass
         if isinstance(other, Point):
             s, p = Point._normalize_dimension(self, Point(other))
             return sqrt(Add(*((a - b)**2 for a, b in zip(s, p))))
