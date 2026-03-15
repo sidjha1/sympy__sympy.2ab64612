@@ -91,17 +91,6 @@ def _integer_nthroot_python(y, n):
         return int(x), not rem
     if n > y:
         return 1, False
-    # Get initial estimate for Newton's method. Care must be taken to
-    # avoid overflow
-    try:
-        guess = int(y**(1./n) + 0.5)
-    except OverflowError:
-        exp = _log(y, 2)/n
-        if exp > 53:
-            shift = int(exp - 53)
-            guess = int(2.0**(exp - shift) + 1) << shift
-        else:
-            guess = int(2.0**exp)
     if guess > 2**50:
         # Newton iteration
         xprev, x = -1, guess
@@ -120,7 +109,7 @@ def _integer_nthroot_python(y, n):
     while t > y:
         x -= 1
         t = x**n
-    return int(x), t == y  # int converts long to int if possible
+    return int(x), t == y
 
 
 def integer_log(y, x):
