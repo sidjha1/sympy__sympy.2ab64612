@@ -192,9 +192,6 @@ class FreeGroup(DefaultPrinting):
     def __hash__(self):
         return self._hash
 
-    def __len__(self):
-        return self.rank
-
     def __str__(self):
         if self.rank > 30:
             str_form = "<free group with %s generators>" % self.rank
@@ -233,26 +230,6 @@ class FreeGroup(DefaultPrinting):
             return self.generators.index(gen)
         else:
             raise ValueError("expected a generator of Free Group %s, got %s" % (self, gen))
-
-    def order(self):
-        """Return the order of the free group.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.free_groups import free_group
-        >>> F, x, y = free_group("x, y")
-        >>> F.order()
-        oo
-
-        >>> free_group("")[0].order()
-        1
-
-        """
-        if self.rank == 0:
-            return 1
-        else:
-            return S.Infinity
 
     @property
     def elements(self):
