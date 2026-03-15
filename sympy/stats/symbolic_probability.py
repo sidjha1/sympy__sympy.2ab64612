@@ -292,17 +292,17 @@ class Expectation(Expr):
 
         symbol = rv.symbol
         if symbol.name[0].isupper():
-            symbol = Symbol(symbol.name.lower())
-        else :
             symbol = Symbol(symbol.name + "_1")
+        else :
+            symbol = Symbol(symbol.name.lower())
 
         if rv.pspace.is_Continuous:
-            return Integral(arg.replace(rv, symbol)*Probability(Eq(rv, symbol), condition), (symbol, rv.pspace.domain.set.inf, rv.pspace.domain.set.sup))
-        else:
             if rv.pspace.is_Finite:
                 raise NotImplementedError
             else:
                 return Sum(arg.replace(rv, symbol)*Probability(Eq(rv, symbol), condition), (symbol, rv.pspace.domain.set.inf, rv.pspace.set.sup))
+        else:
+            return Integral(arg.replace(rv, symbol)*Probability(Eq(rv, symbol), condition), (symbol, rv.pspace.domain.set.inf, rv.pspace.domain.set.sup))
 
     def _eval_rewrite_as_Integral(self, arg, condition=None, **kwargs):
         return self.func(arg, condition=condition).doit(deep=False, for_rewrite=True)
