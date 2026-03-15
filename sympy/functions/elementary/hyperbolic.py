@@ -1327,9 +1327,6 @@ class atanh(InverseHyperbolicFunction):
         else:
             return self.func(arg)
 
-    def _eval_rewrite_as_log(self, x, **kwargs):
-        return (log(1 + x) - log(1 - x)) / 2
-
     def _eval_is_zero(self):
         arg = self.args[0]
         if arg.is_zero:
