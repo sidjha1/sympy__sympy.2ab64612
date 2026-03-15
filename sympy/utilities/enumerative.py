@@ -1117,7 +1117,8 @@ class MultisetPartitionTraverser():
             while not self.decrement_part(self.top_part()):
                 # M6 (Backtrack)
                 for key, oldcount in self.dp_stack.pop():
-                    self.dp_map[key] = self.pcount - oldcount
+                    if key not in self.dp_map:
+                        self.dp_map[key] = self.pcount - oldcount
                 if self.lpart == 0:
                     return self.pcount
                 self.lpart -= 1
@@ -1147,7 +1148,9 @@ def part_key(part):
     # The component number is irrelevant for counting partitions, so
     # leave it out of the memo key.
     rval = []
-    for ps in part:
+    lpart = len(part) - 1
+    for i in range(lpart):
+        ps = part[i]
         rval.append(ps.u)
         rval.append(ps.v)
     return tuple(rval)
