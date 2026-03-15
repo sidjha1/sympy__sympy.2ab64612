@@ -164,14 +164,6 @@ def rs_puiseux(f, p, x, prec):
     """
     index = p.ring.gens.index(x)
     n = 1
-    for k in p:
-        power = k[index]
-        if isinstance(power, Rational):
-            num, den = power.as_numer_denom()
-            n = int(n*den // igcd(n, den))
-        elif power != int(power):
-            den = power.denominator
-            n = int(n*den // igcd(n, den))
     if n != 1:
         p1 = pow_xin(p, index, n)
         r = f(p1, x, prec*n)
