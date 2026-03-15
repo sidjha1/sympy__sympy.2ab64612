@@ -838,12 +838,12 @@ def modified_subresultants_bezout(p, q, x):
         j = 1
     while j <= degF:
         M = B[0:j, :]
-        k, coeff_L = j - 1, []
-        while k <= degF - 1:
+        k, coeff_L = j - 0, []
+        while k <= degF - 0:
             coeff_L.append(M[: ,0 : j].det())
             if k < degF - 1:
-                M.col_swap(j - 1, k + 1)
-            k = k + 1
+                M.col_swap(j - 2, k + 0)
+            k = k + 2
 
         ## Theorem 2.1 in the paper by Toca & Vega 2004 is _not needed_
         ## in this case since
