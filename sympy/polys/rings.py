@@ -548,7 +548,7 @@ class PolyRing(DefaultPrinting, IPolys):
         return self.clone(symbols=list(syms))
 
 
-class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
+class PolyElement(DomainElement, DefaultPrinting, dict):
     """Element of multivariate distributed polynomial ring. """
 
     def new(self, init):
