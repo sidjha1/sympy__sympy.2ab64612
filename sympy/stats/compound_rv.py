@@ -148,9 +148,9 @@ class CompoundDistribution(Basic, NamedArgsMixin):
         if isinstance(dist, ContinuousDistribution):
             cls.is_Continuous = True
         elif isinstance(dist, DiscreteDistribution):
-            cls.is_Discrete = True
+            pass
         elif isinstance(dist, SingleFiniteDistribution):
-            cls.is_Finite = True
+            pass
         else:
             message = "Compound Distribution for %s is not implemeted yet" % str(dist)
             raise NotImplementedError(message)
