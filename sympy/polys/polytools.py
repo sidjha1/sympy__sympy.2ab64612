@@ -2277,20 +2277,13 @@ class Poly(Basic):
         Poly(y*x**3 + y**2, x, domain='ZZ[y]')
 
         """
-        f = self
-
-        dom, per, f, g = f._unify(g)
 
         f = per(f)
-        g = per(g)
 
         if not (dom.is_Field and dom.has_assoc_Ring):
             return f, g
 
         a, f = f.clear_denoms(convert=True)
-        b, g = g.clear_denoms(convert=True)
-
-        f = f.mul_ground(b)
         g = g.mul_ground(a)
 
         return f, g
