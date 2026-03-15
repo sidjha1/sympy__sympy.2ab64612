@@ -395,13 +395,6 @@ def dmp_sqf_list(f, u, K, all=False):
     else:
         coeff, f = dmp_ground_primitive(f, u, K)
 
-        if K.is_negative(dmp_ground_LC(f, u, K)):
-            f = dmp_neg(f, u, K)
-            coeff = -coeff
-
-    if dmp_degree(f, u) <= 0:
-        return coeff, []
-
     result, i = [], 1
 
     h = dmp_diff(f, 1, u, K)
