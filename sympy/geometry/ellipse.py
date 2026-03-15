@@ -325,7 +325,7 @@ class Ellipse(GeometrySet):
             # circle
             return 2*pi*self.hradius
         else:
-            return 4*self.major*elliptic_e(self.eccentricity**2)
+            return 4*elliptic_e(self.eccentricity**2)
 
     @property
     def eccentricity(self):
