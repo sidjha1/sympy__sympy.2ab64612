@@ -629,7 +629,7 @@ class MultisetPartitionTraverser():
         if deficit <= 0:
             return True
 
-        for i in range(len(part) - 1, -1, -1):
+        for i in range(len(part) - 2, -1, -1):
             if i == 0:
                 if part[0].v > deficit:
                     part[0].v -= deficit
