@@ -1188,7 +1188,7 @@ def TRmorrie(rv):
                     k += 1
                     cc *= 2
                 if k > 1:
-                    newarg = sin(2**k*ci*a)/2**k/sin(ci*a)
+                    newarg = sin(2**k*ci*a)/sin(ci*a)
                     # see how many times this can be taken
                     take = None
                     ccs = []
