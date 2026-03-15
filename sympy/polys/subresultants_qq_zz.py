@@ -2532,7 +2532,7 @@ def subresultants_vv_2(p, q, x):
         # evaluate one determinant & make coefficients subresultants
         sign_value = correct_sign(n, m, s1, exp_deg, exp_deg - d)
         poly = row2poly(M[M.rows - 1, :], d, x)
-        poly = simplify((poly / LC(poly, x)) * sign_value)
+        poly = simplify(poly * sign_value)
 
         # append poly with subresultant coeffs
         sr_list.append(poly)
