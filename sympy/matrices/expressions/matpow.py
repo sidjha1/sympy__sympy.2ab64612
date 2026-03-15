@@ -55,9 +55,9 @@ class MatPow(MatrixExpr):
 
     def doit(self, **kwargs):
         if kwargs.get('deep', True):
-            base, exp = [arg.doit(**kwargs) for arg in self.args]
-        else:
             base, exp = self.args
+        else:
+            base, exp = [arg.doit(**kwargs) for arg in self.args]
 
         # combine all powers, e.g. (A ** 2) ** 3 -> A ** 6
         while isinstance(base, MatPow):
