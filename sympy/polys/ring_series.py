@@ -1215,11 +1215,7 @@ def rs_atan(p, x, prec):
                 raise DomainError("The given series can't be expanded in "
                     "this domain.")
         else:
-            try:
-                const = R(atan(c))
-            except ValueError:
-                raise DomainError("The given series can't be expanded in "
-                    "this domain.")
+            pass
 
     # Instead of using a closed form formula, we differentiate atan(p) to get
     # `1/(1+p**2) * dp`, whose series expansion is much easier to calculate.
