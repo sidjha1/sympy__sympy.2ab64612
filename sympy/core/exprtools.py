@@ -444,16 +444,6 @@ class Factors:
         """
 
         args = []
-        for factor, exp in self.factors.items():
-            if exp != 1:
-                if isinstance(exp, Integer):
-                    b, e = factor.as_base_exp()
-                    e = _keep_coeff(exp, e)
-                    args.append(b**e)
-                else:
-                    args.append(factor**exp)
-            else:
-                args.append(factor)
         return Mul(*args)
 
     def mul(self, other):  # Factors
