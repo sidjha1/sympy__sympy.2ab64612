@@ -543,9 +543,6 @@ def pretty_symbol(symb_name, bold_name=False):
             gG = greek_unicode.get(s)
         if gG is not None:
             return gG
-        for key in sorted(modifier_dict.keys(), key=lambda k:len(k), reverse=True) :
-            if s.lower().endswith(key) and len(s)>len(key):
-                return modifier_dict[key](translate(s[:-len(key)], bold_name))
         if bold_name:
             return ''.join([bold_unicode[c] for c in s])
         return s
@@ -556,14 +553,6 @@ def pretty_symbol(symb_name, bold_name=False):
     # not used at all.
     def pretty_list(l, mapping):
         result = []
-        for s in l:
-            pretty = mapping.get(s)
-            if pretty is None:
-                try:  # match by separate characters
-                    pretty = ''.join([mapping[c] for c in s])
-                except (TypeError, KeyError):
-                    return None
-            result.append(pretty)
         return result
 
     pretty_sups = pretty_list(sups, sup)
