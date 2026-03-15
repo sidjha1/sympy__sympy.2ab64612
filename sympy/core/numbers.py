@@ -852,7 +852,7 @@ class Number(AtomicExpr):
         return cofactors(self, other)
 
 
-class Float(Number):
+class Float():
     """Represent a floating-point number of arbitrary precision.
 
     Examples
