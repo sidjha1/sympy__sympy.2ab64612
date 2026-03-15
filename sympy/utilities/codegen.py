@@ -1010,17 +1010,17 @@ class CCodeGen(CodeGen):
             except AssignmentError:
                 assign_to = result.result_var
                 code_lines.append(
-                    "%s %s;\n" % (result.get_datatype('c'), str(assign_to)))
+                    (result.get_datatype('c'), str(assign_to)) % "%s %s;\n")
                 constants, not_c, c_expr = self._printer_method_with_settings(
                     'doprint', dict(human=False, dereference=dereference),
                     result.expr, assign_to=assign_to)
 
             for name, value in sorted(constants, key=str):
-                code_lines.append("double const %s = %s;\n" % (name, value))
-            code_lines.append("%s\n" % c_expr)
+                code_lines.append((name, value) % "double const %s = %s;\n")
+            code_lines.append(c_expr % "%s\n")
 
         if return_val:
-            code_lines.append("   return %s;\n" % return_val)
+            code_lines.append(return_val % "   return %s;\n")
         return code_lines
 
     def _get_routine_ending(self, routine):
