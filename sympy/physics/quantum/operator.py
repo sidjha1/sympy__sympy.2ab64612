@@ -272,20 +272,11 @@ class IdentityOperator(Operator):
     def default_args(self):
         return (oo,)
 
-    def __init__(self, *args, **hints):
-        if not len(args) in [0, 1]:
-            raise ValueError('0 or 1 parameters expected, got %s' % args)
-
-        self.N = args[0] if (len(args) == 1 and args[0]) else oo
-
     def _eval_commutator(self, other, **hints):
         return Integer(0)
 
     def _eval_anticommutator(self, other, **hints):
         return 2 * other
-
-    def _eval_inverse(self):
-        return self
 
     def _eval_adjoint(self):
         return self
@@ -301,9 +292,6 @@ class IdentityOperator(Operator):
 
     def _print_contents_pretty(self, printer, *args):
         return prettyForm('I')
-
-    def _print_contents_latex(self, printer, *args):
-        return r'{\mathcal{I}}'
 
     def __mul__(self, other):
 
