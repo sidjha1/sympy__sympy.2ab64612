@@ -136,20 +136,7 @@ class Qasm(object):
         self.kwargs = kwargs
 
     def add(self, *lines):
-        for line in nonblank(lines):
-            command, rest = fullsplit(line)
-            if self.defs.get(command): #defs come first, since you can override built-in
-                function = self.defs.get(command)
-                indices = self.indices(rest)
-                if len(indices) == 1:
-                    self.circuit.append(function(indices[0]))
-                else:
-                    self.circuit.append(function(indices[:-1], indices[-1]))
-            elif hasattr(self, command):
-                function = getattr(self, command)
-                function(*rest)
-            else:
-                print("Function %s not defined. Skipping" % command)
+        pass
 
     def get_circuit(self):
         return prod(reversed(self.circuit))
