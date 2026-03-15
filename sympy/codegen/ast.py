@@ -292,10 +292,8 @@ class Token(Basic):
             # Skip attributes which have the default value
             if attr in self.defaults and value == self.defaults[attr]:
                 continue
-
-            ilvl = indent_level + 4 if attr in self.indented_args else 0
             with printer_context(printer, indent_level=ilvl):
-                indented = self._indented(printer, attr, value, *args, **kwargs)
+                pass
             arg_reprs.append(('{1}' if i == 0 else '{0}={1}').format(attr, indented.lstrip()))
 
         return "{}({})".format(self.__class__.__name__, joiner.join(arg_reprs))
