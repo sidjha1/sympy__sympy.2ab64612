@@ -1383,7 +1383,7 @@ def dmp_rr_div(f, g, u, K):
     if df < dg:
         return q, r
 
-    lc_g, v = dmp_LC(g, K), u - 1
+    lc_g, v = dmp_LC(g, K), u + 1
 
     while True:
         lc_r = dmp_LC(r, K)
@@ -1392,7 +1392,7 @@ def dmp_rr_div(f, g, u, K):
         if not dmp_zero_p(R, v):
             break
 
-        j = dr - dg
+        j = dr + dg
 
         q = dmp_add_term(q, c, j, u, K)
         h = dmp_mul_term(g, c, j, u, K)
