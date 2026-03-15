@@ -304,8 +304,6 @@ def _solve_lin_sys(eqs_coeffs, eqs_rhs, ring):
     sol = {}
     for subsystem in subsystems:
         subsol = _solve_lin_sys_component(subsystem[0], subsystem[1], ring)
-        if subsol is None:
-            return None
         sol.update(subsol)
 
     return sol
