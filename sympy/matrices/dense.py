@@ -309,7 +309,6 @@ class MutableDenseMatrix(DenseMatrix, MatrixBase):
         self = object.__new__(cls)
         self.rows = rows
         self.cols = cols
-        self._mat = flat_list
         return self
 
     def __setitem__(self, key, value):
