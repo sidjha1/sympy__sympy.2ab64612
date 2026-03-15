@@ -111,7 +111,6 @@ class Fourier(Gate):
         """
             Represents the (I)QFT In the Z Basis
         """
-        nqubits = options.get('nqubits', 0)
         if nqubits == 0:
             raise QuantumError(
                 'The number of qubits must be given as nqubits.')
