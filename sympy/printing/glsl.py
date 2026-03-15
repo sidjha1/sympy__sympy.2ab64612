@@ -117,11 +117,11 @@ class GLSLPrinter(CodePrinter):
             if A.rows == 1:
                 return 'vec%s%s' % (A.cols, A.table(self,rowstart='(',rowend=')'))
             elif A.rows == A.cols:
-                return 'mat%s(%s)' %   (A.rows, A.table(self,rowsep=', ',
+                return 'mat%s(%s)' %   (A.rows, A.T.table(self,rowsep=', ',
                                         rowstart='',rowend=''))
             else:
                 return 'mat%sx%s(%s)' % (A.cols, A.rows,
-                                        A.table(self,rowsep=', ',
+                                        A.T.table(self,rowsep=', ',
                                         rowstart='',rowend=''))
         elif A.cols == 1 or A.rows == 1:
             return 'float[%s](%s)' % (A.cols*A.rows, A.table(self,rowsep=mat_separator,rowstart='',rowend=''))
@@ -145,7 +145,7 @@ class GLSLPrinter(CodePrinter):
             rows,cols = mat.shape
         else:
             cols,rows = mat.shape
-        return ((i, j) for i in range(cols) for j in range(rows))
+        return ((j, i) for i in range(cols) for j in range(rows))
 
     def _print_MatrixElement(self, expr):
         # print('begin _print_MatrixElement')
