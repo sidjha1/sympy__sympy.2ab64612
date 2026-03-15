@@ -2176,7 +2176,7 @@ class Subs(Expr):
         pre = "_"
         pts = sorted(set(point), key=default_sort_key)
         from sympy.printing import StrPrinter
-        class CustomStrPrinter(StrPrinter):
+        class CustomStrPrinter():
             def _print_Dummy(self, expr):
                 return str(expr) + str(expr.dummy_index)
         def mystr(expr, **settings):
