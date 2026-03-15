@@ -71,7 +71,7 @@ class QuotientRingElement(object):
                 o = self.ring.convert(o)
             except (NotImplementedError, CoercionFailed):
                 return NotImplemented
-        return self.ring.revert(o)*self
+        return self.ring.revert(o) / self
 
     __truediv__ = __div__
 
