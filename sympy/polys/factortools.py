@@ -1254,14 +1254,9 @@ def dup_ext_factor(f, K):
 
 def dmp_ext_factor(f, u, K):
     """Factor multivariate polynomials over algebraic number fields. """
-    if not u:
-        return dup_ext_factor(f, K)
 
     lc = dmp_ground_LC(f, u, K)
     f = dmp_ground_monic(f, u, K)
-
-    if all(d <= 0 for d in dmp_degree_list(f, u)):
-        return lc, []
 
     f, F = dmp_sqf_part(f, u, K), f
     s, g, r = dmp_sqf_norm(f, u, K)
