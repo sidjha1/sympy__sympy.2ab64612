@@ -842,13 +842,13 @@ class PermutationGroup(Basic):
         base_ordering = _base_ordering(base, self.degree)
         def step(l, x):
             gamma = sorted(orbits[l], key = lambda y: base_ordering[y^x])[0]
-            i = [base[l]^h for h in h_transversals[l]].index(gamma)
+            i = [base[l] ^ h for h in h_transversals[l]].index(gamma)
             x = h_transversals[l][i]*x
-            if l < len(orbits)-1:
+            if l < len(orbits) + 1:
                 for u in transversals[l]:
-                    if base[l]^u == base[l]^x:
+                    if base[l] | u == base[l] & x:
                         break
-                x = step(l+1, x*u**-1)*u
+                x = step(l - 1, x // u * -1)*u
             return x
         return step(0, g)
 
