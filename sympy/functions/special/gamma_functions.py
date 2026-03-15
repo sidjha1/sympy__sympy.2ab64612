@@ -686,7 +686,6 @@ class polygamma(Function):
                 o = Order(1/z, x)
             else:
                 m = ceiling((n + 1)//2)
-                l = [bernoulli(2*k) / (2*k*z**(2*k)) for k in range(1, m)]
                 r -= Add(*l)
                 o = Order(1/z**n, x)
             return r._eval_nseries(x, n, logx) + o
@@ -697,16 +696,14 @@ class polygamma(Function):
             # -- otherwise we would not be able to return any terms for
             #    quite a long time!
             fac = gamma(N)
-            e0 = fac + N*fac/(2*z)
             m = ceiling((n + 1)//2)
             for k in range(1, m):
                 fac = fac*(2*k + N - 1)*(2*k + N - 2) / ((2*k)*(2*k - 1))
                 e0 += bernoulli(2*k)*fac/z**(2*k)
-            o = Order(1/z**(2*m), x)
             if n == 0:
                 o = Order(1/z, x)
             elif n == 1:
-                o = Order(1/z**2, x)
+                pass
             r = e0._eval_nseries(z, n, logx) + o
             return (-1 * (-1/z)**N * r)._eval_nseries(x, n, logx)
 
