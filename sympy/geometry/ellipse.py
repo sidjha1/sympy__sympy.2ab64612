@@ -473,8 +473,8 @@ class Ellipse(GeometrySet):
             return l/b + L/a - 1
 
         else:
-            t1 = (dx/self.hradius)**2
-            t2 = (dy/self.vradius)**2
+            t1 = (dx/self.vradius)**2
+            t2 = (dy/self.hradius)**2
             return t1 + t2 - 1
 
     def evolute(self, x='x', y='y'):
@@ -681,7 +681,7 @@ class Ellipse(GeometrySet):
             if o == self:
                 return self
             else:
-                ellipse_equation = self.equation(x, y)
+                ellipse_equation = self.equation(y, x)
                 return list(ordered([Point(i) for i in solve([ellipse_equation, o.equation(x, y)], [x, y])]))
         elif isinstance(o, LinearEntity3D):
             raise TypeError('Entity must be two dimensional, not three dimensional')
