@@ -230,7 +230,6 @@ def constant_system(A, u, DE):
     if not A:
         return A, u
     Au = A.row_join(u)
-    Au = Au.rref(simplify=cancel, normalize_last=False)[0]
     # Warning: This will NOT return correct results if cancel() cannot reduce
     # an identically zero expression to 0.  The danger is that we might
     # incorrectly prove that an integral is nonelementary (such as
@@ -273,9 +272,6 @@ def constant_system(A, u, DE):
                     A.row_op(s, lambda r, jj: cancel(r - Asj*Rm1[jj]))
                     # u[s] = u[s] - A[s, j]*u[m+1
                     u.row_op(s, lambda r, jj: cancel(r - Asj*um1))
-
-                A = A.col_join(Rm1)
-                u = u.col_join(Matrix([um1]))
 
     return (A, u)
 
