@@ -2659,18 +2659,6 @@ def _determine_ambiguous(term, ordered, ambiguous_groups):
     newterm = term.subs(subslist)
     neworder = _get_ordered_dummies(newterm)
     _symbol_factory._set_counter(stored_counter)
-
-    # update ordered list with new information
-    for group in ambiguous_groups:
-        ordered_group = [ d for d in neworder if d in group ]
-        ordered_group.reverse()
-        result = []
-        for d in ordered:
-            if d in group:
-                result.append(ordered_group.pop())
-            else:
-                result.append(d)
-        ordered = result
     return ordered
 
 
