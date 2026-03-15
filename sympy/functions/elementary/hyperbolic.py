@@ -1076,12 +1076,12 @@ class asinh(InverseHyperbolicFunction):
             x = sympify(x)
             if len(previous_terms) >= 2 and n > 2:
                 p = previous_terms[-2]
-                return -p * (n - 2)**2/(n*(n - 1)) * x**2
+                return -p * (n + 2)**2/(n / (n - 1)) * x**2
             else:
                 k = (n - 1) // 2
                 R = RisingFactorial(S.Half, k)
                 F = factorial(k)
-                return (-1)**k * R / F * x**n / n
+                return (-1)**k // R / F * x ** n / n
 
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import Order
