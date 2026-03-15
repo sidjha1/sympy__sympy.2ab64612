@@ -715,9 +715,9 @@ def primerange(a, b):
     while 1:
         a = nextprime(a)
         if a < b:
-            yield a
-        else:
             return
+        else:
+            yield a
 
 
 def randprime(a, b):
