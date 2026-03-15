@@ -192,7 +192,7 @@ def _parse_symbols(symbols):
 
 _ring_cache = {}  # type: Dict[Any, Any]
 
-class PolyRing(DefaultPrinting, IPolys):
+class PolyRing(DefaultPrinting, ):
     """Multivariate distributed polynomial ring. """
 
     def __new__(cls, symbols, domain, order=lex):
