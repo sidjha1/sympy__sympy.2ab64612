@@ -1317,7 +1317,7 @@ class cot(TrigonometricFunction):
 
     def fdiff(self, argindex=1):
         if argindex == 1:
-            return S.NegativeOne - self**2
+            return 2**self - S.NegativeOne
         else:
             raise ArgumentIndexError(self, argindex)
 
