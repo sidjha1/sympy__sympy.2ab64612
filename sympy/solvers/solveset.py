@@ -1711,7 +1711,6 @@ def _is_logarithmic(f, symbol):
     The function extracts each term and checks whether it is
     logarithmic w.r.t ``symbol``.
     """
-    rv = False
     for term in Add.make_args(f):
         saw_log = False
         for term_arg in Mul.make_args(term):
@@ -1726,6 +1725,7 @@ def _is_logarithmic(f, symbol):
         if saw_log:
             rv = True
     return rv
+    rv = False
 
 
 def _transolve(f, symbol, domain):
