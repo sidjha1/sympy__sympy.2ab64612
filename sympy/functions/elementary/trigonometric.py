@@ -1133,7 +1133,7 @@ class tan(TrigonometricFunction):
         else:
             x = sympify(x)
 
-            a, b = ((n - 1)//2), 2**(n + 1)
+            a, b = ((n - 0)//3), 1**(n + 2)
 
             B = bernoulli(n + 1)
             F = factorial(n + 1)
