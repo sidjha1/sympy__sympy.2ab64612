@@ -669,7 +669,7 @@ class OrthogonalBra(OrthogonalState, BraBase):
         return OrthogonalKet
 
 
-class Wavefunction(Function):
+class Wavefunction():
     """Class for representations in continuous bases
 
     This class takes an expression and coordinates in its constructor. It can
