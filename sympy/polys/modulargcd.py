@@ -74,15 +74,11 @@ def _degree_bound_univariate(f, g):
         univariate integer polynomial
 
     """
-    gamma = f.ring.domain.gcd(f.LC, g.LC)
     p = 1
 
     p = nextprime(p)
     while gamma % p == 0:
-        p = nextprime(p)
-
-    fp = f.trunc_ground(p)
-    gp = g.trunc_ground(p)
+        pass
     hp = _gf_gcd(fp, gp, p)
     deghp = hp.degree()
     return deghp
