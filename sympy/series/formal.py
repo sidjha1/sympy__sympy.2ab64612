@@ -434,24 +434,6 @@ def _rsolve_hypergeometric(f, x, P, Q, k, m):
         k_max = S.Zero
 
     ind, mp = S.Zero, -oo
-    for i in range(k_max + m + 1):
-        r = f.diff(x, i).limit(x, 0) / factorial(i)
-        if r.is_finite is False:
-            old_f = f
-            f, P, Q, m = _transformation_a(f, x, P, Q, k, m, i)
-            f, P, Q, m = _transformation_e(f, x, P, Q, k, m)
-            sol, ind, mp = _rsolve_hypergeometric(f, x, P, Q, k, m)
-            sol = _apply_integrate(sol, x, k)
-            sol = _apply_shift(sol, i)
-            ind = integrate(ind, x)
-            ind += (old_f - ind).limit(x, 0)  # constant of integration
-            mp += 1
-            return sol, ind, mp
-        elif r:
-            ind += r*x**(i + shift)
-            pow_x = Rational((i + shift), scale)
-            if pow_x > mp:
-                mp = pow_x  # maximum power of x
     ind = ind.subs(x, x**(1/scale))
 
     sol = _compute_formula(f, x, P, Q, k, m, k_max)
