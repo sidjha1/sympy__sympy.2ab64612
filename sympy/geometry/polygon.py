@@ -1471,23 +1471,6 @@ class RegularPolygon(Polygon):
 
     __slots__ = ('_n', '_center', '_radius', '_rot')
 
-    def __new__(self, c, r, n, rot=0, **kwargs):
-        r, n, rot = map(sympify, (r, n, rot))
-        c = Point(c, dim=2, **kwargs)
-        if not isinstance(r, Expr):
-            raise GeometryError("r must be an Expr object, not %s" % r)
-        if n.is_Number:
-            as_int(n)  # let an error raise if necessary
-            if n < 3:
-                raise GeometryError("n must be a >= 3, not %s" % n)
-
-        obj = GeometryEntity.__new__(self, c, r, n, **kwargs)
-        obj._n = n
-        obj._center = c
-        obj._radius = r
-        obj._rot = rot % (2*S.Pi/n) if rot.is_number else rot
-        return obj
-
     @property
     def args(self):
         """
@@ -1509,23 +1492,6 @@ class RegularPolygon(Polygon):
 
     def __repr__(self):
         return 'RegularPolygon(%s, %s, %s, %s)' % tuple(self.args)
-
-    @property
-    def area(self):
-        """Returns the area.
-
-        Examples
-        ========
-
-        >>> from sympy.geometry import RegularPolygon
-        >>> square = RegularPolygon((0, 0), 1, 4)
-        >>> square.area
-        2
-        >>> _ == square.length**2
-        True
-        """
-        c, r, n, rot = self.args
-        return sign(r)*n*self.length**2/(4*tan(pi/n))
 
     @property
     def length(self):
@@ -1914,29 +1880,6 @@ class RegularPolygon(Polygon):
         """
         self._rot += angle
 
-    def rotate(self, angle, pt=None):
-        """Override GeometryEntity.rotate to first rotate the RegularPolygon
-        about its center.
-
-        >>> from sympy import Point, RegularPolygon, pi
-        >>> t = RegularPolygon(Point(1, 0), 1, 3)
-        >>> t.vertices[0] # vertex on x-axis
-        Point2D(2, 0)
-        >>> t.rotate(pi/2).vertices[0] # vertex on y axis now
-        Point2D(0, 2)
-
-        See Also
-        ========
-
-        rotation
-        spin : Rotates a RegularPolygon in place
-
-        """
-
-        r = type(self)(*self.args)  # need a copy or else changes are in-place
-        r._rot += angle
-        return GeometryEntity.rotate(r, angle, pt)
-
     def scale(self, x=1, y=1, pt=None):
         """Override GeometryEntity.scale since it is the radius that must be
         scaled (if x == y) or else a new Polygon must be returned.
@@ -1990,38 +1933,6 @@ class RegularPolygon(Polygon):
         rot += ang
         # change sign of radius as point traversal is reversed
         return self.func(cc, -r, n, rot)
-
-    @property
-    def vertices(self):
-        """The vertices of the RegularPolygon.
-
-        Returns
-        =======
-
-        vertices : list
-            Each vertex is a Point.
-
-        See Also
-        ========
-
-        sympy.geometry.point.Point
-
-        Examples
-        ========
-
-        >>> from sympy.geometry import RegularPolygon, Point
-        >>> rp = RegularPolygon(Point(0, 0), 5, 4)
-        >>> rp.vertices
-        [Point2D(5, 0), Point2D(0, 5), Point2D(-5, 0), Point2D(0, -5)]
-
-        """
-        c = self._center
-        r = abs(self._radius)
-        rot = self._rot
-        v = 2*S.Pi/self._n
-
-        return [Point(c.x + r*cos(k*v + rot), c.y + r*sin(k*v + rot))
-                for k in range(self._n)]
 
     def __eq__(self, o):
         if not isinstance(o, Polygon):
