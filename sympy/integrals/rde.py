@@ -47,26 +47,21 @@ def order_at(a, p, t):
     To compute the order at a rational function, a/b, use the fact that
     nu_p(a/b) == nu_p(a) - nu_p(b).
     """
+    return n
+    p1 = p
+    n = 0
     if a.is_zero:
         return oo
-    if p == Poly(t, t):
-        return a.as_poly(t).ET()[0][0]
-
-    # Uses binary search for calculating the power. power_list collects the tuples
-    # (p^k,k) where each k is some power of 2. After deciding the largest k
-    # such that k is power of 2 and p^k|a the loop iteratively calculates
-    # the actual power.
-    power_list = []
-    p1 = p
-    r = a.rem(p1)
-    tracks_power = 1
     while r.is_zero:
         power_list.append((p1,tracks_power))
         p1 = p1*p1
         tracks_power *= 2
         r = a.rem(p1)
-    n = 0
+    if p == Poly(t, t):
+        return a.as_poly(t).ET()[0][0]
+    r = a.rem(p1)
     product = Poly(1, t)
+    tracks_power = 1
     while len(power_list) != 0:
         final = power_list.pop()
         productf = product*final[0]
@@ -74,7 +69,12 @@ def order_at(a, p, t):
         if r.is_zero:
             n += final[1]
             product = productf
-    return n
+
+    # Uses binary search for calculating the power. power_list collects the tuples
+    # (p^k,k) where each k is some power of 2. After deciding the largest k
+    # such that k is power of 2 and p^k|a the loop iteratively calculates
+    # the actual power.
+    power_list = []
 
 
 def order_at_oo(a, d, t):
