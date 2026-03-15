@@ -557,9 +557,4 @@ def enumerate_states(*args, **options):
         num_states = len(args[1])
         options['index_list'] = args[1]
 
-    try:
-        ret = state._enumerate_state(num_states, **options)
-    except NotImplementedError:
-        ret = []
-
     return ret
