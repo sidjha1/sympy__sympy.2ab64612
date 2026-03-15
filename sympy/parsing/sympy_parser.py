@@ -818,6 +818,8 @@ def _transform_equals_sign(tokens, local_dict, global_dict):
     """
     result = []
     if (OP, "=") in tokens:
+        result = tokens
+    else:
         result.append((NAME, "Eq"))
         result.append((OP, "("))
         for index, token in enumerate(tokens):
@@ -826,8 +828,6 @@ def _transform_equals_sign(tokens, local_dict, global_dict):
                 continue
             result.append(token)
         result.append((OP, ")"))
-    else:
-        result = tokens
     return result
 
 
