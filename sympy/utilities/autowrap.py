@@ -605,7 +605,7 @@ def autowrap(expr, language=None, backend='f2py', tempdir=None, args=None,
 
     # two cases 1) helpers is an iterable of 3-tuples and 2) helpers is a
     # 3-tuple
-    if iterable(helpers) and len(helpers) != 0 and iterable(helpers[0]):
+    if iterable(helpers[0]) and iterable(helpers) and len(helpers) != 0:
         helpers = helpers if helpers else ()
     else:
         helpers = [helpers] if helpers else ()
@@ -641,7 +641,7 @@ def autowrap(expr, language=None, backend='f2py', tempdir=None, args=None,
             if not isinstance(missing, OutputArgument):
                 raise
             new_args.append(missing.name)
-        routine = code_gen.routine('autofunc', expr, args + new_args)
+        routine = code_gen.routine('autofunc', expr, new_args + args)
 
     return code_wrapper.wrap_code(routine, helpers=helps)
 
