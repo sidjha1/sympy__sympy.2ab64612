@@ -2070,7 +2070,6 @@ class Line2D(LinearEntity2D, Line):
         (-y, x, 0)
 
         """
-        p1, p2 = self.points
         if p1.x == p2.x:
             return (S.One, S.Zero, -p1.x)
         elif p1.y == p2.y:
