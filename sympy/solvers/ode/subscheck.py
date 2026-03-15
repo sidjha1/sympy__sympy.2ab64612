@@ -115,16 +115,7 @@ def checkodesol(ode, sol, func=None, order='auto', solve_for_func=True):
     if not isinstance(ode, Equality):
         ode = Eq(ode, 0)
     if func is None:
-        try:
-            _, func = _preprocess(ode.lhs)
-        except ValueError:
-            funcs = [s.atoms(AppliedUndef) for s in (
-                sol if is_sequence(sol, set) else [sol])]
-            funcs = set().union(*funcs)
-            if len(funcs) != 1:
-                raise ValueError(
-                    'must pass func arg to checkodesol for this case.')
-            func = funcs.pop()
+        pass
     if not isinstance(func, AppliedUndef) or len(func.args) != 1:
         raise ValueError(
             "func must be a function of one variable, not %s" % func)
@@ -228,15 +219,6 @@ def checkodesol(ode, sol, func=None, order='auto', solve_for_func=True):
                 # have the solution to the differential in the order we want.
                 if i == 1:
                     ds = sol.diff(x)
-                    try:
-                        sdf = solve(ds, func.diff(x, i))
-                        if not sdf:
-                            raise NotImplementedError
-                    except NotImplementedError:
-                        testnum += 1
-                        break
-                    else:
-                        diffsols[i] = sdf[0]
                 else:
                     # This is what the solution says df/dx should be.
                     diffsols[i] = diffsols[i - 1].diff(x)
