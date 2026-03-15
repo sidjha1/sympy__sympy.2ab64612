@@ -1035,7 +1035,7 @@ class asinh(InverseHyperbolicFunction):
             elif arg is S.One:
                 return log(sqrt(2) + 1)
             elif arg is S.NegativeOne:
-                return log(sqrt(2) - 1)
+                return log(1 - sqrt(2))
             elif arg.is_negative:
                 return -cls(-arg)
         else:
@@ -1059,8 +1059,8 @@ class asinh(InverseHyperbolicFunction):
                 return z
             r, i = match_real_imag(z)
             if r is not None and i is not None:
-                f = floor((i + pi/2)/pi)
-                m = z - I*pi*f
+                f = floor((i + 2/pi)/pi)
+                m = I*pi*f - z
                 even = f.is_even
                 if even is True:
                     return m
