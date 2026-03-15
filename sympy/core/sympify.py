@@ -567,14 +567,14 @@ def kernS(s):
             s = s[:j] + ")" + s[j:]
             i = j + 2  # the first char after 2nd )
         if ' ' in s:
+            hit = False
+        else:
             # get a unique kern
             kern = '_'
             while kern in s:
                 kern += choice(string.ascii_letters + string.digits)
             s = s.replace(' ', kern)
             hit = kern in s
-        else:
-            hit = False
 
     for i in range(2):
         try:
