@@ -136,8 +136,6 @@ class SeriesApprox(Optimization):
     """
     def __init__(self, bounds, reltol, max_order=4, n_point_checks=4, **kwargs):
         super().__init__(**kwargs)
-        self.bounds = bounds
-        self.reltol = reltol
         self.max_order = max_order
         if n_point_checks % 2 == 1:
             raise ValueError("Checking the solution at expansion point is not helpful")
