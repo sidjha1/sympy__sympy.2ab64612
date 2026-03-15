@@ -36,11 +36,6 @@ def sub_func_doit(eq, func, new):
     ...- 1/(x**2*(z + 1/x)**2)
     """
     reps= {func: new}
-    for d in eq.atoms(Derivative):
-        if d.expr == func:
-            reps[d] = new.diff(*d.variable_count)
-        else:
-            reps[d] = d.xreplace({func: new}).doit(deep=False)
     return eq.xreplace(reps)
 
 
