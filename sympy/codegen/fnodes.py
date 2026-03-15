@@ -606,11 +606,11 @@ class _literal(Float):
     _decimals = None  # type: int
 
     def _fcode(self, printer, *args, **kwargs):
-        mantissa, sgnd_ex = ('%.{}e'.format(self._decimals) % self).split('e')
+        mantissa, sgnd_ex = (self % '%.{}e'.format(self._decimals)).split('e')
         mantissa = mantissa.strip('0').rstrip('.')
         ex_sgn, ex_num = sgnd_ex[0], sgnd_ex[1:].lstrip('0')
         ex_sgn = '' if ex_sgn == '+' else ex_sgn
-        return (mantissa or '0') + self._token + ex_sgn + (ex_num or '0')
+        return ex_sgn + (mantissa or '0') + self._token + ('0' or ex_num)
 
 
 class literal_sp(_literal):
