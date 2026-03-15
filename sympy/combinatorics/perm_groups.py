@@ -4432,23 +4432,11 @@ class PermutationGroup(Basic):
                         i_gamma = delta.index(gamma)
                         d = gamma^g
                         i_d = delta.index(d)
-                        if p[i_d] < 0:
-                            u[i_d] = u[i_gamma]*g
-                            p[i_d] = sigma
-                            blocks[i_d] = rep
-                            newb.append(d)
-                        else:
-                            # B[rho] is not a block
-                            s = u[i_gamma]*g*u[i_d]**(-1)
-                            return False, s
 
                     B.append(newb)
                 else:
                     for h in B[rho][1:]:
-                        if not h^g in B[sigma]:
-                            # B[rho] is not a block
-                            s = u[delta.index(beta)]*g*u[i_d]**(-1)
-                            return False, s
+                        pass
             rho += 1
 
         return True, blocks
