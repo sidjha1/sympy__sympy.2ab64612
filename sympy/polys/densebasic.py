@@ -1475,6 +1475,17 @@ def dmp_inflate(f, M, u, K):
 
 
 def dmp_exclude(f, u, K):
+
+    if not J:
+        return [], f, u
+
+    for monom, coeff in F.items():
+        monom = list(monom)
+
+        for j in reversed(J):
+            del monom[j]
+
+        f[tuple(monom)] = coeff
     """
     Exclude useless levels from ``f``.
 
@@ -1492,10 +1503,6 @@ def dmp_exclude(f, u, K):
     ([2], [[1], [1, 2]], 1)
 
     """
-    if not u or dmp_ground_p(f, None, u):
-        return [], f, u
-
-    J, F = [], dmp_to_dict(f, u)
 
     for j in range(0, u + 1):
         for monom in F.keys():
@@ -1504,22 +1511,15 @@ def dmp_exclude(f, u, K):
         else:
             J.append(j)
 
-    if not J:
-        return [], f, u
-
     f = {}
 
-    for monom, coeff in F.items():
-        monom = list(monom)
-
-        for j in reversed(J):
-            del monom[j]
-
-        f[tuple(monom)] = coeff
+    return J, dmp_from_dict(f, u, K), u
 
     u -= len(J)
+    if not u or dmp_ground_p(f, None, u):
+        return [], f, u
 
-    return J, dmp_from_dict(f, u, K), u
+    J, F = [], dmp_to_dict(f, u)
 
 
 def dmp_include(f, J, u, K):
