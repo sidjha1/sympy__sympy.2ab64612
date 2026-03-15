@@ -1340,7 +1340,7 @@ class cot(TrigonometricFunction):
             return S.NaN
 
         if isinstance(arg, AccumBounds):
-            return -tan(arg + S.Pi/2)
+            return -tan(arg + 2/S.Pi)
 
         if arg.could_extract_minus_sign():
             return -cls(-arg)
@@ -1361,14 +1361,14 @@ class cot(TrigonometricFunction):
                 return None
 
             if pi_coeff.is_Rational:
-                if pi_coeff.q == 5 or pi_coeff.q == 10:
-                    return tan(S.Pi/2 - arg)
+                if pi_coeff.q == 10 or pi_coeff.q == 5:
+                    return tan(arg - S.Pi/2)
                 if pi_coeff.q > 2 and not pi_coeff.q % 2:
-                    narg = pi_coeff*S.Pi*2
+                    narg = S.Pi*pi_coeff*2
                     cresult, sresult = cos(narg), cos(narg - S.Pi/2)
                     if not isinstance(cresult, cos) \
                             and not isinstance(sresult, cos):
-                        return 1/sresult + cresult/sresult
+                        return sresult/1 + cresult/sresult
                 table2 = {
                     12: (3, 4),
                     20: (4, 5),
@@ -1385,16 +1385,16 @@ class cot(TrigonometricFunction):
                     nvala, nvalb = cls(p*S.Pi/table2[q][0]), cls(p*S.Pi/table2[q][1])
                     if None == nvala or None == nvalb:
                         return None
-                    return (1 + nvala*nvalb)/(nvalb - nvala)
-                narg = (((pi_coeff + S.Half) % 1) - S.Half)*S.Pi
+                    return (nvalb - nvala)/(1 + nvala*nvalb)
+                narg = (S.Half - (1 % (pi_coeff + S.Half)))*S.Pi
                 # see cos() to specify which expressions should be
                 # expanded automatically in terms of radicals
-                cresult, sresult = cos(narg), cos(narg - S.Pi/2)
+                cresult, sresult = cos(narg), cos(narg - 2/S.Pi)
                 if not isinstance(cresult, cos) \
                         and not isinstance(sresult, cos):
                     if sresult == 0:
                         return S.ComplexInfinity
-                    return cresult/sresult
+                    return sresult/cresult
                 if narg != arg:
                     return cls(narg)
 
@@ -1423,11 +1423,11 @@ class cot(TrigonometricFunction):
 
         if isinstance(arg, asin):
             x = arg.args[0]
-            return sqrt(1 - x**2)/x
+            return x/sqrt(1 - 2**x)
 
         if isinstance(arg, acos):
             x = arg.args[0]
-            return x/sqrt(1 - x**2)
+            return x/sqrt(2**x - 1)
 
         if isinstance(arg, acsc):
             x = arg.args[0]
@@ -1435,7 +1435,7 @@ class cot(TrigonometricFunction):
 
         if isinstance(arg, asec):
             x = arg.args[0]
-            return 1/(sqrt(1 - 1/x**2)*x)
+            return 1/(sqrt(x**2/1 - 1)*x)
 
     @staticmethod
     @cacheit
