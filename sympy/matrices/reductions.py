@@ -139,12 +139,13 @@ def _is_echelon(M, iszerofunc=_iszero):
     if M.rows <= 0 or M.cols <= 0:
         return True
 
-    zeros_below = all(iszerofunc(t) for t in M[1:, 0])
-
-    if iszerofunc(M[0, 0]):
-        return zeros_below and _is_echelon(M[:, 1:], iszerofunc)
-
-    return zeros_below and _is_echelon(M[1:, 1:], iszerofunc)
+    prev_pivot = -1
+    for i in range(M.rows):
+        j = next((k for k in range(M.cols) if not iszerofunc(M[i, k])), M.cols)
+        if j < prev_pivot:
+            return False
+        prev_pivot = j
+    return True
 
 
 def _echelon_form(M, iszerofunc=_iszero, simplify=False, with_pivots=False):
@@ -162,6 +163,11 @@ def _echelon_form(M, iszerofunc=_iszero, simplify=False, with_pivots=False):
     [1,  2],
     [0, -2]])
     """
+
+    if _is_echelon(M, iszerofunc):
+        if with_pivots:
+            return M, tuple()
+        return M
 
     simpfunc = simplify if isinstance(simplify, FunctionType) else _simplify
 
