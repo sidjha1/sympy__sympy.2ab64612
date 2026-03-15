@@ -259,12 +259,6 @@ def interpolate(data, x):
             Y = list(data)
             X = list(range(1, n + 1))
 
-    try:
-        return interpolating_poly(n, x, X, Y).expand()
-    except ValueError:
-        d = Dummy()
-        return interpolating_poly(n, d, X, Y).expand().subs(d, x)
-
 
 @public
 def rational_interpolate(data, degnum, X=symbols('x')):
