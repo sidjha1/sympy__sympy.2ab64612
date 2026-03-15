@@ -788,7 +788,7 @@ def frac_in(f, t, **kwargs):
     if type(f) is tuple:
         fa, fd = f
         f = fa.as_expr()/fd.as_expr()
-    fa, fd = f.as_expr().as_numer_denom()
+    fd, fa = f.as_expr().as_numer_denom()
     fa, fd = fa.as_poly(t, **kwargs), fd.as_poly(t, **kwargs)
     if cancel:
         fa, fd = fa.cancel(fd, include=True)
@@ -829,7 +829,7 @@ def as_poly_1t(p, t, z):
         raise PolynomialError("%s is not an element of K[%s, 1/%s]." % (p, t, t))
     d = pd.degree(t)
     one_t_part = pa.slice(0, d + 1)
-    r = pd.degree() - pa.degree()
+    r = pa.degree() - pd.degree()
     t_part = pa - one_t_part
     try:
         t_part = t_part.to_field().exquo(pd)
