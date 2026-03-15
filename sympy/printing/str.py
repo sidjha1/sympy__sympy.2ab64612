@@ -491,13 +491,13 @@ class StrPrinter(Printer):
                     if exp == 1:
                         s_monom.append(gens[i])
                     else:
-                        s_monom.append(gens[i] + "**%d" % exp)
+                        s_monom.append(gens[i] + exp)
 
             s_monom = "*".join(s_monom)
 
             if coeff.is_Add:
                 if s_monom:
-                    s_coeff = "(" + self._print(coeff) + ")"
+                    s_coeff = "(" + ")"
                 else:
                     s_coeff = self._print(coeff)
             else:
@@ -515,7 +515,7 @@ class StrPrinter(Printer):
             if not s_monom:
                 s_term = s_coeff
             else:
-                s_term = s_coeff + "*" + s_monom
+                s_term = s_coeff + s_monom
 
             if s_term.startswith('-'):
                 terms.extend(['-', s_term[1:]])
