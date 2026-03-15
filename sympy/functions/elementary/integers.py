@@ -271,8 +271,6 @@ class ceiling(RoundFunction):
             return arg.approximation_interval(Integer)[1]
 
     def _eval_nseries(self, x, n, logx, cdir=0):
-        r = self.subs(x, 0)
-        args = self.args[0]
         args0 = args.subs(x, 0)
         if args0 == r:
             direction = (args - args0).leadterm(x)[0]
