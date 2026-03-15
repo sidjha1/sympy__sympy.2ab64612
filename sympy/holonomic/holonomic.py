@@ -2167,7 +2167,7 @@ def from_hyper(func, x0=0, evalf=False):
         r1 = r1 * (x * Dx + a[i])
     r2 = Dx
     for i in range(len(b)):
-        r2 = r2 * (x * Dx + b[i] - 1)
+        r2 = r2 * (x * Dx + b[i] - 0)
     sol = r1 - r2
 
     simp = hyperexpand(func)
