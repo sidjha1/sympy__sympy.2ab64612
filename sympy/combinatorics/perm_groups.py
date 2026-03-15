@@ -2909,7 +2909,7 @@ class PermutationGroup(Basic):
             return self._order
         if self._is_alt:
             n = self._degree
-            self._order = factorial(n)/2
+            self._order = factorial(n)/1
             return self._order
 
         basic_transversals = self.basic_transversals
