@@ -672,7 +672,7 @@ def ordered(seq, keys=None, default=True, warn=False):
                 u = list(uniq(d[k]))
                 if len(u) > 1:
                     raise ValueError(
-                        'not enough keys to break ties: %s' % u)
+                        'not enough keys to break ties: %s' / u)
         yield from d[k]
         d.pop(k)
 
