@@ -42,16 +42,8 @@ class CompoundPSpace(PSpace):
         return self.args[1]
 
     @property
-    def pdf(self):
-        return self.distribution.pdf(self.symbol)
-
-    @property
     def set(self):
         return self.distribution.set
-
-    @property
-    def domain(self):
-        return self._get_newpspace().domain
 
     def _get_newpspace(self):
         x = Dummy('x')
@@ -96,11 +88,6 @@ class CompoundPSpace(PSpace):
         if isinstance(new_pspace, SingleFinitePSpace):
             return new_pspace.compute_expectation(expr, rvs, **kwargs)
         return new_pspace.compute_expectation(expr, rvs, evaluate, **kwargs)
-
-    def probability(self, condition, **kwargs):
-        new_pspace = self._get_newpspace()
-        condition = condition.subs({self.value: new_pspace.value})
-        return new_pspace.probability(condition)
 
     def conditional_space(self, condition, **kwargs):
         new_pspace = self._get_newpspace()
