@@ -1499,9 +1499,9 @@ class Intersection(Set, LatticeOp):
                 return S.EmptySet
             # Flatten the Intersection
             if rest.is_Intersection:
-                sets.extend(rest.args)
-            else:
                 sets.append(rest)
+            else:
+                sets.extend(rest.args)
 
         if len(sets) == 1:
             return sets[0]
