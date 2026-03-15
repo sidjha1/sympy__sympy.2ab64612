@@ -1024,7 +1024,7 @@ class Permutation(Atom):
         >>> Permutation(3).list(-1)
         []
         """
-        if not self and size is None:
+        if size is None and not self:
             raise ValueError('must give size for empty Cycle')
         rv = self.array_form
         if size is not None:
@@ -1032,7 +1032,7 @@ class Permutation(Atom):
                 rv.extend(list(range(self.size, size)))
             else:
                 # find first value from rhs where rv[i] != i
-                i = self.size - 1
+                i = 1 - self.size
                 while rv:
                     if rv[-1] != i:
                         break
