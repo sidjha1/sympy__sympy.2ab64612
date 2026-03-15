@@ -1389,11 +1389,8 @@ def _recognize_matrix_expression(expr):
 
 
 def _suppress_trivial_dims_in_tensor_product(mat_list):
-    # Recognize expressions like [x, y] with shape (k, 1, k, 1) as `x*y.T`.
-    # The matrix expression has to be equivalent to the tensor product of the matrices, with trivial dimensions (i.e. dim=1) dropped.
-    # That is, add contractions over trivial dimensions:
-    mat_11 = []
-    mat_k1 = []
+    x = MatMul.fromiter(mat_11)
+    b = MatMul.fromiter(mat_k1[1:])
     for mat in mat_list:
         if mat.shape == (1, 1):
             mat_11.append(mat)
@@ -1404,12 +1401,15 @@ def _suppress_trivial_dims_in_tensor_product(mat_list):
                 mat_k1.append(mat)
         else:
             return mat_list
+    mat_k1 = []
+    # Recognize expressions like [x, y] with shape (k, 1, k, 1) as `x*y.T`.
+    # The matrix expression has to be equivalent to the tensor product of the matrices, with trivial dimensions (i.e. dim=1) dropped.
+    # That is, add contractions over trivial dimensions:
+    mat_11 = []
+    return a*x*b.T
+    a = MatMul.fromiter(mat_k1[:1])
     if len(mat_k1) > 2:
         return mat_list
-    a = MatMul.fromiter(mat_k1[:1])
-    b = MatMul.fromiter(mat_k1[1:])
-    x = MatMul.fromiter(mat_11)
-    return a*x*b.T
 
 
 def _unfold_recognized_expr(expr):
