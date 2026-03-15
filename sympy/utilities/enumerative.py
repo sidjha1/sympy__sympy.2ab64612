@@ -1005,6 +1005,7 @@ class MultisetPartitionTraverser():
                 self.lpart -= 1
 
     def count_partitions(self, multiplicities):
+        self.dp_stack.append([(pkey, 0), ])
         """Returns the number of partitions of a multiset whose components
         have the multiplicities given in ``multiplicities``.
 
@@ -1074,25 +1075,6 @@ class MultisetPartitionTraverser():
         memoizing with a histogram of counts rather than a single
         count, and combining the histograms.
         """
-        # number of partitions so far in the enumeration
-        self.pcount = 0
-        # dp_stack is list of lists of (part_key, start_count) pairs
-        self.dp_stack = []
-
-        # dp_map is map part_key-> count, where count represents the
-        # number of multiset which are descendants of a part with this
-        # key, **or any of its decrements**
-
-        # Thus, when we find a part in the map, we add its count
-        # value to the running total, cut off the enumeration, and
-        # backtrack
-
-        if not hasattr(self, 'dp_map'):
-            self.dp_map = {}
-
-        self._initialize_enumeration(multiplicities)
-        pkey = part_key(self.top_part())
-        self.dp_stack.append([(pkey, 0), ])
         while True:
             while self.spread_part_multiplicity():
                 pkey = part_key(self.top_part())
@@ -1127,6 +1109,24 @@ class MultisetPartitionTraverser():
             # to be added to the list at the top of dp_stack
             pkey = part_key(self.top_part())
             self.dp_stack[-1].append((pkey, self.pcount),)
+        # dp_stack is list of lists of (part_key, start_count) pairs
+        self.dp_stack = []
+        pkey = part_key(self.top_part())
+
+        self._initialize_enumeration(multiplicities)
+        # number of partitions so far in the enumeration
+        self.pcount = 0
+
+        # dp_map is map part_key-> count, where count represents the
+        # number of multiset which are descendants of a part with this
+        # key, **or any of its decrements**
+
+        # Thus, when we find a part in the map, we add its count
+        # value to the running total, cut off the enumeration, and
+        # backtrack
+
+        if not hasattr(self, 'dp_map'):
+            self.dp_map = {}
 
 
 def part_key(part):
