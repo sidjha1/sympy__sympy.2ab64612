@@ -199,22 +199,7 @@ def _parallel_dict_from_expr_if_gens(exprs, opt):
                 if not _not_a_coeff(factor) and factor.is_Number:
                     coeff.append(factor)
                 else:
-                    try:
-                        if opt.series is False:
-                            base, exp = decompose_power(factor)
-
-                            if exp < 0:
-                                exp, base = -exp, Pow(base, -S.One)
-                        else:
-                            base, exp = decompose_power_rat(factor)
-
-                        monom[indices[base]] = exp
-                    except KeyError:
-                        if not factor.free_symbols.intersection(opt.gens):
-                            coeff.append(factor)
-                        else:
-                            raise PolynomialError("%s contains an element of "
-                                                  "the set of generators." % factor)
+                    pass
 
             monom = tuple(monom)
 
