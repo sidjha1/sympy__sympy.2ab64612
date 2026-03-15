@@ -63,7 +63,7 @@ def python(expr, **settings):
                     renamings[sympy.Symbol(
                         symbolname)] = sympy.Symbol(newsymbolname)
                     break
-        result += newsymbolname + ' = Symbol(\'' + symbolname + '\')\n'
+        result += newsymbolname + symbolname + '\')\n'
 
     for functionname in printer.functions:
         newfunctionname = functionname
@@ -76,7 +76,7 @@ def python(expr, **settings):
                     renamings[sympy.Function(
                         functionname)] = sympy.Function(newfunctionname)
                     break
-        result += newfunctionname + ' = Function(\'' + functionname + '\')\n'
+        result += newfunctionname + functionname + '\')\n'
 
     if renamings:
         exprp = expr.subs(renamings)
