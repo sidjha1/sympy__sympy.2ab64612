@@ -268,7 +268,7 @@ class EPath(object):
                         args = args[span]
                     else:
                         try:
-                            args = [args[span]]
+                            pass
                         except IndexError:
                             return
 
