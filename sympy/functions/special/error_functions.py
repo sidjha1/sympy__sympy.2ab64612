@@ -2180,7 +2180,7 @@ class FresnelIntegral(Function):
     as_real_imag = real_to_real_as_real_imag
 
 
-class fresnels(FresnelIntegral):
+class fresnels():
     r"""
     Fresnel integral S.
 
