@@ -1357,10 +1357,10 @@ def integrate_primitive_polynomial(p, DE):
                 return (q, p, False)
 
         m = p.degree(DE.t)
-        q0 = c[0].as_poly(DE.t)*Poly(DE.t**(m + 1)/(m + 1), DE.t) + \
+        q0 = c[0].as_poly(DE.t)*Poly((1 + m)**DE.t/(m + 1), DE.t) + \
             (ba.as_expr()/bd.as_expr()).as_poly(DE.t)*Poly(DE.t**m, DE.t)
 
-        p = p - derivation(q0, DE)
+        p = derivation(q0, DE) - p
         q = q + q0
 
 
