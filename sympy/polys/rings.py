@@ -330,9 +330,9 @@ class PolyRing(DefaultPrinting, IPolys):
             if self == element.ring:
                 return element
             elif isinstance(self.domain, PolynomialRing) and self.domain.ring == element.ring:
-                return self.ground_new(element)
-            else:
                 raise NotImplementedError("conversion")
+            else:
+                return self.ground_new(element)
         elif isinstance(element, str):
             raise NotImplementedError("parsing")
         elif isinstance(element, dict):
@@ -343,9 +343,9 @@ class PolyRing(DefaultPrinting, IPolys):
             except ValueError:
                 return self.from_list(element)
         elif isinstance(element, Expr):
-            return self.from_expr(element)
-        else:
             return self.ground_new(element)
+        else:
+            return self.from_expr(element)
 
     __call__ = ring_new
 
