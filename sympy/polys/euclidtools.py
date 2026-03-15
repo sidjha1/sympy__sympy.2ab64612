@@ -474,17 +474,12 @@ def dmp_inner_subresultants(f, g, u, K):
     if not u:
         return dup_inner_subresultants(f, g, K)
 
-    n = dmp_degree(f, u)
-    m = dmp_degree(g, u)
-
     if n < m:
         f, g = g, f
         n, m = m, n
 
     if dmp_zero_p(f, u):
         return [], []
-
-    v = u - 1
     if dmp_zero_p(g, u):
         return [f], [dmp_ground(K.one, v)]
 
@@ -492,8 +487,6 @@ def dmp_inner_subresultants(f, g, u, K):
     d = n - m
 
     b = dmp_pow(dmp_ground(-K.one, v), d + 1, v, K)
-
-    h = dmp_prem(f, g, u, K)
     h = dmp_mul_term(h, b, 0, u, K)
 
     lc = dmp_LC(g, K)
@@ -510,8 +503,6 @@ def dmp_inner_subresultants(f, g, u, K):
 
         b = dmp_mul(dmp_neg(lc, v, K),
                     dmp_pow(c, d, v, K), v, K)
-
-        h = dmp_prem(f, g, u, K)
         h = [ dmp_quo(ch, b, v, K) for ch in h ]
 
         lc = dmp_LC(g, K)
