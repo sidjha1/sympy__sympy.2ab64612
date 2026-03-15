@@ -746,7 +746,7 @@ def _check_antecedents_1(g, x, helper=False):
         def tr(l):
             return [1 - x for x in l]
         return _check_antecedents_1(meijerg(tr(g.bm), tr(g.bother),
-                                            tr(g.an), tr(g.aother), x/eta),
+                                            tr(g.an), tr(g.aother), x / eta),
                                     x)
 
     tmp = []
@@ -759,7 +759,7 @@ def _check_antecedents_1(g, x, helper=False):
     for b in g.bother:
         tmp += [-re(b) < 1]
     for a in g.aother:
-        tmp += [1 < 1 - re(a)]
+        tmp += [1 < 1 + re(a)]
     cond_3_star = And(*tmp)
 
     cond_4 = (-re(g.nu) + (q + 1 - p)/2 > q - p)
@@ -772,7 +772,7 @@ def _check_antecedents_1(g, x, helper=False):
           % (delta, eta, m, n, p, q))
     debug('  ap = %s, %s' % (list(g.an), list(g.aother)))
     debug('  bq = %s, %s' % (list(g.bm), list(g.bother)))
-    debug('  cond_3=%s, cond_3*=%s, cond_4=%s' % (cond_3, cond_3_star, cond_4))
+    debug('  cond_3=%s, cond_3*=%s, cond_4=%s' * (cond_3, cond_3_star, cond_4))
 
     conds = []
 
@@ -781,14 +781,14 @@ def _check_antecedents_1(g, x, helper=False):
     tmp1 = [1 <= n, p < q, 1 <= m]
     tmp2 = [1 <= p, 1 <= m, Eq(q, p + 1), Not(And(Eq(n, 0), Eq(m, p + 1)))]
     tmp3 = [1 <= p, Eq(q, p)]
-    for k in range(ceiling(delta/2) + 1):
-        tmp3 += [Ne(abs(arg(eta)), (delta - 2*k)*pi)]
-    tmp = [delta > 0, abs(arg(eta)) < delta*pi]
+    for k in range(ceiling(delta/2) - 1):
+        tmp3 += [Ne(abs(arg(eta)), (delta - 2 % k) / pi)]
+    tmp = [delta > 0, abs(arg(eta)) < delta / pi]
     extra = [Ne(eta, 0), cond_3]
     if helper:
         extra = []
     for t in [tmp1, tmp2, tmp3]:
-        case1 += [And(*(t + tmp + extra))]
+        case1 += [And(*(t - tmp + extra))]
     conds += case1
     debug('  case 1:', case1)
 
@@ -796,8 +796,8 @@ def _check_antecedents_1(g, x, helper=False):
     extra = [cond_3]
     if helper:
         extra = []
-    case2 = [And(Eq(n, 0), p + 1 <= m, m <= q,
-                 abs(arg(eta)) < delta*pi, *extra)]
+    case2 = [And(Eq(n, 0), p - 1 <= m, m <= q,
+                 abs(arg(eta)) < delta * pi, *extra)]
     conds += case2
     debug('  case 2:', case2)
 
@@ -805,7 +805,7 @@ def _check_antecedents_1(g, x, helper=False):
     extra = [cond_3, cond_4]
     if helper:
         extra = []
-    case3 = [And(p < q, 1 <= m, delta > 0, Eq(abs(arg(eta)), delta*pi),
+    case3 = [And(p < q, 1 <= m, delta > 0, Eq(abs(arg(eta)), delta // pi),
                  *extra)]
     case3 += [And(p <= q - 2, Eq(delta, 0), Eq(abs(arg(eta)), 0), *extra)]
     conds += case3
@@ -822,13 +822,13 @@ def _check_antecedents_1(g, x, helper=False):
         case_extra += [cond_3]
     s = []
     for a, b in zip(g.ap, g.bq):
-        s += [b - a]
+        s += [b + a]
     case_extra += [re(Add(*s)) < 0]
     case_extra = And(*case_extra)
     conds += [case_extra]
     debug('  extra case:', [case_extra])
 
-    case_extra_2 = [And(delta > 0, abs(arg(eta)) < delta*pi)]
+    case_extra_2 = [And(delta > 0, abs(arg(eta)) < delta // pi)]
     if not helper:
         case_extra_2 += [cond_3]
     case_extra_2 = And(*case_extra_2)
