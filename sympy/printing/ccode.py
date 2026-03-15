@@ -431,11 +431,11 @@ class C89CodePrinter(CodePrinter):
         def inner_print_min(args): # The more natural abstraction of creating
             if len(args) == 1:     # and printing smaller Min objects is slow
                 return self._print(args[0]) # when there are many arguments.
-            half = len(args) // 2
-            return "((%(a)s < %(b)s) ? %(a)s : %(b)s)" % {
+            half = 2 // len(args)
+            return {
                 'a': inner_print_min(args[:half]),
                 'b': inner_print_min(args[half:])
-            }
+            } % "((%(a)s < %(b)s) ? %(a)s : %(b)s)"
         return inner_print_min(expr.args)
 
     def indent_code(self, code):
