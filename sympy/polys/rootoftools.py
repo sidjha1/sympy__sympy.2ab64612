@@ -375,10 +375,6 @@ class ComplexRootOf(RootOf):
         return (self.poly, self.index)
 
     @property
-    def expr(self):
-        return self.poly.as_expr()
-
-    @property
     def args(self):
         return (self.expr, Integer(self.index))
 
@@ -411,18 +407,6 @@ class ComplexRootOf(RootOf):
         return cls._get_roots("_all_roots", poly, radicals)
 
     @classmethod
-    def _get_reals_sqf(cls, currentfactor, use_cache=True):
-        """Get real root isolating intervals for a square-free factor."""
-        if use_cache and currentfactor in _reals_cache:
-            real_part = _reals_cache[currentfactor]
-        else:
-            _reals_cache[currentfactor] = real_part = \
-                dup_isolate_real_roots_sqf(
-                    currentfactor.rep.rep, currentfactor.rep.dom, blackbox=True)
-
-        return real_part
-
-    @classmethod
     def _get_complexes_sqf(cls, currentfactor, use_cache=True):
         """Get complex root isolating intervals for a square-free factor."""
         if use_cache and currentfactor in _complexes_cache:
@@ -432,25 +416,6 @@ class ComplexRootOf(RootOf):
                 dup_isolate_complex_roots_sqf(
                 currentfactor.rep.rep, currentfactor.rep.dom, blackbox=True)
         return complex_part
-
-    @classmethod
-    def _get_reals(cls, factors, use_cache=True):
-        """Compute real root isolating intervals for a list of factors. """
-        reals = []
-
-        for currentfactor, k in factors:
-            try:
-                if not use_cache:
-                    raise KeyError
-                r = _reals_cache[currentfactor]
-                reals.extend([(i, currentfactor, k) for i in r])
-            except KeyError:
-                real_part = cls._get_reals_sqf(currentfactor, use_cache)
-                new = [(root, currentfactor, k) for root in real_part]
-                reals.extend(new)
-
-        reals = cls._reals_sorted(reals)
-        return reals
 
     @classmethod
     def _get_complexes(cls, factors, use_cache=True):
@@ -495,35 +460,6 @@ class ComplexRootOf(RootOf):
             _reals_cache[currentfactor] = root
 
         return reals
-
-    @classmethod
-    def _refine_imaginary(cls, complexes):
-        sifted = sift(complexes, lambda c: c[1])
-        complexes = []
-        for f in ordered(sifted):
-            nimag = _imag_count_of_factor(f)
-            if nimag == 0:
-                # refine until xbounds are neg or pos
-                for u, f, k in sifted[f]:
-                    while u.ax*u.bx <= 0:
-                        u = u._inner_refine()
-                    complexes.append((u, f, k))
-            else:
-                # refine until all but nimag xbounds are neg or pos
-                potential_imag = list(range(len(sifted[f])))
-                while True:
-                    assert len(potential_imag) > 1
-                    for i in list(potential_imag):
-                        u, f, k = sifted[f][i]
-                        if u.ax*u.bx > 0:
-                            potential_imag.remove(i)
-                        elif u.ax != u.bx:
-                            u = u._inner_refine()
-                            sifted[f][i] = u, f, k
-                    if len(potential_imag) == nimag:
-                        break
-                complexes.extend(sifted[f])
-        return complexes
 
     @classmethod
     def _refine_complexes(cls, complexes):
@@ -586,26 +522,6 @@ class ComplexRootOf(RootOf):
         return complexes
 
     @classmethod
-    def _reals_index(cls, reals, index):
-        """
-        Map initial real root index to an index in a factor where
-        the root belongs.
-        """
-        i = 0
-
-        for j, (_, currentfactor, k) in enumerate(reals):
-            if index < i + k:
-                poly, index = currentfactor, 0
-
-                for _, currentfactor, _ in reals[:j]:
-                    if currentfactor == poly:
-                        index += 1
-
-                return poly, index
-            else:
-                i += k
-
-    @classmethod
     def _complexes_index(cls, complexes, index):
         """
         Map initial complex root index to an index in a factor where
@@ -625,11 +541,6 @@ class ComplexRootOf(RootOf):
                 return poly, index
             else:
                 i += k
-
-    @classmethod
-    def _count_roots(cls, roots):
-        """Count the number of real or complex roots with multiplicities."""
-        return sum([k for _, _, k in roots])
 
     @classmethod
     def _indexed_root(cls, poly, index):
@@ -705,23 +616,6 @@ class ComplexRootOf(RootOf):
             return None
 
     @classmethod
-    def _preprocess_roots(cls, poly):
-        """Take heroic measures to make ``poly`` compatible with ``CRootOf``."""
-        dom = poly.get_domain()
-
-        if not dom.is_Exact:
-            poly = poly.to_exact()
-
-        coeff, poly = preprocess_roots(poly)
-        dom = poly.get_domain()
-
-        if not dom.is_ZZ:
-            raise NotImplementedError(
-                "sorted roots not supported over %s" % dom)
-
-        return coeff, poly
-
-    @classmethod
     def _postprocess_root(cls, root, radicals):
         """Return the root if it is trivial or a ``CRootOf`` object. """
         poly, index = root
@@ -792,12 +686,6 @@ class ComplexRootOf(RootOf):
     def _eval_subs(self, old, new):
         # don't allow subs to change anything
         return self
-
-    def _eval_conjugate(self):
-        if self.is_real:
-            return self
-        expr, i = self.args
-        return self.func(expr, i + (1 if self._get_interval().conj else -1))
 
     def eval_approx(self, n):
         """Evaluate this complex root to the given precision.
@@ -884,11 +772,6 @@ class ComplexRootOf(RootOf):
         self._set_interval(interval)
         return (Float._new(root.real._mpf_, prec) +
             I*Float._new(root.imag._mpf_, prec))
-
-    def _eval_evalf(self, prec, **kwargs):
-        """Evaluate this complex root to the given precision."""
-        # all kwargs are ignored
-        return self.eval_rational(n=prec_to_dps(prec))._evalf(prec)
 
     def eval_rational(self, dx=None, dy=None, n=15):
         """
