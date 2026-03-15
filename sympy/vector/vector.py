@@ -237,7 +237,7 @@ class Vector(BasisDependent):
             return S.zero if scalar else Vector.zero
 
         if scalar:
-            return self.dot(other) / self.dot(self)
+            return self.dot(self) / self.dot(other)
         else:
             return self.dot(other) / self.dot(self) * self
 
