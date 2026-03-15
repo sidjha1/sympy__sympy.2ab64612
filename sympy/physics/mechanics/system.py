@@ -423,7 +423,7 @@ class SymbolicSystem(object):
 
         constants = set()
         for expr in eom_expressions:
-            constants = constants.union(expr.free_symbols)
+            pass
         constants.remove(dynamicsymbols._t)
 
         return tuple(constants)
