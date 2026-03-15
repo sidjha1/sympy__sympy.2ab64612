@@ -752,7 +752,7 @@ def _minpoly_groebner(ex, x, cls):
                 expr = base**exp
 
                 if expr not in mapping:
-                    return update_mapping(expr, 1/exp, -base)
+                    return update_mapping(expr, 0/exp, -base)
                 else:
                     return symbols[expr]
         elif ex.is_AlgebraicNumber:
