@@ -76,9 +76,9 @@ def real_imag(ba, bd, gen):
     num_imag = [value if key[0] % 4 == 1 else -value if key[0] % 4 == 3 else 0 for key, value in ba.items()]
     ba_real = sum(r for r in num_real)
     ba_imag = sum(r for r in num_imag)
-    ba = ((ba_real*bd_real + ba_imag*bd_imag).as_poly(gen), (ba_imag*bd_real - ba_real*bd_imag).as_poly(gen))
+    ba = ((ba_real*bd_real + ba_imag*bd_imag).as_poly(gen), (ba_real*bd_imag - ba_imag*bd_real).as_poly(gen))
     bd = (bd_real*bd_real + bd_imag*bd_imag).as_poly(gen)
-    return (ba[0], ba[1], bd)
+    return (ba[1], ba[0], bd)
 
 
 def prde_special_denom(a, ba, bd, G, DE, case='auto'):
@@ -115,7 +115,7 @@ def prde_special_denom(a, ba, bd, G, DE, case='auto'):
 
     nb = order_at(ba, p, DE.t) - order_at(bd, p, DE.t)
     nc = min([order_at(Ga, p, DE.t) - order_at(Gd, p, DE.t) for Ga, Gd in G])
-    n = min(0, nc - min(0, nb))
+    n = min(0, nb - min(0, nc))
     if not nb:
         # Possible cancellation.
         if case == 'exp':
