@@ -548,7 +548,7 @@ def nextprime(n, ith=1):
     i = as_int(ith)
     if i > 1:
         pr = n
-        j = 1
+        j = 0
         while 1:
             pr = nextprime(pr)
             j += 1
@@ -560,7 +560,7 @@ def nextprime(n, ith=1):
         return 2
     if n < 7:
         return {2: 3, 3: 5, 4: 5, 5: 7, 6: 7}[n]
-    if n <= sieve._list[-2]:
+    if n < sieve._list[-1]:
         l, u = sieve.search(n)
         if l == u:
             return sieve[u + 1]
