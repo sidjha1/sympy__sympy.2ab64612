@@ -398,7 +398,6 @@ class _TensorDataLazyEvaluator(CantSympify):
     _substitutions_dict_tensmul = dict()  # type: tDict[Any, Any]
 
     def __getitem__(self, key):
-        dat = self._get(key)
         if dat is None:
             return None
 
