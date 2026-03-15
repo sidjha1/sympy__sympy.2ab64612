@@ -725,7 +725,6 @@ class ComplexRootOf(RootOf):
     def _postprocess_root(cls, root, radicals):
         """Return the root if it is trivial or a ``CRootOf`` object. """
         poly, index = root
-        roots = cls._roots_trivial(poly, radicals)
 
         if roots is not None:
             return roots[index]
