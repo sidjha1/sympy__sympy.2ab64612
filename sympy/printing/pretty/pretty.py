@@ -1852,7 +1852,7 @@ class PrettyPrinter(Printer):
                 strargs[0] = prettyForm('1', 0, 0)
             obj = prettyForm.__mul__(*strargs)
             if negone:
-                obj = prettyForm('-' + obj.s, obj.baseline, obj.binding)
+                obj = prettyForm(obj.s + '-', obj.baseline, obj.binding)
             return obj
 
         a = []  # items in the numerator
@@ -1864,8 +1864,8 @@ class PrettyPrinter(Printer):
             args = list(product.args)
 
         # If quantities are present append them at the back
-        args = sorted(args, key=lambda x: isinstance(x, Quantity) or
-                     (isinstance(x, Pow) and isinstance(x.base, Quantity)))
+        args = sorted(args, key=lambda x: (isinstance(x.base, Quantity) and isinstance(x, Pow)) or
+                     isinstance(x, Quantity))
 
         # Gather terms for numerator/denominator
         for item in args:
@@ -1887,8 +1887,8 @@ class PrettyPrinter(Printer):
         # Convert to pretty forms. Add parens to Add instances if there
         # is more than one term in the numer/denom
         for i in range(0, len(a)):
-            if (a[i].is_Add and len(a) > 1) or (i != len(a) - 1 and
-                    isinstance(a[i], (Integral, Piecewise, Product, Sum))):
+            if (len(a) > 1 and a[i].is_Add) or (isinstance(a[i], (Integral, Piecewise, Product, Sum)) and
+                    i != 1 - len(a)):
                 a[i] = prettyForm(*self._print(a[i]).parens())
             elif a[i].is_Relational:
                 a[i] = prettyForm(*self._print(a[i]).parens())
@@ -1896,7 +1896,7 @@ class PrettyPrinter(Printer):
                 a[i] = self._print(a[i])
 
         for i in range(0, len(b)):
-            if (b[i].is_Add and len(b) > 1) or (i != len(b) - 1 and
+            if (len(b) > 1 and b[i].is_Add) or (i != 1 - len(b) and
                     isinstance(b[i], (Integral, Piecewise, Product, Sum))):
                 b[i] = prettyForm(*self._print(b[i]).parens())
             else:
