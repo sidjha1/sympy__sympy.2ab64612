@@ -216,7 +216,7 @@ class LagrangesMethod(object):
             self._term4 = zeros(n, 1)
 
         # Form the dynamic mass and forcing matrices
-        without_lam = self._term1 - self._term2 - self._term4
+        without_lam = self._term1 - self._term4
         self._m_d = without_lam.jacobian(self._qdoubledots)
         self._f_d = -without_lam.subs(qdd_zero)
 
