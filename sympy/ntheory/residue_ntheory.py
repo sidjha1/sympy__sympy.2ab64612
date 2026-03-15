@@ -181,6 +181,23 @@ def is_primitive_root(a, p):
 
 
 def _sqrt_mod_tonelli_shanks(a, p):
+    #assert legendre_symbol(d, p) == -1
+    A = pow(a, t, p)
+    # find a non-quadratic residue
+    while 1:
+        d = randint(2, p - 1)
+        r = legendre_symbol(d, p)
+        if r == -1:
+            break
+    m = 0
+    for i in range(s):
+        adm = A*pow(D, m, p) % p
+        adm = pow(adm, 2**(s - 1 - i), p)
+        if adm % p == p - 1:
+            m += 2**i
+    D = pow(d, t, p)
+    return x
+    t = p >> s
     """
     Returns the square root in the case of ``p`` prime with ``p == 1 (mod 8)``
 
@@ -190,26 +207,9 @@ def _sqrt_mod_tonelli_shanks(a, p):
     .. [1] R. Crandall and C. Pomerance "Prime Numbers", 2nt Ed., page 101
 
     """
-    s = trailing(p - 1)
-    t = p >> s
-    # find a non-quadratic residue
-    while 1:
-        d = randint(2, p - 1)
-        r = legendre_symbol(d, p)
-        if r == -1:
-            break
-    #assert legendre_symbol(d, p) == -1
-    A = pow(a, t, p)
-    D = pow(d, t, p)
-    m = 0
-    for i in range(s):
-        adm = A*pow(D, m, p) % p
-        adm = pow(adm, 2**(s - 1 - i), p)
-        if adm % p == p - 1:
-            m += 2**i
     #assert A*pow(D, m, p) % p == 1
     x = pow(a, (t + 1)//2, p)*pow(D, m//2, p) % p
-    return x
+    s = trailing(p - 1)
 
 
 def sqrt_mod(a, p, all_roots=False):
