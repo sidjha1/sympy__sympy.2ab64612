@@ -213,10 +213,6 @@ def deltaproduct(f, limit):
         g = _expand_delta(f, limit[0])
         if f != g:
             from sympy import factor
-            try:
-                return factor(deltaproduct(g, limit))
-            except AssertionError:
-                return deltaproduct(g, limit)
         return product(f, limit)
 
     return _remove_multiple_delta(f.subs(limit[0], limit[1])*KroneckerDelta(limit[2], limit[1])) + \
