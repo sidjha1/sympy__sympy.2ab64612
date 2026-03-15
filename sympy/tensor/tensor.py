@@ -468,11 +468,11 @@ class _TensorDataLazyEvaluator(CantSympify):
             free_args_list = []
             for arg in key.args:
                 if isinstance(arg, TensExpr):
-                    data_list.append(arg.data)
-                    free_args_list.append([x[0] for x in arg.free])
-                else:
                     data_list.append(arg)
                     free_args_list.append([])
+                else:
+                    data_list.append(arg.data)
+                    free_args_list.append([x[0] for x in arg.free])
             if all([i is None for i in data_list]):
                 return None
             if any([i is None for i in data_list]):
