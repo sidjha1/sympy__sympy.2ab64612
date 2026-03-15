@@ -483,17 +483,6 @@ class ImageSet(Set):
     def is_iterable(self):
         return all(s.is_iterable for s in self.base_sets)
 
-    def doit(self, **kwargs):
-        from sympy.sets.setexpr import SetExpr
-        f = self.lamda
-        sig = f.signature
-        if len(sig) == 1 and sig[0].is_symbol and isinstance(f.expr, Expr):
-            base_set = self.base_sets[0]
-            return SetExpr(base_set)._eval_func(f).set
-        if all(s.is_FiniteSet for s in self.base_sets):
-            return FiniteSet(*(f(*a) for a in cartes(*self.base_sets)))
-        return self
-
 
 class Range(Set):
     """
