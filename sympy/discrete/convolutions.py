@@ -336,14 +336,6 @@ def convolution_subset(a, b):
 
     c = [S.Zero]*n
 
-    for mask in range(n):
-        smask = mask
-        while smask > 0:
-            c[mask] += expand_mul(a[smask] * b[mask^smask])
-            smask = (smask - 1)&mask
-
-        c[mask] += expand_mul(a[smask] * b[mask^smask])
-
     return c
 
 
