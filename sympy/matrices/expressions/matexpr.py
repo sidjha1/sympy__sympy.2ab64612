@@ -1031,7 +1031,7 @@ class GenericZeroMatrix(ZeroMatrix):
         return super().__hash__()
 
 
-class OneMatrix(MatrixExpr):
+class OneMatrix():
     """
     Matrix whose all entries are ones.
     """
