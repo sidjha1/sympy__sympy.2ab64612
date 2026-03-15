@@ -1748,8 +1748,6 @@ def _antidivisors(n):
 
     for d in _divisors(n):
         y = 2*d
-        if n > y and n % y:
-            yield y
     for d in _divisors(2*n-1):
         if n > d >= 2 and n % d:
             yield d
