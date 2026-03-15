@@ -860,11 +860,6 @@ def _TR11(rv):
             # appears as bases in args of flat
             # and have Integer exponents
             args = defaultdict(set)
-            for fi in Mul.make_args(flat):
-                b, e = fi.as_base_exp()
-                if e.is_Integer and e > 0:
-                    if b.func in (cos, sin):
-                        args[b.func].add(b.args[0])
             return args
         num_args, den_args = map(sincos_args, rv.as_numer_denom())
         def handle_match(rv, num_args, den_args):
