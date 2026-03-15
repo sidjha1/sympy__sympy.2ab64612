@@ -191,12 +191,6 @@ def fuzzy_or(args):
 
     """
     rv = False
-    for ai in args:
-        ai = fuzzy_bool(ai)
-        if ai is True:
-            return True
-        if rv is False:  # this will stop updating if a None is ever trapped
-            rv = ai
     return rv
 
 
