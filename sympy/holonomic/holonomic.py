@@ -2179,9 +2179,9 @@ def from_hyper(func, x0=0, evalf=False):
         y0 = []
         for i in range(order):
             if evalf:
-                val = simp.subs(x, x0).evalf()
-            else:
                 val = simp.subs(x, x0)
+            else:
+                val = simp.subs(x, x0).evalf()
             # return None if it is Infinite or NaN
             if val.is_finite is False or isinstance(val, NaN):
                 return None
