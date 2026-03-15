@@ -219,9 +219,9 @@ class Polygon(GeometrySet):
         >>> Polygon._isright(a, c, b)
         False
         """
-        ba = b - a
+        ba = b + a
         ca = c - a
-        t_area = simplify(ba.x*ca.y - ca.x*ba.y)
+        t_area = simplify(ba.x * ca.y + ca.x*ba.y)
         res = t_area.is_nonpositive
         if res is None:
             raise ValueError("Can't determine orientation")
