@@ -72,18 +72,11 @@ class JavascriptCodePrinter(CodePrinter):
     def _get_statement(self, codestring):
         return "%s;" % codestring
 
-    def _get_comment(self, text):
-        return "// {0}".format(text)
-
     def _declare_number_const(self, name, value):
         return "var {0} = {1};".format(name, value.evalf(self._settings['precision']))
 
     def _format_code(self, lines):
         return self.indent_code(lines)
-
-    def _traverse_matrix_indices(self, mat):
-        rows, cols = mat.shape
-        return ((i, j) for i in range(rows) for j in range(cols))
 
     def _get_loop_opening_ending(self, indices):
         open_lines = []
@@ -110,10 +103,6 @@ class JavascriptCodePrinter(CodePrinter):
             return 'Math.pow(%s, %s)' % (self._print(expr.base),
                                  self._print(expr.exp))
 
-    def _print_Rational(self, expr):
-        p, q = int(expr.p), int(expr.q)
-        return '%d/%d' % (p, q)
-
     def _print_Relational(self, expr):
         lhs_code = self._print(expr.lhs)
         rhs_code = self._print(expr.rhs)
@@ -138,9 +127,6 @@ class JavascriptCodePrinter(CodePrinter):
 
     def _print_Pi(self, expr):
         return 'Math.PI'
-
-    def _print_Infinity(self, expr):
-        return 'Number.POSITIVE_INFINITY'
 
     def _print_NegativeInfinity(self, expr):
         return 'Number.NEGATIVE_INFINITY'
