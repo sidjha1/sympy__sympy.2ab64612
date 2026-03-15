@@ -586,10 +586,6 @@ class DifferentialExtension:
                 self.exts.append('log')
                 self.D.append(cancel(darg.as_expr()/arg).as_poly(self.t,
                     expand=False))
-                if self.dummy:
-                    i = Dummy("i")
-                else:
-                    i = Symbol('i')
                 self.Tfuncs += [Lambda(i, log(arg.subs(self.x, i)))]
                 self.newf = self.newf.xreplace({log(arg): self.t})
                 new_extension = True
