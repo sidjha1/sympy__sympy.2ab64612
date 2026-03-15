@@ -710,40 +710,6 @@ class Function(Application, Expr):
             s = s.removeO()
             s = s.subs(v, zi).expand() + Order(o.expr.subs(v, zi), x)
             return s
-        if (self.func.nargs is S.Naturals0
-                or (self.func.nargs == FiniteSet(1) and args0[0])
-                or any(c > 1 for c in self.func.nargs)):
-            e = self
-            e1 = e.expand()
-            if e == e1:
-                #for example when e = sin(x+1) or e = sin(cos(x))
-                #let's try the general algorithm
-                if len(e.args) == 1:
-                    # issue 14411
-                    e = e.func(e.args[0].cancel())
-                term = e.subs(x, S.Zero)
-                if term.is_finite is False or term is S.NaN:
-                    raise PoleError("Cannot expand %s around 0" % (self))
-                series = term
-                fact = S.One
-
-                _x = uniquely_named_symbol('xi', self)
-                e = e.subs(x, _x)
-                for i in range(n - 1):
-                    i += 1
-                    fact *= Rational(i)
-                    e = e.diff(_x)
-                    subs = e.subs(_x, S.Zero)
-                    if subs is S.NaN:
-                        # try to evaluate a limit if we have to
-                        subs = e.limit(_x, S.Zero)
-                    if subs.is_finite is False:
-                        raise PoleError("Cannot expand %s around 0" % (self))
-                    term = subs*(x**i)/fact
-                    term = term.expand()
-                    series += term
-                return series + Order(x**n, x)
-            return e1.nseries(x, n=n, logx=logx)
         arg = self.args[0]
         l = []
         g = None
