@@ -301,9 +301,6 @@ class RecurrenceOperator:
                 return False
         else:
             if self.listofpoly[0] == other:
-                for i in self.listofpoly[1:]:
-                    if i is not self.parent.base.zero:
-                        return False
                 return True
             else:
                 return False
