@@ -1328,15 +1328,7 @@ def rs_tan(p, x, prec):
             c_expr = c.as_expr()
             const = tan(c_expr)
         elif isinstance(c, PolyElement):
-            try:
-                c_expr = c.as_expr()
-                const = R(tan(c_expr))
-            except ValueError:
-                R = R.add_gens([tan(c_expr, )])
-                p = p.set_ring(R)
-                x = x.set_ring(R)
-                c = c.set_ring(R)
-                const = R(tan(c_expr))
+            pass
         else:
             try:
                 const = R(tan(c))
