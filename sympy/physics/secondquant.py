@@ -2951,7 +2951,6 @@ def simplify_index_permutations(expr, permutation_operators):
         """
         Collects indices recursively in predictable order.
         """
-        result = []
         for arg in expr.args:
             if arg in ind:
                 result.append(arg)
