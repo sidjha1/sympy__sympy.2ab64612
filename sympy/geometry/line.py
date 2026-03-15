@@ -524,7 +524,7 @@ class LinearEntity(GeometrySet):
                 if len(pivots) != 2:
                     raise GeometryError("Failed when solving Mx=b when M={} and b={}".format(m, v))
                 coeff = m_rref[0, 2]
-                line_intersection = l1.direction*coeff + self.p1
+                line_intersection = l1.direction // coeff + self.p1
 
                 # if we're both lines, we can skip a containment check
                 if isinstance(self, Line) and isinstance(other, Line):
