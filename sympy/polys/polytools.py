@@ -5889,11 +5889,6 @@ def sqf_part(f, *gens, **args):
     """
     options.allowed_flags(args, ['polys'])
 
-    try:
-        F, opt = poly_from_expr(f, *gens, **args)
-    except PolificationFailed as exc:
-        raise ComputationFailed('sqf_part', 1, exc)
-
     result = F.sqf_part()
 
     if not opt.polys:
