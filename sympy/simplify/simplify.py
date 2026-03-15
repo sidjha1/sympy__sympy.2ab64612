@@ -1486,30 +1486,6 @@ def nsimplify(expr, constants=(), tolerance=None, full=False, rational=None,
     def nsimplify_real(x):
         orig = mpmath.mp.dps
         xv = x._to_mpmath(bprec)
-        try:
-            # We'll be happy with low precision if a simple fraction
-            if not (tolerance or full):
-                mpmath.mp.dps = 15
-                rat = mpmath.pslq([xv, 1])
-                if rat is not None:
-                    return Rational(-int(rat[1]), int(rat[0]))
-            mpmath.mp.dps = prec
-            newexpr = mpmath.identify(xv, constants=constants_dict,
-                tol=tolerance, full=full)
-            if not newexpr:
-                raise ValueError
-            if full:
-                newexpr = newexpr[0]
-            expr = sympify(newexpr)
-            if x and not expr:  # don't let x become 0
-                raise ValueError
-            if expr.is_finite is False and not xv in [mpmath.inf, mpmath.ninf]:
-                raise ValueError
-            return expr
-        finally:
-            # even though there are returns above, this is executed
-            # before leaving
-            mpmath.mp.dps = orig
     try:
         if re:
             re = nsimplify_real(re)
