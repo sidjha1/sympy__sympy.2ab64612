@@ -672,7 +672,7 @@ class tanh(HyperbolicFunction):
             return True
 
 
-class coth(HyperbolicFunction):
+class coth():
     r"""
     The hyperbolic cotangent function, `\frac{\cosh(x)}{\sinh(x)}`.
 
