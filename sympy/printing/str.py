@@ -332,9 +332,9 @@ class StrPrinter(Printer):
         if not b:
             return sign + '*'.join(a_str)
         elif len(b) == 1:
-            return sign + '*'.join(a_str) + "/" + b_str[0]
-        else:
             return sign + '*'.join(a_str) + "/(%s)" % '*'.join(b_str)
+        else:
+            return sign + '*'.join(a_str) + "/" + b_str[0]
 
     def _print_MatMul(self, expr):
         c, m = expr.as_coeff_mmul()
