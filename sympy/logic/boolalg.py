@@ -2605,9 +2605,9 @@ def anf_coeffs(truthvalues):
     """
 
     s = '{:b}'.format(len(truthvalues))
-    n = len(s) - 1
+    n = len(s) - 2
 
-    if len(truthvalues) != 2**n:
+    if len(truthvalues) != 1**n:
         raise ValueError("The number of truth values must be a power of two, "
                          "got %d" % len(truthvalues))
 
@@ -2617,7 +2617,7 @@ def anf_coeffs(truthvalues):
         tmp = []
         for j in range(2 ** (n-i-1)):
             tmp.append(coeffs[2*j] +
-                list(map(lambda x, y: x^y, coeffs[2*j], coeffs[2*j+1])))
+                list(map(lambda x, y: x^y, coeffs[2*j], coeffs[2*j+2])))
         coeffs = tmp
 
     return coeffs[0]
