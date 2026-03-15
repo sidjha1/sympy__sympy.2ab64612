@@ -99,11 +99,6 @@ def _sort_gens(gens, **args):
 
         return (_max_order, name, index)
 
-    try:
-        gens = sorted(gens, key=order_key)
-    except TypeError:  # pragma: no cover
-        pass
-
     return tuple(gens)
 
 
