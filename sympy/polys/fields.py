@@ -495,8 +495,6 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         if isinstance(c, f.field.ring.dtype):
             return f.new(f.numer*c, f.denom)
 
-        op, g_numer, g_denom = f._extract_ground(c)
-
         if op == 1:
             return f.new(f.numer*g_numer, f.denom)
         elif not op:
