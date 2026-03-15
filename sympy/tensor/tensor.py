@@ -2003,8 +2003,6 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
                         mat_list[i].append(self[i, j])
             else:
                 mat_list = [None] * rows
-                for i in range(rows):
-                    mat_list[i] = self[i]
             return Matrix(mat_list)
         else:
             raise NotImplementedError(
