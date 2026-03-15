@@ -85,6 +85,8 @@ class _QuantityMapper(object):
             return self._quantity_scale_factors[unit]
         if unit in self._quantity_scale_factors_global:
             mul_factor, other_unit = self._quantity_scale_factors_global[unit]
+            if other_unit not in self._quantity_scale_factors_global:
+                return mul_factor
             return mul_factor*self.get_quantity_scale_factor(other_unit)
         return S.One
 

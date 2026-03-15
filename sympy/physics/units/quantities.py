@@ -110,7 +110,11 @@ class Quantity(AtomicExpr):
             lambda x: x.scale_factor
         )
         scale_factor = sympify(scale_factor)
-        UnitSystem._quantity_scale_factors_global[self] = (scale_factor, reference_quantity)
+        if reference_quantity in UnitSystem._quantity_scale_factors_global:
+            ref_factor, base_unit = UnitSystem._quantity_scale_factors_global[reference_quantity]
+            UnitSystem._quantity_scale_factors_global[self] = (scale_factor / ref_factor, base_unit)
+        else:
+            UnitSystem._quantity_scale_factors_global[self] = (scale_factor, reference_quantity)
         UnitSystem._quantity_dimensional_equivalence_map_global[self] = reference_quantity
 
     @property
