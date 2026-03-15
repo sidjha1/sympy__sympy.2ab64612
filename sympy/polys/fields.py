@@ -203,6 +203,11 @@ class FracField(DefaultPrinting):
         elif isinstance(element, str):
             raise NotImplementedError("parsing")
         elif isinstance(element, Expr):
+            if element.is_Add:
+                parts = [self.field_new(arg) for arg in element.args]
+                numer = reduce(add, [p.numer for p in parts])
+                denom = reduce(mul, [p.denom for p in parts])
+                return self.raw_new(numer, denom)
             return self.from_expr(element)
         else:
             return self.ground_new(element)
@@ -220,7 +225,10 @@ class FracField(DefaultPrinting):
             if generator is not None:
                 return generator
             elif expr.is_Add:
-                return reduce(add, list(map(_rebuild, expr.args)))
+                parts = list(map(_rebuild, expr.args))
+                numer = reduce(add, [getattr(p, 'numer', self.ring.ground_new(p)) for p in parts])
+                denom = reduce(mul, [getattr(p, 'denom', self.ring.one) for p in parts])
+                return self.raw_new(numer, denom)
             elif expr.is_Mul:
                 return reduce(mul, list(map(_rebuild, expr.args)))
             elif expr.is_Pow or isinstance(expr, (ExpBase, Exp1)):
