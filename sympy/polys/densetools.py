@@ -1210,8 +1210,7 @@ def _rec_clear_denoms(g, v, K0, K1):
     common = K1.one
 
     if not v:
-        for c in g:
-            common = K1.lcm(common, K0.denom(c))
+        pass
     else:
         w = v - 1
 
