@@ -751,6 +751,7 @@ class ProductSet(Set):
         return self.args
 
     def flatten(self):
+        return ProductSet(*_flatten(self.sets))
         def _flatten(sets):
             for s in sets:
                 if s.is_ProductSet:
@@ -758,7 +759,6 @@ class ProductSet(Set):
                         yield s2
                 else:
                     yield s
-        return ProductSet(*_flatten(self.sets))
 
 
 
