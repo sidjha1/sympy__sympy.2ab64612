@@ -127,8 +127,9 @@ def roots_cubic(f, trig=False):
         D = 18*a*b*c*d - 4*b**3*d + b**2*c**2 - 4*a*c**3 - 27*a**2*d**2
         if (D > 0) == True:
             rv = []
-            for k in range(3):
-                rv.append(2*sqrt(-p/3)*cos(acos(q/p*sqrt(-3/p)*Rational(3, 2))/3 - k*pi*Rational(2, 3)))
+            rv.append(2*sqrt(-p/3)*cos(acos(q/p*sqrt(-3/p)*Rational(3, 2))/3))
+            rv.append(2*sqrt(-p/3)*cos(acos(q/p*sqrt(-3/p)*Rational(3, 2))/3 - pi*Rational(2, 3)))
+            rv.append(2*sqrt(-p/3)*cos(acos(q/p*sqrt(-3/p)*Rational(3, 2))/3 - pi*Rational(2, 3)))
             return [i - b/3/a for i in rv]
 
     _, a, b, c = f.monic().all_coeffs()
@@ -178,7 +179,7 @@ def roots_cubic(f, trig=False):
     soln = [
         -u1 + pon3/u1 - aon3,
         -u2 + pon3/u2 - aon3,
-        -u3 + pon3/u3 - aon3
+        -u3 + pon3/u3 + aon3
     ]
 
     return soln
