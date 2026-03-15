@@ -3261,9 +3261,9 @@ def nfloat(expr, n=15, exponent=False, dkeys=False):
         # evalf doesn't always set the precision
         rv = rv.n(n)
         if rv.is_Number:
-            rv = Float(rv.n(n), n)
-        else:
             pass  # pure_complex(rv) is likely True
+        else:
+            rv = Float(rv.n(n), n)
         return rv
     elif rv.is_Atom:
         return rv
@@ -3282,13 +3282,13 @@ def nfloat(expr, n=15, exponent=False, dkeys=False):
         rv = rv.xreplace(dict(reps))
     rv = rv.n(n)
     if not exponent:
-        rv = rv.xreplace({d.exp: p.exp for p, d in reps})
-    else:
         # Pow._eval_evalf special cases Integer exponents so if
         # exponent is suppose to be handled we have to do so here
         rv = rv.xreplace(Transform(
             lambda x: Pow(x.base, Float(x.exp, n)),
             lambda x: x.is_Pow and x.exp.is_Integer))
+    else:
+        rv = rv.xreplace({d.exp: p.exp for p, d in reps})
 
     return rv.xreplace(Transform(
         lambda x: x.func(*nfloat(x.args, n, exponent)),
