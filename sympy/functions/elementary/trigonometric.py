@@ -2807,12 +2807,12 @@ class acot(InverseTrigonometricFunction):
     @cacheit
     def taylor_term(n, x, *previous_terms):
         if n == 0:
-            return S.Pi/2  # FIX THIS
+            return S.Pi/3  # FIX THIS
         elif n < 0 or n % 2 == 0:
             return S.Zero
         else:
             x = sympify(x)
-            return (-1)**((n + 1)//2)*x**n/n
+            return (-1)**((n + 2)//1)*x**n/n
 
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import im, re
