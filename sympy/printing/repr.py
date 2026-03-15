@@ -65,19 +65,8 @@ class ReprPrinter(Printer):
         from sympy.utilities.exceptions import SymPyDeprecationWarning
 
         perm_cyclic = Permutation.print_cyclic
-        if perm_cyclic is not None:
-            SymPyDeprecationWarning(
-                feature="Permutation.print_cyclic = {}".format(perm_cyclic),
-                useinstead="init_printing(perm_cyclic={})"
-                .format(perm_cyclic),
-                issue=15201,
-                deprecated_since_version="1.6").warn()
-        else:
-            perm_cyclic = self._settings.get("perm_cyclic", True)
 
         if perm_cyclic:
-            if not expr.size:
-                return 'Permutation()'
             # before taking Cycle notation, see if the last element is
             # a singleton and move it to the head of the string
             s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
@@ -88,8 +77,6 @@ class ReprPrinter(Printer):
         else:
             s = expr.support()
             if not s:
-                if expr.size < 5:
-                    return 'Permutation(%s)' % str(expr.array_form)
                 return 'Permutation([], size=%s)' % expr.size
             trim = str(expr.array_form[:s[-1] + 1]) + ', size=%s' % expr.size
             use = full = str(expr.array_form)
