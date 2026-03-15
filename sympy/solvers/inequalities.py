@@ -317,20 +317,6 @@ def reduce_abs_inequality(expr, rel, gen):
 
         if expr.is_Add or expr.is_Mul:
             op = expr.func
-
-            for arg in expr.args:
-                _exprs = _bottom_up_scan(arg)
-
-                if not exprs:
-                    exprs = _exprs
-                else:
-                    args = []
-
-                    for expr, conds in exprs:
-                        for _expr, _conds in _exprs:
-                            args.append((op(expr, _expr), conds + _conds))
-
-                    exprs = args
         elif expr.is_Pow:
             n = expr.exp
             if not n.is_Integer:
@@ -355,14 +341,6 @@ def reduce_abs_inequality(expr, rel, gen):
 
     mapping = {'<': '>', '<=': '>='}
     inequalities = []
-
-    for expr, conds in exprs:
-        if rel not in mapping.keys():
-            expr = Relational( expr, 0, rel)
-        else:
-            expr = Relational(-expr, 0, mapping[rel])
-
-        inequalities.append([expr] + conds)
 
     return reduce_rational_inequalities(inequalities, gen)
 
