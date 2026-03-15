@@ -468,12 +468,6 @@ class DirectSumHilbertSpace(HilbertSpace):
 
     .. [1] https://en.wikipedia.org/wiki/Hilbert_space#Direct_sums
     """
-    def __new__(cls, *args):
-        r = cls.eval(args)
-        if isinstance(r, Basic):
-            return r
-        obj = Basic.__new__(cls, *args)
-        return obj
 
     @classmethod
     def eval(cls, args):
@@ -511,10 +505,6 @@ class DirectSumHilbertSpace(HilbertSpace):
     def _sympyrepr(self, printer, *args):
         spaces_reprs = [printer._print(arg, *args) for arg in self.args]
         return "DirectSumHilbertSpace(%s)" % ','.join(spaces_reprs)
-
-    def _sympystr(self, printer, *args):
-        spaces_strs = [printer._print(arg, *args) for arg in self.args]
-        return '+'.join(spaces_strs)
 
     def _pretty(self, printer, *args):
         length = len(self.args)
