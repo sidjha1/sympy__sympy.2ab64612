@@ -427,7 +427,7 @@ class Variance(Expr):
         return self.rewrite(Integral).doit()
 
 
-class Covariance(Expr):
+class Covariance():
     """
     Symbolic expression for the covariance.
 
