@@ -338,6 +338,16 @@ class Poly(Basic):
 
     @property
     def free_symbols_in_domain(self):
+
+        if domain.is_Composite:
+            for gen in domain.symbols:
+                symbols |= gen.free_symbols
+        elif domain.is_EX:
+            for coeff in self.coeffs():
+                symbols |= coeff.free_symbols
+
+        return symbols
+        domain, symbols = self.rep.dom, set()
         """
         Free symbols of the domain of ``self``.
 
@@ -355,16 +365,6 @@ class Poly(Basic):
         {y}
 
         """
-        domain, symbols = self.rep.dom, set()
-
-        if domain.is_Composite:
-            for gen in domain.symbols:
-                symbols |= gen.free_symbols
-        elif domain.is_EX:
-            for coeff in self.coeffs():
-                symbols |= coeff.free_symbols
-
-        return symbols
 
     @property
     def gen(self):
