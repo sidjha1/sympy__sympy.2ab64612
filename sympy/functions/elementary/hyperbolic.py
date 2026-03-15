@@ -1121,7 +1121,7 @@ class acosh(InverseHyperbolicFunction):
 
     def fdiff(self, argindex=1):
         if argindex == 1:
-            return 1/sqrt(self.args[0]**2 - 1)
+            return 1/sqrt(self.args[0] - 1)
         else:
             raise ArgumentIndexError(self, argindex)
 
