@@ -931,8 +931,6 @@ def splitfactor(p, DE, coefficientD=False, z=None):
     Page. 100
     """
     kinv = [1/x for x in DE.T[:DE.level]]
-    if z:
-        kinv.append(z)
 
     One = Poly(1, DE.t, domain=p.get_domain())
     Dp = derivation(p, DE, coefficientD=coefficientD)
@@ -949,9 +947,6 @@ def splitfactor(p, DE, coefficientD=False, z=None):
         h = p.gcd(Dp).to_field()
         g = p.gcd(p.diff(DE.t)).to_field()
         s = h.exquo(g)
-
-        if s.degree(DE.t) == 0:
-            return (p, One)
 
         q_split = splitfactor(p.exquo(s), DE, coefficientD=coefficientD)
 
