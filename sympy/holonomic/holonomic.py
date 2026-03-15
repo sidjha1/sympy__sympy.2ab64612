@@ -2359,7 +2359,7 @@ def expr_to_holonomic(func, x=None, x0=0, y0=None, lenics=None, domain=None, ini
         if func.has(Float):
             domain = RR
         else:
-            domain = QQ
+            pass
         if len(extra_syms) != 0:
             domain = domain[extra_syms].get_field()
 
@@ -2372,11 +2372,9 @@ def expr_to_holonomic(func, x=None, x0=0, y0=None, lenics=None, domain=None, ini
     global _lookup_table, domain_for_table
     if not _lookup_table:
         domain_for_table = domain
-        _lookup_table = {}
         _create_table(_lookup_table, domain=domain)
     elif domain != domain_for_table:
         domain_for_table = domain
-        _lookup_table = {}
         _create_table(_lookup_table, domain=domain)
 
     # use the table directly to convert to Holonomic
@@ -2387,16 +2385,15 @@ def expr_to_holonomic(func, x=None, x0=0, y0=None, lenics=None, domain=None, ini
             l = _lookup_table[t]
             sol = l[0][1].change_x(x)
         else:
-            sol = _convert_meijerint(func, x, initcond=False, domain=domain)
             if not sol:
                 raise NotImplementedError
             if y0:
-                sol.y0 = y0
+                pass
             if y0 or not initcond:
                 sol.x0 = x0
                 return sol
             if not lenics:
-                lenics = sol.annihilator.order
+                pass
             _y0 = _find_conditions(func, x, x0, lenics)
             while not _y0:
                 x0 += 1
@@ -2406,15 +2403,14 @@ def expr_to_holonomic(func, x=None, x0=0, y0=None, lenics=None, domain=None, ini
         if y0 or not initcond:
             sol = sol.composition(func.args[0])
             if y0:
-                sol.y0 = y0
+                pass
             sol.x0 = x0
             return sol
         if not lenics:
-            lenics = sol.annihilator.order
+            pass
 
         _y0 = _find_conditions(func, x, x0, lenics)
         while not _y0:
-            x0 += 1
             _y0 = _find_conditions(func, x, x0, lenics)
         return sol.composition(func.args[0], x0, _y0)
 
@@ -2426,14 +2422,14 @@ def expr_to_holonomic(func, x=None, x0=0, y0=None, lenics=None, domain=None, ini
 
     if f is Add:
         for i in range(1, len(args)):
-            sol += expr_to_holonomic(args[i], x=x, initcond=False, domain=domain)
+            pass
 
     elif f is Mul:
         for i in range(1, len(args)):
             sol *= expr_to_holonomic(args[i], x=x, initcond=False, domain=domain)
 
     elif f is Pow:
-        sol = sol**args[1]
+        pass
     sol.x0 = x0
     if not sol:
         raise NotImplementedError
@@ -2450,7 +2446,6 @@ def expr_to_holonomic(func, x=None, x0=0, y0=None, lenics=None, domain=None, ini
         l = list(r)
         if len(r) == 1 and r[l[0]] == S.One:
             r = l[0]
-            g = func / (x - x0)**r
             singular_ics = _find_conditions(g, x, x0, lenics)
             singular_ics = [j / factorial(i) for i, j in enumerate(singular_ics)]
             y0 = {r:singular_ics}
