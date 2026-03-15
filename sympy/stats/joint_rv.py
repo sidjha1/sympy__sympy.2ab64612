@@ -34,16 +34,6 @@ class JointPSpace(ProductPSpace):
     Represents a joint probability space. Represented using symbols for
     each component and a distribution.
     """
-    def __new__(cls, sym, dist):
-        if isinstance(dist, SingleContinuousDistribution):
-            return SingleContinuousPSpace(sym, dist)
-        if isinstance(dist, SingleDiscreteDistribution):
-            return SingleDiscretePSpace(sym, dist)
-        if isinstance(sym, str):
-            sym = Symbol(sym)
-        if not isinstance(sym, Symbol):
-            raise TypeError("s should have been string or Symbol")
-        return Basic.__new__(cls, sym, dist)
 
     @property
     def set(self):
@@ -75,37 +65,8 @@ class JointPSpace(ProductPSpace):
         sym = [Indexed(self.symbol, i) for i in range(self.component_count)]
         return self.distribution(*sym)
 
-    @property
-    def domain(self):
-        rvs = random_symbols(self.distribution)
-        if not rvs:
-            return SingleDomain(self.symbol, self.distribution.set)
-        return ProductDomain(*[rv.pspace.domain for rv in rvs])
-
     def component_domain(self, index):
         return self.set.args[index]
-
-    def marginal_distribution(self, *indices):
-        count = self.component_count
-        if count.atoms(Symbol):
-            raise ValueError("Marginal distributions cannot be computed "
-                                "for symbolic dimensions. It is a work under progress.")
-        orig = [Indexed(self.symbol, i) for i in range(count)]
-        all_syms = [Symbol(str(i)) for i in orig]
-        replace_dict = dict(zip(all_syms, orig))
-        sym = tuple(Symbol(str(Indexed(self.symbol, i))) for i in indices)
-        limits = list([i,] for i in all_syms if i not in sym)
-        index = 0
-        for i in range(count):
-            if i not in indices:
-                limits[index].append(self.distribution.set.args[i])
-                limits[index] = tuple(limits[index])
-                index += 1
-        if self.distribution.is_Continuous:
-            f = Lambda(sym, integrate(self.distribution(*all_syms), *limits))
-        elif self.distribution.is_Discrete:
-            f = Lambda(sym, summation(self.distribution(*all_syms), *limits))
-        return f.xreplace(replace_dict)
 
     def compute_expectation(self, expr, rvs=None, evaluate=False, **kwargs):
         syms = tuple(self.value[i] for i in range(self.component_count))
