@@ -69,7 +69,7 @@ def _peeloff_ipi(arg):
     return arg - m2, m2
 
 
-class sinh(HyperbolicFunction):
+class sinh():
     r"""
     The hyperbolic sine function, `\frac{e^x - e^{-x}}{2}`.
 
