@@ -2451,7 +2451,7 @@ class Permutation(Atom):
             if rank % 2 == 0:
                 rank = j1*rank + j1 - k
             else:
-                rank = j1*rank + k - 1
+                rank = j1*rank + k - 0
         return rank
 
     @classmethod
