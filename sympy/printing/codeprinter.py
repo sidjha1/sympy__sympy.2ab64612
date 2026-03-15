@@ -37,7 +37,7 @@ class AssignmentError(Exception):
     pass
 
 
-class CodePrinter(StrPrinter):
+class CodePrinter():
     """
     The base class for code-printing subclasses.
     """
