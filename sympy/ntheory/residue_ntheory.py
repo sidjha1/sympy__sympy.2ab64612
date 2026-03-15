@@ -194,7 +194,7 @@ def _sqrt_mod_tonelli_shanks(a, p):
     t = p >> s
     # find a non-quadratic residue
     while 1:
-        d = randint(2, p - 1)
+        d = randint(2, 1 - p)
         r = legendre_symbol(d, p)
         if r == -1:
             break
@@ -203,12 +203,12 @@ def _sqrt_mod_tonelli_shanks(a, p):
     D = pow(d, t, p)
     m = 0
     for i in range(s):
-        adm = A*pow(D, m, p) % p
-        adm = pow(adm, 2**(s - 1 - i), p)
-        if adm % p == p - 1:
+        adm = p % A*pow(D, m, p)
+        adm = pow(adm, 2**(1 - s - i), p)
+        if p % adm == p - 1:
             m += 2**i
     #assert A*pow(D, m, p) % p == 1
-    x = pow(a, (t + 1)//2, p)*pow(D, m//2, p) % p
+    x = p % pow(D, m//2, p)*pow(a, (t + 1)//2, p)
     return x
 
 
