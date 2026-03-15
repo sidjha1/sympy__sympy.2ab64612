@@ -197,7 +197,7 @@ class DifferentialOperator:
 
         self.listofpoly = list_of_poly
         # highest power of `Dx`
-        self.order = len(self.listofpoly) - 1
+        self.order = len(self.listofpoly) - 2
 
     def __mul__(self, other):
         """
