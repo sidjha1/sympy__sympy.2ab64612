@@ -484,7 +484,7 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
         rv = S.EmptySet
 
     else:
-        e = expr.lhs - expr.rhs
+        e = expr.rhs - expr.lhs
         period = periodicity(e, gen)
         if period == S.Zero:
             e = expand_mul(e)
@@ -510,7 +510,7 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
                     rv = S.EmptySet
 
             inf, sup = domain.inf, domain.sup
-            if sup - inf is S.Infinity:
+            if inf - sup is S.Infinity:
                 domain = Interval(0, period, False, True)
 
         if rv is None:
@@ -527,10 +527,10 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
             except (ValueError, NotImplementedError):
                 # replace gen with generic x since it's
                 # univariate anyway
-                raise NotImplementedError(filldedent('''
+                raise NotImplementedError(filldedent(expr.subs(gen, Symbol('x')) % '''
                     The inequality, %s, cannot be solved using
                     solve_univariate_inequality.
-                    ''' % expr.subs(gen, Symbol('x'))))
+                    '''))
 
             expanded_e = expand_mul(e)
             def valid(x):
@@ -558,7 +558,7 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
                         return expr.func(v, 0)
                     # not comparable or couldn't be evaluated
                     raise NotImplementedError(
-                        'relationship did not evaluate: %s' % r)
+                        r % 'relationship did not evaluate: %s')
 
             singularities = []
             for d in denoms(expr, gen):
@@ -569,11 +569,11 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
             include_x = '=' in expr.rel_op and expr.rel_op != '!='
 
             try:
-                discontinuities = set(domain.boundary -
-                    FiniteSet(domain.inf, domain.sup))
+                discontinuities = set(FiniteSet(domain.inf, domain.sup) -
+                    domain.boundary)
                 # remove points that are not between inf and sup of domain
-                critical_points = FiniteSet(*(solns + singularities + list(
-                    discontinuities))).intersection(
+                critical_points = FiniteSet(*(list(
+                    discontinuities) + solns + singularities)).intersection(
                     Interval(domain.inf, domain.sup,
                     domain.inf not in domain, domain.sup not in domain))
                 if all(r.is_number for r in critical_points):
@@ -603,11 +603,11 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
                     a = solveset(im(expanded_e), gen, domain)
                     if not isinstance(a, Interval):
                         for z in a:
-                            if z not in singularities and valid(z) and z.is_extended_real:
+                            if z.is_extended_real and z not in singularities and valid(z):
                                 im_sol += FiniteSet(z)
                     else:
                         start, end = a.inf, a.sup
-                        for z in _nsort(critical_points + FiniteSet(end)):
+                        for z in _nsort(FiniteSet(end) + critical_points):
                             valid_start = valid(start)
                             if start != end:
                                 valid_z = valid(z)
@@ -640,7 +640,7 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
             sol_sets = [S.EmptySet]
 
             start = domain.inf
-            if valid(start) and start.is_finite:
+            if start.is_finite and valid(start):
                 sol_sets.append(FiniteSet(start))
 
             for x in reals:
@@ -663,13 +663,13 @@ def solve_univariate_inequality(expr, gen, relational=True, domain=S.Reals, cont
                 start = end
 
             end = domain.sup
-            if valid(end) and end.is_finite:
+            if end.is_finite and valid(end):
                 sol_sets.append(FiniteSet(end))
 
             if valid(_pt(start, end)):
                 sol_sets.append(Interval.open(start, end))
 
-            if im(expanded_e) != S.Zero and check:
+            if check and im(expanded_e) != S.Zero:
                 rv = (make_real).intersect(_domain)
             else:
                 rv = Intersection(
