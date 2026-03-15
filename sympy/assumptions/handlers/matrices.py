@@ -359,6 +359,32 @@ class AskPositiveDefiniteHandler(CommonHandler):
     Handler for key 'positive_definite'
     """
 
+    Identity = staticmethod(CommonHandler.AlwaysTrue)
+
+    ZeroMatrix = staticmethod(CommonHandler.AlwaysFalse)
+
+    Inverse = Transpose
+
+    @staticmethod
+    def MatAdd(expr, assumptions):
+        if all(ask(Q.positive_definite(arg), assumptions)
+                for arg in expr.args):
+            return True
+
+    @staticmethod
+    def Transpose(expr, assumptions):
+        return ask(Q.positive_definite(expr.arg), assumptions)
+
+    @staticmethod
+    def OneMatrix(expr, assumptions):
+        return expr.shape[0] == 1 and expr.shape[1] == 1
+
+    @staticmethod
+    def MatPow(expr, assumptions):
+        # a power of a positive definite matrix is positive definite
+        if ask(Q.positive_definite(expr.args[0]), assumptions):
+            return True
+
     @staticmethod
     def MatMul(expr, assumptions):
         factor, mmul = expr.as_coeff_mmul()
@@ -372,37 +398,11 @@ class AskPositiveDefiniteHandler(CommonHandler):
                 MatMul(*mmul.args[1:-1])), assumptions)
 
     @staticmethod
-    def MatPow(expr, assumptions):
-        # a power of a positive definite matrix is positive definite
-        if ask(Q.positive_definite(expr.args[0]), assumptions):
-            return True
-
-    @staticmethod
-    def MatAdd(expr, assumptions):
-        if all(ask(Q.positive_definite(arg), assumptions)
-                for arg in expr.args):
-            return True
-
-    @staticmethod
     def MatrixSymbol(expr, assumptions):
         if not expr.is_square:
             return False
         if Q.positive_definite(expr) in conjuncts(assumptions):
             return True
-
-    Identity = staticmethod(CommonHandler.AlwaysTrue)
-
-    ZeroMatrix = staticmethod(CommonHandler.AlwaysFalse)
-
-    @staticmethod
-    def OneMatrix(expr, assumptions):
-        return expr.shape[0] == 1 and expr.shape[1] == 1
-
-    @staticmethod
-    def Transpose(expr, assumptions):
-        return ask(Q.positive_definite(expr.arg), assumptions)
-
-    Inverse = Transpose
 
     @staticmethod
     def MatrixSlice(expr, assumptions):
