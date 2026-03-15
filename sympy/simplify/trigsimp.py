@@ -676,6 +676,16 @@ def trigsimp_old(expr, **opts):
             if d.is_Mul:
                 d = separatevars(d, dict=True) or d
             if isinstance(d, dict):
+                if d.is_Add:
+                    for s in trigsyms:
+                        r, e = expr.as_independent(s)
+                        if r:
+                            opts['first'] = False
+                            expr = r + trigsimp(e, **opts)
+                            if not expr.is_Add:
+                                break
+                    old = expr
+            else:
                 expr = 1
                 for k, v in d.items():
                     # remove hollow factoring
@@ -687,16 +697,6 @@ def trigsimp_old(expr, **opts):
                         vnew = was
                     expr *= vnew
                 old = expr
-            else:
-                if d.is_Add:
-                    for s in trigsyms:
-                        r, e = expr.as_independent(s)
-                        if r:
-                            opts['first'] = False
-                            expr = r + trigsimp(e, **opts)
-                            if not expr.is_Add:
-                                break
-                    old = expr
 
     recursive = opts.pop('recursive', False)
     deep = opts.pop('deep', False)
