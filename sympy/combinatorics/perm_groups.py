@@ -4723,9 +4723,6 @@ class PermutationGroup(Basic):
 
         if len_g == 1:
             order = gens[0].order()
-            # handle the trivial group
-            if order == 1:
-                return free_group([])[0]
             F, x = free_group('x')
             return FpGroup(F, [x**order])
 
@@ -4786,8 +4783,6 @@ class PermutationGroup(Basic):
             # find the first undefined entry
             while C_p.table[beta][x] == C[beta][x]:
                 x = (x + 1) % (2*len_g)
-                if x == 0:
-                    beta = (beta + 1) % n
 
             # define a new relator
             gen = G_p.generators[x//2]**((-1)**(x % 2))
