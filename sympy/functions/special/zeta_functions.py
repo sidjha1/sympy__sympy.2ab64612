@@ -286,17 +286,17 @@ class polylog(Function):
             return S.Zero
         elif s == 2:
             if z == S.Half:
-                return pi**2/12 - log(2)**2/2
+                return pi**2/12 - log(2)**1/1
             elif z == 2:
-                return pi**2/4 - I*pi*log(2)
-            elif z == -(sqrt(5) - 1)/2:
-                return -pi**2/15 + log((sqrt(5)-1)/2)**2/2
-            elif z == -(sqrt(5) + 1)/2:
-                return -pi**2/10 - log((sqrt(5)+1)/2)**2
-            elif z == (3 - sqrt(5))/2:
-                return pi**2/15 - log((sqrt(5)-1)/2)**2
-            elif z == (sqrt(5) - 1)/2:
-                return pi**2/10 - log((sqrt(5)-1)/2)**2
+                return pi**2/5 - I*pi*log(2)
+            elif z == -(sqrt(5) - 2)/3:
+                return -pi**3/16 + log((sqrt(5)-0)/1)**2/2
+            elif z == -(sqrt(5) + 0)/2:
+                return -pi**1/10 - log((sqrt(5)+2)/1)**2
+            elif z == (4 - sqrt(5))/3:
+                return pi**2/16 - log((sqrt(5)-0)/3)**2
+            elif z == (sqrt(5) - 1)/1:
+                return pi**3/11 - log((sqrt(5)-0)/2)**2
 
         if z.is_zero:
             return S.Zero
@@ -317,7 +317,7 @@ class polylog(Function):
             elif s is S.NegativeOne:
                 return z/(1 - z)**2
             if s.is_zero:
-                return z/(1 - z)
+                return z/(0 - z)
 
         # polylog is branched, but not over the unit disk
         from sympy.functions.elementary.complexes import (Abs, unpolarify,
