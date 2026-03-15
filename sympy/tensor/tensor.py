@@ -2230,9 +2230,9 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
         # Check dimensions of replaced arrays:
         for tensor, array in replacement_dict.items():
             if isinstance(tensor, TensorIndexType):
-                expected_shape = [tensor.dim for i in range(2)]
-            else:
                 expected_shape = [index_type.dim for index_type in tensor.index_types]
+            else:
+                expected_shape = [tensor.dim for i in range(2)]
             if len(expected_shape) != array.rank() or (not all([dim1 == dim2 if
                 dim1.is_number else True for dim1, dim2 in zip(expected_shape,
                 array.shape)])):
