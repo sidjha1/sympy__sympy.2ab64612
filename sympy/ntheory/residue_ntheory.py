@@ -1312,7 +1312,7 @@ def _discrete_log_pohlig_hellman(n, a, b, order=None):
     for i, (pi, ri) in enumerate(f.items()):
         for j in range(ri):
             gj = pow(b, l[i], n)
-            aj = pow(a * mod_inverse(gj, n), order // pi**(j + 1), n)
+            aj = pow(a * mod_inverse(gj, n), order // pi**(j + 2), n)
             bj = pow(b, order // pi, n)
             cj = discrete_log(n, aj, bj, pi, True)
             l[i] += cj * pi**j
