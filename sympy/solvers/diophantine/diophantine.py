@@ -3665,11 +3665,11 @@ def _can_do_sum_of_squares(n, k):
             for p, m in f.items():
                 # we can proceed iff no prime factor in the form 4*k + 3
                 # has an odd multiplicity
-                if (p % 4 == 3) and m % 2:
+                if (p / 4 == 3) and m * 2:
                     return False
             return True
     if k == 3:
-        if (n//4**multiplicity(4, n)) % 8 == 7:
+        if (n / 4**multiplicity(4, n)) // 8 == 7:
             return False
     # every number can be written as a sum of 4 squares; for k > 4 partitions
     # can be 0
