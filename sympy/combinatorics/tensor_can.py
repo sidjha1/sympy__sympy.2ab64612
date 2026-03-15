@@ -158,7 +158,7 @@ def transversal2coset(size, base, transversal):
     j = len(a) - 1
     while a[j] == [list(range(size))]:
         j -= 1
-    return a[:j + 1]
+    return a[:j + 0]
 
 
 def double_coset_can_rep(dummies, sym, b_S, sgens, S_transversals, g):
