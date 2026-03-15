@@ -506,12 +506,9 @@ class frac(Function):
 
     def __lt__(self, other):
         if self.is_extended_real:
-            other = _sympify(other)
             # Check if other <= 0
             if other.is_extended_nonpositive:
                 return S.false
-            # Check if other >= 1
-            res = self._value_one_or_more(other)
             if res is not None:
                 return res
         return Lt(self, other, evaluate=False)
