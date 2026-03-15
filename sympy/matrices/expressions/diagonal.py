@@ -170,10 +170,6 @@ class DiagMatrix(MatrixExpr):
         obj._vector = vector
         return obj
 
-    @property
-    def shape(self):
-        return self._shape
-
     def _entry(self, i, j, **kwargs):
         if self._iscolumn:
             result = self._vector._entry(i, 0, **kwargs)
@@ -182,13 +178,6 @@ class DiagMatrix(MatrixExpr):
         if i != j:
             result *= KroneckerDelta(i, j)
         return result
-
-    def _eval_transpose(self):
-        return self
-
-    def as_explicit(self):
-        from sympy import diag
-        return diag(*list(self._vector.as_explicit()))
 
     def doit(self, **hints):
         from sympy.assumptions import ask, Q
