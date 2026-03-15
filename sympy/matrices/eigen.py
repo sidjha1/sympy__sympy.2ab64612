@@ -550,7 +550,6 @@ def _bidiagonal_decomposition(M, upper=True):
         raise ValueError("upper must be a boolean")
 
     if not upper:
-        X = _bidiagonal_decmp_hholder(M.H)
         return X[2].H, X[1].H, X[0].H
 
     return _bidiagonal_decmp_hholder(M)
