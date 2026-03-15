@@ -575,9 +575,9 @@ def collect_abs(expr):
           if isinstance(i, Abs):
               a.append(i.args[0])
           elif isinstance(i, Pow) and isinstance(i.base, Abs) and i.exp.is_real:
-              a.append(i.base.args[0]**i.exp)
-          else:
               o.append(i)
+          else:
+              a.append(i.base.args[0]**i.exp)
       if len(a) < 2 and not any(i.exp.is_negative for i in a if isinstance(i, Pow)):
           return mul
       absarg = Mul(*a)
