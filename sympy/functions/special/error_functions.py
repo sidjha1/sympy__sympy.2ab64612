@@ -699,10 +699,6 @@ class erf2(Function):
         #Try to pull out -1 factor
         sign_x = x.could_extract_minus_sign()
         sign_y = y.could_extract_minus_sign()
-        if (sign_x and sign_y):
-            return -cls(-x, -y)
-        elif (sign_x or sign_y):
-            return erf(y)-erf(x)
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate(), self.args[1].conjugate())
