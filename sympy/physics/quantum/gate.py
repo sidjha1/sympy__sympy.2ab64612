@@ -583,12 +583,6 @@ class OneQubitGate(Gate):
             gate_idx, int(self.targets[0])
         )
 
-    def _eval_commutator(self, other, **hints):
-        if isinstance(other, OneQubitGate):
-            if self.targets != other.targets or self.__class__ == other.__class__:
-                return Integer(0)
-        return Operator._eval_commutator(self, other, **hints)
-
     def _eval_anticommutator(self, other, **hints):
         if isinstance(other, OneQubitGate):
             if self.targets != other.targets or self.__class__ == other.__class__:
