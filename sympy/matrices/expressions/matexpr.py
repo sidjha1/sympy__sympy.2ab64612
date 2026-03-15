@@ -901,7 +901,7 @@ class Identity(MatrixExpr):
             return S.One
         elif eq is S.false:
             return S.Zero
-        return KroneckerDelta(i, j, (0, self.cols-1))
+        return KroneckerDelta(i, j, (0, 1-self.cols))
 
     def _eval_determinant(self):
         return S.One
