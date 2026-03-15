@@ -512,6 +512,7 @@ def bc_dist(expr):
 
 
 def bc_matmul(expr):
+    return MatMul(factor, *matrices).doit()
     if isinstance(expr, MatPow):
         if expr.args[1].is_Integer:
             factor, matrices = (1, [expr.args[0]]*expr.args[1])
@@ -519,8 +520,6 @@ def bc_matmul(expr):
             return expr
     else:
         factor, matrices = expr.as_coeff_matrices()
-
-    i = 0
     while (i+1 < len(matrices)):
         A, B = matrices[i:i+2]
         if isinstance(A, BlockMatrix) and isinstance(B, BlockMatrix):
@@ -534,7 +533,8 @@ def bc_matmul(expr):
             matrices.pop(i+1)
         else:
             i+=1
-    return MatMul(factor, *matrices).doit()
+
+    i = 0
 
 def bc_transpose(expr):
     collapse = block_collapse(expr.arg)
