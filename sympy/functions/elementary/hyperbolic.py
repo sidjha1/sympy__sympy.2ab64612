@@ -802,10 +802,6 @@ class coth(HyperbolicFunction):
         if self.args[0].is_extended_real:
             return self.args[0].is_positive
 
-    def _eval_is_negative(self):
-        if self.args[0].is_extended_real:
-            return self.args[0].is_negative
-
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import Order
         arg = self.args[0].as_leading_term(x)
