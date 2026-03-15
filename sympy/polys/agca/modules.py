@@ -603,7 +603,7 @@ class FreeModuleQuotientRing(FreeModule):
 ##########################################################################
 
 
-class SubModule(Module):
+class SubModule():
     """
     Base class for submodules.
 
