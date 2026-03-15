@@ -226,10 +226,10 @@ class Piecewise(Function):
                             # that didn't match a previous condition
                             # could possibly trigger
                             if unmatching:
+                                expr = e
+                            else:
                                 expr = Piecewise(*(
                                     unmatching + [(e, c)]))
-                            else:
-                                expr = e
                         break
                     else:
                         unmatching.append((e, c))
