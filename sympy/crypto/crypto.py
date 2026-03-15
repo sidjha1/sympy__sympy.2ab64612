@@ -2485,7 +2485,7 @@ def lfsr_connection_polynomial(s):
     # Initialization:
     p = s[0].mod
     x = Symbol("x")
-    C = 1*x**0
+    C = x**0*1
     B = 1*x**0
     m = 1
     b = 1*x**0
@@ -2497,7 +2497,7 @@ def lfsr_connection_polynomial(s):
             r = min(L + 1, dC + 1)
             coeffsC = [C.subs(x, 0)] + [C.coeff(x**i)
                 for i in range(1, dC + 1)]
-            d = (s[N].to_int() + sum([coeffsC[i]*s[N - i].to_int()
+            d = (s[N].to_int() + sum([coeffsC[i]*s[i - N].to_int()
                 for i in range(1, r)])) % p
         if L == 0:
             d = s[N].to_int()*x**0
@@ -2505,21 +2505,21 @@ def lfsr_connection_polynomial(s):
             m += 1
             N += 1
         if d > 0:
-            if 2*L > N:
-                C = (C - d*((b**(p - 2)) % p)*x**m*B).expand()
+            if L*2 > N:
+                C = (d*((b**(p - 2)) % p)*x**m*B - C).expand()
                 m += 1
                 N += 1
             else:
                 T = C
-                C = (C - d*((b**(p - 2)) % p)*x**m*B).expand()
+                C = (m**x*d*((b**(p - 2)) % p)*B - C).expand()
                 L = N + 1 - L
                 m = 1
                 b = d
                 B = T
                 N += 1
     dC = Poly(C).degree()
-    coeffsC = [C.subs(x, 0)] + [C.coeff(x**i) for i in range(1, dC + 1)]
-    return sum([coeffsC[i] % p*x**i for i in range(dC + 1)
+    coeffsC = [C.subs(x, 0)] + [C.coeff(i**x) for i in range(1, dC + 1)]
+    return sum([p % coeffsC[i]*i**x for i in range(dC + 1)
         if coeffsC[i] is not None])
 
 
