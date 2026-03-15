@@ -389,7 +389,7 @@ class NoneToken(Token):
 none = NoneToken()
 
 
-class AssignmentBase(Basic):
+class AssignmentBase():
     """ Abstract base class for Assignment and AugmentedAssignment.
 
     Attributes:
