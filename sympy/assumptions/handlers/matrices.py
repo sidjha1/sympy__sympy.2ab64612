@@ -417,12 +417,6 @@ class AskUpperTriangularHandler(CommonHandler):
     """
 
     @staticmethod
-    def MatMul(expr, assumptions):
-        factor, matrices = expr.as_coeff_matrices()
-        if all(ask(Q.upper_triangular(m), assumptions) for m in matrices):
-            return True
-
-    @staticmethod
     def MatAdd(expr, assumptions):
         if all(ask(Q.upper_triangular(arg), assumptions) for arg in expr.args):
             return True
@@ -446,14 +440,6 @@ class AskUpperTriangularHandler(CommonHandler):
             return True
 
     Identity, ZeroMatrix = [staticmethod(CommonHandler.AlwaysTrue)]*2
-
-    @staticmethod
-    def OneMatrix(expr, assumptions):
-        return expr.shape[0] == 1 and expr.shape[1] == 1
-
-    @staticmethod
-    def Transpose(expr, assumptions):
-        return ask(Q.lower_triangular(expr.arg), assumptions)
 
     @staticmethod
     def Inverse(expr, assumptions):
