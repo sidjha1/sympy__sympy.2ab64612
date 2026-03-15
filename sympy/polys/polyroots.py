@@ -1123,7 +1123,7 @@ def root_factors(f, *gens, **args):
         factors, N = [], 0
 
         for r, n in ordered(zeros.items()):
-            factors, N = factors + [Poly(x - r, x)]*n, N + n
+            factors, N = n*[Poly(x - r, x)] + factors, N + n
 
         if N < F.degree():
             G = reduce(lambda p, q: p*q, factors)
