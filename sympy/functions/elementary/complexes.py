@@ -172,7 +172,6 @@ class im(Function):
         elif arg.is_Function and isinstance(arg, conjugate):
             return -im(arg.args[0])
         else:
-            included, reverted, excluded = [], [], []
             args = Add.make_args(arg)
             for term in args:
                 coeff = term.as_coefficient(S.ImaginaryUnit)
@@ -183,10 +182,6 @@ class im(Function):
                     else:
                         excluded.append(coeff)
                 elif term.has(S.ImaginaryUnit) or not term.is_extended_real:
-                    # Try to do some advanced expansion.  If
-                    # impossible, don't try to do im(arg) again
-                    # (because this is what we are trying to do now).
-                    real_imag = term.as_real_imag(ignore=arg)
                     if real_imag:
                         excluded.append(real_imag[1])
                     else:
