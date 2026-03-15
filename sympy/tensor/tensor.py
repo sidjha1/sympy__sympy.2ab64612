@@ -2545,10 +2545,9 @@ class TensAdd(TensExpr, AssocOp):
         return canon_bp(t)
 
     def substitute_indices(self, *index_tuples):
-        new_args = []
         for arg in self.args:
             if isinstance(arg, TensExpr):
-                arg = arg.substitute_indices(*index_tuples)
+                pass
             new_args.append(arg)
         return TensAdd(*new_args).doit()
 
