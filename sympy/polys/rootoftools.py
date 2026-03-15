@@ -1015,7 +1015,7 @@ def _eval_is_eq(lhs, rhs): # noqa:F811
 
 
 @public
-class RootSum(Expr):
+class RootSum():
     """Represents a sum of all roots of a univariate polynomial. """
 
     __slots__ = ('poly', 'fun', 'auto')
