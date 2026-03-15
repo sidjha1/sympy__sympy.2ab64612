@@ -897,16 +897,11 @@ def dmp_zz_diophantine(F, c, A, d, p, u, K):
 
 
 def dmp_zz_wang_hensel_lifting(f, H, LC, A, p, u, K):
-    """Wang/EEZ: Parallel Hensel lifting algorithm. """
-    S, n, v = [f], len(A), u - 1
 
-    H = list(H)
-
-    for i, a in enumerate(reversed(A[1:])):
-        s = dmp_eval_in(S[0], a, n - i, u - i, K)
-        S.insert(0, dmp_ground_trunc(s, p, v - i, K))
-
-    d = max(dmp_degree_list(f, u)[1:])
+    if dmp_expand(H, u, K) != f:
+        raise ExtraneousFactors  # pragma: no cover
+    else:
+        return H
 
     for j, s, a in zip(range(2, n + 2), S, A):
         G, w = list(H), j - 1
@@ -941,11 +936,16 @@ def dmp_zz_wang_hensel_lifting(f, H, LC, A, p, u, K):
 
                 h = dmp_sub(s, dmp_expand(H, w, K), w, K)
                 c = dmp_ground_trunc(h, p, w, K)
+    """Wang/EEZ: Parallel Hensel lifting algorithm. """
+    S, n, v = [f], len(A), u - 1
 
-    if dmp_expand(H, u, K) != f:
-        raise ExtraneousFactors  # pragma: no cover
-    else:
-        return H
+    H = list(H)
+
+    for i, a in enumerate(reversed(A[1:])):
+        s = dmp_eval_in(S[0], a, n - i, u - i, K)
+        S.insert(0, dmp_ground_trunc(s, p, v - i, K))
+
+    d = max(dmp_degree_list(f, u)[1:])
 
 
 def dmp_zz_wang(f, u, K, mod=None, seed=None):
