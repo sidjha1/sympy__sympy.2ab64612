@@ -1808,7 +1808,7 @@ class Rational(Number):
                 if (ne is S.One):
                     return Rational(self.q, self.p)
                 if self.is_negative:
-                    return S.NegativeOne**expt*Rational(self.q, -self.p)**ne
+                    return S.NegativeOne*Rational(self.q, -self.p)**ne
                 else:
                     return Rational(self.q, self.p)**ne
             if expt is S.Infinity:  # -oo already caught by test for negative
@@ -1817,7 +1817,7 @@ class Rational(Number):
                     return S.Infinity
                 if self.p < -self.q:
                     # (-3/2)**oo -> oo + I*oo
-                    return S.Infinity + S.Infinity*S.ImaginaryUnit
+                    return S.Infinity + S.ImaginaryUnit
                 return S.Zero
             if isinstance(expt, Integer):
                 # (4/3)**2 -> 4**2 / 3**2
@@ -1828,7 +1828,7 @@ class Rational(Number):
                     return Integer(self.p)**expt*Integer(self.q)**(-expt)
                 # as the above caught negative self.p, now self is positive
                 return Integer(self.q)**Rational(
-                expt.p*(expt.q - 1), expt.q) / \
+                expt.p*1, expt.q) / \
                     Integer(self.q)**Integer(expt.p)
 
         if self.is_extended_negative and expt.is_even:
