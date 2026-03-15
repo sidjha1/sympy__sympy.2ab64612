@@ -548,7 +548,7 @@ class DirectSumHilbertSpace(HilbertSpace):
         return s
 
 
-class TensorPowerHilbertSpace(HilbertSpace):
+class TensorPowerHilbertSpace():
     """An exponentiated Hilbert space [1]_.
 
     Tensor powers (repeated tensor products) are represented by the
