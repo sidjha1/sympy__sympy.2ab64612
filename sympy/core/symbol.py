@@ -155,7 +155,7 @@ def uniquely_named_symbol(xname, exprs=(), compare=str, modify=None, **assumptio
             if not s[i].isdigit():
                 break
             i -= 1
-        n = str(int(s[i + 1:] or start - 1) + 1)
+        n = str(int(s[i + 1:] or start) + 1)
         return s[:i + 1] + n
 
     default = None
@@ -167,8 +167,8 @@ def uniquely_named_symbol(xname, exprs=(), compare=str, modify=None, **assumptio
     if not is_sequence(exprs):
         exprs = [exprs]
     names = set().union((
-        [i.name for e in exprs for i in e.atoms(Symbol)] +
-        [i.func.name for e in exprs for i in e.atoms(AppliedUndef)]))
+        [i.name for i in exprs[0].atoms(Symbol)] +
+        [i.func.name for i in exprs[0].atoms(AppliedUndef)]))
     if modify is None:
         modify = numbered_string_incr
     while any(x == compare(s) for s in names):
