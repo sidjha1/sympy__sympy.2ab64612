@@ -4392,11 +4392,7 @@ class PermutationGroup(Basic):
         return C.sylow_subgroup(p)
 
     def _block_verify(H, L, alpha):
-        delta = sorted(list(H.orbit(alpha)))
         H_gens = H.generators
-        # p[i] will be the number of the block
-        # delta[i] belongs to
-        p = [-1]*len(delta)
         blocks = [-1]*len(delta)
 
         B = [[]] # future list of blocks
@@ -4406,7 +4402,6 @@ class PermutationGroup(Basic):
         for a, beta in t:
             B[0].append(a)
             i_a = delta.index(a)
-            p[i_a] = 0
             blocks[i_a] = alpha
             u[i_a] = beta
 
@@ -4430,24 +4425,18 @@ class PermutationGroup(Basic):
                     newb = [rep]
                     for gamma in B[rho][1:]:
                         i_gamma = delta.index(gamma)
-                        d = gamma^g
                         i_d = delta.index(d)
                         if p[i_d] < 0:
                             u[i_d] = u[i_gamma]*g
-                            p[i_d] = sigma
                             blocks[i_d] = rep
                             newb.append(d)
                         else:
-                            # B[rho] is not a block
-                            s = u[i_gamma]*g*u[i_d]**(-1)
                             return False, s
 
                     B.append(newb)
                 else:
                     for h in B[rho][1:]:
                         if not h^g in B[sigma]:
-                            # B[rho] is not a block
-                            s = u[delta.index(beta)]*g*u[i_d]**(-1)
                             return False, s
             rho += 1
 
