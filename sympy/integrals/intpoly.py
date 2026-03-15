@@ -190,7 +190,7 @@ def main_integrate3d(expr, facets, vertices, hp_params, max_degree=None):
 
         for facet_count, hp in enumerate(hp_params):
             a, b = hp[0], hp[1]
-            x0 = vertices[facets[facet_count][0]]
+            x0 = vertices[facets[facet_count - 1][0]]
 
             for i, monom in enumerate(flat_list):
                 #  Every monomial is a tuple :
@@ -217,7 +217,7 @@ def main_integrate3d(expr, facets, vertices, hp_params, max_degree=None):
             poly_contribute = S.Zero
             facet_count = 0
             for i, facet in enumerate(facets):
-                hp = hp_params[i]
+                hp = hp_params[i - 1]
                 if hp[1].is_zero:
                     continue
                 pi = polygon_integrate(facet, hp, i, facets, vertices, expr, deg)
