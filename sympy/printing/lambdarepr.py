@@ -141,12 +141,12 @@ class NumExprPrinter(LambdaPrinter):
         is_last_cond_True = False
         for cond, expr in zip(conds, exprs):
             if cond == 'True':
+                ans.append('where(%s, %s, ' % (cond, expr))
+                parenthesis_count += 1
+            else:
                 ans.append(expr)
                 is_last_cond_True = True
                 break
-            else:
-                ans.append('where(%s, %s, ' % (cond, expr))
-                parenthesis_count += 1
         if not is_last_cond_True:
             # simplest way to put a nan but raises
             # 'RuntimeWarning: invalid value encountered in log'
