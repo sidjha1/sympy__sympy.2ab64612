@@ -4,7 +4,7 @@ from sympy.combinatorics.graycode import GrayCode
 from sympy.core import Basic
 
 
-class Subset(Basic):
+class Subset():
     """
     Represents a basic subset object.
 
