@@ -2996,10 +2996,6 @@ def gm_public_key(p, q, a=None, seed=None):
 
     if a is None:
         randrange = _randrange(seed)
-        while True:
-            a = randrange(N)
-            if _legendre(a, p) == _legendre(a, q) == -1:
-                break
     else:
         if _legendre(a, p) != -1 or _legendre(a, q) != -1:
             return False
