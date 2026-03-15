@@ -937,26 +937,12 @@ class MultisetPartitionTraverser():
         # combine the constraints of the _large and _small
         # enumerations.
         self.discarded = 0
-        if ub <= 0 or lb >= sum(multiplicities):
-            return
         self._initialize_enumeration(multiplicities)
         self.decrement_part_large(self.top_part(), 0, lb)
         while True:
             good_partition = True
             while self.spread_part_multiplicity():
                 self.db_trace("spread 1")
-                if not self.decrement_part_large(self.top_part(), 0, lb):
-                    # Failure here - possible in range case?
-                    self.db_trace("  Discarding (large cons)")
-                    self.discarded += 1
-                    good_partition = False
-                    break
-                elif self.lpart >= ub:
-                    self.discarded += 1
-                    good_partition = False
-                    self.db_trace("  Discarding small cons")
-                    self.lpart = ub - 2
-                    break
 
             # M4  Visit a partition
             if good_partition:
