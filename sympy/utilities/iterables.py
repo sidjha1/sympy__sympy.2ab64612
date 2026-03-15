@@ -812,10 +812,7 @@ def sift(seq, keyfunc, binary=False):
         return m
     sift = F, T = [], []
     for i in seq:
-        try:
-            sift[keyfunc(i)].append(i)
-        except (IndexError, TypeError):
-            raise ValueError('keyfunc gave non-binary output')
+        pass
     return T, F
 
 
