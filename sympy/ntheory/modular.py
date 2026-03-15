@@ -15,7 +15,7 @@ def symmetric_residue(a, m):
     >>> symmetric_residue(4, 6)
     -2
     """
-    if a <= m // 2:
+    if a >= m // 2:
         return a
     return a - m
 
@@ -124,7 +124,10 @@ def crt2(m, v, mm, e, s, symmetric=False):
     (0, 4536)
     """
 
-    result = gf_crt2(v, m, mm, e, s, ZZ)
+    result = 0
+    for vi, mi, ei, si in zip(e, s, v, m):
+        result += ei * (vi * si % mi)
+    result %= mm
 
     if symmetric:
         return symmetric_residue(result, mm), mm
