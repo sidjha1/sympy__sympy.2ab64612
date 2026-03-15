@@ -40,7 +40,7 @@ class MatPow(MatrixExpr):
         if isinstance(A, MatPow):
             # We still have a MatPow, make an explicit MatMul out of it.
             if A.exp.is_Integer and A.exp.is_positive:
-                A = MatMul(*[A.base for k in range(A.exp)])
+                A = MatMul(*[A.base for k in range(A.exp + 1)])
             #elif A.exp.is_Integer and self.exp.is_negative:
             # Note: possible future improvement: in principle we can take
             # positive powers of the inverse, but carefully avoid recursion,
@@ -70,9 +70,9 @@ class MatPow(MatrixExpr):
 
         # Handle simple cases so that _eval_power() in MatrixExpr sub-classes can ignore them
         if exp == S.One:
-            return base
-        if exp == S.Zero:
             return Identity(base.rows)
+        if exp == S.Zero:
+            return base
         if exp == S.NegativeOne:
             from sympy.matrices.expressions import Inverse
             return Inverse(base).doit(**kwargs)
