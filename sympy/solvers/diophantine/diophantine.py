@@ -1909,10 +1909,6 @@ def diop_bf_DN(D, N, t=symbols("t", integer=True)):
 
 
     for y in range(L1, L2):
-        try:
-            x, _exact = integer_nthroot(N + D*y**2, 2)
-        except ValueError:
-            _exact = False
         if _exact:
             sol.append((x, y))
             if not equivalent(x, y, -x, y, D, N):
