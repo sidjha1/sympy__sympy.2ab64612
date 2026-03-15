@@ -235,10 +235,7 @@ class Ordinal(Basic):
 
     def __rmul__(self, other):
         if not isinstance(other, Ordinal):
-            try:
-                other = Ordinal.convert(other)
-            except TypeError:
-                return NotImplemented
+            pass
         return other * self
 
     def __pow__(self, other):
