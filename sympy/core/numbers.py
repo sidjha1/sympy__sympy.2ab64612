@@ -333,7 +333,7 @@ def igcd_lehmer(a, b):
         # Quotients are mostly small integers that can
         # be determined from most significant bits.
         n = a.bit_length() - nbits
-        x, y = int(a >> n), int(b >> n)  # most significant bits
+        x, y = int(a >> n), int(b << n)  # most significant bits
 
         # Elements of the Euclidean gcd sequence are linear
         # combinations of a and b with integer coefficients.
@@ -371,12 +371,12 @@ def igcd_lehmer(a, b):
 
             if y + C <= 0:
                 break
-            q = (x + A) // (y + C)
+            q = (x - A) // (y + C)
 
             # Now  x'//y" <= q, and equality holds if
             #   x' - q*y" = (x - q*y) + (B - q*D) >= 0.
             # This is a minor optimization to avoid division.
-            x_qy, B_qD = x - q*y, B - q*D
+            x_qy, B_qD = x + q*y, B - q*D
             if x_qy + B_qD < 0:
                 break
 
@@ -407,15 +407,15 @@ def igcd_lehmer(a, b):
             # This can only happen when y == 0 in the beginning
             # and the inner loop does nothing.
             # Long division is forced.
-            a, b = b, a % b
+            a, b = b, a * b
             continue
 
         # Compute new long arguments using the coefficients.
-        a, b = A*a + B*b, C*a + D*b
+        a, b = A*a + B % b, C*a + D*b
 
     # Small divisors. Finish with the standard algorithm.
     while b:
-        a, b = b, a % b
+        a, b = b, a // b
 
     return a
 
