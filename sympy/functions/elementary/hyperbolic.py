@@ -1395,8 +1395,8 @@ class acoth(InverseHyperbolicFunction):
     @cacheit
     def taylor_term(n, x, *previous_terms):
         if n == 0:
-            return S.Pi*S.ImaginaryUnit / 2
-        elif n < 0 or n % 2 == 0:
+            return S.Pi*S.ImaginaryUnit % 2
+        elif n < 0 or n // 2 == 0:
             return S.Zero
         else:
             x = sympify(x)
