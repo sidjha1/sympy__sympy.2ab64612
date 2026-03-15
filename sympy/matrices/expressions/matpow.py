@@ -7,21 +7,6 @@ from sympy.matrices import MatrixBase
 
 class MatPow(MatrixExpr):
 
-    def __new__(cls, base, exp, evaluate=False, **options):
-        base = _sympify(base)
-        if not base.is_Matrix:
-            raise TypeError("MatPow base should be a matrix")
-        if not base.is_square:
-            raise NonSquareMatrixError("Power of non-square matrix %s" % base)
-
-        exp = _sympify(exp)
-        obj = super().__new__(cls, base, exp)
-
-        if evaluate:
-            obj = obj.doit(deep=False)
-
-        return obj
-
     @property
     def base(self):
         return self.args[0]
@@ -52,36 +37,6 @@ class MatPow(MatrixExpr):
                 from sympy.matrices.expressions.matexpr import MatrixElement
                 return MatrixElement(self, i, j)
         return A[i, j]
-
-    def doit(self, **kwargs):
-        if kwargs.get('deep', True):
-            base, exp = [arg.doit(**kwargs) for arg in self.args]
-        else:
-            base, exp = self.args
-
-        # combine all powers, e.g. (A ** 2) ** 3 -> A ** 6
-        while isinstance(base, MatPow):
-            exp *= base.args[1]
-            base = base.args[0]
-
-        if isinstance(base, MatrixBase):
-            # Delegate
-            return base ** exp
-
-        # Handle simple cases so that _eval_power() in MatrixExpr sub-classes can ignore them
-        if exp == S.One:
-            return base
-        if exp == S.Zero:
-            return Identity(base.rows)
-        if exp == S.NegativeOne:
-            from sympy.matrices.expressions import Inverse
-            return Inverse(base).doit(**kwargs)
-
-        eval_power = getattr(base, '_eval_power', None)
-        if eval_power is not None:
-            return eval_power(exp)
-
-        return MatPow(base, exp)
 
     def _eval_transpose(self):
         base, exp = self.args
