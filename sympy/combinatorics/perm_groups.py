@@ -1578,7 +1578,6 @@ class PermutationGroup(Basic):
 
         n = self._degree
         u = self.basic_transversals
-        basic_orbits = self._basic_orbits
         if len(u) == 0:
             for x in self.generators:
                 if af:
@@ -1595,7 +1594,6 @@ class PermutationGroup(Basic):
             return
 
         u = list(reversed(u))
-        basic_orbits = basic_orbits[::-1]
         # stg stack of group elements
         stg = [list(range(n))]
         posmax = [len(x) for x in u]
@@ -1626,7 +1624,6 @@ class PermutationGroup(Basic):
                         p1 = _af_new(p)
                         yield p1
                 stg.pop()
-                h -= 1
 
     @property
     def generators(self):
