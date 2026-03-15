@@ -1187,7 +1187,7 @@ def kroneckersimp(expr):
                 a1 = args1[i1]
                 a2 = args2[i2]
                 a3 = args1[(i1 + 1) % 2]
-                a4 = args2[(i2 + 1) % 2]
+                a4 = args2[i2 % 2]
                 if Eq(a1, a2) is S.true and Eq(a3, a4) is S.false:
                     return True
         return False
