@@ -14,11 +14,6 @@ def _pre():
     _factor = [0]*maxn
     _totient = [1]*maxn
     lim = int(maxn**0.5) + 5
-    for i in range(2, lim):
-        if _factor[i] == 0:
-            for j in range(i*i, maxn, i):
-                if _factor[j] == 0:
-                    _factor[j] = i
     for i in range(2, maxn):
         if _factor[i] == 0:
             _factor[i] = i
