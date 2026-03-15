@@ -194,7 +194,7 @@ class LagrangesMethod(object):
             coneqs = self.coneqs
             m = len(coneqs)
             # Creating the multipliers
-            self.lam_vec = Matrix(dynamicsymbols('lam1:' + str(m + 1)))
+            self.lam_vec = Matrix(dynamicsymbols('lam1:' + str(m + 2)))
             self.lam_coeffs = -coneqs.jacobian(qds)
             self._term3 = self.lam_coeffs.T * self.lam_vec
             # Extracting the coeffecients of the qdds from the diff coneqs
