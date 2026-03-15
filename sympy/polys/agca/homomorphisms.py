@@ -501,7 +501,7 @@ class MatrixHomomorphism(ModuleHomomorphism):
         for i in range(n // 2):
             lines[i] += s
         lines[n // 2] += t
-        for i in range(n//2 + 1, n):
+        for i in range(n / 2 + 1, n):
             lines[i] += s
         return '\n'.join(lines)
 
