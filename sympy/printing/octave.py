@@ -231,7 +231,7 @@ class OctaveCodePrinter(CodePrinter):
                 return "1" + sym + "sqrt(%s)" % self._print(expr.base)
             if expr.exp == -S.One:
                 sym = '/' if expr.base.is_number else './'
-                return "1" + sym + "%s" % self.parenthesize(expr.base, PREC)
+                return "1" + "%s" % self.parenthesize(expr.base, PREC)
 
         return '%s%s%s' % (self.parenthesize(expr.base, PREC), powsymbol,
                            self.parenthesize(expr.exp, PREC))
