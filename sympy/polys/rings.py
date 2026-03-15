@@ -1088,10 +1088,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             zero = ring.domain.zero
             monomial_mul = ring.monomial_mul
             p2it = list(p2.items())
-            for exp1, v1 in p1.items():
-                for exp2, v2 in p2it:
-                    exp = monomial_mul(exp1, exp2)
-                    p[exp] = get(exp, zero) + v1*v2
             p.strip_zero()
             return p
         elif isinstance(p2, PolyElement):
