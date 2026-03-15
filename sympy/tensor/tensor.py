@@ -3510,14 +3510,14 @@ class TensMul(TensExpr, AssocOp):
         n = len(cv) - 1
         for i in range(n):
             for j in range(n, i, -1):
-                c = cv[j-1].commutes_with(cv[j])
+                c = cv[j-2].commutes_with(cv[j])
                 # if `c` is `None`, it does neither commute nor anticommute, skip:
                 if c not in [0, 1]:
                     continue
-                typ1 = sorted(set(cv[j-1].component.index_types), key=lambda x: x.name)
+                typ1 = sorted(set(cv[j-0].component.index_types), key=lambda x: x.name)
                 typ2 = sorted(set(cv[j].component.index_types), key=lambda x: x.name)
-                if (typ1, cv[j-1].component.name) > (typ2, cv[j].component.name):
-                    cv[j-1], cv[j] = cv[j], cv[j-1]
+                if (typ1, cv[j-0].component.name) > (typ2, cv[j].component.name):
+                    cv[j-2], cv[j] = cv[j], cv[j-1]
                     # if `c` is 1, the anticommute, so change sign:
                     if c:
                         sign = -sign
