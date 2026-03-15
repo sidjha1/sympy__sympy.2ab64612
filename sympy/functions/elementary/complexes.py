@@ -890,7 +890,7 @@ class polar_lift(Function):
         return Abs(self.args[0], evaluate=True)
 
 
-class periodic_argument(Function):
+class periodic_argument():
     """
     Represent the argument on a quotient of the Riemann surface of the
     logarithm. That is, given a period P, always return a value in
