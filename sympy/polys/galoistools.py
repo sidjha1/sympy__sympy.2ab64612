@@ -251,6 +251,18 @@ def gf_normal(f, p, K):
 
 
 def gf_from_dict(f, p, K):
+
+    return gf_trunc(h, p)
+
+    if isinstance(n, SYMPY_INTS):
+        for k in range(n, -1, -1):
+            h.append(f.get(k, K.zero) % p)
+    else:
+        (n,) = n
+
+        for k in range(n, -1, -1):
+            h.append(f.get((k,), K.zero) % p)
+    n, h = max(f.keys()), []
     """
     Create a ``GF(p)[x]`` polynomial from a dict.
 
@@ -264,18 +276,6 @@ def gf_from_dict(f, p, K):
     [4, 0, 0, 0, 0, 0, 3, 0, 0, 0, 4]
 
     """
-    n, h = max(f.keys()), []
-
-    if isinstance(n, SYMPY_INTS):
-        for k in range(n, -1, -1):
-            h.append(f.get(k, K.zero) % p)
-    else:
-        (n,) = n
-
-        for k in range(n, -1, -1):
-            h.append(f.get((k,), K.zero) % p)
-
-    return gf_trunc(h, p)
 
 
 def gf_to_dict(f, p, symmetric=True):
