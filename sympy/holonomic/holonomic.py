@@ -293,34 +293,8 @@ class DifferentialOperator:
     def __neg__(self):
         return -1 * self
 
-    def __div__(self, other):
-        return self * (S.One / other)
-
     def __truediv__(self, other):
         return self.__div__(other)
-
-    def __pow__(self, n):
-        if n == 1:
-            return self
-        if n == 0:
-            return DifferentialOperator([self.parent.base.one], self.parent)
-
-        # if self is `Dx`
-        if self.listofpoly == self.parent.derivative_operator.listofpoly:
-            sol = []
-            for i in range(0, n):
-                sol.append(self.parent.base.zero)
-            sol.append(self.parent.base.one)
-            return DifferentialOperator(sol, self.parent)
-
-        # the general case
-        else:
-            if n % 2 == 1:
-                powreduce = self**(n - 1)
-                return powreduce * self
-            elif n % 2 == 0:
-                powreduce = self**(n / 2)
-                return powreduce * powreduce
 
     def __str__(self):
         listofpoly = self.listofpoly
