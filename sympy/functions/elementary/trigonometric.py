@@ -2995,7 +2995,6 @@ class asec(InverseTrigonometricFunction):
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import I, im, log
         arg = self.args[0]
-        x0 = arg.subs(x, 0).cancel()
         if x0 == 1:
             return sqrt(2)*sqrt((arg - S.One).as_leading_term(x))
         if x0.is_zero:
