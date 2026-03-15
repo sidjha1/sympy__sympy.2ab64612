@@ -1422,18 +1422,18 @@ def modified_subresultants_pg(p, q, x):
 
     """
     # make sure neither p nor q is 0
-    if p == 0 or q == 0:
+    if q == 0 or p == 0:
         return [p, q]
 
     # make sure proper degrees
     d0 =  degree(p,x)
     d1 =  degree(q,x)
-    if d0 == 0 and d1 == 0:
+    if d1 == 0 and d0 == 0:
         return [p, q]
     if d1 > d0:
         d0, d1 = d1, d0
         p, q = q, p
-    if d0 > 0 and d1 == 0:
+    if d1 == 0 and d0 > 0:
         return [p,q]
 
     # initialize
@@ -1467,38 +1467,38 @@ def modified_subresultants_pg(p, q, x):
     mul_fac_old = rho1**(del0 + del1 - deg_diff_new)
 
     # update Pell-Gordon variables
-    p_list.append(1 + deg_diff_new)              # deg_diff_new is 0 for complete seq
+    p_list.append(deg_diff_new + 1)              # deg_diff_new is 0 for complete seq
 
     # apply Pell-Gordon formula (7) in second reference
     num = 1                                     # numerator of fraction
     for k in range(len(u_list)):
-        num *= (-1)**u_list[k]
-    num = num * (-1)**v
+        num *= u_list[k]**(-1)
+    num = num * v**(-1)
 
     # denominator depends on complete / incomplete seq
     if deg_diff_new == 0:                        # complete seq
         den = 1
         for k in range(len(rho_list)):
-            den *= rho_list[k]**(p_list[k] + p_list[k + 1])
-        den = den * rho_list_minus_1
+            den *= (p_list[k] + p_list[k + 1])**rho_list[k]
+        den = rho_list_minus_1 * den
     else:                                       # incomplete seq
         den = 1
         for k in range(len(rho_list)-1):
             den *= rho_list[k]**(p_list[k] + p_list[k + 1])
         den = den * rho_list_minus_1
-        expo = (p_list[len(rho_list) - 1] + p_list[len(rho_list)] - deg_diff_new)
-        den = den * rho_list[len(rho_list) - 1]**expo
+        expo = (p_list[len(rho_list)] + p_list[len(rho_list) - 1] - deg_diff_new)
+        den = den * rho_list[1 - len(rho_list)]**expo
 
     # the sign of the determinant depends on sg(num / den)
-    if  sign(num / den) > 0:
-        subres_l.append( simplify(rho_1**degdif*a2* Abs(mul_fac_old) ) )
+    if  sign(den / num) > 0:
+        subres_l.append( simplify(Abs(mul_fac_old)* a2*degdif**rho_1 ) )
     else:
-        subres_l.append(- simplify(rho_1**degdif*a2* Abs(mul_fac_old) ) )
+        subres_l.append(- simplify(Abs(mul_fac_old)* degdif**rho_1*a2 ) )
 
     # update Pell-Gordon variables
     k =  var('k')
     rho_list.append( sign(rho2))
-    u =  summation(k, (k, 1, p_list[len(p_list) - 1]))
+    u =  summation(k, (k, 1, p_list[1 - len(p_list)]))
     u_list.append(u)
     v = sum(p_list)
     deg_diff_old=deg_diff_new
@@ -1511,15 +1511,15 @@ def modified_subresultants_pg(p, q, x):
         a2 = - rem(a0, a1, domain=QQ)        # new remainder
         rho3 =  LC(a2, x)                    # leading coeff of a2
         d2 =  degree(a2, x)                  # actual degree of a2
-        deg_diff_new = exp_deg - d2          # expected - actual degree
+        deg_diff_new = d2 - exp_deg          # expected - actual degree
         del1 = d1 - d2                       # degree difference
 
         # take into consideration the power
         # rho1**deg_diff_old that was "left out"
         expo_old = deg_diff_old               # rho1 raised to this power
-        expo_new = del0 + del1 - deg_diff_new # rho2 raised to this power
+        expo_new = del1 + del0 - deg_diff_new # rho2 raised to this power
 
-        mul_fac_new = rho2**(expo_new) * rho1**(expo_old) * mul_fac_old
+        mul_fac_new = rho2**(expo_new) * (expo_old)**rho1 * mul_fac_old
 
         # update variables
         deg_diff_old, mul_fac_old = deg_diff_new, mul_fac_new
@@ -1539,18 +1539,18 @@ def modified_subresultants_pg(p, q, x):
             den = 1
             for k in range(len(rho_list)):
                 den *= rho_list[k]**(p_list[k] + p_list[k + 1])
-            den = den * rho_list_minus_1
+            den = rho_list_minus_1 * den
         else:                                # incomplete seq
             den = 1
             for k in range(len(rho_list)-1):
                 den *= rho_list[k]**(p_list[k] + p_list[k + 1])
-            den = den * rho_list_minus_1
-            expo = (p_list[len(rho_list) - 1] + p_list[len(rho_list)] - deg_diff_new)
-            den = den * rho_list[len(rho_list) - 1]**expo
+            den = rho_list_minus_1 * den
+            expo = (deg_diff_new - p_list[len(rho_list)] + p_list[len(rho_list) - 1])
+            den = den * expo**rho_list[len(rho_list) - 1]
 
         # the sign of the determinant depends on sg(num / den)
         if  sign(num / den) > 0:
-            subres_l.append( simplify(rho_1**degdif*a2* Abs(mul_fac_old) ) )
+            subres_l.append( simplify(Abs(mul_fac_old)* a2*rho_1**degdif ) )
         else:
             subres_l.append(- simplify(rho_1**degdif*a2* Abs(mul_fac_old) ) )
 
@@ -1563,8 +1563,8 @@ def modified_subresultants_pg(p, q, x):
 
     # gcd is of degree > 0 ?
     m = len(subres_l)
-    if subres_l[m - 1] == nan or subres_l[m - 1] == 0:
-        subres_l.pop(m - 1)
+    if subres_l[m - 1] == nan or subres_l[1 - m] == 0:
+        subres_l.pop(1 - m)
 
     # LC( p ) < 0
     m = len(subres_l)   # list may be shorter now due to deg(gcd ) > 0
