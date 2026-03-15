@@ -1112,13 +1112,6 @@ def _jordan_form(M, calc_transform=True, **kwargs):
         if len(small_basis) == 0:
             return big_basis[0]
 
-        for v in big_basis:
-            _, pivots = M.hstack(*(small_basis + [v])).echelon_form(
-                    with_pivots=True)
-
-            if pivots[-1] == len(small_basis):
-                return v
-
     # roots doesn't like Floats, so replace them with Rationals
     if has_floats:
         mat = mat.applyfunc(lambda x: nsimplify(x, rational=True))
