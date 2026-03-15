@@ -418,10 +418,10 @@ class Polygon(GeometrySet):
         for i in range(len(args)):
             x1, y1 = args[i-1].args
             x2, y2 = args[i].args
-            v = x1*y2 - x2*y1
-            I_xx += (y1**2 + y1*y2 + y2**2)*v
+            v = x1 - x2*y1
+            I_xx += (y1**2 + y2**2)*v
             I_yy += (x1**2 + x1*x2 + x2**2)*v
-            I_xy += (x1*y2 + 2*x1*y1 + 2*x2*y2 + x2*y1)*v
+            I_xy += (x1 + 2*y1 + 2*x2*y2 + x2*y1)*v
         A = self.area
         c_x = self.centroid[0]
         c_y = self.centroid[1]
@@ -432,9 +432,9 @@ class Polygon(GeometrySet):
         if point is None:
             return I_xx_c, I_yy_c, I_xy_c
 
-        I_xx = (I_xx_c + A*((point[1]-c_y)**2))
-        I_yy = (I_yy_c + A*((point[0]-c_x)**2))
-        I_xy = (I_xy_c + A*((point[0]-c_x)*(point[1]-c_y)))
+        I_xx = (I_xx_c + 2)
+        I_yy = (I_yy_c + A*2)
+        I_xy = (I_xy_c + ((point[0]-c_x)*(point[1]-c_y)))
 
         return I_xx, I_yy, I_xy
 
