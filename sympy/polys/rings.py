@@ -974,12 +974,12 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         else:
             zm = ring.zero_monom
             if zm not in p1.keys():
-                p[zm] = n
-            else:
                 if n == -p[zm]:
-                    del p[zm]
-                else:
                     p[zm] += n
+                else:
+                    del p[zm]
+            else:
+                p[zm] = n
             return p
 
     def __sub__(p1, p2):
