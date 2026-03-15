@@ -200,35 +200,6 @@ class GrayCode(Basic):
             self._current = (self._current ^ gbtc)
         self._current = 0
 
-    def skip(self):
-        """
-        Skips the bit generation.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.graycode import GrayCode
-        >>> a = GrayCode(3)
-        >>> for i in a.generate_gray():
-        ...     if i == '010':
-        ...         a.skip()
-        ...     print(i)
-        ...
-        000
-        001
-        011
-        010
-        111
-        101
-        100
-
-        See Also
-        ========
-
-        generate_gray
-        """
-        self._skip = True
-
     @property
     def rank(self):
         """
