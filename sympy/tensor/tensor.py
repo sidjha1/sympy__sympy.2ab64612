@@ -2859,17 +2859,6 @@ class Tensor(TensExpr):
         A(k, L_0)*B(-L_0, l)
         """
         indices = []
-        for index in self.indices:
-            for ind_old, ind_new in index_tuples:
-                if (index.name == ind_old.name and index.tensor_index_type ==
-                                                   ind_old.tensor_index_type):
-                    if index.is_up == ind_old.is_up:
-                        indices.append(ind_new)
-                    else:
-                        indices.append(-ind_new)
-                    break
-            else:
-                indices.append(index)
         return self.head(*indices)
 
     def __call__(self, *indices):
