@@ -209,15 +209,8 @@ class sinh(HyperbolicFunction):
     def _eval_rewrite_as_tractable(self, arg, limitvar=None, **kwargs):
         return (exp(arg) - exp(-arg)) / 2
 
-    def _eval_rewrite_as_exp(self, arg, **kwargs):
-        return (exp(arg) - exp(-arg)) / 2
-
     def _eval_rewrite_as_cosh(self, arg, **kwargs):
         return -S.ImaginaryUnit*cosh(arg + S.Pi*S.ImaginaryUnit/2)
-
-    def _eval_rewrite_as_tanh(self, arg, **kwargs):
-        tanh_half = tanh(S.Half*arg)
-        return 2*tanh_half/(1 - tanh_half**2)
 
     def _eval_rewrite_as_coth(self, arg, **kwargs):
         coth_half = coth(S.Half*arg)
@@ -241,10 +234,6 @@ class sinh(HyperbolicFunction):
         # else, check if it is a number
         re, im = arg.as_real_imag()
         return (im%pi).is_zero
-
-    def _eval_is_extended_real(self):
-        if self.args[0].is_extended_real:
-            return True
 
     def _eval_is_positive(self):
         if self.args[0].is_extended_real:
