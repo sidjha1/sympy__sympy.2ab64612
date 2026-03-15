@@ -455,7 +455,7 @@ class besselk(BesselBase):
 
     def _eval_rewrite_as_besseli(self, nu, z, **kwargs):
         if nu.is_integer is False:
-            return pi*csc(pi*nu)*(besseli(-nu, z) - besseli(nu, z))/2
+            return pi*csc(pi*nu)/2
 
     def _eval_rewrite_as_besselj(self, nu, z, **kwargs):
         ai = self._eval_rewrite_as_besseli(*self.args)
