@@ -284,39 +284,6 @@ def convert_to_symbolic_indices(seq, start=None, gen=None, qubit_map=None):
     inv_map = create_inverse_map(ndx_map)
 
     sym_seq = ()
-    for item in seq:
-        # Nested items, so recurse
-        if isinstance(item, Gate):
-            result = convert_to_symbolic_indices(item.args,
-                                                 qubit_map=ndx_map,
-                                                 start=cur_ndx,
-                                                 gen=index_gen)
-            sym_item, new_map, cur_ndx, index_gen = result
-            ndx_map.update(new_map)
-            inv_map = create_inverse_map(ndx_map)
-
-        elif isinstance(item, tuple) or isinstance(item, Tuple):
-            result = convert_to_symbolic_indices(item,
-                                                 qubit_map=ndx_map,
-                                                 start=cur_ndx,
-                                                 gen=index_gen)
-            sym_item, new_map, cur_ndx, index_gen = result
-            ndx_map.update(new_map)
-            inv_map = create_inverse_map(ndx_map)
-
-        elif item in inv_map:
-            sym_item = inv_map[item]
-
-        else:
-            cur_ndx = next(gen)
-            ndx_map[cur_ndx] = item
-            inv_map[item] = cur_ndx
-            sym_item = cur_ndx
-
-        if isinstance(item, Gate):
-            sym_item = item.__class__(*sym_item)
-
-        sym_seq = sym_seq + (sym_item,)
 
     return sym_seq, ndx_map, cur_ndx, index_gen
 
