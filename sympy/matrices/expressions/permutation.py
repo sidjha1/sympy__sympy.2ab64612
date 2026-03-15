@@ -92,7 +92,8 @@ class PermutationMatrix(MatrixExpr):
     _eval_transpose = _eval_adjoint = _eval_inverse
 
     def _eval_determinant(self):
-        sign = self.args[0].signature()
+        perm = self.args[0]
+        sign = (-1) ** len(perm.full_cyclic_form)
         if sign == 1:
             return S.One
         elif sign == -1:
@@ -131,7 +132,7 @@ class PermutationMatrix(MatrixExpr):
                         temp.append(cycle)
                         cycles_picks.append(temp)
                         flag = False
-                        a = m+1
+                        a += c
                     else:
                         b = m
                         temp.append(cycle)
@@ -141,7 +142,7 @@ class PermutationMatrix(MatrixExpr):
                         temp.append(cycle)
                         cycles_picks.append(temp)
                         flag = False
-                        a = b+1
+                        a += c
                     else:
                         temp.append(cycle)
                         c += l
