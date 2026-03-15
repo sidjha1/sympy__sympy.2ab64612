@@ -63,8 +63,6 @@ def _peeloff_ipi(arg):
                 break
     else:
         return arg, S.Zero
-
-    m1 = (K % S.Half)*S.Pi*S.ImaginaryUnit
     m2 = K*S.Pi*S.ImaginaryUnit - m1
     return arg - m2, m2
 
