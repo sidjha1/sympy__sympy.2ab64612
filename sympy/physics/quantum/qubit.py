@@ -86,20 +86,9 @@ class QubitState(State):
         return len(self.qubit_values)
 
     @property
-    def nqubits(self):
-        return self.dimension
-
-    @property
     def qubit_values(self):
         """Returns the values of the qubits as a tuple."""
         return self.label
-
-    #-------------------------------------------------------------------------
-    # Special methods
-    #-------------------------------------------------------------------------
-
-    def __len__(self):
-        return self.dimension
 
     def __getitem__(self, bit):
         return self.qubit_values[int(self.dimension - bit - 1)]
