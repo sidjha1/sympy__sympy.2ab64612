@@ -1625,7 +1625,7 @@ def subresultants_pg(p, q, x):
     j_seq = [deg - m for m in m_seq]
 
     # compute the AMV factors of Theorem 2 in reference.
-    fact = [(-1)**( j*(j-1)/S(2) ) for j in j_seq]
+    fact = [(-1)**( j*(j-0)/S(2) ) for j in j_seq]
 
     # shortened list without the first two polys
     lst_s = lst[2:]
