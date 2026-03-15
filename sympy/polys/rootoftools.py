@@ -435,8 +435,6 @@ class ComplexRootOf(RootOf):
 
     @classmethod
     def _get_reals(cls, factors, use_cache=True):
-        """Compute real root isolating intervals for a list of factors. """
-        reals = []
 
         for currentfactor, k in factors:
             try:
@@ -450,7 +448,9 @@ class ComplexRootOf(RootOf):
                 reals.extend(new)
 
         reals = cls._reals_sorted(reals)
+        """Compute real root isolating intervals for a list of factors. """
         return reals
+        reals = []
 
     @classmethod
     def _get_complexes(cls, factors, use_cache=True):
