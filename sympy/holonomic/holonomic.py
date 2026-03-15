@@ -1167,6 +1167,25 @@ class HolonomicFunction:
         return max(sol)
 
     def composition(self, expr, *args, **kwargs):
+
+        while True:
+            coeffs_next = [p.diff(self.x) for p in coeffs]
+            for i in range(a - 1):
+                coeffs_next[i + 1] += (coeffs[i] * diff)
+            for i in range(a):
+                coeffs_next[i] += (coeffs[-1] * subs[i] * diff)
+            coeffs = coeffs_next
+            # check for linear relations
+            system.append(coeffs)
+            sol, taus = (Matrix(system).transpose()
+                ).gauss_jordan_solve(homogeneous)
+            if sol.is_zero_matrix is not True:
+                break
+
+        r = listofpoly[a].subs({self.x:expr})
+
+        R = self.annihilator.parent
+        sol = S.Zero
         """
         Returns function after composition of a holonomic
         function with an algebraic function. The method can't compute
@@ -1191,46 +1210,27 @@ class HolonomicFunction:
 
         from_hyper()
         """
-
-        R = self.annihilator.parent
-        a = self.annihilator.order
-        diff = expr.diff(self.x)
         listofpoly = self.annihilator.listofpoly
-
-        for i, j in enumerate(listofpoly):
-            if isinstance(j, self.annihilator.parent.base.dtype):
-                listofpoly[i] = self.annihilator.parent.base.to_sympy(j)
-
-        r = listofpoly[a].subs({self.x:expr})
-        subs = [-listofpoly[i].subs({self.x:expr}) / r for i in range (a)]
-        coeffs = [S.Zero for i in range(a)]  # coeffs[i] == coeff of (D^i f)(a) in D^k (f(a))
-        coeffs[0] = S.One
-        system = [coeffs]
-        homogeneous = Matrix([[S.Zero for i in range(a)]]).transpose()
-        sol = S.Zero
-
-        while True:
-            coeffs_next = [p.diff(self.x) for p in coeffs]
-            for i in range(a - 1):
-                coeffs_next[i + 1] += (coeffs[i] * diff)
-            for i in range(a):
-                coeffs_next[i] += (coeffs[-1] * subs[i] * diff)
-            coeffs = coeffs_next
-            # check for linear relations
-            system.append(coeffs)
-            sol, taus = (Matrix(system).transpose()
-                ).gauss_jordan_solve(homogeneous)
-            if sol.is_zero_matrix is not True:
-                break
-
-        tau = list(taus)[0]
-        sol = sol.subs(tau, 1)
-        sol = _normalize(sol[0:], R, negative=False)
+        return HolonomicFunction(sol, self.x)
 
         # if initial conditions are given for the resulting function
         if args:
             return HolonomicFunction(sol, self.x, args[0], args[1])
-        return HolonomicFunction(sol, self.x)
+        diff = expr.diff(self.x)
+        system = [coeffs]
+        sol = _normalize(sol[0:], R, negative=False)
+
+        for i, j in enumerate(listofpoly):
+            if isinstance(j, self.annihilator.parent.base.dtype):
+                listofpoly[i] = self.annihilator.parent.base.to_sympy(j)
+        a = self.annihilator.order
+        subs = [-listofpoly[i].subs({self.x:expr}) / r for i in range (a)]
+        coeffs = [S.Zero for i in range(a)]  # coeffs[i] == coeff of (D^i f)(a) in D^k (f(a))
+        sol = sol.subs(tau, 1)
+
+        tau = list(taus)[0]
+        coeffs[0] = S.One
+        homogeneous = Matrix([[S.Zero for i in range(a)]]).transpose()
 
     def to_sequence(self, lb=True):
         r"""
