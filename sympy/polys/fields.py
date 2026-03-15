@@ -217,21 +217,6 @@ class FracField(DefaultPrinting):
         def _rebuild(expr):
             generator = mapping.get(expr)
 
-            if generator is not None:
-                return generator
-            elif expr.is_Add:
-                return reduce(add, list(map(_rebuild, expr.args)))
-            elif expr.is_Mul:
-                return reduce(mul, list(map(_rebuild, expr.args)))
-            elif expr.is_Pow or isinstance(expr, (ExpBase, Exp1)):
-                b, e = expr.as_base_exp()
-                # look for bg**eg whose integer power may be b**e
-                for gen, (bg, eg) in powers:
-                    if bg == b and Mod(e, eg) == 0:
-                        return mapping.get(gen)**int(e/eg)
-                if e.is_Integer and e is not S.One:
-                    return _rebuild(b)**int(e)
-
             try:
                 return domain.convert(expr)
             except CoercionFailed:
