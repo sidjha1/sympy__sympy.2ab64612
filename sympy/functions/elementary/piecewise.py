@@ -487,14 +487,6 @@ class Piecewise(Function):
             if irv is not None:
                 return irv
 
-        # handle a Piecewise from -oo to oo with and no x-independent relationals
-        # -----------------------------------------------------------------------
-        try:
-            abei = self._intervals(x)
-        except NotImplementedError:
-            from sympy import Integral
-            return Integral(self, x)  # unevaluated
-
         pieces = [(a, b) for a, b, _, _ in abei]
         oo = S.Infinity
         done = [(-oo, oo, -1)]
