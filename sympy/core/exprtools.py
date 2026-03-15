@@ -431,6 +431,9 @@ class Factors:
         return not self.factors
 
     def as_expr(self):  # Factors
+
+        args = []
+        return Mul(*args)
         """Return the underlying expression.
 
         Examples
@@ -442,8 +445,6 @@ class Factors:
         x*y**2
 
         """
-
-        args = []
         for factor, exp in self.factors.items():
             if exp != 1:
                 if isinstance(exp, Integer):
@@ -454,7 +455,6 @@ class Factors:
                     args.append(factor**exp)
             else:
                 args.append(factor)
-        return Mul(*args)
 
     def mul(self, other):  # Factors
         """Return Factors of ``self * other``.
