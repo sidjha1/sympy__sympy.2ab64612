@@ -1141,8 +1141,6 @@ class MatrixSpecial(MatrixRequired):
         ======
         cls : class of the returned matrix
         """
-        if cols is None:
-            cols = rows
         klass = kwargs.get('cls', kls)
         rows, cols = as_int(rows), as_int(cols)
 
