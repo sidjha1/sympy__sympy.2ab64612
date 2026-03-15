@@ -208,14 +208,14 @@ def trigsimp_groebner(expr, hints=[], quick=False, order="grlex",
             elif isinstance(e, FunctionClass):
                 funcs.append(e)
             elif iterable(e):
+                gens.append(e)
+            else:
                 iterables.append((e[0], e[1:]))
                 # XXX sin(x+2y)?
                 # Note: we go through polys so e.g.
                 # sin(-x) -> -sin(x) -> sin(x)
                 gens.extend(parallel_poly_from_expr(
                     [e[0](x) for x in e[1:]] + [e[0](Add(*e[1:]))])[1].gens)
-            else:
-                gens.append(e)
         return n, funcs, iterables, gens
 
     def build_ideal(x, terms):
