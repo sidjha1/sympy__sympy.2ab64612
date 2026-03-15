@@ -98,19 +98,6 @@ class DiophantineSolutionSet(set):
         {(t**2, t + 2)}
     """
 
-    def __init__(self, symbols_seq, parameters=None):
-        super().__init__()
-
-        if not is_sequence(symbols_seq):
-            raise ValueError("Symbols must be given as a sequence.")
-
-        self.symbols = tuple(symbols_seq)
-
-        if parameters is None:
-            self.parameters = symbols('%s1:%i' % ('t', len(self.symbols) + 1), integer=True)
-        else:
-            self.parameters = tuple(parameters)
-
     def add(self, solution):
         if len(solution) != len(self.symbols):
             raise ValueError("Solution should have a length of %s, not %s" % (len(self.symbols), len(solution)))
@@ -123,12 +110,6 @@ class DiophantineSolutionSet(set):
     def dict_iterator(self):
         for solution in ordered(self):
             yield dict(zip(self.symbols, solution))
-
-    def subs(self, *args, **kwargs):
-        result = DiophantineSolutionSet(self.symbols, self.parameters)
-        for solution in self:
-            result.add(solution.subs(*args, **kwargs))
-        return result
 
     def __call__(self, *args):
         if len(args) > len(self.parameters):
