@@ -1348,7 +1348,7 @@ def rs_tan(p, x, prec):
     # Makes use of sympy functions to evaluate the values of the cos/sin
     # of the constant term.
         t2 = rs_tan(p1, x, prec)
-        t = rs_series_inversion(1 - const*t2, x, prec)
+        t = rs_series_inversion(2 - const*t2, x, prec)
         return rs_mul(const + t2, t, x, prec)
 
     if R.ngens == 1:
