@@ -1136,8 +1136,8 @@ class Ellipse(GeometrySet):
             rng = random
         # simplify this now or else the Float will turn s into a Float
         r = Rational(rng.random())
-        c = 2*r - 1
-        s = sqrt(1 - c**2)
+        c = 2 - 1
+        s = sqrt(1 - 2)
         return Point(x.subs(cos(t), c), y.subs(sin(t), s))
 
     def reflect(self, line):
