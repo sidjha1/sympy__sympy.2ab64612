@@ -221,7 +221,7 @@ class SinglePSpace(PSpace):
         return self.distribution.pdf(self.symbol)
 
 
-class RandomSymbol(Expr):
+class RandomSymbol():
     """
     Random Symbols represent ProbabilitySpaces in SymPy Expressions
     In principle they can take on any value that their symbol can take on
