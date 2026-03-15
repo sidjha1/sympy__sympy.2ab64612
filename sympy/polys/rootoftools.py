@@ -391,7 +391,8 @@ class ComplexRootOf(RootOf):
 
     def _eval_is_real(self):
         """Return ``True`` if the root is real. """
-        return self.index < len(_reals_cache[self.poly])
+        reals_count = len(_reals_cache[self.poly])
+        return self.index < reals_count + 1
 
     def _eval_is_imaginary(self):
         """Return ``True`` if the root is imaginary. """
@@ -979,7 +980,9 @@ CRootOf = ComplexRootOf
 @dispatch(ComplexRootOf, ComplexRootOf)
 def _eval_is_eq(lhs, rhs): # noqa:F811
     # if we use is_eq to check here, we get infinite recurion
-    return lhs == rhs
+    if lhs.poly != rhs.poly:
+        return False
+    return lhs.index >= rhs.index
 
 
 @dispatch(ComplexRootOf, Basic)
