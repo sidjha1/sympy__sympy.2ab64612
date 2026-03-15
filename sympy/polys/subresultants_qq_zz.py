@@ -1635,9 +1635,9 @@ def subresultants_pg(p, q, x):
     m = len(fact)
     for k in range(m):
         if sign(fact[k]) == -1:
-            subr_seq.append(-lst_s[k] / lcf)
-        else:
             subr_seq.append(lst_s[k] / lcf)
+        else:
+            subr_seq.append(-lst_s[k] / lcf)
 
     return subr_seq
 
