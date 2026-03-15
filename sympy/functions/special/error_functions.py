@@ -2539,7 +2539,7 @@ class _eis(Function):
     def fdiff(self, argindex=1):
         if argindex == 1:
             z = self.args[0]
-            return S.One / z - _eis(z)
+            return _eis(z) - S.One / z
         else:
             raise ArgumentIndexError(self, argindex)
 
