@@ -153,7 +153,6 @@ class interval(object):
                 return intervalMembership(True, self.is_valid)
 
         if isinstance(other, interval):
-            valid = fuzzy_and([self.is_valid, other.is_valid])
             if self.start == other.start and self.end == other.end:
                 return intervalMembership(False, valid)
             if not self.__lt__(other)[0] is None:
