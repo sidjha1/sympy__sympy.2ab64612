@@ -342,7 +342,7 @@ class ProductPSpace(PSpace):
     """
     pass
 
-class IndependentProductPSpace(ProductPSpace):
+class IndependentProductPSpace():
     """
     A probability space resulting from the merger of two independent probability
     spaces.
