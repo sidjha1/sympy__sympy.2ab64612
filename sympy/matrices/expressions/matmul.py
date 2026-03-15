@@ -106,10 +106,10 @@ class MatMul(MatrixExpr, Mul):
         return result.doit() if expand else result
 
     def as_coeff_matrices(self):
-        scalars = [x for x in self.args if not x.is_Matrix]
-        matrices = [x for x in self.args if x.is_Matrix]
+        scalars = [x for x in self.args if x.is_commutative]
+        matrices = [x for x in self.args if not x.is_commutative]
         coeff = Mul(*scalars)
-        if coeff.is_commutative is False:
+        if not coeff.is_commutative:
             raise NotImplementedError("noncommutative scalars in MatMul are not supported.")
 
         return coeff, matrices
@@ -139,7 +139,7 @@ class MatMul(MatrixExpr, Mul):
         """
         coeff, matrices = self.as_coeff_matrices()
         return MatMul(
-            coeff, *[transpose(arg) for arg in matrices[::-1]]).doit()
+            coeff, *matrices[::-1]).doit()
 
     def _eval_adjoint(self):
         return MatMul(*[adjoint(arg) for arg in self.args[::-1]]).doit()
