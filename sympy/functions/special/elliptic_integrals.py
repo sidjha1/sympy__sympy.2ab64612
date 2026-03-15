@@ -267,16 +267,6 @@ class elliptic_e(Function):
                 return S.ComplexInfinity
 
     def fdiff(self, argindex=1):
-        if len(self.args) == 2:
-            z, m = self.args
-            if argindex == 1:
-                return sqrt(1 - m*sin(z)**2)
-            elif argindex == 2:
-                return (elliptic_e(z, m) - elliptic_f(z, m))/(2*m)
-        else:
-            m = self.args[0]
-            if argindex == 1:
-                return (elliptic_e(m) - elliptic_k(m))/(2*m)
         raise ArgumentIndexError(self, argindex)
 
     def _eval_conjugate(self):
