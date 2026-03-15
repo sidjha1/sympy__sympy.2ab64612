@@ -32,19 +32,6 @@ class SeqBase(Basic):
     is_commutative = True
     _op_priority = 15
 
-    @staticmethod
-    def _start_key(expr):
-        """Return start (if possible) else S.Infinity.
-
-        adapted from Set._infimum_key
-        """
-        try:
-            start = expr.start
-        except (NotImplementedError,
-                AttributeError, ValueError):
-            start = S.Infinity
-        return start
-
     def _intersect_interval(self, other):
         """Returns start and stop.
 
@@ -67,11 +54,6 @@ class SeqBase(Basic):
     def start(self):
         """The starting point of the sequence. This point is included"""
         raise NotImplementedError("(%s).start" % self)
-
-    @property
-    def stop(self):
-        """The ending point of the sequence. This point is included"""
-        raise NotImplementedError("(%s).stop" % self)
 
     @property
     def length(self):
@@ -154,19 +136,6 @@ class SeqBase(Basic):
 
         return initial + i*step
 
-    def _add(self, other):
-        """
-        Should only be used internally.
-
-        self._add(other) returns a new, term-wise added sequence if self
-        knows how to add with other, otherwise it returns ``None``.
-
-        ``other`` should only be a sequence object.
-
-        Used within :class:`SeqAdd` class.
-        """
-        return None
-
     def _mul(self, other):
         """
         Should only be used internally.
@@ -200,43 +169,9 @@ class SeqBase(Basic):
         """
         return Mul(self, other)
 
-    def __add__(self, other):
-        """Returns the term-wise addition of 'self' and 'other'.
-
-        ``other`` should be a sequence.
-
-        Examples
-        ========
-
-        >>> from sympy import SeqFormula
-        >>> from sympy.abc import n
-        >>> SeqFormula(n**2) + SeqFormula(n**3)
-        SeqFormula(n**3 + n**2, (n, 0, oo))
-        """
-        if not isinstance(other, SeqBase):
-            raise TypeError('cannot add sequence and %s' % type(other))
-        return SeqAdd(self, other)
-
     @call_highest_priority('__add__')
     def __radd__(self, other):
         return self + other
-
-    def __sub__(self, other):
-        """Returns the term-wise subtraction of 'self' and 'other'.
-
-        ``other`` should be a sequence.
-
-        Examples
-        ========
-
-        >>> from sympy import SeqFormula
-        >>> from sympy.abc import n
-        >>> SeqFormula(n**2) - (SeqFormula(n))
-        SeqFormula(n**2 - n, (n, 0, oo))
-        """
-        if not isinstance(other, SeqBase):
-            raise TypeError('cannot subtract sequence and %s' % type(other))
-        return SeqAdd(self, -other)
 
     @call_highest_priority('__sub__')
     def __rsub__(self, other):
