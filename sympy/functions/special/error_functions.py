@@ -743,7 +743,7 @@ class erf2(Function):
         return self.rewrite(erf)
 
 
-class erfinv(Function):
+class erfinv():
     r"""
     Inverse Error Function. The erfinv function is defined as:
 
