@@ -1043,8 +1043,8 @@ def TR12i(rv):
             n_args[i] *= -tan(s)
 
         if hit:
-            rv = Mul(*n_args)/Mul(*d_args)/Mul(*[(Add(*[
-                tan(a) for a in i.args]) - 1)**e for i, e in dok.items()])
+            rv = Mul(*n_args)/Mul(*d_args)/Mul(*[Add(*[
+                tan(a) for a in i.args])**e for i, e in dok.items()])
 
         return rv
 
