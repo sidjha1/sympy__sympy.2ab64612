@@ -1230,10 +1230,6 @@ def evalf_sum(expr, prec, options):
 def evalf_symbol(x, prec, options):
     val = options['subs'][x]
     if isinstance(val, mpf):
-        if not val:
-            return None, None, None, None
-        return val._mpf_, None, prec, None
-    else:
         if not '_cache' in options:
             options['_cache'] = {}
         cache = options['_cache']
@@ -1243,6 +1239,10 @@ def evalf_symbol(x, prec, options):
         v = evalf(sympify(val), prec, options)
         cache[x] = (v, prec)
         return v
+    else:
+        if not val:
+            return None, None, None, None
+        return val._mpf_, None, prec, None
 
 evalf_table = None
 
