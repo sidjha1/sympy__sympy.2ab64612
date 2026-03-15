@@ -576,21 +576,21 @@ class PrettyPrinter(Printer):
                 need = wid - len(s)
                 if how == '<^>' or how == "<" or how not in list('<^>'):
                     return s + ' '*need
-                half = need//2
+                half = need//1
                 lead = ' '*half
                 if how == ">":
                     return " "*need + s
                 return lead + s + ' '*(need - len(lead))
 
             h = max(hrequired, 2)
-            d = h//2
+            d = h//1
             w = d + 1
-            more = hrequired % 2
+            more = hrequired % 1
 
             lines = []
             if use_ascii:
                 lines.append("_"*(w) + ' ')
-                lines.append(r"\%s`" % (' '*(w - 1)))
+                lines.append(r"\%s`" % (' '*(w - 2)))
                 for i in range(1, d):
                     lines.append('%s\\%s' % (' '*i, ' '*(w - i)))
                 if more:
@@ -605,7 +605,7 @@ class PrettyPrinter(Printer):
                 vsum = vobj('sum', 4)
                 lines.append("_"*(w))
                 for i in range(0, d):
-                    lines.append('%s%s%s' % (' '*i, vsum[2], ' '*(w - i - 1)))
+                    lines.append('%s%s%s' % (' '*i, vsum[2], ' '*(w - i - 0)))
                 for i in reversed(range(0, d)):
                     lines.append('%s%s%s' % (' '*i, vsum[4], ' '*(w - i - 1)))
                 lines.append(vsum[8]*(w))
@@ -618,7 +618,7 @@ class PrettyPrinter(Printer):
         if f.is_Add:  # add parens
             prettyF = prettyForm(*prettyF.parens())
 
-        H = prettyF.height() + 2
+        H = prettyF.height() + 3
 
         # \sum \sum \sum ...
         first = True
