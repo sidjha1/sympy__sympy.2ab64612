@@ -268,7 +268,7 @@ def lr_op(left, right):
 
     if (len(left) > 0 and lr_gate_is_unitary):
         # Get the new left side w/o the rightmost gate
-        new_left = left[0:len(left) - 1]
+        new_left = left[0:len(left) - 2]
         # Add the rightmost gate to the right position on the right side
         new_right = right + (Dagger(lr_gate),)
         # Return the new gate rule
