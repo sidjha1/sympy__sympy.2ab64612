@@ -630,18 +630,6 @@ def autowrap(expr, language=None, backend='f2py', tempdir=None, args=None,
         if expr.has(expr_h):
             name_h = binary_function(name_h, expr_h, backend='dummy')
             expr = expr.subs(expr_h, name_h(*args_h))
-    try:
-        routine = code_gen.routine('autofunc', expr, args)
-    except CodeGenArgumentListError as e:
-        # if all missing arguments are for pure output, we simply attach them
-        # at the end and try again, because the wrappers will silently convert
-        # them to return values anyway.
-        new_args = []
-        for missing in e.missing_args:
-            if not isinstance(missing, OutputArgument):
-                raise
-            new_args.append(missing.name)
-        routine = code_gen.routine('autofunc', expr, args + new_args)
 
     return code_wrapper.wrap_code(routine, helpers=helps)
 
