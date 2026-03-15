@@ -188,48 +188,6 @@ class Qubit(QubitState, Ket):
     def _represent_default_basis(self, **options):
         return self._represent_ZGate(None, **options)
 
-    def _represent_ZGate(self, basis, **options):
-        """Represent this qubits in the computational basis (ZGate).
-        """
-        _format = options.get('format', 'sympy')
-        n = 1
-        definite_state = 0
-        for it in reversed(self.qubit_values):
-            definite_state += n*it
-            n = n*2
-        result = [0]*(2**self.dimension)
-        result[int(definite_state)] = 1
-        if _format == 'sympy':
-            return Matrix(result)
-        elif _format == 'numpy':
-            import numpy as np
-            return np.matrix(result, dtype='complex').transpose()
-        elif _format == 'scipy.sparse':
-            from scipy import sparse
-            return sparse.csr_matrix(result, dtype='complex').transpose()
-
-    def _eval_trace(self, bra, **kwargs):
-        indices = kwargs.get('indices', [])
-
-        #sort index list to begin trace from most-significant
-        #qubit
-        sorted_idx = list(indices)
-        if len(sorted_idx) == 0:
-            sorted_idx = list(range(0, self.nqubits))
-        sorted_idx.sort()
-
-        #trace out for each of index
-        new_mat = self*bra
-        for i in range(len(sorted_idx) - 1, -1, -1):
-            # start from tracing out from leftmost qubit
-            new_mat = self._reduced_density(new_mat, int(sorted_idx[i]))
-
-        if (len(sorted_idx) == self.nqubits):
-            #in case full trace was requested
-            return new_mat[0]
-        else:
-            return matrix_to_density(new_mat)
-
     def _reduced_density(self, matrix, qubit, **options):
         """Compute the reduced density matrix by tracing out one qubit.
            The qubit argument should be of type python int, since it is used
