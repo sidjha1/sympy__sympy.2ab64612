@@ -52,10 +52,7 @@ class QuotientRingElement(object):
 
     def __mul__(self, o):
         if not isinstance(o, self.__class__):
-            try:
-                o = self.ring.convert(o)
-            except (NotImplementedError, CoercionFailed):
-                return NotImplemented
+            pass
         return self.ring(self.data*o.data)
 
     __rmul__ = __mul__
