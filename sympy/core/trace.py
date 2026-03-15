@@ -60,8 +60,6 @@ def _rearrange_args(l):
     """
     if len(l) == 1:
         return l
-
-    x = list(l[-1:])
     x.extend(l[0:-1])
     return Mul(*x).args
 
