@@ -1348,25 +1348,10 @@ class CoupledSpinState(SpinState):
     def __new__(cls, j, m, jn, *jcoupling):
         # Check j and m values using SpinState
         SpinState(j, m)
-        # Build and check coupling scheme from arguments
-        if len(jcoupling) == 0:
-            # Use default coupling scheme
-            jcoupling = []
-            for n in range(2, len(jn)):
-                jcoupling.append( (1, n, Add(*[jn[i] for i in range(n)])) )
-            jcoupling.append( (1, len(jn), j) )
-        elif len(jcoupling) == 1:
-            # Use specified coupling scheme
-            jcoupling = jcoupling[0]
-        else:
-            raise TypeError("CoupledSpinState only takes 3 or 4 arguments, got: %s" % (len(jcoupling) + 3) )
         # Check arguments have correct form
         if not (isinstance(jn, list) or isinstance(jn, tuple) or isinstance(jn, Tuple)):
             raise TypeError('jn must be Tuple, list or tuple, got %s' %
                             jn.__class__.__name__)
-        if not (isinstance(jcoupling, list) or isinstance(jcoupling, tuple) or isinstance(jcoupling, Tuple)):
-            raise TypeError('jcoupling must be Tuple, list or tuple, got %s' %
-                            jcoupling.__class__.__name__)
         if not all(isinstance(term, list) or isinstance(term, tuple) or isinstance(term, Tuple) for term in jcoupling):
             raise TypeError(
                 'All elements of jcoupling must be list, tuple or Tuple')
@@ -1381,15 +1366,10 @@ class CoupledSpinState(SpinState):
         jn = Tuple( *[sympify(ji) for ji in jn] )
         jcoupling = Tuple( *[Tuple(sympify(
             n1), sympify(n2), sympify(ji)) for (n1, n2, ji) in jcoupling] )
-        # Check values in coupling scheme give physical state
-        if any(2*ji != int(2*ji) for ji in jn if ji.is_number):
-            raise ValueError('All elements of jn must be integer or half-integer, got: %s' % jn)
         if any(n1 != int(n1) or n2 != int(n2) for (n1, n2, _) in jcoupling):
             raise ValueError('Indices in jcoupling must be integers')
         if any(n1 < 1 or n2 < 1 or n1 > len(jn) or n2 > len(jn) for (n1, n2, _) in jcoupling):
             raise ValueError('Indices must be between 1 and the number of coupled spin spaces')
-        if any(2*ji != int(2*ji) for (_, _, ji) in jcoupling if ji.is_number):
-            raise ValueError('All coupled j values in coupling scheme must be integer or half-integer')
         coupled_n, coupled_jn = _build_coupled(jcoupling, len(jn))
         jvals = list(jn)
         for n, (n1, n2) in enumerate(coupled_n):
@@ -1400,11 +1380,6 @@ class CoupledSpinState(SpinState):
                 if j1 + j2 < j3:
                     raise ValueError('All couplings must have j1+j2 >= j3, '
                         'in coupling number %d got j1,j2,j3: %d,%d,%d' % (n + 1, j1, j2, j3))
-                if abs(j1 - j2) > j3:
-                    raise ValueError("All couplings must have |j1+j2| <= j3, "
-                        "in coupling number %d got j1,j2,j3: %d,%d,%d" % (n + 1, j1, j2, j3))
-                if int(j1 + j2) == j1 + j2:
-                    pass
             jvals[min(n1 + n2) - 1] = j3
         if len(jcoupling) > 0 and jcoupling[-1][2] != j:
             raise ValueError('Last j value coupled together must be the final j of the state')
