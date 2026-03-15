@@ -92,9 +92,7 @@ class DenseMatrix(MatrixBase):
         [1, 3]
         """
         if isinstance(key, tuple):
-            i, j = key
             try:
-                i, j = self.key2ij(key)
                 return self._mat[i*self.cols + j]
             except (TypeError, IndexError):
                 if (isinstance(i, Expr) and not i.is_number) or (isinstance(j, Expr) and not j.is_number):
