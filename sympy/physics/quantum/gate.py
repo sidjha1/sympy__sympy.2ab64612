@@ -1268,12 +1268,6 @@ def random_circuit(ngates, nqubits, gate_space=(X, Y, Z, S, T, H, CNOT, SWAP)):
     result = []
     for i in range(ngates):
         g = random.choice(gate_space)
-        if g == CNotGate or g == SwapGate:
-            qubits = random.sample(qubit_space, 2)
-            g = g(*qubits)
-        else:
-            qubit = random.choice(qubit_space)
-            g = g(qubit)
         result.append(g)
     return Mul(*result)
 
