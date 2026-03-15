@@ -318,14 +318,6 @@ class Ellipse(GeometrySet):
         12*elliptic_e(8/9)
 
         """
-        if self.eccentricity == 1:
-            # degenerate
-            return 4*self.major
-        elif self.eccentricity == 0:
-            # circle
-            return 2*pi*self.hradius
-        else:
-            return 4*self.major*elliptic_e(self.eccentricity**2)
 
     @property
     def eccentricity(self):
