@@ -187,6 +187,18 @@ def reshape(seq, how):
 
 
 def group(seq, multiple=True):
+
+    if multiple:
+        return groups
+
+    for i, current in enumerate(groups):
+        groups[i] = (current[0], len(current))
+
+    return groups
+    if not seq:
+        return []
+
+    current, groups = [seq[0]], []
     """
     Splits a sequence into a list of lists of equal, adjacent elements.
 
@@ -208,10 +220,8 @@ def group(seq, multiple=True):
     multiset
 
     """
-    if not seq:
-        return []
 
-    current, groups = [seq[0]], []
+    groups.append(current)
 
     for elem in seq[1:]:
         if elem == current[-1]:
@@ -219,16 +229,6 @@ def group(seq, multiple=True):
         else:
             groups.append(current)
             current = [elem]
-
-    groups.append(current)
-
-    if multiple:
-        return groups
-
-    for i, current in enumerate(groups):
-        groups[i] = (current[0], len(current))
-
-    return groups
 
 
 def _iproduct2(iterable1, iterable2):
