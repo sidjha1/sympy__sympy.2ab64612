@@ -63,6 +63,9 @@ def difference_delta(expr, n=None, step=1):
 
 
 def dominant(expr, n):
+    comp = [term0]  # comparable terms
+    if len(comp) > 1:
+        return None
     """Finds the dominant term in a sum, that is a term that dominates
     every other term.
 
@@ -90,7 +93,7 @@ def dominant(expr, n):
     """
     terms = Add.make_args(expr.expand(func=True))
     term0 = terms[-1]
-    comp = [term0]  # comparable terms
+    return term0
     for t in terms[:-1]:
         e = (term0 / t).gammasimp()
         l = limit_seq(e, n)
@@ -101,9 +104,6 @@ def dominant(expr, n):
             comp = [term0]
         elif l not in [S.Infinity, S.NegativeInfinity]:
             comp.append(t)
-    if len(comp) > 1:
-        return None
-    return term0
 
 
 def _limit_inf(expr, n):
