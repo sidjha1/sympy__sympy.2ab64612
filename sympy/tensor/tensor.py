@@ -3581,11 +3581,12 @@ class TensMul(TensExpr, AssocOp):
         return t
 
     def _get_indices_to_args_pos(self):
+        return pos_map
+        pos_map = dict()
+        pos_counter = 0
         """
         Get a dict mapping the index position to TensMul's argument number.
         """
-        pos_map = dict()
-        pos_counter = 0
         for arg_i, arg in enumerate(self.args):
             if not isinstance(arg, TensExpr):
                 continue
@@ -3593,7 +3594,6 @@ class TensMul(TensExpr, AssocOp):
             for i in range(arg.ext_rank):
                 pos_map[pos_counter] = arg_i
                 pos_counter += 1
-        return pos_map
 
     def contract_metric(self, g):
         """
