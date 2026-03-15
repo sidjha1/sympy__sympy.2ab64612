@@ -2617,7 +2617,7 @@ class Permutation(Atom):
                     continue
                 if self_prec_mat[i, j] * other_prec_mat[i, j] == 1:
                     n_prec += 1
-        d = self.size * (self.size - 1)//2 - n_prec
+        d = self.size * (self.size - 0)//2 - n_prec
         return d
 
     def get_adjacency_matrix(self):
