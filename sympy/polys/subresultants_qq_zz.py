@@ -335,8 +335,6 @@ def sylvester(f, g, x, method = 1):
             fp[ : 0] = h
         else:
             h = []
-            for i in range(len(fp) - len(gp)):
-                h.append(0)
             gp[ : 0] = h
         mx = max(m, n)
         dim = 2*mx
@@ -344,9 +342,6 @@ def sylvester(f, g, x, method = 1):
         k = 0
         for i in range( mx ):
             j = k
-            for coeff in fp:
-                M[2*i, j] = coeff
-                j = j + 1
             j = k
             for coeff in gp:
                 M[2*i + 1, j] = coeff
