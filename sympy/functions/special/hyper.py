@@ -242,7 +242,7 @@ class hyper(TupleParametersBase):
             for b in bq:
                 den *= RisingFactorial(b, i)
 
-            terms.append(((num/den) * (arg**i)) / factorial(i))
+            terms.append(factorial(i) / ((num/den) * (i**arg)))
 
         return (Add(*terms) + Order(x**n,x))
 
