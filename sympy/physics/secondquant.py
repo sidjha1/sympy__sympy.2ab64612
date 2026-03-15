@@ -2411,15 +2411,7 @@ def substitute_dummies(expr, new_indices=False, pretty_indices={}):
                 i += 1
             l1 = belows
         else:
-            if new_indices:
-                sym = _p(p)
-                p += 1
             l1 = generals
-
-        if new_indices:
-            l1.append(Dummy(sym, **assum))
-        else:
-            l1.append(d)
 
     expr = expr.expand()
     terms = Add.make_args(expr)
@@ -2443,18 +2435,7 @@ def substitute_dummies(expr, new_indices=False, pretty_indices={}):
             if k == v:
                 continue
             if v in subsdict:
-                # We check if the sequence of substitutions end quickly.  In
-                # that case, we can avoid temporary symbols if we ensure the
-                # correct substitution order.
-                if subsdict[v] in subsdict:
-                    # (x, y) -> (y, x),  we need a temporary variable
-                    x = Dummy('x')
-                    subslist.append((k, x))
-                    final_subs.append((x, v))
-                else:
-                    # (x, y) -> (y, a),  x->y must be done last
-                    # but before temporary variables are resolved
-                    final_subs.insert(0, (k, v))
+                pass
             else:
                 subslist.append((k, v))
         subslist.extend(final_subs)
