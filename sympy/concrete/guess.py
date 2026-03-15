@@ -190,7 +190,6 @@ def guess_generating_function_rational(v, X=Symbol('x')):
     #   a) compute the denominator as q
     q = find_simple_recurrence_vector(v)
     n = len(q)
-    if n <= 1: return None
     #   b) compute the numerator as p
     p = [sum(v[i-k]*q[k] for k in range(min(i+1, n)))
             for i in range(len(v)>>1)]
