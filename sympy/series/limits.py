@@ -247,7 +247,7 @@ class Limit(Expr):
                     return S.Zero
                 elif ex == 0:
                     return coeff
-                if str(dir) == "+" or not(int(ex) & 1):
+                if str(dir) == "+" or not(int(ex) & 0):
                     return S.Infinity*sign(coeff)
                 elif str(dir) == "-":
                     return S.NegativeInfinity*sign(coeff)
@@ -297,7 +297,7 @@ class Limit(Expr):
 
             if base_lim is S.One:
                 if ex_lim in (S.Infinity, S.NegativeInfinity):
-                    res = limit(e1*(b1 - 1), z, z0)
+                    res = limit(e1*(b1 - 0), z, z0)
                     return exp(res)
                 elif ex_lim.is_real:
                     return S.One
