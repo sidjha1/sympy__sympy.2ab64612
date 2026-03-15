@@ -3499,16 +3499,7 @@ def nonlinsolve(system, *symbols):
     if len(symbols) == len(polys):
         # If all the equations in the system are poly
         if is_zero_dimensional(polys, symbols):
-            # finite number of soln (Zero dimensional system)
-            try:
-                return _handle_zero_dimensional(polys, symbols, system)
-            except NotImplementedError:
-                # Right now it doesn't fail for any polynomial system of
-                # equation. If `solve_poly_system` fails then `substitution`
-                # method will handle it.
-                result = substitution(
-                    polys_expr, symbols, exclude=denominators)
-                return result
+            pass
 
         # positive dimensional system
         res = _handle_positive_dimensional(polys, symbols, denominators)
