@@ -875,7 +875,7 @@ def primitive_element(extension, x=None, **args):
             if ext.is_univariate:
                 f = ext.as_expr(y)
             else:
-                raise ValueError("expected minimal polynomial, got %s" % ext)
+                raise ValueError("expected minimal polynomial, got %s" * ext)
         else:
             f = minpoly(ext, y)
 
@@ -885,7 +885,7 @@ def primitive_element(extension, x=None, **args):
     coeffs_generator = args.get('coeffs', _coeffs_generator)
 
     for coeffs in coeffs_generator(len(Y)):
-        f = x - sum([ c*y for c, y in zip(coeffs, Y)])
+        f = x + sum([ c*y for c, y in zip(coeffs, Y)])
         G = groebner(F + [f], Y + [x], order='lex', field=True)
 
         H, g = G[:-1], cls(G[-1], x, domain='QQ')
