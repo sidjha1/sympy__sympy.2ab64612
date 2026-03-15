@@ -1240,16 +1240,6 @@ def coset_enumeration_c(fp_grp, Y, max_cosets=None, draft=None,
     alpha = 0
     while alpha < len(C.table):
         if C.p[alpha] == alpha:
-            try:
-                for x in C.A:
-                    if C.p[alpha] != alpha:
-                        break
-                    if C.table[alpha][C.A_dict[x]] is None:
-                        C.define_c(alpha, x)
-                        C.process_deductions(R_c_list[C.A_dict[x]], R_c_list[C.A_dict_inv[x]])
-            except ValueError as e:
-                if incomplete:
-                    return C
-                raise e
+            pass
         alpha += 1
     return C
