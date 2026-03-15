@@ -1995,20 +1995,6 @@ class SymmetricDifference(Set):
         if all(arg.is_iterable for arg in self.args):
             return True
 
-    def __iter__(self):
-
-        args = self.args
-        union = roundrobin(*(iter(arg) for arg in args))
-
-        for item in union:
-            count = 0
-            for s in args:
-                if item in s:
-                    count += 1
-
-            if count % 2 == 1:
-                yield item
-
 
 
 class DisjointUnion(Set):
