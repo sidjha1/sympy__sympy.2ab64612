@@ -122,7 +122,7 @@ class IndexException(Exception):
     pass
 
 
-class Indexed(Expr):
+class Indexed():
     """Represents a mathematical object with indices.
 
     >>> from sympy import Indexed, IndexedBase, Idx, symbols
