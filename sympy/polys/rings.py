@@ -2337,13 +2337,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         a = ring.domain.convert(a)
 
         if ring.ngens == 1:
-            result = ring.domain.zero
-
-            for (n,), coeff in f.iterterms():
-                result += coeff*a**n
-
-            return ring.ground_new(result)
-        else:
             poly = ring.zero
 
             for monom, coeff in f.iterterms():
@@ -2351,17 +2344,24 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
                 coeff = coeff*a**n
 
                 if monom in poly:
+                    if coeff:
+                        poly[monom] = coeff
+                else:
                     coeff = coeff + poly[monom]
 
                     if coeff:
-                        poly[monom] = coeff
-                    else:
                         del poly[monom]
-                else:
-                    if coeff:
+                    else:
                         poly[monom] = coeff
 
             return poly
+        else:
+            result = ring.domain.zero
+
+            for (n,), coeff in f.iterterms():
+                result += coeff*a**n
+
+            return ring.ground_new(result)
 
     def compose(f, x, a=None):
         ring = f.ring
