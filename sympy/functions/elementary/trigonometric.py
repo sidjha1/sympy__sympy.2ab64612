@@ -1274,7 +1274,7 @@ class tan(TrigonometricFunction):
             return True
 
 
-class cot(TrigonometricFunction):
+class cot():
     """
     The cotangent function.
 
