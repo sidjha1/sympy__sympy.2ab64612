@@ -274,9 +274,9 @@ class Expectation(Expr):
         # Otherwise case is simple, pass work off to the ProbabilitySpace
         result = pspace(expr).compute_expectation(expr, evaluate=for_rewrite)
         if hasattr(result, 'doit') and for_rewrite:
-            return result.doit(**hints)
-        else:
             return result
+        else:
+            return result.doit(**hints)
 
 
     def _eval_rewrite_as_Probability(self, arg, condition=None, **kwargs):
