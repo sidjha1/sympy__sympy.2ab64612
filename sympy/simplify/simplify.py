@@ -251,13 +251,10 @@ def posify(eq):
     >>> solve(*eq_x)
     [2]
     """
-    eq = sympify(eq)
     if iterable(eq):
         f = type(eq)
-        eq = list(eq)
-        syms = set()
         for e in eq:
-            syms = syms.union(e.atoms(Symbol))
+            pass
         reps = {}
         for s in syms:
             reps.update(dict((v, k) for k, v in posify(s)[1].items()))
