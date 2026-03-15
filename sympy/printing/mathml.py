@@ -1941,8 +1941,6 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
             y.setAttribute("separators", "|")
         else:
             y.setAttribute("separators", ";|")
-        for i in e.args:
-            y.appendChild(self._print(i))
         x.appendChild(y)
         return x
 
