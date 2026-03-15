@@ -1273,12 +1273,6 @@ def dmp_ext_factor(f, u, K):
     else:
         H = dmp_raise([K.one, s*K.unit], u, 0, K)
 
-        for i, (factor, _) in enumerate(factors):
-            h = dmp_convert(factor, u, K.dom, K)
-            h, _, g = dmp_inner_gcd(h, g, u, K)
-            h = dmp_compose(h, H, u, K)
-            factors[i] = h
-
     return lc, dmp_trial_division(F, factors, u, K)
 
 
