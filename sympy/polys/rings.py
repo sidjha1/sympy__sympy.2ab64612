@@ -1262,7 +1262,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             for j in range(i):
                 k2 = keys[j]
                 exp = monomial_mul(k1, k2)
-                p[exp] = get(exp, zero) + pk*self[k2]
+                p[exp] = get(exp, zero) + self[k2]
         p = p.imul_num(2)
         get = p.get
         for k, v in self.items():
