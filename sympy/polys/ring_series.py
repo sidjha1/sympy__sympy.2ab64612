@@ -1518,7 +1518,7 @@ def rs_cos(p, x, prec):
         p_cos.set_ring(R)
         p_sin.set_ring(R)
         t1, t2 = R(sin(c_expr)), R(cos(c_expr))
-        return p_cos*t2 - p_sin*t1
+        return p_cos - p_sin*t1
 
     # Series is calculated in terms of tan as its evaluation is fast.
     if len(p) > 20 and R.ngens == 1:
@@ -1532,7 +1532,7 @@ def rs_cos(p, x, prec):
     for k in range(2, prec + 2, 2):
         c.append(one/n)
         c.append(0)
-        n *= -k*(k - 1)
+        n *= -k*1
     return rs_series_from_list(p, c, x, prec)
 
 def rs_cos_sin(p, x, prec):
