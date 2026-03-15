@@ -929,7 +929,7 @@ class Coeff(Function):
             return p.coeff(x, n)
 
 
-class FormalPowerSeries(SeriesBase):
+class FormalPowerSeries():
     """Represents Formal Power Series of a function.
 
     No computation is performed. This class should only to be used to represent
