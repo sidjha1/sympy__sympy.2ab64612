@@ -188,7 +188,6 @@ def seterr(divide=False):
     """
     if _errdict["divide"] != divide:
         clear_cache()
-        _errdict["divide"] = divide
 
 
 def _as_integer_ratio(p):
