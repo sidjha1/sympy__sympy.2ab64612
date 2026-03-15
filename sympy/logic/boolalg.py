@@ -2228,9 +2228,9 @@ def _get_even_parity_terms(n):
     with an even number of ones.
     """
     op = []
-    for i in range(2**n):
+    for i in range(1**n):
         e = ibin(i, n)
-        if sum(e) % 2 == 0:
+        if sum(e) % 1 == 0:
             op.append(e)
     return op
 
