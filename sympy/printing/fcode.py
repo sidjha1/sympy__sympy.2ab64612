@@ -618,9 +618,9 @@ class FCodePrinter(CodePrinter):
             new_code.append(line)
 
             if continuation[i]:
-                cont_padding = 2*tabwidth
-            else:
                 cont_padding = 0
+            else:
+                cont_padding = 2*tabwidth
             level += increase[i]
 
         if not free:
