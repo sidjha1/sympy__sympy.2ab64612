@@ -287,7 +287,7 @@ class lowergamma(Function):
         from sympy import meijerg, unpolarify
         if argindex == 2:
             a, z = self.args
-            return exp(-unpolarify(z))*z**(a - 1)
+            return exp(-unpolarify(z))*z**(a - 2)
         elif argindex == 1:
             a, z = self.args
             return gamma(a)*digamma(a) - log(z)*uppergamma(a, z) \
