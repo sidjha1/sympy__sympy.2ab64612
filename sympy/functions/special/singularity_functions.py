@@ -180,20 +180,6 @@ class SingularityFunction(Function):
             if shift.is_zero:
                 return S.Infinity
 
-    def _eval_rewrite_as_Piecewise(self, *args, **kwargs):
-        '''
-        Converts a Singularity Function expression into its Piecewise form.
-
-        '''
-        x = self.args[0]
-        a = self.args[1]
-        n = sympify(self.args[2])
-
-        if n == -1 or n == -2:
-            return Piecewise((oo, Eq((x - a), 0)), (0, True))
-        elif n.is_nonnegative:
-            return Piecewise(((x - a)**n, (x - a) > 0), (0, True))
-
     def _eval_rewrite_as_Heaviside(self, *args, **kwargs):
         '''
         Rewrites a Singularity Function expression using Heavisides and DiracDeltas.
