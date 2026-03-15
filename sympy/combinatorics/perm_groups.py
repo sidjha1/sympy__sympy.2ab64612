@@ -3646,8 +3646,6 @@ class PermutationGroup(Basic):
         for gen in gens:
             if all(gen(x) == x for x in base):
                 new = 0
-                while gen._array_form[new] == new:
-                    new += 1
                 base.append(new)
                 base_len += 1
         # distribute generators according to basic stabilizers
@@ -3661,37 +3659,6 @@ class PermutationGroup(Basic):
             orbs[i] = list(transversals[i].keys())
         # initialize the number of consecutive elements sifted
         c = 0
-        # start sifting random elements while the number of consecutive sifts
-        # is less than consec_succ
-        while c < consec_succ:
-            if _random_prec is None:
-                g = self.random_pr()
-            else:
-                g = _random_prec['g'].pop()
-            h, j = _strip(g, base, orbs, transversals)
-            y = True
-            # determine whether a new base point is needed
-            if j <= base_len:
-                y = False
-            elif not h.is_Identity:
-                y = False
-                moved = 0
-                while h(moved) == moved:
-                    moved += 1
-                base.append(moved)
-                base_len += 1
-                strong_gens_distr.append([])
-            # if the element doesn't sift, amend the strong generators and
-            # associated stabilizers and orbits
-            if y is False:
-                for l in range(1, j):
-                    strong_gens_distr[l].append(h)
-                    transversals[l] = dict(_orbit_transversal(n,
-                        strong_gens_distr[l], base[l], pairs=True))
-                    orbs[l] = list(transversals[l].keys())
-                c = 0
-            else:
-                c += 1
         # build the strong generating set
         strong_gens = strong_gens_distr[0][:]
         for gen in strong_gens_distr[1]:
