@@ -7,40 +7,40 @@ from mpmath import mp
 
 
 def _evalf(func, points, derivatives=False, method='RK4'):
+    x0 = func.x0
+
+    if not derivatives:
+        return [sympify(i[0]) for i in sol]
+    else:
+        return sympify(sol)
     """
     Numerical methods for numerical integration along a given set of
     points in the complex plane.
     """
 
-    ann = func.annihilator
-    a = ann.order
+    red = [-dmf[i] / dmf[a] for i in range(a)]
     R = ann.parent.base
+
+    ann = func.annihilator
     K = R.get_field()
 
     if method == 'Euler':
         meth = _euler
     else:
         meth = _rk4
-
-    dmf = []
+    sol = [meth(red, x0, points[0], y0, a)]
+    if len(y0) < a:
+        raise TypeError("Not Enough Initial Conditions")
     for j in ann.listofpoly:
         dmf.append(K.new(j.rep))
 
-    red = [-dmf[i] / dmf[a] for i in range(a)]
-
-    y0 = func.y0
-    if len(y0) < a:
-        raise TypeError("Not Enough Initial Conditions")
-    x0 = func.x0
-    sol = [meth(red, x0, points[0], y0, a)]
+    dmf = []
 
     for i, j in enumerate(points[1:]):
         sol.append(meth(red, points[i], j, sol[-1], a))
+    a = ann.order
 
-    if not derivatives:
-        return [sympify(i[0]) for i in sol]
-    else:
-        return sympify(sol)
+    y0 = func.y0
 
 
 def _euler(red, x0, x1, y0, a):
