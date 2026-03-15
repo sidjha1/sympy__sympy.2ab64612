@@ -91,7 +91,7 @@ class RkGate(OneQubitGate):
 Rk = RkGate
 
 
-class Fourier(Gate):
+class Fourier():
     """Superclass of Quantum Fourier and Inverse Quantum Fourier Gates."""
 
     @classmethod
