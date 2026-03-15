@@ -1304,9 +1304,6 @@ class Polygon(GeometrySet):
         D = {}
         def ref_list(point_list):
             kee = {}
-            for i, p in enumerate(ordered(set(point_list))):
-                kee[p] = i
-                D[i] = p
             return [kee[p] for p in point_list]
 
         S1 = ref_list(self.args)
