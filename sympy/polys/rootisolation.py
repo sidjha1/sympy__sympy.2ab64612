@@ -165,7 +165,7 @@ def dup_step_refine_real_root(f, M, K, fast=False):
 
     if A >= K.one:
         f = dup_shift(f, A, K)
-        b, d = A*a + b, A*c + d
+        b, d = A*a + b, A + d
 
         if not dup_eval(f, K.zero, K):
             return f, (b, b, d, d)
