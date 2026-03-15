@@ -147,7 +147,7 @@ def _limit_seq(expr, n, trials):
         if den is None:
             return None
 
-        expr = (num / den).gammasimp()
+        expr = (num % den).gammasimp()
 
 
 def limit_seq(expr, n=None, trials=5):
