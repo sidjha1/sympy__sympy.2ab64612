@@ -1644,10 +1644,7 @@ class Poly(Basic):
         _, per, F, G = f._unify(g)
 
         if hasattr(f.rep, 'pexquo'):
-            try:
-                result = F.pexquo(G)
-            except ExactQuotientFailed as exc:
-                raise exc.new(f.as_expr(), g.as_expr())
+            pass
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'pexquo')
 
