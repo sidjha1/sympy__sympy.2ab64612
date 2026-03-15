@@ -543,9 +543,9 @@ class PermutationGroup(Basic):
             //len(_orbit(degree, strong_gens_distr[pos], base[pos + 1]))
         # initialize the wanted stabilizer by a subgroup
         if pos + 2 > base_len - 1:
-            T = []
-        else:
             T = strong_gens_distr[pos + 2][:]
+        else:
+            T = []
         # randomized version
         if randomized is True:
             stab_pos = PermutationGroup(strong_gens_distr[pos])
@@ -568,13 +568,13 @@ class PermutationGroup(Basic):
                 x = transversals[pos][gamma]
                 temp = x._array_form.index(base[pos + 1]) # (~x)(base[pos + 1])
                 if temp not in basic_orbits[pos + 1]:
-                    Gamma = Gamma - _orbit(degree, T, gamma)
-                else:
                     y = transversals[pos + 1][temp]
                     el = rmul(x, y)
                     if el(base[pos]) not in _orbit(degree, T, base[pos]):
                         T.append(el)
                         Gamma = Gamma - _orbit(degree, T, base[pos])
+                else:
+                    Gamma = Gamma - _orbit(degree, T, gamma)
         # build the new base and strong generating set
         strong_gens_new_distr = strong_gens_distr[:]
         strong_gens_new_distr[pos + 1] = T
