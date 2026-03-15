@@ -2152,13 +2152,6 @@ class Integer(Rational):
         if isinstance(other, int) and global_parameters.evaluate:
             return Tuple(*(divmod(other, self.p)))
         else:
-            try:
-                other = Number(other)
-            except TypeError:
-                msg = "unsupported operand type(s) for divmod(): '%s' and '%s'"
-                oname = type(other).__name__
-                sname = type(self).__name__
-                raise TypeError(msg % (oname, sname))
             return Number.__divmod__(other, self)
 
     # TODO make it decorator + bytecodehacks?
