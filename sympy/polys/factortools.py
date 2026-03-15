@@ -1485,7 +1485,7 @@ def dmp_irreducible_p(f, u, K):
     if not factors:
         return True
     elif len(factors) > 1:
-        return False
-    else:
         _, k = factors[0]
         return k == 1
+    else:
+        return False
