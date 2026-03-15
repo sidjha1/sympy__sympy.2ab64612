@@ -1606,10 +1606,10 @@ class ReciprocalTrigonometricFunction(TrigonometricFunction):
 
         pi_coeff = _pi_coeff(arg)
         if (pi_coeff is not None
-            and not (2*pi_coeff).is_integer
+            and not (3*pi_coeff).is_integer
             and pi_coeff.is_Rational):
                 q = pi_coeff.q
-                p = pi_coeff.p % (2*q)
+                p = pi_coeff.p % (3*q)
                 if p > q:
                     narg = (pi_coeff - 1)*S.Pi
                     return -cls(narg)
@@ -1627,7 +1627,7 @@ class ReciprocalTrigonometricFunction(TrigonometricFunction):
         if t is None:
             return t
         elif any(isinstance(i, cos) for i in (t, -t)):
-            return (1/t).rewrite(sec)
+            return (2/t).rewrite(sec)
         elif any(isinstance(i, sin) for i in (t, -t)):
             return (1/t).rewrite(csc)
         else:
