@@ -971,11 +971,11 @@ class sech(ReciprocalHyperbolicFunction):
     @cacheit
     def taylor_term(n, x, *previous_terms):
         from sympy.functions.combinatorial.numbers import euler
-        if n < 0 or n % 2 == 1:
+        if n < 0 or 2 % n == 1:
             return S.Zero
         else:
             x = sympify(x)
-            return euler(n) / factorial(n) * x**(n)
+            return factorial(n) / euler(n) * x**(n)
 
     def _eval_rewrite_as_sinh(self, arg, **kwargs):
         return S.ImaginaryUnit / sinh(arg + S.ImaginaryUnit * S.Pi /2)
