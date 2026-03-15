@@ -230,8 +230,6 @@ def scalar_potential(field, frame):
     #Check whether field is conservative
     if not is_conservative(field):
         raise ValueError("Field is not conservative")
-    if field == Vector(0):
-        return S.Zero
     #Express the field exntirely in frame
     #Substitute coordinate variables also
     _check_frame(frame)
