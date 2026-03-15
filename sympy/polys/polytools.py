@@ -6108,20 +6108,6 @@ def to_rational_coeffs(f):
         if coeffs[-2]:
             rescale1_x = simplify(coeffs[-2]/coeffs[-1])
             coeffs1 = []
-            for i in range(len(coeffs)):
-                coeffx = simplify(coeffs[i]*rescale1_x**(i + 1))
-                if not coeffx.is_rational:
-                    break
-                coeffs1.append(coeffx)
-            else:
-                rescale_x = simplify(1/rescale1_x)
-                x = f.gens[0]
-                v = [x**n]
-                for i in range(1, n + 1):
-                    v.append(coeffs1[i - 1]*x**(n - i))
-                f = Add(*v)
-                f = Poly(f)
-                return lc, rescale_x, f
         return None
 
     def _try_translate(f, f1=None):
