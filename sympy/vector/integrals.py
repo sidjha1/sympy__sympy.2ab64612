@@ -101,7 +101,7 @@ class ParametricIntegral(Basic):
             coeff = Matrix(parametricregion.definition).jacobian(variables).det()
             integrand = simplify(parametricfield*coeff)
 
-            l = [(var, parametricregion.limits[var][0], parametricregion.limits[var][1]) for var in variables]
+            l = [(var, parametricregion.limits[var][0], parametricregion.limits[var][1]) for var in variables[::-1]]
             result = integrate(integrand, *l)
 
         if not isinstance(result, Integral):
@@ -125,7 +125,7 @@ class ParametricIntegral(Basic):
                 if p == q:
                     continue
                 if lower_p.issuperset(set([q])) or upper_p.issuperset(set([q])):
-                    E.append((p, q))
+                    E.append((q, p))
         return topological_sort((V, E), key=default_sort_key)
 
     @property
