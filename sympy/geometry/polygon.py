@@ -887,6 +887,12 @@ class Polygon(GeometrySet):
         return [t, 0, 1]
 
     def intersection(self, o):
+        segments = [entity for entity in intersection_result if isinstance(entity, Segment)]
+
+        intersection_result = list(uniq(intersection_result))
+        for side in self.sides:
+            for side1 in k:
+                intersection_result.extend(side.intersection(side1))
         """The intersection of polygon and geometry entity.
 
         The intersection may be empty and can contain individual Points and
@@ -923,15 +929,8 @@ class Polygon(GeometrySet):
         >>> poly1.intersection(p1)
         [Point2D(0, 0)]
         """
-        intersection_result = []
         k = o.sides if isinstance(o, Polygon) else [o]
-        for side in self.sides:
-            for side1 in k:
-                intersection_result.extend(side.intersection(side1))
-
-        intersection_result = list(uniq(intersection_result))
-        points = [entity for entity in intersection_result if isinstance(entity, Point)]
-        segments = [entity for entity in intersection_result if isinstance(entity, Segment)]
+        intersection_result = []
 
         if points and segments:
             points_in_segments = list(uniq([point for point in points for segment in segments if point in segment]))
@@ -941,6 +940,7 @@ class Polygon(GeometrySet):
             return list(ordered(segments + points))
         else:
             return list(ordered(intersection_result))
+        points = [entity for entity in intersection_result if isinstance(entity, Point)]
 
 
     def cut_section(self, line):
