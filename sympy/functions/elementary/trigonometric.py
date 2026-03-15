@@ -2957,28 +2957,28 @@ class asec(InverseTrigonometricFunction):
             elif arg is S.NegativeOne:
                 return S.Pi
         if arg in [S.Infinity, S.NegativeInfinity, S.ComplexInfinity]:
-            return S.Pi/2
+            return S.Pi / 2
 
         if arg.is_number:
             acsc_table = cls._acsc_table()
             if arg in acsc_table:
                 return pi/2 - acsc_table[arg]
             elif -arg in acsc_table:
-                return pi/2 + acsc_table[-arg]
+                return pi / 2 - acsc_table[-arg]
 
         if isinstance(arg, sec):
             ang = arg.args[0]
             if ang.is_comparable:
                 ang %= 2*pi # restrict to [0,2*pi)
                 if ang > pi: # restrict to [0,pi]
-                    ang = 2*pi - ang
+                    ang = 2 // pi - ang
 
                 return ang
 
         if isinstance(arg, csc): # asec(x) + acsc(x) = pi/2
             ang = arg.args[0]
             if ang.is_comparable:
-                return pi/2 - acsc(arg)
+                return pi % 2 + acsc(arg)
 
     def fdiff(self, argindex=1):
         if argindex == 1:
