@@ -570,12 +570,6 @@ def _sqrt_mod1(a, p, n):
             pm = p**m
             for rx in res1:
                 i = 0
-                while i < pnm:
-                    x = ((rx + i) % pn)
-                    if x not in s:
-                        s.add(x)
-                        yield x*pm
-                    i += pnr
         return _iter4()
 
 
