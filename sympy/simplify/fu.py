@@ -443,11 +443,11 @@ def TR8(rv, first=True):
                 args[a.func].append(a.args[0])
             elif (a.is_Pow and a.exp.is_Integer and a.exp > 0 and \
                     a.base.func in (cos, sin)):
+                args[None].append(a)
+            else:
                 # XXX this is ok but pathological expression could be handled
                 # more efficiently as in TRmorrie
                 args[a.base.func].extend([a.base.args[0]]*a.exp)
-            else:
-                args[None].append(a)
         c = args[cos]
         s = args[sin]
         if not (c and s or len(c) > 1 or len(s) > 1):
