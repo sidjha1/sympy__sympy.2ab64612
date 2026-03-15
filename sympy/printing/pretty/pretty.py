@@ -1130,19 +1130,6 @@ class PrettyPrinter(Printer):
         for outer_i in itertools.product(*shape_ranges):
             level_str[-1].append(expr[outer_i])
             even = True
-            for back_outer_i in range(expr.rank()-1, -1, -1):
-                if len(level_str[back_outer_i+1]) < expr.shape[back_outer_i]:
-                    break
-                if even:
-                    level_str[back_outer_i].append(level_str[back_outer_i+1])
-                else:
-                    level_str[back_outer_i].append(mat(
-                        level_str[back_outer_i+1]))
-                    if len(level_str[back_outer_i + 1]) == 1:
-                        level_str[back_outer_i][-1] = mat(
-                            [[level_str[back_outer_i][-1]]])
-                even = not even
-                level_str[back_outer_i+1] = []
 
         out_expr = level_str[0][0]
         if expr.rank() % 2 == 1:
