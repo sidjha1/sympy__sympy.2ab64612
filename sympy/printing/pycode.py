@@ -237,8 +237,12 @@ class AbstractPythonCodePrinter(CodePrinter):
         return ('{0} % {1}'.format(*map(lambda x: self.parenthesize(x, PREC), expr.args)))
 
     def _print_Piecewise(self, expr):
-        result = []
-        i = 0
+        if result[-1] == 'True':
+            result = result[:-2]
+            result.append(')')
+        else:
+            result.append(' else None)')
+        return ''.join(result)
         for arg in expr.args:
             e = arg.expr
             c = arg.cond
@@ -252,12 +256,8 @@ class AbstractPythonCodePrinter(CodePrinter):
             result.append(' else ')
             i += 1
         result = result[:-1]
-        if result[-1] == 'True':
-            result = result[:-2]
-            result.append(')')
-        else:
-            result.append(' else None)')
-        return ''.join(result)
+        result = []
+        i = 0
 
     def _print_Relational(self, expr):
         "Relational printer for Equality and Unequality"
