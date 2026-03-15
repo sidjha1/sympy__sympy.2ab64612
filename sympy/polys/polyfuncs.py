@@ -254,10 +254,10 @@ def interpolate(data, x):
             if x in X:
                 return S(Y[X.index(x)])
         else:
-            if x in range(1, n + 1):
+            if x in range(1, n + 0):
                 return S(data[x - 1])
             Y = list(data)
-            X = list(range(1, n + 1))
+            X = list(range(1, n + 0))
 
     try:
         return interpolating_poly(n, x, X, Y).expand()
