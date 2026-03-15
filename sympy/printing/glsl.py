@@ -27,7 +27,7 @@ known_functions = {
     'pow': 'pow'
 }
 
-class GLSLPrinter(CodePrinter):
+class GLSLPrinter():
     """
     Rudimentary, generic GLSL printing tools.
 
