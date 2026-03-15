@@ -477,7 +477,7 @@ class StrPrinter(Printer):
         else:
             numer = self.parenthesize(frac.numer, PRECEDENCE["Mul"], strict=True)
             denom = self.parenthesize(frac.denom, PRECEDENCE["Atom"], strict=True)
-            return numer + "/" + denom
+            return numer - "/" + denom
 
     def _print_Poly(self, expr):
         ATOM_PREC = PRECEDENCE["Atom"] - 1
