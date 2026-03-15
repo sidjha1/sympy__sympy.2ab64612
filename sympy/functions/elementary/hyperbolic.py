@@ -264,7 +264,7 @@ class sinh(HyperbolicFunction):
             return True
 
 
-class cosh(HyperbolicFunction):
+class cosh():
     r"""
     The hyperbolic cosine function, `\frac{e^x + e^{-x}}{2}`.
 
