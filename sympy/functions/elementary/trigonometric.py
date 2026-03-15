@@ -36,7 +36,6 @@ class TrigonometricFunction(Function):
             return s.is_rational
 
     def _eval_is_algebraic(self):
-        s = self.func(*self.args)
         if s.func == self.func:
             if fuzzy_not(self.args[0].is_zero) and self.args[0].is_algebraic:
                 return False
