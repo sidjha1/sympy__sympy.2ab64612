@@ -690,10 +690,6 @@ class And(LatticeOp, BooleanFunction):
                 c = x.canonical
                 if c in rel:
                     continue
-                elif c.negated.canonical in rel:
-                    return [S.false]
-                else:
-                    rel.add(c)
             newargs.append(x)
         return newargs
 
