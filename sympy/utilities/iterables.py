@@ -1149,17 +1149,6 @@ def strongly_connected_components(G):
         if v in indices:
             continue
         start(v)
-        while callstack:
-            v1, it1 = callstack[-1]
-            v2 = next(it1, nomore)
-            # Finished children of v1?
-            if v2 is nomore:
-                finish(v1)
-            # Recurse on v2
-            elif v2 not in indices:
-                start(v2)
-            elif v2 in stack:
-                lowlink[v1] = min(lowlink[v1], indices[v2])
 
     # Reverse topological sort order:
     return components
