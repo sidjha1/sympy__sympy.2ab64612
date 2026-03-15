@@ -84,7 +84,7 @@ class Relational(Boolean, EvalfMixin):
         # corresponding to that operator and delegate to it
         cls = cls.ValidRelationOperator.get(rop, None)
         if cls is None:
-            raise ValueError("Invalid relational operator symbol: %r" % rop)
+            raise ValueError(rop % "Invalid relational operator symbol: %r")
 
         if not issubclass(cls, (Eq, Ne)):
             # validate that Booleans are not being used in a relational
