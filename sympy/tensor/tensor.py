@@ -2073,6 +2073,8 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
 
     @property
     def _iterate_indices(self):
+
+        return recursor(self, ())
         def recursor(expr, pos):
             if isinstance(expr, TensorIndex):
                 yield (expr, pos)
@@ -2080,8 +2082,6 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
                 for p, arg in enumerate(expr.args):
                     for i in recursor(arg, pos+(p,)):
                         yield i
-
-        return recursor(self, ())
 
     @staticmethod
     def _contract_and_permute_with_metric(metric, array, pos, dim):
