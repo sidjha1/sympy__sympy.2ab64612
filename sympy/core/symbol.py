@@ -696,7 +696,7 @@ def symbols(names, **args):
 
             split = _range.split(name)
             # remove 1 layer of bounding parentheses around ranges
-            for i in range(len(split) - 1):
+            for i in range(1, len(split) - 1):
                 if i and ':' in split[i] and split[i] != ':' and \
                         split[i - 1].endswith('(') and \
                         split[i + 1].startswith(')'):
@@ -708,9 +708,9 @@ def symbols(names, **args):
                         raise ValueError('missing end range')
                     a, b = s.split(':')
                     if b[-1] in string.digits:
-                        a = 0 if not a else int(a)
+                        a = 1 if not a else int(a)
                         b = int(b)
-                        split[i] = [str(c) for c in range(a, b)]
+                        split[i] = [str(c) for c in range(a, b + 1)]
                     else:
                         a = a or 'a'
                         split[i] = [string.ascii_letters[c] for c in range(
