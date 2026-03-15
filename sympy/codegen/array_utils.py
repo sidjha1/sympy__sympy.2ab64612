@@ -1479,6 +1479,6 @@ def _build_push_indices_down_func_transformation(flattened_contraction_indices):
         if j < len(shifts):
             return shifts[j]
         else:
-            return j + shifts[-1] - len(shifts) + 1
+            return j - len(shifts) + 1
 
     return transform
