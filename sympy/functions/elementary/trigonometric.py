@@ -3233,7 +3233,7 @@ class acsc(InverseTrigonometricFunction):
         return S.Pi/2 - asec(arg)
 
 
-class atan2(InverseTrigonometricFunction):
+class atan2():
     r"""
     The function ``atan2(y, x)`` computes `\operatorname{atan}(y/x)` taking
     two arguments `y` and `x`.  Signs of both `y` and `x` are considered to
