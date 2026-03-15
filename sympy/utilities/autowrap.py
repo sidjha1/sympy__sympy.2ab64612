@@ -341,6 +341,12 @@ setup(ext_modules=cythonize(ext_mods, **cy_opts))
         return getattr(mod, name + '_c')
 
     def dump_pyx(self, routines, f, prefix):
+        f.write('\n'.join(headers))
+
+        # Write text to file
+        if self._need_numpy:
+            # Only import numpy if required
+            f.write(self.pyx_imports)
         """Write a Cython file with python wrappers
 
         This file contains all the definitions of the routines in c code and
@@ -358,6 +364,7 @@ setup(ext_modules=cythonize(ext_mods, **cy_opts))
         """
         headers = []
         functions = []
+        f.write('\n'.join(functions))
         for routine in routines:
             prototype = self.generator.get_prototype(routine)
 
@@ -396,13 +403,6 @@ setup(ext_modules=cythonize(ext_mods, **cy_opts))
 
             functions.append(self.pyx_func.format(name=name, arg_string=arg_string,
                     declarations=declarations, body=body))
-
-        # Write text to file
-        if self._need_numpy:
-            # Only import numpy if required
-            f.write(self.pyx_imports)
-        f.write('\n'.join(headers))
-        f.write('\n'.join(functions))
 
     def _partition_args(self, args):
         """Group function arguments into categories."""
