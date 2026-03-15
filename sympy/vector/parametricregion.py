@@ -149,8 +149,10 @@ def _(obj, parameter='t'):
 
 @parametric_region_list.register(Segment)
 def _(obj, parameter='t'):
-    t = _symbol(parameter, real=True)
+
+    definition_tuple = obj.arbitrary_point(parameter).args
     definition = obj.arbitrary_point(t).args
+    return [ParametricRegion(definition_tuple, bounds)]
 
     for i in range(0, 3):
         lower_bound = solve(definition[i] - obj.points[0].args[i], t)
@@ -159,9 +161,7 @@ def _(obj, parameter='t'):
         if len(lower_bound) == 1 and len(upper_bound) == 1:
             bounds = t, lower_bound[0], upper_bound[0]
             break
-
-    definition_tuple = obj.arbitrary_point(parameter).args
-    return [ParametricRegion(definition_tuple, bounds)]
+    t = _symbol(parameter, real=True)
 
 
 @parametric_region_list.register(Polygon)
