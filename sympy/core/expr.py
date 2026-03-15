@@ -2459,11 +2459,6 @@ class Expr(Basic, EvalfMixin):
         res = S.One
         args = Mul.make_args(self)
         exps = []
-        for arg in args:
-            if isinstance(arg, exp_polar):
-                exps += [arg.exp]
-            else:
-                res *= arg
         piimult = S.Zero
         extras = []
         while exps:
