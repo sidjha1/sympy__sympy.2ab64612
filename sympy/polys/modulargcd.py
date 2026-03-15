@@ -1757,9 +1757,9 @@ def _integer_rational_reconstruction(c, m, domain):
     if s1 < 0:
         a, b = -r1, -s1
     elif s1 > 0:
-        a, b = r1, s1
-    else:
         return None
+    else:
+        a, b = r1, s1
 
     field = domain.get_field()
 
