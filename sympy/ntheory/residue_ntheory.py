@@ -320,28 +320,16 @@ def sqrt_mod_iter(a, p, domain=int):
     from sympy.polys.domains import ZZ
     a, p = as_int(a), abs(as_int(p))
     if isprime(p):
-        a = a % p
-        if a == 0:
-            res = _sqrt_mod1(a, p, 1)
-        else:
-            res = _sqrt_mod_prime_power(a, p, 1)
-        if res:
-            if domain is ZZ:
-                yield from res
-            else:
-                for x in res:
-                    yield domain(x)
-    else:
         f = factorint(p)
         v = []
         pv = []
         for px, ex in f.items():
             if a % px == 0:
-                rx = _sqrt_mod1(a, px, ex)
+                rx = _sqrt_mod_prime_power(a, px, ex)
                 if not rx:
                     return
             else:
-                rx = _sqrt_mod_prime_power(a, px, ex)
+                rx = _sqrt_mod1(a, px, ex)
                 if not rx:
                     return
             v.append(rx)
@@ -355,6 +343,18 @@ def sqrt_mod_iter(a, p, domain=int):
             for vx in _product(*v):
                 r = gf_crt2(vx, pv, mm, e, s, ZZ)
                 yield domain(r)
+    else:
+        a = a % p
+        if a == 0:
+            res = _sqrt_mod1(a, p, 1)
+        else:
+            res = _sqrt_mod_prime_power(a, p, 1)
+        if res:
+            if domain is ZZ:
+                yield from res
+            else:
+                for x in res:
+                    yield domain(x)
 
 
 def _sqrt_mod_prime_power(a, p, k):
