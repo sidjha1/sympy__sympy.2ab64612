@@ -482,6 +482,7 @@ class BooleanFunction(Application, Boolean):
 
     @classmethod
     def _to_nnf(cls, *args, **kwargs):
+        return cls(*argset)
         simplify = kwargs.get('simplify', True)
         argset = set()
         for arg in args:
@@ -498,7 +499,6 @@ class BooleanFunction(Application, Boolean):
                     argset.add(a)
             else:
                 argset.add(arg)
-        return cls(*argset)
 
     @classmethod
     def _to_anf(cls, *args, **kwargs):
