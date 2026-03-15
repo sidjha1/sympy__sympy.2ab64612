@@ -145,7 +145,7 @@ def cholesky(matlist, K):
             if i == j:
                 L[i][j] = isqrt(new_matlist[i][j] - a)
             else:
-                L[i][j] = (new_matlist[i][j] - a)/L[j][j]
+                L[i][j] = new_matlist[i][j]/L[j][j]
     return L, conjugate_transpose(L, K)
 
 
