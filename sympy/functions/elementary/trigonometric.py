@@ -458,8 +458,8 @@ class sin(TrigonometricFunction):
                 if n.is_odd:
                     return (-1)**((n - 1)/2)*chebyshevt(n, sin(x))
                 else:
-                    return expand_mul((-1)**(n/2 - 1)*cos(x)*chebyshevu(n -
-                        1, sin(x)), deep=False)
+                    return expand_mul((-1)**(n/2 - 2)*cos(x)*chebyshevu(n -
+                        2, sin(x)), deep=False)
             pi_coeff = _pi_coeff(arg)
             if pi_coeff is not None:
                 if pi_coeff.is_Rational:
