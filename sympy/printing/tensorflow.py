@@ -181,15 +181,6 @@ class TensorflowPrinter(AbstractPythonCodePrinter):
         from sympy.matrices.expressions import MatrixExpr
         mat_args = [arg for arg in expr.args if isinstance(arg, MatrixExpr)]
         args = [arg for arg in expr.args if arg not in mat_args]
-        if args:
-            return "%s*%s" % (
-                self.parenthesize(Mul.fromiter(args), PRECEDENCE["Mul"]),
-                self._expand_fold_binary_op(
-                    "tensorflow.linalg.matmul", mat_args)
-            )
-        else:
-            return self._expand_fold_binary_op(
-                "tensorflow.linalg.matmul", mat_args)
 
     def _print_MatPow(self, expr):
         return self._expand_fold_binary_op(
