@@ -126,7 +126,7 @@ class MathMLPrinterBase(Printer):
         Text.writexml = self._Text_writexml_old
 
 
-class MathMLContentPrinter(MathMLPrinterBase):
+class MathMLContentPrinter():
     """Prints an expression to the Content MathML markup language.
 
     References: https://www.w3.org/TR/MathML2/chapter4.html
