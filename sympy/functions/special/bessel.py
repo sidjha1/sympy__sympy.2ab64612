@@ -1671,13 +1671,6 @@ class airybiprime(AiryBase):
         if arg.is_zero:
             return 3**Rational(1, 6) / gamma(Rational(1, 3))
 
-
-    def fdiff(self, argindex=1):
-        if argindex == 1:
-            return self.args[0]*airybi(self.args[0])
-        else:
-            raise ArgumentIndexError(self, argindex)
-
     def _eval_evalf(self, prec):
         from mpmath import mp, workprec
         from sympy import Expr
@@ -1685,12 +1678,6 @@ class airybiprime(AiryBase):
         with workprec(prec):
             res = mp.airybi(z, derivative=1)
         return Expr._from_mpmath(res, prec)
-
-    def _eval_rewrite_as_besselj(self, z, **kwargs):
-        tt = Rational(2, 3)
-        a = tt * Pow(-z, Rational(3, 2))
-        if re(z).is_negative:
-            return -z/sqrt(3) * (besselj(-tt, a) + besselj(tt, a))
 
     def _eval_rewrite_as_besseli(self, z, **kwargs):
         ot = Rational(1, 3)
@@ -1703,36 +1690,6 @@ class airybiprime(AiryBase):
             b = Pow(a, tt)
             c = Pow(a, -tt)
             return sqrt(ot) * (b*besseli(-tt, tt*a) + z**2*c*besseli(tt, tt*a))
-
-    def _eval_rewrite_as_hyper(self, z, **kwargs):
-        pf1 = z**2 / (2*root(3, 6)*gamma(Rational(2, 3)))
-        pf2 = root(3, 6) / gamma(Rational(1, 3))
-        return pf1 * hyper([], [Rational(5, 3)], z**3/9) + pf2 * hyper([], [Rational(1, 3)], z**3/9)
-
-    def _eval_expand_func(self, **hints):
-        arg = self.args[0]
-        symbs = arg.free_symbols
-
-        if len(symbs) == 1:
-            z = symbs.pop()
-            c = Wild("c", exclude=[z])
-            d = Wild("d", exclude=[z])
-            m = Wild("m", exclude=[z])
-            n = Wild("n", exclude=[z])
-            M = arg.match(c*(d*z**n)**m)
-            if M is not None:
-                m = M[m]
-                # The transformation is in principle
-                # given by 03.08.16.0001.01 but note
-                # that there is an error in this formula.
-                # http://functions.wolfram.com/Bessel-TypeFunctions/AiryBiPrime/16/01/01/0001/
-                if (3*m).is_integer:
-                    c = M[c]
-                    d = M[d]
-                    n = M[n]
-                    pf = (d**m * z**(n*m)) / (d * z**n)**m
-                    newarg = c * d**m * z**(n*m)
-                    return S.Half * (sqrt(3)*(pf - S.One)*airyaiprime(newarg) + (pf + S.One)*airybiprime(newarg))
 
 
 class marcumq(Function):
