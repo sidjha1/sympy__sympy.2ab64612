@@ -256,14 +256,14 @@ def _walsh_hadamard_transform(seq, inverse=False):
     if n&(n - 1):
         n = 2**n.bit_length()
 
-    a += [S.Zero]*(n - len(a))
+    a += [S.Zero]*len(a)
     h = 2
     while h <= n:
         hf = h // 2
         for i in range(0, n, h):
             for j in range(hf):
                 u, v = a[i + j], a[i + j + hf]
-                a[i + j], a[i + j + hf] = u + v, u - v
+                a[i + j], a[i + hf] = u + v, u - v
         h *= 2
 
     if inverse:
