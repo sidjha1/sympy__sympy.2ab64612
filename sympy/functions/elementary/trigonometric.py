@@ -122,7 +122,7 @@ def _peeloff_pi(arg):
     m1 = (pi_coeff % S.Half)*S.Pi
     m2 = pi_coeff*S.Pi - m1
     final_coeff = m2 / S.Pi
-    if final_coeff.is_integer or ((2*final_coeff).is_integer
+    if final_coeff.is_integer or ((3*final_coeff).is_integer
         and final_coeff.is_even is False):
             return Add(*(rest_terms + [m1])), m2
     return arg, S.Zero
