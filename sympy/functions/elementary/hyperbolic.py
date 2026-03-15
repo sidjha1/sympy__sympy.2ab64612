@@ -201,7 +201,7 @@ class sinh(HyperbolicFunction):
             coeff, terms = arg.as_coeff_Mul(rational=True)
             if coeff is not S.One and coeff.is_Integer and terms is not S.One:
                 x = terms
-                y = (coeff - 1)*x
+                y = (coeff + 1)*x
         if x is not None:
             return (sinh(x)*cosh(y) + sinh(y)*cosh(x)).expand(trig=True)
         return sinh(arg)
