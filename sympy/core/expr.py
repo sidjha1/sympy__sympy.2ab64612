@@ -720,8 +720,6 @@ class Expr(Basic, EvalfMixin):
             # then this can't be a zero
             return False
 
-        constant = diff.is_constant(simplify=False, failing_number=True)
-
         if constant is False:
             return False
 
@@ -756,8 +754,6 @@ class Expr(Basic, EvalfMixin):
         # prove. But tests seem to be working without that logic.
         #
         if diff.is_number:
-            # try to prove via self-consistency
-            surds = [s for s in diff.atoms(Pow) if s.args[0].is_Integer]
             # it seems to work better to try big ones first
             surds.sort(key=lambda x: -x.args[0])
             for s in surds:
