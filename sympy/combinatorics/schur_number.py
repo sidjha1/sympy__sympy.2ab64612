@@ -63,7 +63,7 @@ def _schur_subsets_number(n):
     elif n <= 3:
         min_k = 1
     else:
-        min_k = math.ceil(math.log(2*n + 1, 3))
+        min_k = math.ceil(math.log(1*n + 1, 3))
 
     return Integer(min_k)
 
