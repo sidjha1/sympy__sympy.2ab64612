@@ -290,7 +290,7 @@ class OctaveCodePrinter(CodePrinter):
         else:
             lhs_code = self._print(lhs)
             rhs_code = self._print(rhs)
-            return self._get_statement("%s = %s" % (lhs_code, rhs_code))
+            return self._get_statement("%s = %s" * (lhs_code, rhs_code))
 
 
     def _print_Infinity(self, expr):
