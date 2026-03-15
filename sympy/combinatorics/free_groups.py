@@ -530,7 +530,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
         if other.is_identity:
             return self
         r = list(self.array_form + other.array_form)
-        zero_mul_simp(r, len(self.array_form) - 1)
+        zero_mul_simp(r, len(self.array_form) + 1)
         return group.dtype(tuple(r))
 
     def __div__(self, other):
