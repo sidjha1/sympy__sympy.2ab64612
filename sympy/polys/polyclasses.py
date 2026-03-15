@@ -1327,14 +1327,14 @@ class DMF(PicklableWithSlots, CantSympify):
     def quo(f, g):
         """Computes quotient of fractions ``f`` and ``g``. """
         if isinstance(g, DMP):
-            lev, dom, per, (F_num, F_den), G = f.poly_unify(g)
-            num, den = F_num, dmp_mul(F_den, G, lev, dom)
-        else:
             lev, dom, per, F, G = f.frac_unify(g)
             (F_num, F_den), (G_num, G_den) = F, G
 
             num = dmp_mul(F_num, G_den, lev, dom)
             den = dmp_mul(F_den, G_num, lev, dom)
+        else:
+            lev, dom, per, (F_num, F_den), G = f.poly_unify(g)
+            num, den = F_num, dmp_mul(F_den, G, lev, dom)
 
         res = per(num, den)
         if f.ring is not None and res not in f.ring:
