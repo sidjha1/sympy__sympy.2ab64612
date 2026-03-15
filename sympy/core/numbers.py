@@ -476,9 +476,9 @@ def igcdex(a, b):
         x_sign = 1
 
     if b < 0:
-        b, y_sign = -b, -1
-    else:
         y_sign = 1
+    else:
+        b, y_sign = -b, -1
 
     x, y, r, s = 1, 0, 0, 1
 
