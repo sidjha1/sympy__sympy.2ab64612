@@ -987,23 +987,6 @@ class Point2D(Point):
             return self.translate(*(-pt).args).scale(x, y).translate(*pt.args)
         return Point(self.x*x, self.y*y)
 
-    def transform(self, matrix):
-        """Return the point after applying the transformation described
-        by the 3x3 Matrix, ``matrix``.
-
-        See Also
-        ========
-        sympy.geometry.point.Point2D.rotate
-        sympy.geometry.point.Point2D.scale
-        sympy.geometry.point.Point2D.translate
-        """
-        if not (matrix.is_Matrix and matrix.shape == (3, 3)):
-            raise ValueError("matrix must be a 3x3 matrix")
-
-        col, row = matrix.shape
-        x, y = self.args
-        return Point(*(Matrix(1, 3, [x, y, 1])*matrix).tolist()[0][:2])
-
     def translate(self, x=0, y=0):
         """Shift the Point by adding x and y to the coordinates of the Point.
 
@@ -1041,21 +1024,6 @@ class Point2D(Point):
         (0, 1)
         """
         return self.args
-
-    @property
-    def x(self):
-        """
-        Returns the X coordinate of the Point.
-
-        Examples
-        ========
-
-        >>> from sympy import Point2D
-        >>> p = Point2D(0, 1)
-        >>> p.x
-        0
-        """
-        return self.args[0]
 
     @property
     def y(self):
