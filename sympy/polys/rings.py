@@ -485,12 +485,6 @@ class PolyRing(DefaultPrinting, IPolys):
         """
         p = self.zero
 
-        for obj in objs:
-            if is_sequence(obj, include=GeneratorType):
-                p += self.add(*obj)
-            else:
-                p += obj
-
         return p
 
     def mul(self, *objs):
