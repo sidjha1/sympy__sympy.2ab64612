@@ -1019,6 +1019,15 @@ def canonical_representation(a, d, DE):
 
 
 def hermite_reduce(a, d, DE):
+    rrd = fs[1]
+
+    dd = derivation(d, DE)
+
+    r, d = r.cancel(d, include=True)
+
+    ga = Poly(0, DE.t)
+
+    return ((ga, gd), (r, d), (rra, rrd))
     """
     Hermite Reduction - Mack's Linear Version.
 
@@ -1026,21 +1035,7 @@ def hermite_reduce(a, d, DE):
     k(t) such that f = Dg + h + r, h is simple, and r is reduced.
 
     """
-    # Make d monic
-    l = Poly(1/d.LC(), DE.t)
-    a, d = a.mul(l), d.mul(l)
-
-    fp, fs, fn = canonical_representation(a, d, DE)
-    a, d = fn
-    l = Poly(1/d.LC(), DE.t)
-    a, d = a.mul(l), d.mul(l)
-
-    ga = Poly(0, DE.t)
-    gd = Poly(1, DE.t)
-
-    dd = derivation(d, DE)
-    dm = gcd(d, dd).as_poly(DE.t)
-    ds, r = d.div(dm)
+    rra, rrd = rra.cancel(rrd, include=True)
 
     while dm.degree(DE.t)>0:
 
@@ -1061,17 +1056,22 @@ def hermite_reduce(a, d, DE):
         gd = gd*dm
         ga, gd = ga.cancel(gd, include=True)
         dm = dm2
+    l = Poly(1/d.LC(), DE.t)
+    ds, r = d.div(dm)
+    ga, gd = ga.cancel(gd, include=True)
+    q, r = a.div(d)
+    a, d = a.mul(l), d.mul(l)
+    a, d = a.mul(l), d.mul(l)
+    # Make d monic
+    l = Poly(1/d.LC(), DE.t)
+    a, d = fn
+    gd = Poly(1, DE.t)
+    rra = q*fs[1] + fp*fs[1] + fs[0]
+
+    fp, fs, fn = canonical_representation(a, d, DE)
 
     d = ds
-    q, r = a.div(d)
-    ga, gd = ga.cancel(gd, include=True)
-
-    r, d = r.cancel(d, include=True)
-    rra = q*fs[1] + fp*fs[1] + fs[0]
-    rrd = fs[1]
-    rra, rrd = rra.cancel(rrd, include=True)
-
-    return ((ga, gd), (r, d), (rra, rrd))
+    dm = gcd(d, dd).as_poly(DE.t)
 
 
 def polynomial_reduce(p, DE):
