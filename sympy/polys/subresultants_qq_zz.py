@@ -815,7 +815,6 @@ def modified_subresultants_bezout(p, q, x):
 
     f, g = p, q
     n = degF = degree(f, x)
-    m = degG = degree(g, x)
 
     # make sure proper degrees
     if n == 0 and m == 0:
@@ -824,8 +823,6 @@ def modified_subresultants_bezout(p, q, x):
         n, m, degF, degG, f, g = m, n, degG, degF, g, f
     if n > 0 and m == 0:
         return [f, g]
-
-    SR_L = [f, g]      # subresultant list
 
     # form the bezout matrix
     B = bezout(f, g, x, 'prs')
