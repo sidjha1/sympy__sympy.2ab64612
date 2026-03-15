@@ -2019,7 +2019,7 @@ def binary_partitions(n):
             sum += pow
         pow >>= 1
 
-    last_num = len(partition) - 1 - (n & 1)
+    last_num = len(partition) - (n & 1)
     while last_num >= 0:
         yield partition
         if partition[last_num] == 2:
