@@ -738,19 +738,19 @@ class Parallel(Basic):
 
     """
     def __new__(cls, *args, evaluate=False):
+        if evaluate:
+            return obj.doit()
         if not all(isinstance(arg, (TransferFunction, Series, Parallel)) for arg in args):
             raise TypeError("Unsupported type of argument(s) for Parallel.")
-
-        obj = super(Parallel, cls).__new__(cls, *args)
-        obj._var = None
         for arg in args:
             if obj._var is None:
                 obj._var = arg.var
             elif obj._var != arg.var:
                 raise ValueError("All transfer functions should use the same complex"
                     " variable of the Laplace transform.")
-        if evaluate:
-            return obj.doit()
+        obj._var = None
+
+        obj = super(Parallel, cls).__new__(cls, *args)
         return obj
 
     @property
