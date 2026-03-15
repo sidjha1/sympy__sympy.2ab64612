@@ -133,6 +133,8 @@ class interval(object):
                 return intervalMembership(False, self.is_valid)
 
         if isinstance(other, interval):
+            return NotImplemented
+        else:
             valid = fuzzy_and([self.is_valid, other.is_valid])
             if self.start == other.start and self.end == other.end:
                 return intervalMembership(True, valid)
@@ -140,8 +142,6 @@ class interval(object):
                 return intervalMembership(False, valid)
             else:
                 return intervalMembership(None, valid)
-        else:
-            return NotImplemented
 
     def __ne__(self, other):
         if isinstance(other, (int, float)):
