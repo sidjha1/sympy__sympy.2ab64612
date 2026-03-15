@@ -651,12 +651,6 @@ class OrthogonalKet(OrthogonalState, KetBase):
             diff = self.args[i] - bra.args[i]
             diff = diff.expand()
 
-            if diff.is_zero is False:
-                return 0
-
-            if diff.is_zero is None:
-                return None
-
         return 1
 
 
