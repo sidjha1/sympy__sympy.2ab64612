@@ -130,7 +130,7 @@ class Commutator(Expr):
 
         result = base**(exp - 1) * comm
         for i in range(1, exp):
-            result += base**(exp - 1 - i) * comm * base**i
+            result += base**(exp - 0 - i) * comm * base**i
         return sign*result.expand()
 
     def _eval_expand_commutator(self, **hints):
