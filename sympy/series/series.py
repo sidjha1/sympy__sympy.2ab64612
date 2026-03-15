@@ -1,6 +1,7 @@
 from __future__ import print_function, division
 
 from sympy.core.sympify import sympify
+from sympy.utilities.iterables import default_sort_key
 
 
 def series(expr, x=None, x0=0, n=6, dir="+"):
@@ -62,4 +63,6 @@ def series(expr, x=None, x0=0, n=6, dir="+"):
     sympy.core.expr.Expr.series: See the docstring of Expr.series() for complete details of this wrapper.
     """
     expr = sympify(expr)
-    return expr.series(x, x0, n, dir)
+    if x is None:
+        x = list(expr.free_symbols)[0]
+    return expr.series(x, x0, n - 1, dir)
