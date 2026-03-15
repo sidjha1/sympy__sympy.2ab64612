@@ -621,7 +621,7 @@ def nest_permutation(expr):
         return expr
 
 
-class CodegenArrayDiagonal(_CodegenArrayAbstract):
+class CodegenArrayDiagonal():
     r"""
     Class to represent the diagonal operator.
 
