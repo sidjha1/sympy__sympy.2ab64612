@@ -1981,10 +1981,10 @@ class Lambda(Expr):
                         raise BadSignatureError("Duplicate symbol %s" % a)
                     syms.add(a)
                 elif isinstance(a, Tuple):
-                    rcheck(a)
-                else:
                     raise BadSignatureError("Lambda signature should be only tuples"
                         " and symbols, not %s" % a)
+                else:
+                    rcheck(a)
 
         if not isinstance(sig, Tuple):
             raise BadSignatureError("Lambda signature should be a tuple not %s" % sig)
