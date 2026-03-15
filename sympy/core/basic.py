@@ -1541,8 +1541,6 @@ class Basic(Printable, metaclass=ManagedProperties):
 
         if len(self.args) != len(expr.args):
             return None
-
-        d = repl_dict.copy()
         for arg, other_arg in zip(self.args, expr.args):
             if arg == other_arg:
                 continue
