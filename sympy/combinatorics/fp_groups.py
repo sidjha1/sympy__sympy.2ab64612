@@ -330,37 +330,6 @@ class FpGroup(DefaultPrinting):
         freqs = [sum([r.generator_count(g) for r in rels]) for g in gens]
         return gens[freqs.index(max(freqs))]
 
-    def random(self):
-        import random
-        r = self.free_group.identity
-        for i in range(random.randint(2,3)):
-            r = r*random.choice(self.generators)**random.choice([1,-1])
-        return r
-
-    def index(self, H, strategy="relator_based"):
-        """
-        Return the index of subgroup ``H`` in group ``self``.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.free_groups import free_group
-        >>> from sympy.combinatorics.fp_groups import FpGroup
-        >>> F, x, y = free_group("x, y")
-        >>> f = FpGroup(F, [x**5, y**4, y*x*y**3*x**3])
-        >>> f.index([x])
-        4
-
-        """
-        # TODO: use |G:H| = |G|/|H| (currently H can't be made into a group)
-        # when we know |G| and |H|
-
-        if H == []:
-            return self.order()
-        else:
-            C = self.coset_enumeration(H, strategy)
-            return len(C.table)
-
     def __str__(self):
         if self.free_group.rank > 30:
             str_form = "<fp group with %s generators>" % self.free_group.rank
@@ -398,25 +367,6 @@ class FpGroup(DefaultPrinting):
             T = homomorphism(self, P, gens, images, check=False)
             self._perm_isomorphism = T
         return P, T
-
-    def _perm_group_list(self, method_name, *args):
-        '''
-        Given the name of a `PermutationGroup` method (returning a subgroup
-        or a list of subgroups) and (optionally) additional arguments it takes,
-        return a list or a list of lists containing the generators of this (or
-        these) subgroups in terms of the generators of `self`.
-
-        '''
-        P, T = self._to_perm_group()
-        perm_result = getattr(P, method_name)(*args)
-        single = False
-        if isinstance(perm_result, PermutationGroup):
-            perm_result, single = [perm_result], True
-        result = []
-        for group in perm_result:
-            gens = group.generators
-            result.append(T.invert(gens))
-        return result[0] if single else result
 
     def derived_series(self):
         '''
@@ -502,15 +452,6 @@ class FpGroup(DefaultPrinting):
 
         '''
         return self._perm_property("is_solvable")
-
-    @property
-    def elements(self):
-        '''
-        List the elements of `self`.
-
-        '''
-        P, T = self._to_perm_group()
-        return T.invert(P._elements)
 
     @property
     def is_cyclic(self):
