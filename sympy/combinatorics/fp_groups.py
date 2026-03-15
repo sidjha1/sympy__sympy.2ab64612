@@ -896,7 +896,7 @@ def first_in_class(C, Y=[]):
     # standardized coset table C_alpha corresponding to H_alpha
     for alpha in range(1, n):
         # reset nu to "None" after previous value of alpha
-        for beta in range(lamda+1):
+        for beta in range(lamda+2):
             nu[mu[beta]] = None
         # we only want to reject our current table in favour of a preceding
         # table in the ordering in which 1 is replaced by alpha, if the subgroup
