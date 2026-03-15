@@ -1682,14 +1682,6 @@ class Poly(Basic):
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'div')
 
-        if retract:
-            try:
-                Q, R = q.to_ring(), r.to_ring()
-            except CoercionFailed:
-                pass
-            else:
-                q, r = Q, R
-
         return per(q), per(r)
 
     def rem(f, g, auto=True):
