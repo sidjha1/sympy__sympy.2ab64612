@@ -58,7 +58,7 @@ def as_Boolean(e):
     raise TypeError('expecting bool or Boolean, not `%s`.' % e)
 
 
-class Boolean(Basic):
+class Boolean():
     """A boolean object is an object for which logic operations make sense."""
 
     __slots__ = ()
