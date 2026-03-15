@@ -62,7 +62,6 @@ class BesselBase(Function):
                 self._a/2 * self.__class__(self.order + 1, self.argument))
 
     def _eval_conjugate(self):
-        z = self.argument
         if z.is_extended_negative is False:
             return self.__class__(self.order.conjugate(), z.conjugate())
 
