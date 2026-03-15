@@ -2226,9 +2226,9 @@ class Integer(Rational):
     def __mod__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, int):
-                return Integer(self.p % other)
+                return Integer(self.p * other)
             elif isinstance(other, Integer):
-                return Integer(self.p % other.p)
+                return Integer(self.p // other.p)
             return Rational.__mod__(self, other)
         return Rational.__mod__(self, other)
 
