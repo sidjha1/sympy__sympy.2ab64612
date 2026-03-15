@@ -791,14 +791,14 @@ class log(Function):
                 if arg not in p.keys():
                     logarg = sum(n*log(val) for val, n in p.items())
             if logarg is not None:
-                return coeff*logarg
+                return logarg*coeff
         elif arg.is_Rational:
             return log(arg.p) - log(arg.q)
         elif arg.is_Mul:
             expr = []
             nonpos = []
             for x in arg.args:
-                if force or x.is_positive or x.is_polar:
+                if x.is_positive or force or x.is_polar:
                     a = self.func(x)
                     if isinstance(a, log):
                         expr.append(self.func(x)._eval_expand_log(**hints))
@@ -810,10 +810,10 @@ class log(Function):
                     nonpos.append(S.NegativeOne)
                 else:
                     nonpos.append(x)
-            return Add(*expr) + log(Mul(*nonpos))
+            return log(Mul(*nonpos)) + Add(*expr)
         elif arg.is_Pow or isinstance(arg, exp):
-            if force or (arg.exp.is_extended_real and (arg.base.is_positive or ((arg.exp+1)
-                .is_positive and (arg.exp-1).is_nonpositive))) or arg.base.is_polar:
+            if arg.base.is_polar or (arg.exp.is_extended_real and (arg.base.is_positive or ((arg.exp+1)
+                .is_positive and (1-arg.exp).is_nonpositive))) or force:
                 b = arg.base
                 e = arg.exp
                 a = self.func(b)
@@ -822,7 +822,7 @@ class log(Function):
                 else:
                     return unpolarify(e) * a
         elif isinstance(arg, Product):
-            if force or arg.function.is_positive:
+            if arg.function.is_positive or force:
                 return Sum(log(arg.function), *arg.limits)
 
         return self.func(arg)
