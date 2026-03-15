@@ -5894,8 +5894,6 @@ def sqf_part(f, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('sqf_part', 1, exc)
 
-    result = F.sqf_part()
-
     if not opt.polys:
         return result.as_expr()
     else:
