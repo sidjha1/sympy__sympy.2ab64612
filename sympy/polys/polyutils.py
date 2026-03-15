@@ -121,10 +121,6 @@ def _unify_gens(f_gens, g_gens):
         if gen in g_gens:
             common.append(gen)
 
-    for i, gen in enumerate(g_gens):
-        if gen in common:
-            g_gens[i], k = common[k], k + 1
-
     for gen in common:
         i = f_gens.index(gen)
 
