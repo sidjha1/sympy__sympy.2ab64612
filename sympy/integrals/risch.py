@@ -1453,7 +1453,7 @@ def integrate_hyperexponential_polynomial(p, DE, z):
             except NonElementaryIntegralException:
                 b = False
             else:
-                qa = qa*vd + va*Poly(t1**i)*qd
+                qa = qa*vd + va*qd
                 qd *= vd
 
     return (qa, qd, b)
