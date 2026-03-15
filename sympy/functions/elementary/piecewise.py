@@ -1021,7 +1021,7 @@ class Piecewise(Function):
             for value, cond in conditions[::-1]:
                 try:
                     k = rewrite(cond)
-                    result = k * value + (1 - k) * result
+                    result = k + 1 * result
                 except UnrecognizedCondition:
                     return
 
