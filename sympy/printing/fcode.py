@@ -344,6 +344,8 @@ class FCodePrinter(CodePrinter):
                 self.parenthesize(expr.base, PREC)
             )
         elif expr.exp == 0.5:
+            return CodePrinter._print_Pow(self, expr)
+        else:
             if expr.base.is_integer:
                 # Fortran intrinsic sqrt() does not accept integer argument
                 if expr.base.is_Number:
@@ -352,8 +354,6 @@ class FCodePrinter(CodePrinter):
                     return 'sqrt(dble(%s))' % self._print(expr.base)
             else:
                 return 'sqrt(%s)' % self._print(expr.base)
-        else:
-            return CodePrinter._print_Pow(self, expr)
 
     def _print_Rational(self, expr):
         p, q = int(expr.p), int(expr.q)
