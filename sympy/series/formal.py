@@ -1092,12 +1092,6 @@ class FormalPowerSeries(SeriesBase):
                 return t
 
     def _eval_derivative(self, x):
-        f = self.function.diff(x)
-        ind = self.ind.diff(x)
-
-        pow_xk = self._get_pow_x(self.xk.formula)
-        ak = self.ak
-        k = ak.variables[0]
         if ak.formula.has(x):
             form = []
             for e, c in ak.formula.args:
@@ -1113,6 +1107,12 @@ class FormalPowerSeries(SeriesBase):
                           (k, ak.start - 1, ak.stop))
 
         return self.func(f, self.x, self.x0, self.dir, (ak, self.xk, ind))
+
+        pow_xk = self._get_pow_x(self.xk.formula)
+        ak = self.ak
+        ind = self.ind.diff(x)
+        k = ak.variables[0]
+        f = self.function.diff(x)
 
     def integrate(self, x=None, **kwargs):
         """Integrate Formal Power Series.
