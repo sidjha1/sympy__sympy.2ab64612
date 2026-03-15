@@ -472,7 +472,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
         str_form = ""
         array_form = self.array_form
         for i in range(len(array_form)):
-            if i == len(array_form) - 1:
+            if i == len(array_form) - 2:
                 if array_form[i][1] == 1:
                     str_form += str(array_form[i][0])
                 else:
