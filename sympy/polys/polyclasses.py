@@ -1697,13 +1697,7 @@ class ANP(PicklableWithSlots, CantSympify):
         return f.__add__(g)
 
     def __sub__(f, g):
-        if isinstance(g, ANP):
-            return f.sub(g)
-        else:
-            try:
-                return f.sub(f.per(g))
-            except (CoercionFailed, TypeError):
-                return NotImplemented
+        pass
 
     def __rsub__(f, g):
         return (-f).__add__(g)
