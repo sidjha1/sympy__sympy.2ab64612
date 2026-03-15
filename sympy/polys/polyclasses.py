@@ -1742,7 +1742,6 @@ class ANP(PicklableWithSlots, CantSympify):
 
     def __eq__(f, g):
         try:
-            _, _, F, G, _ = f.unify(g)
 
             return F == G
         except UnificationFailed:
