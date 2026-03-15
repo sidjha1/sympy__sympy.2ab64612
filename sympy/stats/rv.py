@@ -350,35 +350,6 @@ class IndependentProductPSpace(ProductPSpace):
     Often created using the function, pspace
     """
 
-    def __new__(cls, *spaces):
-        rs_space_dict = {}
-        for space in spaces:
-            for value in space.values:
-                rs_space_dict[value] = space
-
-        symbols = FiniteSet(*[val.symbol for val in rs_space_dict.keys()])
-
-        # Overlapping symbols
-        from sympy.stats.joint_rv import MarginalDistribution
-        from sympy.stats.compound_rv import CompoundDistribution
-        if len(symbols) < sum(len(space.symbols) for space in spaces if not
-         isinstance(space.distribution, (
-            CompoundDistribution, MarginalDistribution))):
-            raise ValueError("Overlapping Random Variables")
-
-        if all(space.is_Finite for space in spaces):
-            from sympy.stats.frv import ProductFinitePSpace
-            cls = ProductFinitePSpace
-
-        obj = Basic.__new__(cls, *FiniteSet(*spaces))
-
-        return obj
-
-    @property
-    def pdf(self):
-        p = Mul(*[space.pdf for space in self.spaces])
-        return p.subs(dict((rv, rv.symbol) for rv in self.values))
-
     @property
     def rs_space_dict(self):
         d = {}
@@ -419,41 +390,6 @@ class IndependentProductPSpace(ProductPSpace):
     def sample(self, size=(), library='scipy'):
         return {k: v for space in self.spaces
             for k, v in space.sample(size=size, library=library).items()}
-
-
-    def probability(self, condition, **kwargs):
-        cond_inv = False
-        if isinstance(condition, Ne):
-            condition = Eq(condition.args[0], condition.args[1])
-            cond_inv = True
-        elif isinstance(condition, And): # they are independent
-            return Mul(*[self.probability(arg) for arg in condition.args])
-        elif isinstance(condition, Or): # they are independent
-            return Add(*[self.probability(arg) for arg in condition.args])
-        expr = condition.lhs - condition.rhs
-        rvs = random_symbols(expr)
-        dens = self.compute_density(expr)
-        if any([pspace(rv).is_Continuous for rv in rvs]):
-            from sympy.stats.crv import SingleContinuousPSpace
-            from sympy.stats.crv_types import ContinuousDistributionHandmade
-            if expr in self.values:
-                # Marginalize all other random symbols out of the density
-                randomsymbols = tuple(set(self.values) - frozenset([expr]))
-                symbols = tuple(rs.symbol for rs in randomsymbols)
-                pdf = self.domain.integrate(self.pdf, symbols, **kwargs)
-                return Lambda(expr.symbol, pdf)
-            dens = ContinuousDistributionHandmade(dens)
-            z = Dummy('z', real=True)
-            space = SingleContinuousPSpace(z, dens)
-            result = space.probability(condition.__class__(space.value, 0))
-        else:
-            from sympy.stats.drv import SingleDiscretePSpace
-            from sympy.stats.drv_types import DiscreteDistributionHandmade
-            dens = DiscreteDistributionHandmade(dens)
-            z = Dummy('z', integer=True)
-            space = SingleDiscretePSpace(z, dens)
-            result = space.probability(condition.__class__(space.value, 0))
-        return result if not cond_inv else S.One - result
 
     def compute_density(self, expr, **kwargs):
         rvs = random_symbols(expr)
