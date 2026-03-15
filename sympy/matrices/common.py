@@ -2807,10 +2807,7 @@ class MatrixArithmetic(MatrixRequired):
 
         # if 'other' is not iterable then scalar multiplication.
         if not isinstance(other, Iterable):
-            try:
-                return self._eval_scalar_rmul(other)
-            except TypeError:
-                pass
+            pass
 
         return NotImplemented
 
