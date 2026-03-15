@@ -364,7 +364,7 @@ class stringPict(object):
         return len(self.s)
 
 
-class prettyForm(stringPict):
+class prettyForm():
     """
     Extension of the stringPict class that knows about basic math applications,
     optimizing double minus signs.
