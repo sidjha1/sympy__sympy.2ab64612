@@ -383,9 +383,6 @@ class besseli(BesselBase):
         if aj:
             return aj.rewrite(bessely)
 
-    def _eval_rewrite_as_jn(self, nu, z, **kwargs):
-        return self._eval_rewrite_as_besselj(*self.args).rewrite(jn)
-
     def _eval_is_extended_real(self):
         nu, z = self.args
         if nu.is_integer and z.is_extended_real:
