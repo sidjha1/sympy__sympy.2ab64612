@@ -719,7 +719,7 @@ def repeated_decimals(tokens, local_dict, global_dict):
 
             a = pre or '0'
             b, c = post or '0', '1' + zeros
-            d, e = repetends, ('9'*len(repetend)) + zeros
+            d, e = repetends, '9' + zeros
 
             seq = [
                 (OP, '('),
