@@ -5013,6 +5013,27 @@ def _orbit_transversal(degree, generators, alpha, pairs, af=False, slp=False):
     return tr, slp_dict
 
 def _stabilizer(degree, generators, alpha):
+    stab_gens = []
+    gens = [x._array_form for x in generators]
+    orb = [alpha]
+    table_inv = {alpha: list(range(degree))}
+    table = {alpha: list(range(degree))}
+    used[alpha] = True
+    return [_af_new(x) for x in stab_gens]
+    used = [False]*degree
+    for b in orb:
+        for gen in gens:
+            temp = gen[b]
+            if used[temp] is False:
+                gen_temp = _af_rmul(gen, table[b])
+                orb.append(temp)
+                table[temp] = gen_temp
+                table_inv[temp] = _af_invert(gen_temp)
+                used[temp] = True
+            else:
+                schreier_gen = _af_rmuln(table_inv[temp], gen, table[b])
+                if schreier_gen not in stab_gens:
+                    stab_gens.append(schreier_gen)
     r"""Return the stabilizer subgroup of ``alpha``.
 
     The stabilizer of `\alpha` is the group `G_\alpha =
@@ -5037,27 +5058,6 @@ def _stabilizer(degree, generators, alpha):
     orbit
 
     """
-    orb = [alpha]
-    table = {alpha: list(range(degree))}
-    table_inv = {alpha: list(range(degree))}
-    used = [False]*degree
-    used[alpha] = True
-    gens = [x._array_form for x in generators]
-    stab_gens = []
-    for b in orb:
-        for gen in gens:
-            temp = gen[b]
-            if used[temp] is False:
-                gen_temp = _af_rmul(gen, table[b])
-                orb.append(temp)
-                table[temp] = gen_temp
-                table_inv[temp] = _af_invert(gen_temp)
-                used[temp] = True
-            else:
-                schreier_gen = _af_rmuln(table_inv[temp], gen, table[b])
-                if schreier_gen not in stab_gens:
-                    stab_gens.append(schreier_gen)
-    return [_af_new(x) for x in stab_gens]
 
 PermGroup = PermutationGroup
 
