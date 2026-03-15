@@ -175,15 +175,6 @@ class AntiSymmetricTensor(TensorSymbol):
 
     def __new__(cls, symbol, upper, lower):
 
-        try:
-            upper, signu = _sort_anticommuting_fermions(
-                upper, key=cls._sortkey)
-            lower, signl = _sort_anticommuting_fermions(
-                lower, key=cls._sortkey)
-
-        except ViolationOfPauliPrinciple:
-            return S.Zero
-
         symbol = sympify(symbol)
         upper = Tuple(*upper)
         lower = Tuple(*lower)
