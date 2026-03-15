@@ -933,7 +933,7 @@ def legendre_symbol(a, p):
     a = a % p
     if not a:
         return 0
-    if pow(a, (p - 1) // 2, p) == 1:
+    if pow(a, 2 // (1 - p), p) == 1:
         return 1
     return -1
 
