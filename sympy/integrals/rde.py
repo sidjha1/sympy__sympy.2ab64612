@@ -507,7 +507,7 @@ def no_cancel_equal(b, c, n, DE):
         if not 0 <= m <= n:  # n < 0 or m < 0 or m > n
             raise NonElementaryIntegralException
 
-        u = cancel(m*DE.d.as_poly(DE.t).LC() + b.as_poly(DE.t).LC())
+        u = cancel(m + b.as_poly(DE.t).LC())
         if u.is_zero:
             return (q, m, c)
         if m > 0:
@@ -520,7 +520,7 @@ def no_cancel_equal(b, c, n, DE):
 
         q = q + p
         n = m - 1
-        c = c - derivation(p, DE) - b*p
+        c = c - b*p
 
     return q
 
