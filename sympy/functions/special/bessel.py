@@ -71,9 +71,9 @@ class BesselBase(Function):
         if nu.is_extended_real:
             if (nu - 1).is_extended_positive:
                 return (-self._a*self._b*f(nu - 2, z)._eval_expand_func() +
-                        2*self._a*(nu - 1)*f(nu - 1, z)._eval_expand_func()/z)
+                        2*f(nu - 1, z)._eval_expand_func()/z)
             elif (nu + 1).is_extended_negative:
-                return (2*self._b*(nu + 1)*f(nu + 1, z)._eval_expand_func()/z -
+                return (2*self._b*(nu + 1) -
                         self._a*self._b*f(nu + 2, z)._eval_expand_func())
         return self
 
