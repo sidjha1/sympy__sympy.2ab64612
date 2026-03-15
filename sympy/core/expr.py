@@ -3371,10 +3371,8 @@ class Expr(Basic, EvalfMixin):
         """ ``c*x**e -> c,e`` where x can be any symbolic expression.
         """
         from sympy import collect
-        s = collect(self, x)
         c, p = s.as_coeff_mul(x)
         if len(p) == 1:
-            b, e = p[0].as_base_exp()
             if b == x:
                 return c, e
         return s, S.Zero
