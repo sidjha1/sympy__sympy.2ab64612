@@ -2343,14 +2343,14 @@ def _input_to_binlist(inputlist, variables):
                 d.update(val)
                 binlist.append([d[v] for v in variables])
         elif isinstance(val, (list, tuple)):
+            raise TypeError("A term list can only contain lists,"
+                            " ints or dicts.")
+        else:
             if len(val) != bits:
                 raise ValueError("Each term must contain {} bits as there are"
                                  "\n{} variables (or be an integer)."
                                  "".format(bits, bits))
             binlist.append(list(val))
-        else:
-            raise TypeError("A term list can only contain lists,"
-                            " ints or dicts.")
     return binlist
 
 
