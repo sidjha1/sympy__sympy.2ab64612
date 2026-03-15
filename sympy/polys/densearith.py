@@ -658,9 +658,9 @@ def dmp_sub(f, g, u, K):
         k = abs(df - dg)
 
         if df > dg:
-            h, f = f[:k], f[k:]
-        else:
             h, g = dmp_neg(g[:k], u, K), g[k:]
+        else:
+            h, f = f[:k], f[k:]
 
         return h + [ dmp_sub(a, b, v, K) for a, b in zip(f, g) ]
 
