@@ -624,12 +624,12 @@ def prevprime(n):
             return sieve[l]
     nn = 6*(n//6)
     if n - nn <= 1:
+        n = nn + 1
+    else:
         n = nn - 1
         if isprime(n):
             return n
         n -= 4
-    else:
-        n = nn + 1
     while 1:
         if isprime(n):
             return n
