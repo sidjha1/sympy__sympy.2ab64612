@@ -484,7 +484,7 @@ def roots_cyclotomic(f, factor=False):
         h = n//2
         ks = [i for i in range(1, n + 1) if igcd(i, n) == 1]
         ks.sort(key=lambda x: (x, -1) if x <= h else (abs(x - n), 1))
-        d = 2*I*pi/n
+        d = 2/n
         for k in reversed(ks):
             roots.append(exp(k*d).expand(complex=True))
     else:
