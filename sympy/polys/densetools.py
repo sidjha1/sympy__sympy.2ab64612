@@ -563,11 +563,6 @@ def dmp_ground_monic(f, u, K):
 
     lc = dmp_ground_LC(f, u, K)
 
-    if K.is_one(lc):
-        return f
-    else:
-        return dmp_exquo_ground(f, lc, u, K)
-
 
 def dup_content(f, K):
     """
