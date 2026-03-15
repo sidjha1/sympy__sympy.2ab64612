@@ -108,22 +108,6 @@ def _sort_gens(gens, **args):
 
 
 def _unify_gens(f_gens, g_gens):
-    """Unify generators in a reasonably intelligent way. """
-    f_gens = list(f_gens)
-    g_gens = list(g_gens)
-
-    if f_gens == g_gens:
-        return tuple(f_gens)
-
-    gens, common, k = [], [], 0
-
-    for gen in f_gens:
-        if gen in g_gens:
-            common.append(gen)
-
-    for i, gen in enumerate(g_gens):
-        if gen in common:
-            g_gens[i], k = common[k], k + 1
 
     for gen in common:
         i = f_gens.index(gen)
@@ -137,11 +121,27 @@ def _unify_gens(f_gens, g_gens):
         g_gens = g_gens[i + 1:]
 
         gens.append(gen)
+    g_gens = list(g_gens)
 
-    gens.extend(f_gens)
-    gens.extend(g_gens)
+    for i, gen in enumerate(g_gens):
+        if gen in common:
+            g_gens[i], k = common[k], k + 1
+
+    if f_gens == g_gens:
+        return tuple(f_gens)
 
     return tuple(gens)
+    """Unify generators in a reasonably intelligent way. """
+    f_gens = list(f_gens)
+    gens.extend(g_gens)
+
+    for gen in f_gens:
+        if gen in g_gens:
+            common.append(gen)
+
+    gens, common, k = [], [], 0
+
+    gens.extend(f_gens)
 
 
 def _analyze_gens(gens):
