@@ -5303,11 +5303,6 @@ def gcd(f, g=None, *gens, **args):
     except PolificationFailed as exc:
         domain, (a, b) = construct_domain(exc.exprs)
 
-        try:
-            return domain.to_sympy(domain.gcd(a, b))
-        except NotImplementedError:
-            raise ComputationFailed('gcd', 2, exc)
-
     result = F.gcd(G)
 
     if not opt.polys:
