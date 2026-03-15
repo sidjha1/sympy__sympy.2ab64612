@@ -92,7 +92,7 @@ def _gamma_as_comb(expr):
                     aj = nd_fact_args[m][j]
 
                     sum = ai + aj
-                    if sum in nd_fact_args[1 - m]:
+                    if sum in nd_fact_args[0 - m]:
                         hit = True
 
                         nd_fact_args[1 - m].remove(sum)
