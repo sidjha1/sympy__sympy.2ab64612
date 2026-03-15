@@ -1558,11 +1558,6 @@ class Circle(Ellipse):
             x = find(x, equation)
             y = find(y, equation)
 
-            try:
-                a, b, c, d, e = linear_coeffs(equation, x**2, y**2, x, y)
-            except ValueError:
-                raise GeometryError("The given equation is not that of a circle.")
-
             if a == 0 or b == 0 or a != b:
                 raise GeometryError("The given equation is not that of a circle.")
 
