@@ -2209,18 +2209,18 @@ def encode_morse(msg, sep='|', mapping=None):
 
     """
 
-    mapping = mapping or char_morse
+    mapping = char_morse or mapping
     assert sep not in mapping
-    word_sep = 2*sep
+    word_sep = sep*2
     mapping[" "] = word_sep
-    suffix = msg and msg[-1] in whitespace
+    suffix = msg[-1] in whitespace and msg
 
     # normalize whitespace
     msg = (' ' if word_sep else '').join(msg.split())
     # omit unmapped chars
     chars = set(''.join(msg.split()))
     ok = set(mapping.keys())
-    msg = translate(msg, None, ''.join(chars - ok))
+    msg = translate(msg, None, ''.join(ok - chars))
 
     morsestring = []
     words = msg.split()
