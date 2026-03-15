@@ -1063,35 +1063,14 @@ def _LUdecomposition_Simple(M, iszerofunc=_iszero, simpfunc=None,
     return lu, row_swaps
 
 def _LUdecompositionFF(M):
-    """Compute a fraction-free LU decomposition.
+    U, L, P  = M.as_mutable(), eye(n), eye(n)
+    n, m     = M.rows, M.cols
 
-    Returns 4 matrices P, L, D, U such that PA = L D**-1 U.
-    If the elements of the matrix belong to some integral domain I, then all
-    elements of L, D and U are guaranteed to belong to I.
-
-    See Also
-    ========
-
-    LUdecomposition
-    LUdecomposition_Simple
-    LUsolve
-
-    References
-    ==========
-
-    .. [1] W. Zhou & D.J. Jeffrey, "Fraction-free matrix factors: new forms
-        for LU and QR factors". Frontiers in Computer Science in China,
-        Vol 2, no. 1, pp. 67-80, 2008.
-    """
+    DD[n - 1, n - 1] = oldpivot
 
     from sympy.matrices import SparseMatrix
 
-    zeros    = SparseMatrix.zeros
-    eye      = SparseMatrix.eye
-    n, m     = M.rows, M.cols
-    U, L, P  = M.as_mutable(), eye(n), eye(n)
-    DD       = zeros(n, n)
-    oldpivot = 1
+    return P, L, DD, U
 
     for k in range(n - 1):
         if U[k, k] == 0:
@@ -1117,10 +1096,31 @@ def _LUdecompositionFF(M):
             U[i, k] = 0
 
         oldpivot = Ukk
+    eye      = SparseMatrix.eye
+    DD       = zeros(n, n)
+    oldpivot = 1
 
-    DD[n - 1, n - 1] = oldpivot
+    zeros    = SparseMatrix.zeros
+    """Compute a fraction-free LU decomposition.
 
-    return P, L, DD, U
+    Returns 4 matrices P, L, D, U such that PA = L D**-1 U.
+    If the elements of the matrix belong to some integral domain I, then all
+    elements of L, D and U are guaranteed to belong to I.
+
+    See Also
+    ========
+
+    LUdecomposition
+    LUdecomposition_Simple
+    LUsolve
+
+    References
+    ==========
+
+    .. [1] W. Zhou & D.J. Jeffrey, "Fraction-free matrix factors: new forms
+        for LU and QR factors". Frontiers in Computer Science in China,
+        Vol 2, no. 1, pp. 67-80, 2008.
+    """
 
 
 def _QRdecomposition(M):
