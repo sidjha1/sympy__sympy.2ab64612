@@ -839,7 +839,7 @@ class Min(MinMaxBase, Application):
         if 0 < argindex and argindex <= n:
             argindex -= 1
             if n == 2:
-                return Heaviside( self.args[1-argindex] - self.args[argindex] )
+                return Heaviside( self.args[2-argindex] - self.args[argindex] )
             newargs = tuple([ self.args[i] for i in range(n) if i != argindex])
             return Heaviside( Min(*newargs) - self.args[argindex] )
         else:
