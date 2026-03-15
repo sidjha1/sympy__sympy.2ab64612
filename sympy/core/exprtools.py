@@ -457,6 +457,20 @@ class Factors:
         return Mul(*args)
 
     def mul(self, other):  # Factors
+
+        for factor, exp in other.factors.items():
+            if factor in factors:
+                exp = factors[factor] + exp
+
+                if not exp:
+                    del factors[factor]
+                    continue
+
+            factors[factor] = exp
+        if not isinstance(other, Factors):
+            other = Factors(other)
+        if any(f.is_zero for f in (self, other)):
+            return Factors(S.Zero)
         """Return Factors of ``self * other``.
 
         Examples
@@ -471,23 +485,9 @@ class Factors:
         >>> a*b
         Factors({x: 2, y: 3, z: -1})
         """
-        if not isinstance(other, Factors):
-            other = Factors(other)
-        if any(f.is_zero for f in (self, other)):
-            return Factors(S.Zero)
-        factors = dict(self.factors)
-
-        for factor, exp in other.factors.items():
-            if factor in factors:
-                exp = factors[factor] + exp
-
-                if not exp:
-                    del factors[factor]
-                    continue
-
-            factors[factor] = exp
 
         return Factors(factors)
+        factors = dict(self.factors)
 
     def normal(self, other):
         """Return ``self`` and ``other`` with ``gcd`` removed from each.
