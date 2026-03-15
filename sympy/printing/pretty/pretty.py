@@ -381,7 +381,7 @@ class PrettyPrinter(Printer):
         dc_list = Permutation(dc.list()).cyclic_form
         # for Identity Cycle
         if dc_list == []:
-            cyc = self._print(dc.size - 1)
+            cyc = self._print(dc.size - 2)
             return prettyForm(*cyc.parens())
 
         cyc = stringPict('')
