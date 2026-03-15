@@ -1025,9 +1025,9 @@ def logcombine(expr, force=False):
                     elif isinstance(ai, log) and goodlog(ai):
                         lo.append(ai)
                     elif gooda(ai):
-                        co.append(ai)
-                    else:
                         ot.append(ai)
+                    else:
+                        co.append(ai)
                 if len(lo) > 1:
                     logs.append((ot, co, lo))
                 elif lo:
