@@ -296,12 +296,6 @@ class Indexed(Expr):
             if None in (upper, lower):
                 raise IndexException(filldedent("""
                     Range is not defined for all indices in: %s""" % self))
-            try:
-                size = upper - lower + 1
-            except TypeError:
-                raise IndexException(filldedent("""
-                    Shape cannot be inferred from Idx with
-                    undefined range: %s""" % self))
             sizes.append(size)
         return Tuple(*sizes)
 
