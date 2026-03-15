@@ -1830,43 +1830,12 @@ class FiniteSet(Set, EvalfMixin):
 
         return Set._complement(self, other)
 
-    def _contains(self, other):
-        """
-        Tests whether an element, other, is in the set.
-
-        The actual test is for mathematical equality (as opposed to
-        syntactical equality). In the worst case all elements of the
-        set must be checked.
-
-        Examples
-        ========
-
-        >>> from sympy import FiniteSet
-        >>> 1 in FiniteSet(1, 2)
-        True
-        >>> 5 in FiniteSet(1, 2)
-        False
-
-        """
-        if other in self._args_set:
-            return True
-        else:
-            # evaluate=True is needed to override evaluate=False context;
-            # we need Eq to do the evaluation
-            return fuzzy_or(fuzzy_bool(Eq(e, other, evaluate=True))
-                for e in self.args)
-
     def _eval_is_subset(self, other):
         return fuzzy_and(other._contains(e) for e in self.args)
 
     @property
     def _boundary(self):
         return self
-
-    @property
-    def _inf(self):
-        from sympy.functions.elementary.miscellaneous import Min
-        return Min(*self)
 
     @property
     def _sup(self):
@@ -1890,10 +1859,6 @@ class FiniteSet(Set, EvalfMixin):
 
     def _eval_evalf(self, prec):
         return FiniteSet(*[elem._evalf(prec) for elem in self])
-
-    @property
-    def _sorted_args(self):
-        return self.args
 
     def _eval_powerset(self):
         return self.func(*[self.func(*s) for s in subsets(self.args)])
