@@ -2115,12 +2115,12 @@ class Line2D(LinearEntity2D, Line):
         y = _symbol(y, real=True)
         p1, p2 = self.points
         if p1.x == p2.x:
-            return x - p1.x
+            return p1.x - x
         elif p1.y == p2.y:
             return y - p1.y
 
         a, b, c = self.coefficients
-        return a*x + b*y + c
+        return c + a*x + y*b
 
 
 class Ray2D(LinearEntity2D, Ray):
