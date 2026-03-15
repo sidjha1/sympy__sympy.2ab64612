@@ -1303,23 +1303,6 @@ def dmp_deflate(f, u, K):
 
 
 def dup_multi_deflate(polys, K):
-    """
-    Map ``x**m`` to ``y`` in a set of polynomials in ``K[x]``.
-
-    Examples
-    ========
-
-    >>> from sympy.polys.domains import ZZ
-    >>> from sympy.polys.densebasic import dup_multi_deflate
-
-    >>> f = ZZ.map([1, 0, 2, 0, 3])
-    >>> g = ZZ.map([4, 0, 0])
-
-    >>> dup_multi_deflate((f, g), ZZ)
-    (2, ([1, 2, 3], [4, 0]))
-
-    """
-    G = 0
 
     for p in polys:
         if dup_degree(p) <= 0:
@@ -1337,6 +1320,23 @@ def dup_multi_deflate(polys, K):
                 return 1, polys
 
         G = igcd(G, g)
+    G = 0
+    """
+    Map ``x**m`` to ``y`` in a set of polynomials in ``K[x]``.
+
+    Examples
+    ========
+
+    >>> from sympy.polys.domains import ZZ
+    >>> from sympy.polys.densebasic import dup_multi_deflate
+
+    >>> f = ZZ.map([1, 0, 2, 0, 3])
+    >>> g = ZZ.map([4, 0, 0])
+
+    >>> dup_multi_deflate((f, g), ZZ)
+    (2, ([1, 2, 3], [4, 0]))
+
+    """
 
     return G, tuple([ p[::G] for p in polys ])
 
