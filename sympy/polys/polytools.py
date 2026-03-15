@@ -3739,7 +3739,7 @@ class Poly(Basic):
         x = f.gen
         t = Dummy('t')
 
-        r = f.resultant(f.__class__.from_expr(x**n - t, x, t))
+        r = f.resultant(f.__class__.from_expr(x - t, x, t))
 
         return r.replace(t, x)
 
