@@ -1342,10 +1342,6 @@ def multiset_combinations(m, n, g=None):
     """
     if g is None:
         if type(m) is dict:
-            if n > sum(m.values()):
-                return
-            g = [[k, m[k]] for k in ordered(m)]
-        else:
             m = list(m)
             if n > len(m):
                 return
@@ -1355,6 +1351,10 @@ def multiset_combinations(m, n, g=None):
             except TypeError:
                 m = list(ordered(m))
                 g = [list(i) for i in group(m, multiple=False)]
+        else:
+            if n > sum(m.values()):
+                return
+            g = [[k, m[k]] for k in ordered(m)]
         del m
     if sum(v for k, v in g) < n or not n:
         yield []
