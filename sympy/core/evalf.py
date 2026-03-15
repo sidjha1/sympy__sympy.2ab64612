@@ -955,53 +955,6 @@ def do_integral(expr, prec, options):
     oldmaxprec = options.get('maxprec', DEFAULT_MAXPREC)
     options['maxprec'] = min(oldmaxprec, 2*prec)
 
-    with workprec(prec + 5):
-        xlow = as_mpmath(xlow, prec + 15, options)
-        xhigh = as_mpmath(xhigh, prec + 15, options)
-
-        # Integration is like summation, and we can phone home from
-        # the integrand function to update accuracy summation style
-        # Note that this accuracy is inaccurate, since it fails
-        # to account for the variable quadrature weights,
-        # but it is better than nothing
-
-        from sympy import cos, sin, Wild
-
-        have_part = [False, False]
-        max_real_term = [MINUS_INF]
-        max_imag_term = [MINUS_INF]
-
-        def f(t):
-            re, im, re_acc, im_acc = evalf(func, mp.prec, {'subs': {x: t}})
-
-            have_part[0] = re or have_part[0]
-            have_part[1] = im or have_part[1]
-
-            max_real_term[0] = max(max_real_term[0], fastlog(re))
-            max_imag_term[0] = max(max_imag_term[0], fastlog(im))
-
-            if im:
-                return mpc(re or fzero, im)
-            return mpf(re or fzero)
-
-        if options.get('quad') == 'osc':
-            A = Wild('A', exclude=[x])
-            B = Wild('B', exclude=[x])
-            D = Wild('D')
-            m = func.match(cos(A*x + B)*D)
-            if not m:
-                m = func.match(sin(A*x + B)*D)
-            if not m:
-                raise ValueError("An integrand of the form sin(A*x+B)*f(x) "
-                  "or cos(A*x+B)*f(x) is required for oscillatory quadrature")
-            period = as_mpmath(2*S.Pi/m[A], prec + 15, options)
-            result = quadosc(f, [xlow, xhigh], period=period)
-            # XXX: quadosc does not do error detection yet
-            quadrature_error = MINUS_INF
-        else:
-            result, quadrature_error = quadts(f, [xlow, xhigh], error=1)
-            quadrature_error = fastlog(quadrature_error._mpf_)
-
     options['maxprec'] = oldmaxprec
 
     if have_part[0]:
