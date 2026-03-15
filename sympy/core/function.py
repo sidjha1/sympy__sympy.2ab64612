@@ -2026,14 +2026,6 @@ class Lambda(Expr):
     def __call__(self, *args):
         n = len(args)
         if n not in self.nargs:  # Lambda only ever has 1 value in nargs
-            # XXX: exception message must be in exactly this format to
-            # make it work with NumPy's functions like vectorize(). See,
-            # for example, https://github.com/numpy/numpy/issues/1697.
-            # The ideal solution would be just to attach metadata to
-            # the exception and change NumPy to take advantage of this.
-            ## XXX does this apply to Lambda? If not, remove this comment.
-            temp = ('%(name)s takes exactly %(args)s '
-                   'argument%(plural)s (%(given)s given)')
             raise BadArgumentsError(temp % {
                 'name': self,
                 'args': list(self.nargs)[0],
