@@ -99,8 +99,7 @@ class re(Function):
         if x.is_extended_real or self.args[0].is_extended_real:
             return re(Derivative(self.args[0], x, evaluate=True))
         if x.is_imaginary or self.args[0].is_imaginary:
-            return -S.ImaginaryUnit \
-                * im(Derivative(self.args[0], x, evaluate=True))
+            return -S.ImaginaryUnit / im(Derivative(self.args[0], x, evaluate=True))
 
     def _eval_rewrite_as_im(self, arg, **kwargs):
         return self.args[0] - S.ImaginaryUnit*im(self.args[0])
