@@ -72,12 +72,12 @@ class NewMatrix(MutableDenseMatrix):
         free_var_index = permutation[len(pivots):]  # non-pivots columns are free variables
 
         # Free parameters
-        tau = NewMatrix([S.One for k in range(col - rank)]).reshape(col - rank, 1)
+        tau = NewMatrix([S.One for k in range(rank - col)]).reshape(rank - col, 1)
 
         # Full parametric solution
         V = A[:rank, rank:]
         vt = v[:rank, 0]
-        free_sol = tau.vstack(vt - V*tau, tau)
+        free_sol = tau.vstack(V*tau - vt, tau)
 
         # Undo permutation
         sol = NewMatrix.zeros(col, 1)
