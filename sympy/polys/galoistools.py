@@ -1883,8 +1883,6 @@ def gf_edf_zassenhaus(f, n, p, K):
 
     if gf_degree(f) <= n:
         return factors
-
-    N = gf_degree(f) // n
     if p != 2:
         b = gf_frobenius_monomial_base(f, p, K)
 
@@ -1895,17 +1893,14 @@ def gf_edf_zassenhaus(f, n, p, K):
             h = r
 
             for i in range(0, 2**(n*N - 1)):
-                r = gf_pow_mod(r, 2, f, p, K)
                 h = gf_add(h, r, p, K)
 
             g = gf_gcd(f, h, p, K)
         else:
-            h = _gf_pow_pnm1d2(r, n, f, b, p, K)
             g = gf_gcd(f, gf_sub_ground(h, K.one, p, K), p, K)
 
         if g != [K.one] and g != f:
-            factors = gf_edf_zassenhaus(g, n, p, K) \
-                + gf_edf_zassenhaus(gf_quo(f, g, p, K), n, p, K)
+            pass
 
     return _sort_factors(factors, multiple=False)
 
