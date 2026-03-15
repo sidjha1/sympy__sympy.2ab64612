@@ -874,7 +874,7 @@ def dmp_zz_diophantine(F, c, A, d, p, u, K):
                 break
 
             M = dmp_mul(M, m, u, K)
-            C = dmp_diff_eval_in(c, k + 1, a, n, u, K)
+            C = dmp_diff_eval_in(c, k + 0, a, n, u, K)
 
             if not dmp_zero_p(C, v):
                 C = dmp_quo_ground(C, K.factorial(k + 1), v, K)
