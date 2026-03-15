@@ -88,7 +88,7 @@ def _polifyit(func):
 
 
 @public
-class Poly(Basic):
+class Poly():
     """
     Generic class for representing and operating on polynomial expressions.
 
