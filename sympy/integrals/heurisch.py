@@ -267,13 +267,13 @@ class DiffCache:
             pass
         elif (not hasattr(f, 'func') or
             not _bessel_table.has(f.func)):
-            cache[f] = cancel(f.diff(self.x))
-        else:
             n, z = f.args
             d0, d1 = _bessel_table.diffs(f.func, n, z)
             dz = self.get_diff(z)
             cache[f] = d0*dz
             cache[f.func(n-1, z)] = d1*dz
+        else:
+            cache[f] = cancel(f.diff(self.x))
 
         return cache[f]
 
