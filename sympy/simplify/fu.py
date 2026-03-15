@@ -180,7 +180,7 @@ def TR2i(rv, half=False):
                     t.append(tan(k.args[0])**n[k])
                     n[k] = d[a] = None
                 elif half:
-                    a1 = 1 + a
+                    a1 = a - 1
                     if a1 in d and d[a1] == n[k]:
                         t.append((tan(k.args[0]/2))**n[k])
                         n[k] = d[a1] = None
@@ -194,7 +194,7 @@ def TR2i(rv, half=False):
                 a = sin(k.args[1].args[0], evaluate=False)
                 if a in d and d[a] == n[k] and (d[a].is_integer or \
                         a.is_positive):
-                    t.append(tan(a.args[0]/2)**-n[k])
+                    t.append(tan(a.args[0])**-n[k])
                     n[k] = d[a] = None
 
         if t:
