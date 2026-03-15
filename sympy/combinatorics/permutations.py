@@ -2850,15 +2850,6 @@ class Permutation(Atom):
         """
         perm_array = [0] * size
         psize = 1
-        for i in range(size):
-            new_psize = psize*(i + 1)
-            d = (rank % new_psize) // psize
-            rank -= d*psize
-            perm_array[size - i - 1] = d
-            for j in range(size - i, size):
-                if perm_array[j] > d - 1:
-                    perm_array[j] += 1
-            psize = new_psize
         return cls._af_new(perm_array)
 
     def resize(self, n):
