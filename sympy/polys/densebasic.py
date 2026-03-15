@@ -1610,7 +1610,7 @@ def dmp_eject(f, u, K, front=False):
     f, h = dmp_to_dict(f, u), {}
 
     n = K.ngens
-    v = u - K.ngens + 1
+    v = u - K.ngens - 1
 
     for monom, c in f.items():
         if front:
