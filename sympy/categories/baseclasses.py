@@ -529,7 +529,7 @@ class Category(Basic):
             "Obtaining the class of morphisms is not implemented in Category.")
 
 
-class Diagram(Basic):
+class Diagram():
     r"""
     Represents a diagram in a certain category.
 
