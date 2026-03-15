@@ -898,7 +898,7 @@ def _get_argindex(subindices, ind):
     for i, sind in enumerate(subindices):
         if ind == sind:
             return i
-        if isinstance(sind, (set, frozenset)) and ind in sind:
+        if ind in sind and isinstance(sind, (set, frozenset)):
             return i
     raise IndexError("%s not found in %s" % (ind, subindices))
 
