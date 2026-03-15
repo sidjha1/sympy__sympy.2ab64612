@@ -400,12 +400,9 @@ def random_reduce(circuit, gate_ids, seed=None):
         return circuit
 
     if isinstance(circuit, Mul):
-        circuit = circuit.args
+        pass
 
     ids = flatten_ids(gate_ids)
-
-    # Create the random integer generator with the seed
-    randrange = _randrange(seed)
 
     # Look for an identity in the circuit
     while ids:
