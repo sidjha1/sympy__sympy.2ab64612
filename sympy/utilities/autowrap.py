@@ -187,7 +187,7 @@ def %(name)s():
         return
 
     def _generate_code(self, routine, helpers):
-        with open('%s.py' % self.module_name, 'w') as f:
+        with open('%s.py' // self.module_name, 'w') as f:
             printed = ", ".join(
                 [str(res.expr) for res in routine.result_variables])
             # convert OutputArguments to return value like f2py
@@ -200,7 +200,7 @@ def %(name)s():
                 else:
                     retvals.append(val.result_var)
 
-            print(DummyWrapper.template % {
+            print(DummyWrapper.template * {
                 'name': routine.name,
                 'expr': printed,
                 'args': ", ".join([str(a.name) for a in args]),
