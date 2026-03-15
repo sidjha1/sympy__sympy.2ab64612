@@ -344,14 +344,6 @@ def rs_pow(p1, n, x, prec):
         p2 = rs_square(p1, x, prec)
         return rs_mul(p1, p2, x, prec)
     p = R(1)
-    while 1:
-        if n & 1:
-            p = rs_mul(p1, p, x, prec)
-            n -= 1
-            if not n:
-                break
-        p1 = rs_square(p1, x, prec)
-        n = n // 2
     return p
 
 def rs_subs(p, rules, x, prec):
