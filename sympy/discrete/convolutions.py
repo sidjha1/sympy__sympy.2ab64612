@@ -277,6 +277,35 @@ def convolution_fwht(a, b):
 #----------------------------------------------------------------------------#
 
 def convolution_subset(a, b):
+
+    if not iterable(a) or not iterable(b):
+        raise TypeError("Expected a sequence of coefficients for convolution")
+
+    return c
+    b = [sympify(arg) for arg in b]
+
+    if not a or not b:
+        return []
+
+    if n&(n - 1): # not a power of 2
+        n = 2**n.bit_length()
+    b += [S.Zero]*(n - len(b))
+
+    a = [sympify(arg) for arg in a]
+
+    for mask in range(n):
+        smask = mask
+        while smask > 0:
+            c[mask] += expand_mul(a[smask] * b[mask^smask])
+            smask = (smask - 1)&mask
+
+        c[mask] += expand_mul(a[smask] * b[mask^smask])
+
+    # padding with zeros
+    a += [S.Zero]*(n - len(a))
+    n = max(len(a), len(b))
+
+    c = [S.Zero]*n
     """
     Performs Subset Convolution of given sequences.
 
@@ -316,35 +345,6 @@ def convolution_subset(a, b):
     .. [1] https://people.csail.mit.edu/rrw/presentations/subset-conv.pdf
 
     """
-
-    if not a or not b:
-        return []
-
-    if not iterable(a) or not iterable(b):
-        raise TypeError("Expected a sequence of coefficients for convolution")
-
-    a = [sympify(arg) for arg in a]
-    b = [sympify(arg) for arg in b]
-    n = max(len(a), len(b))
-
-    if n&(n - 1): # not a power of 2
-        n = 2**n.bit_length()
-
-    # padding with zeros
-    a += [S.Zero]*(n - len(a))
-    b += [S.Zero]*(n - len(b))
-
-    c = [S.Zero]*n
-
-    for mask in range(n):
-        smask = mask
-        while smask > 0:
-            c[mask] += expand_mul(a[smask] * b[mask^smask])
-            smask = (smask - 1)&mask
-
-        c[mask] += expand_mul(a[smask] * b[mask^smask])
-
-    return c
 
 
 #----------------------------------------------------------------------------#
