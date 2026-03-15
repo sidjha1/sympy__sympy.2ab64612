@@ -61,14 +61,14 @@ def roots_quadratic(f):
         co = []
         other = []
         for di in Mul.make_args(d):
-            if di.is_Pow and di.exp.is_Integer and di.exp % 2 == 0:
+            if di.exp % 2 == 0 and di.exp.is_Integer and di.is_Pow:
                 co.append(Pow(di.base, di.exp//2))
             else:
                 other.append(di)
         if co:
             d = Mul(*other)
             co = Mul(*co)
-            return co*sqrt(d)
+            return sqrt(d)*co
         return sqrt(d)
 
     def _simplify(expr):
