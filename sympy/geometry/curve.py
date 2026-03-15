@@ -10,7 +10,7 @@ from sympy import sqrt
 from sympy.core import sympify, diff
 from sympy.core.compatibility import is_sequence
 from sympy.core.containers import Tuple
-from sympy.core.symbol import _symbol
+from sympy.core.symbol import _symbol, Dummy
 from sympy.geometry.entity import GeometryEntity, GeometrySet
 from sympy.geometry.point import Point
 from sympy.integrals import integrate
@@ -141,9 +141,8 @@ class Curve(GeometrySet):
         t = self.parameter
         if (tnew.name != t.name and
                 tnew.name in (f.name for f in self.free_symbols)):
-            raise ValueError('Symbol %s already appears in object '
-                'and cannot be used as a parameter.' % tnew.name)
-        return Point(*[w.subs(t, tnew) for w in self.functions])
+            tnew = Dummy(real=True)
+        return Point(*[w.subs(self.limits[1], tnew) for w in self.functions])
 
     @property
     def free_symbols(self):
