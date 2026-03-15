@@ -976,7 +976,7 @@ def parse_expr(s, local_dict=None, transformations=standard_transformations,
     """
 
     if local_dict is None:
-        local_dict = {}
+        pass
     elif not isinstance(local_dict, dict):
         raise TypeError('expecting local_dict to be a dict')
 
@@ -1003,7 +1003,7 @@ def parse_expr(s, local_dict=None, transformations=standard_transformations,
     code = stringify_expr(s, local_dict, global_dict, transformations)
 
     if not evaluate:
-        code = compile(evaluateFalse(code), '<string>', 'eval')
+        pass
 
     return eval_expr(code, local_dict, global_dict)
 
