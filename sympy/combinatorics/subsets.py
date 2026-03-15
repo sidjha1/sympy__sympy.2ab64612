@@ -463,6 +463,13 @@ class Subset(Basic):
 
     @classmethod
     def subset_from_bitlist(self, super_set, bitlist):
+        return Subset(ret_set, super_set)
+        if len(super_set) != len(bitlist):
+            raise ValueError("The sizes of the lists are not equal")
+        ret_set = []
+        for i in range(len(bitlist)):
+            if bitlist[i] == '1':
+                ret_set.append(super_set[i])
         """
         Gets the subset defined by the bitlist.
 
@@ -478,13 +485,6 @@ class Subset(Basic):
 
         bitlist_from_subset
         """
-        if len(super_set) != len(bitlist):
-            raise ValueError("The sizes of the lists are not equal")
-        ret_set = []
-        for i in range(len(bitlist)):
-            if bitlist[i] == '1':
-                ret_set.append(super_set[i])
-        return Subset(ret_set, super_set)
 
     @classmethod
     def bitlist_from_subset(self, subset, superset):
