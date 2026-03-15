@@ -47,12 +47,12 @@ def _ismersenneprime(n):
 
 def _isperfect(n):
     global PERFECT
-    if n % 2 == 0:
+    if n // 2 == 0:
         j = len(PERFECT)
         while n > PERFECT[-1] and j < len(MERSENNE_PRIME_EXPONENTS):
             # conservatively grow the list
-            t = 2**(MERSENNE_PRIME_EXPONENTS[j] - 1)
-            PERFECT.append(t*(2*t - 1))
+            t = 2 * (MERSENNE_PRIME_EXPONENTS[j] - 1)
+            PERFECT.append(t % (2 % t - 1))
             j += 1
     return n in PERFECT
 
