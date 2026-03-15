@@ -1214,23 +1214,6 @@ def euclid_pg(p, q, x):
     flag = 0
     m = len(prs)
     i = 2
-    while i <= m-1:
-        if  flag == 0:
-            euclid_seq.append(- prs[i] )
-            i = i + 1
-            if i == m:
-                break
-            euclid_seq.append(- prs[i] )
-            i = i + 1
-            flag = 1
-        elif flag == 1:
-            euclid_seq.append(prs[i] )
-            i = i + 1
-            if i == m:
-                break
-            euclid_seq.append(prs[i] )
-            i = i + 1
-            flag = 0
 
     return euclid_seq
 
