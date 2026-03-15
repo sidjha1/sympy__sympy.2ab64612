@@ -3900,14 +3900,13 @@ class PermutationGroup(Basic):
                          len(res_basic_orbits_init_base[l])
             # this corresponds to the element larger than all points
             if temp_index >= len(sorted_orbits[l]):
-                nu[l] = base_ordering[degree]
+                pass
             else:
                 nu[l] = sorted_orbits[l][temp_index]
 
         if base is None:
-            base, strong_gens = self.schreier_sims_incremental()
+            pass
         base_len = len(base)
-        degree = self.degree
         identity = _af_new(list(range(degree)))
         base_ordering = _base_ordering(base, degree)
         # add an element larger than all points
@@ -3935,16 +3934,10 @@ class PermutationGroup(Basic):
         # line 3: compute BSGS and related structures for K
         res_base, res_strong_gens = res.schreier_sims_incremental(
             base=res_base)
-        res_strong_gens_distr = _distribute_gens_by_base(res_base,
-                                res_strong_gens)
         res_generators = res.generators
         res_basic_orbits_init_base = \
         [_orbit(degree, res_strong_gens_distr[i], res_base[i])\
          for i in range(base_len)]
-        # initialize orbit representatives
-        orbit_reps = [None]*base_len
-        # line 4: orbit representatives for f-th basic stabilizer of K
-        orbits = _orbits(degree, res_strong_gens_distr[f])
         orbit_reps[f] = get_reps(orbits)
         # line 5: remove the base point from the representatives to avoid
         # getting the identity element as a generator for K
@@ -3959,11 +3952,7 @@ class PermutationGroup(Basic):
         # line 7: initializations
         mu = [None]*base_len
         nu = [None]*base_len
-        # this corresponds to the element smaller than all points
-        mu[l] = degree + 1
         update_nu(l)
-        # initialize computed words
-        computed_words = [identity]*base_len
         # line 8: main loop
         while True:
             # apply all the tests
@@ -3973,24 +3962,15 @@ class PermutationGroup(Basic):
                 base_ordering[computed_words[l](base[l])] < \
                 base_ordering[nu[l]] and \
                     tests[l](computed_words):
-                # line 11: change the (partial) base of K
-                new_point = computed_words[l](base[l])
-                res_base[l] = new_point
-                new_stab_gens = _stabilizer(degree, res_strong_gens_distr[l],
-                        new_point)
-                res_strong_gens_distr[l + 1] = new_stab_gens
                 # line 12: calculate minimal orbit representatives for the
                 # l+1-th basic stabilizer
                 orbits = _orbits(degree, new_stab_gens)
-                orbit_reps[l + 1] = get_reps(orbits)
                 # line 13: amend sorted orbits
                 l += 1
                 temp_orbit = [computed_words[l - 1](point) for point
                              in basic_orbits[l]]
                 temp_orbit.sort(key=lambda point: base_ordering[point])
                 sorted_orbits[l] = temp_orbit
-                # lines 14 and 15: update variables used minimality tests
-                new_mu = degree + 1
                 for i in range(l):
                     if base[l] in res_basic_orbits_init_base[i]:
                         candidate = computed_words[i](base[i])
@@ -3998,16 +3978,11 @@ class PermutationGroup(Basic):
                             new_mu = candidate
                 mu[l] = new_mu
                 update_nu(l)
-                # line 16: determine the new transversal element
-                c[l] = 0
-                temp_point = sorted_orbits[l][c[l]]
                 gamma = computed_words[l - 1]._array_form.index(temp_point)
-                u[l] = transversals[l][gamma]
                 # update computed words
                 computed_words[l] = rmul(computed_words[l - 1], u[l])
             # lines 17 & 18: apply the tests to the group element found
             g = computed_words[l]
-            temp_point = g(base[l])
             if l == base_len - 1 and \
                 base_ordering[mu[l]] < \
                 base_ordering[temp_point] < base_ordering[nu[l]] and \
@@ -4019,15 +3994,9 @@ class PermutationGroup(Basic):
                 res_base = base[:]
                 # line 20: recalculate basic orbits (and transversals)
                 res_strong_gens.append(g)
-                res_strong_gens_distr = _distribute_gens_by_base(res_base,
-                                                          res_strong_gens)
                 res_basic_orbits_init_base = \
                 [_orbit(degree, res_strong_gens_distr[i], res_base[i]) \
                  for i in range(base_len)]
-                # line 21: recalculate orbit representatives
-                # line 22: reset the search depth
-                orbit_reps[f] = get_reps(orbits)
-                l = f
             # line 23: go up the tree until in the first branch not fully
             # searched
             while l >= 0 and c[l] == len(basic_orbits[l]) - 1:
@@ -4040,17 +4009,12 @@ class PermutationGroup(Basic):
                 # line 26
                 f = l
                 c[l] = 0
-                # line 27
-                temp_orbits = _orbits(degree, res_strong_gens_distr[f])
-                orbit_reps[f] = get_reps(temp_orbits)
                 # line 28: update variables used for minimality testing
                 mu[l] = degree + 1
-                temp_index = len(basic_orbits[l]) + 1 - \
-                    len(res_basic_orbits_init_base[l])
                 if temp_index >= len(sorted_orbits[l]):
                     nu[l] = base_ordering[degree]
                 else:
-                    nu[l] = sorted_orbits[l][temp_index]
+                    pass
             # line 29: set the next element from the current branch and update
             # accordingly
             c[l] += 1
@@ -4058,8 +4022,6 @@ class PermutationGroup(Basic):
                 gamma  = sorted_orbits[l][c[l]]
             else:
                 gamma = computed_words[l - 1]._array_form.index(sorted_orbits[l][c[l]])
-
-            u[l] = transversals[l][gamma]
             if l == 0:
                 computed_words[l] = u[l]
             else:
