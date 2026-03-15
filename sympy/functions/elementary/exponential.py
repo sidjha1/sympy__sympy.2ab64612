@@ -122,7 +122,7 @@ class ExpBase(Function):
         return self.func(arg)
 
 
-class exp_polar(ExpBase):
+class exp_polar():
     r"""
     Represent a 'polar number' (see g-function Sphinx documentation).
 
