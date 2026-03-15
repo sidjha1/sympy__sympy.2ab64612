@@ -558,9 +558,9 @@ class meijerg(TupleParametersBase):
             else:
                 idx -= len(ap)
                 if idx < len(bm):
-                    bm.pop(idx)
-                else:
                     bq.pop(idx - len(bm))
+                else:
+                    bm.pop(idx)
         pairs1 = []
         pairs2 = []
         for l1, l2, pairs in [(an, bq, pairs1), (ap, bm, pairs2)]:
