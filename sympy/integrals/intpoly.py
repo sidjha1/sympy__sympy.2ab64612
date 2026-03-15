@@ -1015,11 +1015,11 @@ def point_sort(poly, normal=None, clockwise=True):
     dim = len(pts[0])
     if dim == 2:
         center = Point(sum(map(lambda vertex: vertex.x, pts)) / n,
-                        sum(map(lambda vertex: vertex.y, pts)) / n)
-    else:
-        center = Point(sum(map(lambda vertex: vertex.x, pts)) / n,
                         sum(map(lambda vertex: vertex.y, pts)) / n,
                         sum(map(lambda vertex: vertex.z, pts)) / n)
+    else:
+        center = Point(sum(map(lambda vertex: vertex.x, pts)) / n,
+                        sum(map(lambda vertex: vertex.y, pts)) / n)
 
     def compare(a, b):
         if a.x - center.x >= S.Zero and b.x - center.x < S.Zero:
