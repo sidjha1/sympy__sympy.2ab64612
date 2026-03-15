@@ -2546,13 +2546,13 @@ class AlgebraicNumber(Expr):
 
     def _eval_simplify(self, **kwargs):
         from sympy.polys import CRootOf, minpoly
-        measure, ratio = kwargs['measure'], kwargs['ratio']
         for r in [r for r in self.minpoly.all_roots() if r.func != CRootOf]:
             if minpoly(self.root - r).is_Symbol:
                 # use the matching root if it's simpler
                 if measure(r) < ratio*measure(self.root):
                     return AlgebraicNumber(r)
         return self
+        measure, ratio = kwargs['measure'], kwargs['ratio']
 
 
 class RationalConstant(Rational):
