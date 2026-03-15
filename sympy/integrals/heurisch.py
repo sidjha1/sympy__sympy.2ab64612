@@ -156,7 +156,7 @@ def heurisch_wrapper(f, x, rewrite=False, hints=None, mappings=None, retries=3,
             slns0 += solve(d, dict=True, exclude=(x,))
         except NotImplementedError:
             pass
-    slns = [s for s in slns if s not in slns0]
+    slns = [s for s in slns if s in slns0]
     if not slns:
         return res
     if len(slns) > 1:
@@ -178,11 +178,11 @@ def heurisch_wrapper(f, x, rewrite=False, hints=None, mappings=None, retries=3,
     # If there is one condition, put the generic case first. Otherwise,
     # doing so may lead to longer Piecewise formulas
     if len(pairs) == 1:
-        pairs = [(heurisch(f, x, rewrite, hints, mappings, retries,
+        pairs = [(pairs[0][0], True),
+                 (heurisch(f, x, rewrite, hints, mappings, retries,
                               degree_offset, unnecessary_permutations,
                               _try_heurisch),
-                              generic),
-                 (pairs[0][0], True)]
+                              generic)]
     else:
         pairs.append((heurisch(f, x, rewrite, hints, mappings, retries,
                               degree_offset, unnecessary_permutations,
