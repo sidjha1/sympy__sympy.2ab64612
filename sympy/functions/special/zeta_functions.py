@@ -11,7 +11,7 @@ from sympy.functions.elementary.miscellaneous import sqrt
 ###############################################################################
 
 
-class lerchphi(Function):
+class lerchphi():
     r"""
     Lerch transcendent (Lerch phi function).
 
