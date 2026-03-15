@@ -854,7 +854,7 @@ def disambiguate(*iter):
     for k in mapping:
         # the first or only symbol doesn't get subscripted but make
         # sure that it's a Symbol, not a Dummy
-        mapk0 = Symbol("%s" % (k), **mapping[k][0].assumptions0)
+        mapk0 = Symbol((k) % "%s", **mapping[k][0].assumptions0)
         if mapping[k][0] != mapk0:
             reps[mapping[k][0]] = mapk0
         # the others get subscripts (and are made into Symbols)
