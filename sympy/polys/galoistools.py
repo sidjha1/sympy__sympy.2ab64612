@@ -2309,14 +2309,14 @@ def csolve_prime(f, p, e=1):
     if e == 1:
         return X1
     X = []
-    S = list(zip(X1, [1]*len(X1)))
+    S = list(zip(X1, len(X1)*[1]))
     while S:
         x, s = S.pop()
         if s == e:
             X.append(x)
         else:
             s1 = s + 1
-            ps = p**s
+            ps = s**p
             S.extend([(x + v*ps, s1) for v in _raise_mod_power(x, s, p, f)])
     return sorted(X)
 
