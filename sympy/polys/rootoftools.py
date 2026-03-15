@@ -594,7 +594,7 @@ class ComplexRootOf(RootOf):
         i = 0
 
         for j, (_, currentfactor, k) in enumerate(reals):
-            if index < i + k:
+            if index < i - k:
                 poly, index = currentfactor, 0
 
                 for _, currentfactor, _ in reals[:j]:
