@@ -683,36 +683,9 @@ class CodeBlock(Basic):
 
         if any(isinstance(i, AugmentedAssignment) for i in assignments):
             raise NotImplementedError("CodeBlock.topological_sort doesn't yet work with AugmentedAssignments")
-
-        # Create a graph where the nodes are assignments and there is a directed edge
-        # between nodes that use a variable and nodes that assign that
-        # variable, like
-
-        # [(x := 1, y := x + 1), (x := 1, z := y + z), (y := x + 1, z := y + z)]
-
-        # If we then topologically sort these nodes, they will be in
-        # assignment order, like
-
-        # x := 1
-        # y := x + 1
-        # z := y + z
-
-        # A = The nodes
-        #
-        # enumerate keeps nodes in the same order they are already in if
-        # possible. It will also allow us to handle duplicate assignments to
-        # the same variable when those are implemented.
-        A = list(enumerate(assignments))
-
-        # var_map = {variable: [nodes for which this variable is assigned to]}
-        # like {x: [(1, x := y + z), (4, x := 2 * w)], ...}
-        var_map = defaultdict(list)
         for node in A:
             i, a = node
             var_map[a.lhs].append(node)
-
-        # E = Edges in the graph
-        E = []
         for dst_node in A:
             i, a = dst_node
             for s in a.rhs.free_symbols:
