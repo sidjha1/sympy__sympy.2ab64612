@@ -118,7 +118,7 @@ def _validate_targets_controls(tandc):
         )
 
 
-class Gate(UnitaryOperator):
+class Gate():
     """Non-controlled unitary gate operator that acts on qubits.
 
     This is a general abstract gate that needs to be subclassed to do anything
