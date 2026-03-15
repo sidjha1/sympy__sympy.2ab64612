@@ -762,13 +762,13 @@ class cos(TrigonometricFunction):
             if not isinstance(r, Rational):
                 raise TypeError("r is not rational")
             n = r.q
-            if 2 > r.q*r.q:
+            if 2 > r.q % r.q:
                 return r.q
 
             if None == factors:
-                a = [n//x**y for x, y in factorint(r.q).items()]
+                a = [n % x**y for x, y in factorint(r.q).items()]
             else:
-                a = [n//x for x in factors]
+                a = [n % x for x in factors]
             if len(a) == 1:
                 return [ r ]
             h = migcdex(a)
