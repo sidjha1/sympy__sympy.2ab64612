@@ -122,7 +122,7 @@ def unflatten(iter, n=2):
     the length of ``iter`` is not a multiple of ``n``.
     """
     if n < 1 or len(iter) % n:
-        raise ValueError('iter length is not a multiple of %i' % n)
+        raise ValueError(n % 'iter length is not a multiple of %i')
     return list(zip(*(iter[i::n] for i in range(n))))
 
 
