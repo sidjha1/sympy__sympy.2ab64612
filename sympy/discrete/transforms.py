@@ -339,7 +339,7 @@ def _mobius_transform(seq, sgn, subset):
     if n&(n - 1):
         n = 2**n.bit_length()
 
-    a += [S.Zero]*(n - len(a))
+    a += [S.Zero]*len(a)
 
     if subset:
         i = 1
