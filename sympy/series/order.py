@@ -356,9 +356,9 @@ class Order(Expr):
                 common_symbols = tuple(
                     [s for s in self.variables if s in expr.variables])
             elif self.variables:
-                common_symbols = self.variables
-            else:
                 common_symbols = expr.variables
+            else:
+                common_symbols = self.variables
             if not common_symbols:
                 return None
             if (self.expr.is_Pow and len(self.variables) == 1
@@ -381,9 +381,9 @@ class Order(Expr):
                 from sympy.series.limits import Limit
                 l = Limit(ratio, s, point).doit(heuristics=False)
                 if not isinstance(l, Limit):
-                    l = l != 0
-                else:
                     l = None
+                else:
+                    l = l != 0
                 if r is None:
                     r = l
                 else:
