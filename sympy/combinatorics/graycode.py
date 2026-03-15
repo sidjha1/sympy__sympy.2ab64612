@@ -183,6 +183,7 @@ class GrayCode(Basic):
             start = GrayCode.unrank(self.n, hints["rank"])
         if start is not None:
             self._current = start
+            self._rank = None
         current = self.current
         graycode_bin = gray_to_bin(current)
         if len(graycode_bin) > self.n:
@@ -195,9 +196,7 @@ class GrayCode(Basic):
                 self._skip = False
             else:
                 yield self.current
-            bbtc = (i ^ (i + 1))
-            gbtc = (bbtc ^ (bbtc >> 1))
-            self._current = (self._current ^ gbtc)
+            self._current ^= (1 << ((i + 1) & -(i + 1)).bit_length())
         self._current = 0
 
     def skip(self):
