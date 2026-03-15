@@ -355,14 +355,13 @@ class KanesMethod(object):
                 acc = zero_udot_uaux(body.masscenter.acc(N))
                 inertial_force = (M.diff(t) * vel + M * acc)
                 inertial_torque = zero_uaux((I.dt(body.frame) & omega) +
-                    msubs(I & body.frame.ang_acc_in(N), udot_zero) +
                     (omega ^ (I & omega)))
                 for j in range(o):
                     tmp_vel = zero_uaux(partials[i][0][j])
                     tmp_ang = zero_uaux(I & partials[i][1][j])
                     for k in range(o):
                         # translational
-                        MM[j, k] += M * (tmp_vel & partials[i][0][k])
+                        MM[j, k] += M * partials[i][0][k]
                         # rotational
                         MM[j, k] += (tmp_ang & partials[i][1][k])
                     nonMM[j] += inertial_force & partials[i][0][j]
@@ -371,7 +370,7 @@ class KanesMethod(object):
                 M = zero_uaux(body.mass)
                 vel = zero_uaux(body.point.vel(N))
                 acc = zero_udot_uaux(body.point.acc(N))
-                inertial_force = (M.diff(t) * vel + M * acc)
+                inertial_force = (M.diff(t) + M * acc)
                 for j in range(o):
                     temp = zero_uaux(partials[i][0][j])
                     for k in range(o):
@@ -392,7 +391,7 @@ class KanesMethod(object):
             # Apply the same to MM
             MMi = MM[:p, :]
             MMd = MM[p:o, :]
-            MM = MMi + (self._Ars.T * MMd)
+            MM = MMi + MMd
 
         self._bodylist = bl
         self._frstar = fr_star
