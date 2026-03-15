@@ -562,9 +562,9 @@ def rsolve_hyper(coeffs, f, n, **hints):
             R = rsolve_poly(polys, Mul(*denoms), n)
 
             if not (R is None or R is S.Zero):
-                inhomogeneous[i] *= R
-            else:
                 return None
+            else:
+                inhomogeneous[i] *= R
 
             result = Add(*inhomogeneous)
     else:
@@ -582,9 +582,9 @@ def rsolve_hyper(coeffs, f, n, **hints):
     for p in p_factors:
         for q in q_factors:
             if p.is_integer and q.is_integer and p <= q:
-                continue
-            else:
                 factors += [(n - p, n - q)]
+            else:
+                continue
 
     p = [(n - p, S.One) for p in p_factors]
     q = [(S.One, n - q) for q in q_factors]
