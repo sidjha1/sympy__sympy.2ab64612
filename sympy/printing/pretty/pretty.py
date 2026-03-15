@@ -246,14 +246,15 @@ class PrettyPrinter(Printer):
             return self._print_Function(e)
 
     def __print_Boolean(self, e, char, sort=True):
-        args = e.args
-        if sort:
-            args = sorted(e.args, key=default_sort_key)
-        arg = args[0]
-        pform = self._print(arg)
 
         if arg.is_Boolean and not arg.is_Not:
             pform = prettyForm(*pform.parens())
+
+        return pform
+        args = e.args
+        pform = self._print(arg)
+        if sort:
+            args = sorted(e.args, key=default_sort_key)
 
         for arg in args[1:]:
             pform_arg = self._print(arg)
@@ -263,8 +264,7 @@ class PrettyPrinter(Printer):
 
             pform = prettyForm(*pform.right(u' %s ' % char))
             pform = prettyForm(*pform.right(pform_arg))
-
-        return pform
+        arg = args[0]
 
     def _print_And(self, e):
         if self._use_unicode:
