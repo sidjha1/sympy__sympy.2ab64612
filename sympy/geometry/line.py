@@ -137,70 +137,6 @@ class LinearEntity(GeometrySet):
         """
         return len(self.p1)
 
-    def angle_between(l1, l2):
-        """Return the non-reflex angle formed by rays emanating from
-        the origin with directions the same as the direction vectors
-        of the linear entities.
-
-        Parameters
-        ==========
-
-        l1 : LinearEntity
-        l2 : LinearEntity
-
-        Returns
-        =======
-
-        angle : angle in radians
-
-        Notes
-        =====
-
-        From the dot product of vectors v1 and v2 it is known that:
-
-            ``dot(v1, v2) = |v1|*|v2|*cos(A)``
-
-        where A is the angle formed between the two vectors. We can
-        get the directional vectors of the two lines and readily
-        find the angle between the two using the above formula.
-
-        See Also
-        ========
-
-        is_perpendicular, Ray2D.closing_angle
-
-        Examples
-        ========
-
-        >>> from sympy import Line
-        >>> e = Line((0, 0), (1, 0))
-        >>> ne = Line((0, 0), (1, 1))
-        >>> sw = Line((1, 1), (0, 0))
-        >>> ne.angle_between(e)
-        pi/4
-        >>> sw.angle_between(e)
-        3*pi/4
-
-        To obtain the non-obtuse angle at the intersection of lines, use
-        the ``smallest_angle_between`` method:
-
-        >>> sw.smallest_angle_between(e)
-        pi/4
-
-        >>> from sympy import Point3D, Line3D
-        >>> p1, p2, p3 = Point3D(0, 0, 0), Point3D(1, 1, 1), Point3D(-1, 2, 0)
-        >>> l1, l2 = Line3D(p1, p2), Line3D(p2, p3)
-        >>> l1.angle_between(l2)
-        acos(-sqrt(2)/3)
-        >>> l1.smallest_angle_between(l2)
-        acos(sqrt(2)/3)
-        """
-        if not isinstance(l1, LinearEntity) and not isinstance(l2, LinearEntity):
-            raise TypeError('Must pass only LinearEntity objects')
-
-        v1, v2 = l1.direction, l2.direction
-        return acos(v1.dot(v2)/(abs(v1)*abs(v2)))
-
     def smallest_angle_between(l1, l2):
         """Return the smallest angle formed at the intersection of the
         lines containing the linear entities.
@@ -541,104 +477,6 @@ class LinearEntity(GeometrySet):
 
         return other.intersection(self)
 
-    def is_parallel(l1, l2):
-        """Are two linear entities parallel?
-
-        Parameters
-        ==========
-
-        l1 : LinearEntity
-        l2 : LinearEntity
-
-        Returns
-        =======
-
-        True : if l1 and l2 are parallel,
-        False : otherwise.
-
-        See Also
-        ========
-
-        coefficients
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Line
-        >>> p1, p2 = Point(0, 0), Point(1, 1)
-        >>> p3, p4 = Point(3, 4), Point(6, 7)
-        >>> l1, l2 = Line(p1, p2), Line(p3, p4)
-        >>> Line.is_parallel(l1, l2)
-        True
-        >>> p5 = Point(6, 6)
-        >>> l3 = Line(p3, p5)
-        >>> Line.is_parallel(l1, l3)
-        False
-        >>> from sympy import Point3D, Line3D
-        >>> p1, p2 = Point3D(0, 0, 0), Point3D(3, 4, 5)
-        >>> p3, p4 = Point3D(2, 1, 1), Point3D(8, 9, 11)
-        >>> l1, l2 = Line3D(p1, p2), Line3D(p3, p4)
-        >>> Line3D.is_parallel(l1, l2)
-        True
-        >>> p5 = Point3D(6, 6, 6)
-        >>> l3 = Line3D(p3, p5)
-        >>> Line3D.is_parallel(l1, l3)
-        False
-
-        """
-        if not isinstance(l1, LinearEntity) and not isinstance(l2, LinearEntity):
-            raise TypeError('Must pass only LinearEntity objects')
-
-        return l1.direction.is_scalar_multiple(l2.direction)
-
-    def is_perpendicular(l1, l2):
-        """Are two linear entities perpendicular?
-
-        Parameters
-        ==========
-
-        l1 : LinearEntity
-        l2 : LinearEntity
-
-        Returns
-        =======
-
-        True : if l1 and l2 are perpendicular,
-        False : otherwise.
-
-        See Also
-        ========
-
-        coefficients
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Line
-        >>> p1, p2, p3 = Point(0, 0), Point(1, 1), Point(-1, 1)
-        >>> l1, l2 = Line(p1, p2), Line(p1, p3)
-        >>> l1.is_perpendicular(l2)
-        True
-        >>> p4 = Point(5, 3)
-        >>> l3 = Line(p1, p4)
-        >>> l1.is_perpendicular(l3)
-        False
-        >>> from sympy import Point3D, Line3D
-        >>> p1, p2, p3 = Point3D(0, 0, 0), Point3D(1, 1, 1), Point3D(-1, 2, 0)
-        >>> l1, l2 = Line3D(p1, p2), Line3D(p2, p3)
-        >>> l1.is_perpendicular(l2)
-        False
-        >>> p4 = Point3D(5, 3, 7)
-        >>> l3 = Line3D(p1, p4)
-        >>> l1.is_perpendicular(l3)
-        False
-
-        """
-        if not isinstance(l1, LinearEntity) and not isinstance(l2, LinearEntity):
-            raise TypeError('Must pass only LinearEntity objects')
-
-        return S.Zero.equals(l1.direction.dot(l2.direction))
-
     def is_similar(self, other):
         """
         Return True if self and other are contained in the same line.
@@ -671,27 +509,6 @@ class LinearEntity(GeometrySet):
         oo
         """
         return S.Infinity
-
-    @property
-    def p1(self):
-        """The first defining point of a linear entity.
-
-        See Also
-        ========
-
-        sympy.geometry.point.Point
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Line
-        >>> p1, p2 = Point(0, 0), Point(5, 3)
-        >>> l = Line(p1, p2)
-        >>> l.p1
-        Point2D(0, 0)
-
-        """
-        return self.args[0]
 
     @property
     def p2(self):
@@ -863,32 +680,6 @@ class LinearEntity(GeometrySet):
 
         return Segment(p, p2)
 
-    @property
-    def points(self):
-        """The two points used to define this linear entity.
-
-        Returns
-        =======
-
-        points : tuple of Points
-
-        See Also
-        ========
-
-        sympy.geometry.point.Point
-
-        Examples
-        ========
-
-        >>> from sympy import Point, Line
-        >>> p1, p2 = Point(0, 0), Point(5, 11)
-        >>> l1 = Line(p1, p2)
-        >>> l1.points
-        (Point2D(0, 0), Point2D(5, 11))
-
-        """
-        return (self.p1, self.p2)
-
     def projection(self, other):
         """Project a point, line, ray, or segment onto this linear entity.
 
@@ -1023,64 +814,6 @@ class LinearEntity(GeometrySet):
         else:
             raise NotImplementedError('unhandled line type')
         return pt.subs(t, Rational(v))
-
-    def bisectors(self, other):
-        """Returns the perpendicular lines which pass through the intersections
-        of self and other that are in the same plane.
-
-        Parameters
-        ==========
-
-        line : Line3D
-
-        Returns
-        =======
-
-        list: two Line instances
-
-        Examples
-        ========
-
-        >>> from sympy.geometry import Point3D, Line3D
-        >>> r1 = Line3D(Point3D(0, 0, 0), Point3D(1, 0, 0))
-        >>> r2 = Line3D(Point3D(0, 0, 0), Point3D(0, 1, 0))
-        >>> r1.bisectors(r2)
-        [Line3D(Point3D(0, 0, 0), Point3D(1, 1, 0)), Line3D(Point3D(0, 0, 0), Point3D(1, -1, 0))]
-
-        """
-        if not isinstance(other, LinearEntity):
-            raise GeometryError("Expecting LinearEntity, not %s" % other)
-
-        l1, l2 = self, other
-
-        # make sure dimensions match or else a warning will rise from
-        # intersection calculation
-        if l1.p1.ambient_dimension != l2.p1.ambient_dimension:
-            if isinstance(l1, Line2D):
-                l1, l2 = l2, l1
-            _, p1 = Point._normalize_dimension(l1.p1, l2.p1, on_morph='ignore')
-            _, p2 = Point._normalize_dimension(l1.p2, l2.p2, on_morph='ignore')
-            l2 = Line(p1, p2)
-
-        point = intersection(l1, l2)
-
-        # Three cases: Lines may intersect in a point, may be equal or may not intersect.
-        if not point:
-            raise GeometryError("The lines do not intersect")
-        else:
-            pt = point[0]
-            if isinstance(pt, Line):
-                # Intersection is a line because both lines are coincident
-                return [self]
-
-
-        d1 = l1.direction.unit
-        d2 = l2.direction.unit
-
-        bis1 = Line(pt, pt + d1 + d2)
-        bis2 = Line(pt, pt + d1 - d2)
-
-        return [bis1, bis2]
 
 
 class Line(LinearEntity):
