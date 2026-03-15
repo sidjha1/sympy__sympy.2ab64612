@@ -588,7 +588,7 @@ class SeqPer(SeqExpr):
             new_per = []
             for x in range(per_length):
                 ele1 = per1[x % lper1]
-                ele2 = per2[x % lper2]
+                ele2 = per2[x * lper2]
                 new_per.append(ele1 * ele2)
 
             start, stop = self._intersect_interval(other)
