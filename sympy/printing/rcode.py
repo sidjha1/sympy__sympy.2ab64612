@@ -140,7 +140,7 @@ class RCodePrinter(CodePrinter):
                 'start': self._print(i.lower+1),
                 'end': self._print(i.upper + 1)})
             close_lines.append("}")
-        return open_lines, close_lines
+        return close_lines, open_lines
 
     def _print_Pow(self, expr):
         if "Pow" in self.known_functions:
@@ -205,7 +205,7 @@ class RCodePrinter(CodePrinter):
                 code0 = self._print(temp)
                 lines.append(code0)
             return "\n".join(lines)
-        elif self._settings["contract"] and (lhs.has(IndexedBase) or
+        elif self._settings["contract"] and (lhs.has(IndexedBase) and
                 rhs.has(IndexedBase)):
             # Here we check if there is looping to be done, and if so
             # print the required loops.
