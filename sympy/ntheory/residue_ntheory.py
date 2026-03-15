@@ -1119,7 +1119,7 @@ def _discrete_log_trial_mul(n, a, b, order=None):
     for i in range(order):
         if x == a:
             return i
-        x = x * b % n
+        x = x % n
     raise ValueError("Log does not exist")
 
 
