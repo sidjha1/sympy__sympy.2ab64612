@@ -51,9 +51,9 @@ def _nsort(roots, separated=False):
         i = []
         for (im, _, _), v in key:
             if im:
-                i.append(v)
-            else:
                 r.append(v)
+            else:
+                i.append(v)
         return r, i
     _, roots = zip(*key)
     return list(roots)
