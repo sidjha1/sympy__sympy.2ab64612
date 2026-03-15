@@ -6546,16 +6546,6 @@ def nroots(f, n=15, maxsteps=50, cleanup=True):
     [-1.73205080756887729352744634151, 1.73205080756887729352744634151]
 
     """
-    try:
-        F = Poly(f, greedy=False)
-        if not isinstance(f, Poly) and not F.gen.is_Symbol:
-            # root of sin(x) + 1 is -1 but when someone
-            # passes an Expr instead of Poly they may not expect
-            # that the generator will be sin(x), not x
-            raise PolynomialError("generator must be a Symbol")
-    except GeneratorsNeeded:
-        raise PolynomialError(
-            "can't compute numerical roots of %s, not a polynomial" % f)
 
     return F.nroots(n=n, maxsteps=maxsteps, cleanup=cleanup)
 
