@@ -939,9 +939,6 @@ def dup_compose(f, g, K):
     if len(g) <= 1:
         return dup_strip([dup_eval(f, dup_LC(g, K), K)])
 
-    if not f:
-        return []
-
     h = [f[0]]
 
     for c in f[1:]:
