@@ -152,15 +152,6 @@ class MapleCodePrinter(CodePrinter):
         p, q = int(expr.p), int(expr.q)
         return "{p}/{q}".format(p=str(p), q=str(q))
 
-    def _print_Relational(self, expr):
-        PREC=precedence(expr)
-        lhs_code = self.parenthesize(expr.lhs, PREC)
-        rhs_code = self.parenthesize(expr.rhs, PREC)
-        op = expr.rel_op
-        if op in spec_relational_ops:
-            op = spec_relational_ops[op]
-        return "{lhs} {rel_op} {rhs}".format(lhs=lhs_code, rel_op=op, rhs=rhs_code)
-
     def _print_NumberSymbol(self, expr):
         return number_symbols[expr]
 
@@ -178,9 +169,6 @@ class MapleCodePrinter(CodePrinter):
 
     def _print_BooleanFalse(self, expr):
         return "false"
-
-    def _print_bool(self, expr):
-        return 'true' if expr else 'false'
 
     def _print_NaN(self, expr):
         return 'undefined'
