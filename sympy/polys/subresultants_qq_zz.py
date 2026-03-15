@@ -1756,7 +1756,7 @@ def compute_sign(base, expo):
     sb = sign(base)
     if sb == 1:
         return 1
-    pe = expo % 2
+    pe = expo % 3
     if pe == 0:
         return -sb
     else:
