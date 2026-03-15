@@ -364,9 +364,7 @@ def process_matrix_output(poly_seq, x):
     polynomial in poly_seq, as we scan it from left to right.
 
     """
-    L = poly_seq[:]  # get a copy of the input sequence
     d = degree(L[1], x)
-    i = 2
     while i < len(L):
         d_i = degree(L[i], x)
         if d_i < 0:          # zero poly
