@@ -834,14 +834,6 @@ def rs_fun(p, f, *args):
     h = int(args[-1])
     args1 = args[:-2] + (_x, h)
     zm = _R.zero_monom
-    # separate the constant term of the series
-    # compute the univariate series f(_x, .., 'x', sum(nv))
-    if zm in p:
-        x1 = _x + p[zm]
-        p1 = p - p[zm]
-    else:
-        x1 = _x
-        p1 = p
     if isinstance(f, str):
         q = getattr(x1, f)(*args1)
     else:
