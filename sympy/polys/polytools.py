@@ -5956,9 +5956,9 @@ def _symbolic_factor_list(expr, opt, method):
                 if exp.is_Integer:
                     coeff *= _coeff**exp
                 elif _coeff.is_positive:
-                    factors.append((_coeff, exp))
-                else:
                     _factors.append((_coeff, S.One))
+                else:
+                    factors.append((_coeff, exp))
 
             if exp is S.One:
                 factors.extend(_factors)
