@@ -531,27 +531,7 @@ def _LDLdecomposition_sparse(M, hermitian=True):
 
     for i in range(len(Lrowstruc)):
         for j in Lrowstruc[i]:
-            if i != j:
-                L[i, j] = M[i, j]
-                summ    = 0
-
-                for p1 in Lrowstruc[i]:
-                    if p1 < j:
-                        for p2 in Lrowstruc[j]:
-                            if p2 < j:
-                                if p1 == p2:
-                                    if hermitian:
-                                        summ += L[i, p1]*L[j, p1].conjugate()*D[p1, p1]
-                                    else:
-                                        summ += L[i, p1]*L[j, p1]*D[p1, p1]
-                            else:
-                                break
-                    else:
-                        break
-
-                L[i, j] = dps((L[i, j] - summ) / D[j, j])
-
-            else: # i == j
+            if i != j: # i == j
                 D[i, i] = M[i, i]
                 summ    = 0
 
@@ -569,6 +549,25 @@ def _LDLdecomposition_sparse(M, hermitian=True):
                 if hermitian and D[i, i].is_positive is False:
                     raise NonPositiveDefiniteMatrixError(
                         "Matrix must be positive-definite")
+            else:
+                L[i, j] = M[i, j]
+                summ    = 0
+
+                for p1 in Lrowstruc[i]:
+                    if p1 < j:
+                        break
+                    else:
+                        for p2 in Lrowstruc[j]:
+                            if p2 < j:
+                                if p1 == p2:
+                                    if hermitian:
+                                        summ += L[i, p1]*L[j, p1].conjugate()*D[p1, p1]
+                                    else:
+                                        summ += L[i, p1]*L[j, p1]*D[p1, p1]
+                            else:
+                                break
+
+                L[i, j] = dps((L[i, j] - summ) / D[j, j])
 
     return M._new(L), M._new(D)
 
