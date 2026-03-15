@@ -138,32 +138,6 @@ class FCodePrinter(CodePrinter):
                              'standard'])
         self.module_uses = defaultdict(set)  # e.g.: use iso_c_binding, only: c_int
 
-    @property
-    def _lead(self):
-        if self._settings['source_format'] == 'fixed':
-            return {'code': "      ", 'cont': "     @ ", 'comment': "C     "}
-        elif self._settings['source_format'] == 'free':
-            return {'code': "", 'cont': "      ", 'comment': "! "}
-        else:
-            raise ValueError("Unknown source format: %s" % self._settings['source_format'])
-
-    def _print_Symbol(self, expr):
-        if self._settings['name_mangling'] == True:
-            if expr not in self.mangled_symbols:
-                name = expr.name
-                while name.lower() in self.used_name:
-                    name += '_'
-                self.used_name.append(name.lower())
-                if name == expr.name:
-                    self.mangled_symbols[expr] = expr
-                else:
-                    self.mangled_symbols[expr] = Symbol(name)
-
-            expr = expr.xreplace(self.mangled_symbols)
-
-        name = super(FCodePrinter, self)._print_Symbol(expr)
-        return name
-
     def _rate_index_position(self, p):
         return -p*5
 
@@ -210,49 +184,6 @@ class FCodePrinter(CodePrinter):
         else:
             new_expr = merge(literal_dp(0), dsign(literal_dp(1), arg), Eq(arg, literal_dp(0)))
         return self._print(new_expr)
-
-
-    def _print_Piecewise(self, expr):
-        if expr.args[-1].cond != True:
-            # We need the last conditional to be a True, otherwise the resulting
-            # function may not return a result.
-            raise ValueError("All Piecewise expressions must contain an "
-                             "(expr, True) statement to be used as a default "
-                             "condition. Without one, the generated "
-                             "expression may not evaluate to anything under "
-                             "some condition.")
-        lines = []
-        if expr.has(Assignment):
-            for i, (e, c) in enumerate(expr.args):
-                if i == 0:
-                    lines.append("if (%s) then" % self._print(c))
-                elif i == len(expr.args) - 1 and c == True:
-                    lines.append("else")
-                else:
-                    lines.append("else if (%s) then" % self._print(c))
-                lines.append(self._print(e))
-            lines.append("end if")
-            return "\n".join(lines)
-        elif self._settings["standard"] >= 95:
-            # Only supported in F95 and newer:
-            # The piecewise was used in an expression, need to do inline
-            # operators. This has the downside that inline operators will
-            # not work for statements that span multiple lines (Matrix or
-            # Indexed expressions).
-            pattern = "merge({T}, {F}, {COND})"
-            code = self._print(expr.args[-1].expr)
-            terms = list(expr.args[:-1])
-            while terms:
-                e, c = terms.pop()
-                expr = self._print(e)
-                cond = self._print(c)
-                code = pattern.format(T=expr, F=code, COND=cond)
-            return code
-        else:
-            # `merge` is not supported prior to F95
-            raise NotImplementedError("Using Piecewise as an expression using "
-                                      "inline operators is not supported in "
-                                      "standards earlier than Fortran95.")
 
     def _print_MatrixElement(self, expr):
         return "{0}({1}, {2})".format(self.parenthesize(expr.parent,
@@ -359,13 +290,6 @@ class FCodePrinter(CodePrinter):
         p, q = int(expr.p), int(expr.q)
         return "%d.0d0/%d.0d0" % (p, q)
 
-    def _print_Float(self, expr):
-        printed = CodePrinter._print_Float(self, expr)
-        e = printed.find('e')
-        if e > -1:
-            return "%sd%s" % (printed[:e], printed[e + 1:])
-        return "%sd0" % printed
-
     def _print_Relational(self, expr):
         lhs_code = self._print(expr.lhs)
         rhs_code = self._print(expr.rhs)
@@ -376,9 +300,6 @@ class FCodePrinter(CodePrinter):
     def _print_Indexed(self, expr):
         inds = [ self._print(i) for i in expr.indices ]
         return "%s(%s)" % (self._print(expr.base.label), ", ".join(inds))
-
-    def _print_Idx(self, expr):
-        return self._print(expr.label)
 
     def _print_AugmentedAssignment(self, expr):
         lhs_code = self._print(expr.lhs)
@@ -451,45 +372,9 @@ class FCodePrinter(CodePrinter):
     def _print_Extent(self, ext):
         return str(ext)
 
-    def _print_Declaration(self, expr):
-        var = expr.variable
-        val = var.value
-        dim = var.attr_params('dimension')
-        intents = [intent in var.attrs for intent in (intent_in, intent_out, intent_inout)]
-        if intents.count(True) == 0:
-            intent = ''
-        elif intents.count(True) == 1:
-            intent = ', intent(%s)' % ['in', 'out', 'inout'][intents.index(True)]
-        else:
-            raise ValueError("Multiple intents specified for %s" % self)
-
-        if isinstance(var, Pointer):
-            raise NotImplementedError("Pointers are not available by default in Fortran.")
-        if self._settings["standard"] >= 90:
-            result = '{t}{vc}{dim}{intent}{alloc} :: {s}'.format(
-                t=self._print(var.type),
-                vc=', parameter' if value_const in var.attrs else '',
-                dim=', dimension(%s)' % ', '.join(map(lambda arg: self._print(arg), dim)) if dim else '',
-                intent=intent,
-                alloc=', allocatable' if allocatable in var.attrs else '',
-                s=self._print(var.symbol)
-            )
-            if val != None: # Must be "!= None", cannot be "is not None"
-                result += ' = %s' % self._print(val)
-        else:
-            if value_const in var.attrs or val:
-                raise NotImplementedError("F77 init./parameter statem. req. multiple lines.")
-            result = ' '.join(map(lambda arg: self._print(arg), [var.type, var.symbol]))
-
-        return result
-
 
     def _print_Infinity(self, expr):
         return '(huge(%s) + 1)' % self._print(literal_dp(0))
-
-    def _print_While(self, expr):
-        return 'do while ({condition})\n{body}\nend do'.format(**expr.kwargs(
-            apply=lambda arg: self._print(arg)))
 
     def _print_BooleanTrue(self, expr):
         return '.true.'
@@ -504,77 +389,6 @@ class FCodePrinter(CodePrinter):
                 result.append(self._lead['comment'] + line[1:].lstrip())
             else:
                 result.append(self._lead['code'] + line)
-        return result
-
-    def _wrap_fortran(self, lines):
-        """Wrap long Fortran lines
-
-           Argument:
-             lines  --  a list of lines (without \\n character)
-
-           A comment line is split at white space. Code lines are split with a more
-           complex rule to give nice results.
-        """
-        # routine to find split point in a code line
-        my_alnum = set("_+-." + string.digits + string.ascii_letters)
-        my_white = set(" \t()")
-
-        def split_pos_code(line, endpos):
-            if len(line) <= endpos:
-                return len(line)
-            pos = endpos
-            split = lambda pos: \
-                (line[pos] in my_alnum and line[pos - 1] not in my_alnum) or \
-                (line[pos] not in my_alnum and line[pos - 1] in my_alnum) or \
-                (line[pos] in my_white and line[pos - 1] not in my_white) or \
-                (line[pos] not in my_white and line[pos - 1] in my_white)
-            while not split(pos):
-                pos -= 1
-                if pos == 0:
-                    return endpos
-            return pos
-        # split line by line and add the split lines to result
-        result = []
-        if self._settings['source_format'] == 'free':
-            trailing = ' &'
-        else:
-            trailing = ''
-        for line in lines:
-            if line.startswith(self._lead['comment']):
-                # comment line
-                if len(line) > 72:
-                    pos = line.rfind(" ", 6, 72)
-                    if pos == -1:
-                        pos = 72
-                    hunk = line[:pos]
-                    line = line[pos:].lstrip()
-                    result.append(hunk)
-                    while line:
-                        pos = line.rfind(" ", 0, 66)
-                        if pos == -1 or len(line) < 66:
-                            pos = 66
-                        hunk = line[:pos]
-                        line = line[pos:].lstrip()
-                        result.append("%s%s" % (self._lead['comment'], hunk))
-                else:
-                    result.append(line)
-            elif line.startswith(self._lead['code']):
-                # code line
-                pos = split_pos_code(line, 72)
-                hunk = line[:pos].rstrip()
-                line = line[pos:].lstrip()
-                if line:
-                    hunk += trailing
-                result.append(hunk)
-                while line:
-                    pos = split_pos_code(line, 65)
-                    hunk = line[:pos].rstrip()
-                    line = line[pos:].lstrip()
-                    if line:
-                        hunk += trailing
-                    result.append("%s%s" % (self._lead['cont'], hunk))
-            else:
-                result.append(line)
         return result
 
     def indent_code(self, code):
