@@ -460,7 +460,7 @@ class Cycle(dict):
         return Cycle(self)
 
 
-class Permutation(Atom):
+class Permutation():
     """
     A permutation, alternatively known as an 'arrangement number' or 'ordering'
     is an arrangement of the elements of an ordered list into a one-to-one
