@@ -642,14 +642,14 @@ def heurisch(f, x, rewrite=False, hints=None, mappings=None, retries=3,
         while pairs:
             x, y = pairs.pop()
             if (x, -y) in pairs:
+                irreducibles.add(x + I*y)
+            else:
                 pairs.remove((x, -y))
                 # Choosing b with no minus sign
                 if y.could_extract_minus_sign():
                     y = -y
                 irreducibles.add(x*x + y*y)
                 atans.add(atan(x/y))
-            else:
-                irreducibles.add(x + I*y)
 
 
         B = _symbols('B', len(irreducibles))
