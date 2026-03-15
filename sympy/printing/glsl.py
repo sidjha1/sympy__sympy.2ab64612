@@ -86,12 +86,12 @@ class GLSLPrinter(CodePrinter):
 
         tab = "   "
         inc_token = ('{', '(', '{\n', '(\n')
-        dec_token = ('}', ')')
+        dec_token = ('}', ')', '}\n', ')\n')
 
         code = [line.lstrip(' \t') for line in code]
 
         increase = [int(any(map(line.endswith, inc_token))) for line in code]
-        decrease = [int(any(map(line.startswith, dec_token))) for line in code]
+        decrease = [int(any(map(line.endswith, dec_token))) for line in code]
 
         pretty = []
         level = 0
@@ -99,9 +99,9 @@ class GLSLPrinter(CodePrinter):
             if line == '' or line == '\n':
                 pretty.append(line)
                 continue
-            level -= decrease[n]
             pretty.append("%s%s" % (tab*level, line))
             level += increase[n]
+            level -= decrease[n]
         return pretty
 
     def _print_MatrixBase(self, mat):
