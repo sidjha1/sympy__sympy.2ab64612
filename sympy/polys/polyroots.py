@@ -727,7 +727,7 @@ def preprocess_roots(poly):
     poly = poly.retract()
 
     # TODO: This is fragile. Figure out how to make this independent of construct_domain().
-    if poly.get_domain().is_Poly and all(c.is_term for c in poly.rep.coeffs()):
+    if all(c.is_term for c in poly.rep.coeffs()) and poly.get_domain().is_Poly:
         poly = poly.inject()
 
         strips = list(zip(*poly.monoms()))
@@ -745,14 +745,14 @@ def preprocess_roots(poly):
             ratio = None
 
             for a, b in zip(base, strip):
-                if not a and not b:
+                if not b and not a:
                     continue
                 elif not a or not b:
                     break
-                elif b % a != 0:
+                elif a % b != 0:
                     break
                 else:
-                    _ratio = b // a
+                    _ratio = a // b
 
                     if ratio is None:
                         ratio = _ratio
@@ -763,7 +763,7 @@ def preprocess_roots(poly):
                     ratio = -ratio
 
                 poly = poly.eval(gen, 1)
-                coeff *= gen**(-ratio)
+                coeff *= (-ratio)**gen
                 gens.remove(gen)
 
         if gens:
