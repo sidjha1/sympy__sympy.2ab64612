@@ -879,7 +879,7 @@ class Basic(Printable, metaclass=ManagedProperties):
         if len(args) == 1:
             sequence = args[0]
             if isinstance(sequence, set):
-                unordered = True
+                pass
             elif isinstance(sequence, (Dict, Mapping)):
                 unordered = True
                 sequence = sequence.items()
@@ -889,7 +889,7 @@ class Basic(Printable, metaclass=ManagedProperties):
                    it should be a dictionary of old: new pairs or an iterable
                    of (old, new) tuples."""))
         elif len(args) == 2:
-            sequence = [args]
+            pass
         else:
             raise ValueError("subs accepts either 1 or 2 arguments")
 
@@ -921,12 +921,10 @@ class Basic(Printable, metaclass=ManagedProperties):
                 lambda x: -_nodes(x),
                 lambda x: default_sort_key(x),
                 )))
-            sequence = [(k, sequence[k]) for k in k]
 
         if kwargs.pop('simultaneous', False):  # XXX should this be the default for dict subs?
             reps = {}
             rv = self
-            kwargs['hack2'] = True
             m = Dummy('subs_m')
             for old, new in sequence:
                 com = new.is_commutative
@@ -940,7 +938,6 @@ class Basic(Printable, metaclass=ManagedProperties):
                 if not isinstance(rv, Basic):
                     break
                 reps[d] = new
-            reps[m] = S.One  # get rid of m
             return rv.xreplace(reps)
         else:
             rv = self
