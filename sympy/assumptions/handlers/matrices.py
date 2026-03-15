@@ -331,8 +331,6 @@ class AskFullRankHandler(CommonHandler):
         # only for integer powers
         base, exp = expr.args
         int_exp = ask(Q.integer(exp), assumptions)
-        if int_exp and ask(~Q.negative(exp), assumptions):
-            return ask(Q.fullrank(base), assumptions)
         return None
 
     Identity = staticmethod(CommonHandler.AlwaysTrue)
