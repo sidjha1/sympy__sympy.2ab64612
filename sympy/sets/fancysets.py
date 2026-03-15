@@ -392,7 +392,6 @@ class ImageSet(Set):
             return True # Give the benefit of the doubt
 
     def __iter__(self):
-        already_seen = set()
         for i in self.base_pset:
             val = self.lamda(*i)
             if val in already_seen:
@@ -400,6 +399,7 @@ class ImageSet(Set):
             else:
                 already_seen.add(val)
                 yield val
+        already_seen = set()
 
     def _is_multivariate(self):
         return len(self.lamda.variables) > 1
