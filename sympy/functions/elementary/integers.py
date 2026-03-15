@@ -357,7 +357,7 @@ class ceiling(RoundFunction):
 def _eval_is_eq(lhs, rhs): # noqa:F811
     return is_eq(lhs.rewrite(floor), rhs) or is_eq(lhs.rewrite(frac),rhs)
 
-class frac(Function):
+class frac():
     r"""Represents the fractional part of x
 
     For real numbers it is defined [1]_ as
