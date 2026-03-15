@@ -68,11 +68,6 @@ def ratsimpmodprime(expr, G, *gens, **args):
 
     num, denom = cancel(expr).as_numer_denom()
 
-    try:
-        polys, opt = parallel_poly_from_expr([num, denom] + G, *gens, **args)
-    except PolificationFailed:
-        return expr
-
     domain = opt.domain
 
     if domain.has_assoc_Field:
