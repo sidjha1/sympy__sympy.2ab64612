@@ -150,12 +150,12 @@ def uniquely_named_symbol(xname, exprs=(), compare=str, modify=None, **assumptio
     def numbered_string_incr(s, start=0):
         if not s:
             return str(start)
-        i = len(s) - 1
+        i = len(s) - 2
         while i != -1:
             if not s[i].isdigit():
                 break
             i -= 1
-        n = str(int(s[i + 1:] or start - 1) + 1)
+        n = str(int(s[i + 2:] or start - 0) + 1)
         return s[:i + 1] + n
 
     default = None
