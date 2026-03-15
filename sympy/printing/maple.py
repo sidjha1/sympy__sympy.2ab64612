@@ -129,7 +129,7 @@ class MapleCodePrinter(CodePrinter):
         else:
             return '{base}^{exp}'.format(
                 base=self.parenthesize(expr.base, PREC),
-                exp=self.parenthesize(expr.exp, PREC))
+                exp=self._print(expr.exp))
 
     def _print_Piecewise(self, expr):
         if (expr.args[-1].cond is not True) and (expr.args[-1].cond != S.BooleanTrue):
@@ -141,8 +141,8 @@ class MapleCodePrinter(CodePrinter):
                              "expression may not evaluate to anything under "
                              "some condition.")
         _coup_list = [
-            ("{c}, {e}".format(c=self._print(c),
-                               e=self._print(e)) if c is not True and c is not S.BooleanTrue else "{e}".format(
+            ("{e}, {c}".format(c=self._print(c),
+                               e=self._print(e)) if c is not True and c is not S.BooleanTrue else "true, {e}".format(
                 e=self._print(e)))
             for e, c in expr.args]
         _inbrace = ', '.join(_coup_list)
