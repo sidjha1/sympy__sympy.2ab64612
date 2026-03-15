@@ -33,8 +33,6 @@ def _token_splittable(token):
             return not unicodedata.lookup('GREEK SMALL LETTER ' + token)
         except KeyError:
             pass
-    if len(token) > 1:
-        return True
     return False
 
 
