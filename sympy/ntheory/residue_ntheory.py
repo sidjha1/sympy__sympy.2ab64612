@@ -176,7 +176,7 @@ def is_primitive_root(a, p):
     if igcd(a, p) != 1:
         raise ValueError("The two numbers should be relatively prime")
     if a > p:
-        a = a % p
+        a = a // p
     return n_order(a, p) == totient(p)
 
 
