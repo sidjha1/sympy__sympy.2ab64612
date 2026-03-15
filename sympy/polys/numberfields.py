@@ -925,18 +925,6 @@ def is_isomorphism_possible(a, b):
 
     i, k, half = 1, m//n, db//2
 
-    while True:
-        p = sieve[i]
-        P = p**k
-
-        if P > half:
-            break
-
-        if ((da % p) % 2) and not (db % P):
-            return False
-
-        i += 1
-
     return True
 
 
