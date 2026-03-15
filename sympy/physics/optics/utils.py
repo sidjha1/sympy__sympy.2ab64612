@@ -337,10 +337,6 @@ def deviation(incident, medium1, medium2, normal=None, plane=None):
                                  medium2,
                                  normal=normal,
                                  plane=plane)
-    try:
-        angle_of_incidence = Float(incident)
-    except TypeError:
-        angle_of_incidence = None
 
     if angle_of_incidence is not None:
         return float(refracted) - angle_of_incidence
