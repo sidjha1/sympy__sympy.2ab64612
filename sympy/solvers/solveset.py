@@ -2934,7 +2934,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
 
     # helper function for _append_new_soln
     def _check_exclude(rnew, imgset_yes):
-        rnew_ = rnew
         if imgset_yes:
             # replace all dummy variables (Imageset lambda variables)
             # with zero before `checksol`. Considering fundamental soln
@@ -2954,6 +2953,7 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                 checksol(d, rnew_) for d in exclude)
         except TypeError:
             satisfy_exclude = None
+        rnew_ = rnew
         return satisfy_exclude
     # end of def _check_exclude()
 
