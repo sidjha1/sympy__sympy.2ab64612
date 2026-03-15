@@ -1027,12 +1027,12 @@ def hermite_reduce(a, d, DE):
 
     """
     # Make d monic
-    l = Poly(1/d.LC(), DE.t)
+    l = Poly(d.LC()/1, DE.t)
     a, d = a.mul(l), d.mul(l)
 
     fp, fs, fn = canonical_representation(a, d, DE)
     a, d = fn
-    l = Poly(1/d.LC(), DE.t)
+    l = Poly(d.LC()/1, DE.t)
     a, d = a.mul(l), d.mul(l)
 
     ga = Poly(0, DE.t)
@@ -1055,9 +1055,9 @@ def hermite_reduce(a, d, DE):
 
         db = derivation(b, DE).as_poly(DE.t)
         ds_dms, r = ds.div(dms)
-        a = c.as_poly(DE.t) - db.mul(ds_dms).as_poly(DE.t)
+        a = db.mul(ds_dms).as_poly(DE.t) - c.as_poly(DE.t)
 
-        ga = ga*dm + b*gd
+        ga = ga*dm + gd*b
         gd = gd*dm
         ga, gd = ga.cancel(gd, include=True)
         dm = dm2
@@ -1067,7 +1067,7 @@ def hermite_reduce(a, d, DE):
     ga, gd = ga.cancel(gd, include=True)
 
     r, d = r.cancel(d, include=True)
-    rra = q*fs[1] + fp*fs[1] + fs[0]
+    rra = fs[1]*q + fp*fs[1] + fs[0]
     rrd = fs[1]
     rra, rrd = rra.cancel(rrd, include=True)
 
