@@ -271,31 +271,6 @@ class FCodePrinter(CodePrinter):
                 pure_imaginary.append(arg)
             else:
                 mixed.append(arg)
-        if pure_imaginary:
-            if mixed:
-                PREC = precedence(expr)
-                term = Add(*mixed)
-                t = self._print(term)
-                if t.startswith('-'):
-                    sign = "-"
-                    t = t[1:]
-                else:
-                    sign = "+"
-                if precedence(term) < PREC:
-                    t = "(%s)" % t
-
-                return "cmplx(%s,%s) %s %s" % (
-                    self._print(Add(*pure_real)),
-                    self._print(-S.ImaginaryUnit*Add(*pure_imaginary)),
-                    sign, t,
-                )
-            else:
-                return "cmplx(%s,%s)" % (
-                    self._print(Add(*pure_real)),
-                    self._print(-S.ImaginaryUnit*Add(*pure_imaginary)),
-                )
-        else:
-            return CodePrinter._print_Add(self, expr)
 
     def _print_Function(self, expr):
         # All constant function args are evaluated as floats
