@@ -131,34 +131,8 @@ class AbstractPythonCodePrinter(CodePrinter):
     def _format_code(self, lines):
         return lines
 
-    def _get_statement(self, codestring):
-        return "{}".format(codestring)
-
     def _get_comment(self, text):
         return "  # {0}".format(text)
-
-    def _expand_fold_binary_op(self, op, args):
-        """
-        This method expands a fold on binary operations.
-
-        ``functools.reduce`` is an example of a folded operation.
-
-        For example, the expression
-
-        `A + B + C + D`
-
-        is folded into
-
-        `((A + B) + C) + D`
-        """
-        if len(args) == 1:
-            return self._print(args[0])
-        else:
-            return "%s(%s, %s)" % (
-                self._module_format(op),
-                self._expand_fold_binary_op(op, args[:-1]),
-                self._print(args[-1]),
-            )
 
     def _expand_reduce_binary_op(self, op, args):
         """
@@ -316,9 +290,6 @@ class AbstractPythonCodePrinter(CodePrinter):
         _print_ImmutableDenseMatrix = \
         lambda self, expr: self._print_MatrixBase(expr)
 
-    def _indent_codestring(self, codestring):
-        return '\n'.join([self.tab + line for line in codestring.split('\n')])
-
     def _print_FunctionDefinition(self, fd):
         body = '\n'.join(map(lambda arg: self._print(arg), fd.body))
         return "def {name}({parameters}):\n{body}".format(
@@ -340,10 +311,6 @@ class AbstractPythonCodePrinter(CodePrinter):
             self._print(decl.variable.value)
         )
 
-    def _print_Return(self, ret):
-        arg, = ret.args
-        return 'return %s' % self._print(arg)
-
     def _print_Print(self, prnt):
         print_args = ', '.join(map(lambda arg: self._print(arg), prnt.print_args))
         if prnt.format_string != None: # Must be '!= None', cannot be 'is not None'
@@ -355,14 +322,6 @@ class AbstractPythonCodePrinter(CodePrinter):
         if self.standard == 'python2':
             return 'print %s' % print_args
         return 'print(%s)' % print_args
-
-    def _print_Stream(self, strm):
-        if str(strm.name) == 'stdout':
-            return self._module_format('sys.stdout')
-        elif str(strm.name) == 'stderr':
-            return self._module_format('sys.stderr')
-        else:
-            return self._print(strm.name)
 
     def _print_NoneToken(self, arg):
         return 'None'
