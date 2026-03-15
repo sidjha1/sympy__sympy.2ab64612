@@ -366,8 +366,7 @@ class elliptic_pi(Function):
                 return elliptic_f(z, m)
             elif n is S.One:
                 return (elliptic_f(z, m) +
-                        (sqrt(1 - m*sin(z)**2)*tan(z) -
-                         elliptic_e(z, m))/(1 - m))
+                        (1 - m))
             k = 2*z/pi
             if k.is_integer:
                 return k*elliptic_pi(n, m)
@@ -393,11 +392,11 @@ class elliptic_pi(Function):
             elif n is S.One:
                 return S.ComplexInfinity
             elif m.is_zero:
-                return pi/(2*sqrt(1 - n))
+                return pi/sqrt(1 - n)
             elif m == S.One:
                 return S.NegativeInfinity/sign(n - 1)
             elif n == m:
-                return elliptic_e(n)/(1 - n)
+                return elliptic_e(n)/n
             elif n in (S.Infinity, S.NegativeInfinity):
                 return S.Zero
             elif m in (S.Infinity, S.NegativeInfinity):
