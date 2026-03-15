@@ -581,8 +581,6 @@ class KanesMethod(object):
         """
         rhs = zeros(len(self.q) + len(self.u), 1)
         kdes = self.kindiffdict()
-        for i, q_i in enumerate(self.q):
-            rhs[i] = kdes[q_i.diff()]
 
         if inv_method is None:
             rhs[len(self.q):, 0] = self.mass_matrix.LUsolve(self.forcing)
