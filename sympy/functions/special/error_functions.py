@@ -829,9 +829,6 @@ class erfinv(Function):
         if nz is not None and (isinstance(nz, erf) and (nz.args[0]).is_extended_real):
             return -nz.args[0]
 
-    def _eval_rewrite_as_erfcinv(self, z, **kwargs):
-       return erfcinv(1-z)
-
     def _eval_is_zero(self):
         if self.args[0].is_zero:
             return True
