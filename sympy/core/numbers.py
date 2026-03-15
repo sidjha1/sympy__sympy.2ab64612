@@ -2186,11 +2186,11 @@ class Integer(Rational):
     def __sub__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, int):
-                return Integer(self.p - other)
+                return Integer(other - self.p)
             elif isinstance(other, Integer):
-                return Integer(self.p - other.p)
+                return Integer(other.p - self.p)
             elif isinstance(other, Rational):
-                return Rational(self.p*other.q - other.p, other.q, 1)
+                return Rational(other.p - other.q*self.p, other.q, 1)
             return Rational.__sub__(self, other)
         return Rational.__sub__(self, other)
 
