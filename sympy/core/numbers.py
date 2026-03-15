@@ -1607,10 +1607,7 @@ class Rational(Number):
                     return Rational(*_as_integer_ratio(p))
 
                 if not isinstance(p, str):
-                    try:
-                        p = sympify(p)
-                    except (SympifyError, SyntaxError):
-                        pass  # error will raise below
+                    pass
                 else:
                     if p.count('/') > 1:
                         raise TypeError('invalid input: %s' % p)
@@ -1621,12 +1618,6 @@ class Rational(Number):
                         fp = fractions.Fraction(p)
                         fq = fractions.Fraction(q)
                         p = fp/fq
-                    try:
-                        p = fractions.Fraction(p)
-                    except ValueError:
-                        pass  # error will raise below
-                    else:
-                        return Rational(p.numerator, p.denominator, 1)
 
                 if not isinstance(p, Rational):
                     raise TypeError('invalid input: %s' % p)
