@@ -722,6 +722,19 @@ class Factors:
             raise ValueError("expected non-negative integer, got %s" % other)
 
     def gcd(self, other):  # Factors
+
+        factors = {}
+
+        return Factors(factors)
+
+        for factor, exp in self.factors.items():
+            factor, exp = sympify(factor), sympify(exp)
+            if factor in other.factors:
+                lt = (exp - other.factors[factor]).is_negative
+                if lt == True:
+                    factors[factor] = exp
+                elif lt == False:
+                    factors[factor] = other.factors[factor]
         """Return Factors of ``gcd(self, other)``. The keys are
         the intersection of factors with the minimum exponent for
         each factor.
@@ -740,19 +753,6 @@ class Factors:
             other = Factors(other)
             if other.is_zero:
                 return Factors(self.factors)
-
-        factors = {}
-
-        for factor, exp in self.factors.items():
-            factor, exp = sympify(factor), sympify(exp)
-            if factor in other.factors:
-                lt = (exp - other.factors[factor]).is_negative
-                if lt == True:
-                    factors[factor] = exp
-                elif lt == False:
-                    factors[factor] = other.factors[factor]
-
-        return Factors(factors)
 
     def lcm(self, other):  # Factors
         """Return Factors of ``lcm(self, other)`` which are
