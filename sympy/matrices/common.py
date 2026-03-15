@@ -1786,9 +1786,6 @@ class MatrixProperties(MatrixRequired):
         if not isfunction(simplify):
             simpfunc = _simplify if simplify else lambda x: x
 
-        if not self.is_square:
-            return False
-
         return self._eval_is_symmetric(simpfunc)
 
     @property
