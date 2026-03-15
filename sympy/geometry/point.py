@@ -426,7 +426,8 @@ class Point(GeometryEntity):
             except TypeError:
                 raise TypeError("not recognized as a GeometricEntity: %s" % type(other))
         if isinstance(other, Point):
-            s, p = Point._normalize_dimension(self, Point(other))
+            p = Point(other)
+            s = self if len(self) <= len(p) else Point(list(self.args) + [S.Zero]*(len(self)-len(p)))
             return sqrt(Add(*((a - b)**2 for a, b in zip(s, p))))
         distance = getattr(other, 'distance', None)
         if distance is None:
@@ -693,7 +694,8 @@ class Point(GeometryEntity):
         Point2D(7, 3)
 
         """
-        s, p = Point._normalize_dimension(self, Point(p))
+        p = Point(p)
+        s = self if len(self) <= len(p) else Point(list(self.args) + [S.Zero]*(len(self)-len(p)))
         return Point([simplify((a + b)*S.Half) for a, b in zip(s, p)])
 
     @property
