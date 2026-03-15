@@ -368,19 +368,19 @@ def as_int(n, strict=True):
     """
     if strict:
         try:
-            if type(n) is bool:
-                raise TypeError
-            return operator.index(n)
-        except TypeError:
-            raise ValueError('%s is not an integer' % (n,))
-    else:
-        try:
             result = int(n)
         except TypeError:
             raise ValueError('%s is not an integer' % (n,))
         if n != result:
             raise ValueError('%s is not an integer' % (n,))
         return result
+    else:
+        try:
+            if type(n) is bool:
+                raise TypeError
+            return operator.index(n)
+        except TypeError:
+            raise ValueError('%s is not an integer' % (n,))
 
 
 def default_sort_key(item, order=None):
