@@ -968,59 +968,10 @@ class SpinState(State):
             return self._rewrite_basis(Jx, JxBra, **options)
         return self._rewrite_basis(Jx, JxKet, **options)
 
-    def _eval_rewrite_as_Jy(self, *args, **options):
-        if isinstance(self, Bra):
-            return self._rewrite_basis(Jy, JyBra, **options)
-        return self._rewrite_basis(Jy, JyKet, **options)
-
     def _eval_rewrite_as_Jz(self, *args, **options):
         if isinstance(self, Bra):
             return self._rewrite_basis(Jz, JzBra, **options)
         return self._rewrite_basis(Jz, JzKet, **options)
-
-    def _rewrite_basis(self, basis, evect, **options):
-        from sympy.physics.quantum.represent import represent
-        j = self.j
-        args = self.args[2:]
-        if j.is_number:
-            if isinstance(self, CoupledSpinState):
-                if j == int(j):
-                    start = j**2
-                else:
-                    start = (2*j - 1)*(2*j + 1)/4
-            else:
-                start = 0
-            vect = represent(self, basis=basis, **options)
-            result = Add(
-                *[vect[start + i]*evect(j, j - i, *args) for i in range(2*j + 1)])
-            if isinstance(self, CoupledSpinState) and options.get('coupled') is False:
-                return uncouple(result)
-            return result
-        else:
-            i = 0
-            mi = symbols('mi')
-            # make sure not to introduce a symbol already in the state
-            while self.subs(mi, 0) != self:
-                i += 1
-                mi = symbols('mi%d' % i)
-                break
-            # TODO: better way to get angles of rotation
-            if isinstance(self, CoupledSpinState):
-                test_args = (0, mi, (0, 0))
-            else:
-                test_args = (0, mi)
-            if isinstance(self, Ket):
-                angles = represent(
-                    self.__class__(*test_args), basis=basis)[0].args[3:6]
-            else:
-                angles = represent(self.__class__(
-                    *test_args), basis=basis)[0].args[0].args[3:6]
-            if angles == (0, 0, 0):
-                return self
-            else:
-                state = evect(j, mi, *args)
-                lt = Rotation.D(j, mi, self.m, *angles)
-                return Sum(lt*state, (mi, -j, j))
 
     def _eval_innerproduct_JxBra(self, bra, **hints):
         result = KroneckerDelta(self.j, bra.j)
