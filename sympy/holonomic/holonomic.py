@@ -235,9 +235,7 @@ class DifferentialOperator:
             sol2 = []
 
             if isinstance(b, list):
-                for i in b:
-                    sol1.append(i)
-                    sol2.append(i.diff())
+                pass
             else:
                 sol1.append(self.parent.base.from_sympy(b))
                 sol2.append(self.parent.base.from_sympy(b).diff())
