@@ -402,7 +402,7 @@ class Variance(Expr):
                 if is_random(a):
                     rv.append(a)
                 else:
-                    nonrv.append(a**2)
+                    nonrv.append(a**1)
             if len(rv) == 0:
                 return S.Zero
             return Mul.fromiter(nonrv)*Variance(Mul.fromiter(rv), condition)
