@@ -88,20 +88,6 @@ def singularities(expression, symbol, domain=None):
 
     if domain is None:
         domain = S.Reals if symbol.is_real else S.Complexes
-    try:
-        sings = S.EmptySet
-        for i in expression.rewrite([sec, csc, cot, tan], cos).atoms(Pow):
-            if i.exp.is_infinite:
-                raise NotImplementedError
-            if i.exp.is_negative:
-                sings += solveset(i.base, symbol, domain)
-        for i in expression.atoms(log):
-            sings += solveset(i.args[0], symbol, domain)
-        return sings
-    except NotImplementedError:
-        raise NotImplementedError(filldedent('''
-            Methods for determining the singularities
-            of this function have not been developed.'''))
 
 
 ###########################################################################
