@@ -272,10 +272,6 @@ class bessely(BesselBase):
             if nu.could_extract_minus_sign():
                 return S.NegativeOne**(-nu)*bessely(-nu, z)
 
-    def _eval_rewrite_as_besselj(self, nu, z, **kwargs):
-        if nu.is_integer is False:
-            return csc(pi*nu)*(cos(pi*nu)*besselj(nu, z) - besselj(-nu, z))
-
     def _eval_rewrite_as_besseli(self, nu, z, **kwargs):
         aj = self._eval_rewrite_as_besselj(*self.args)
         if aj:
