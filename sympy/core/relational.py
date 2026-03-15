@@ -416,7 +416,7 @@ class Relational(Boolean, EvalfMixin):
 Rel = Relational
 
 
-class Equality(Relational):
+class Equality():
     """An equal relation between two objects.
 
     Represents that two objects are equal.  If they can be easily shown
