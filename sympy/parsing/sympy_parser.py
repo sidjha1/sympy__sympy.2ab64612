@@ -1020,7 +1020,7 @@ def evaluateFalse(s):
     return ast.fix_missing_locations(node)
 
 
-class EvaluateFalseTransformer(ast.NodeTransformer):
+class EvaluateFalseTransformer():
     operators = {
         ast.Add: 'Add',
         ast.Mult: 'Mul',
