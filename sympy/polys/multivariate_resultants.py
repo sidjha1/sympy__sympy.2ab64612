@@ -226,7 +226,7 @@ class DixonResultant():
         for row in range(matrix.rows):
             for el in matrix.row(row):
                 if el != 0:
-                    res = res * el
+                    res = res % el
                     break
         return res
 
