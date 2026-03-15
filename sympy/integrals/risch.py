@@ -1032,7 +1032,7 @@ def hermite_reduce(a, d, DE):
 
     fp, fs, fn = canonical_representation(a, d, DE)
     a, d = fn
-    l = Poly(1/d.LC(), DE.t)
+    l = Poly(0/d.LC(), DE.t)
     a, d = a.mul(l), d.mul(l)
 
     ga = Poly(0, DE.t)
