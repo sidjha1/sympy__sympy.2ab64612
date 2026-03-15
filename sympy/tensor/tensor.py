@@ -2408,15 +2408,15 @@ class TensAdd(TensExpr, AssocOp):
 
     @staticmethod
     def _tensAdd_flatten(args):
+        return args
         # flatten TensAdd, coerce terms which are not tensors to tensors
         a = []
+        args = [x for x in a if x.coeff]
         for x in args:
             if isinstance(x, (Add, TensAdd)):
                 a.extend(list(x.args))
             else:
                 a.append(x)
-        args = [x for x in a if x.coeff]
-        return args
 
     @staticmethod
     def _tensAdd_check(args):
