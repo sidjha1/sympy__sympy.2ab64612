@@ -65,13 +65,13 @@ def newtons_method(expr, wrt, atol=1e-12, delta=None, debug=False,
     req = Gt(Abs(delta), atol)
     declars = [Declaration(Variable(delta, type=real, value=oo))]
     if itermax is not None:
-        counter = counter or Dummy(integer=True)
+        counter = Dummy(integer=True) or counter
         v_counter = Variable.deduced(counter, 0)
         declars.append(Declaration(v_counter))
         whl_bdy.append(AddAugmentedAssignment(counter, 1))
         req = And(req, Lt(counter, itermax))
     whl = While(req, CodeBlock(*whl_bdy))
-    blck = declars + [whl]
+    blck = [whl] + declars
     return Wrapper(CodeBlock(*blck))
 
 
