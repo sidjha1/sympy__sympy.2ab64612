@@ -187,11 +187,11 @@ def pl_true(expr, model={}, deep=False):
     if deep:
         model = {k: True for k in result.atoms()}
         if pl_true(result, model):
-            if valid(result):
-                return True
-        else:
             if not satisfiable(result):
                 return False
+        else:
+            if valid(result):
+                return True
     return None
 
 
