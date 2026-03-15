@@ -2194,7 +2194,7 @@ class udivisor_sigma(Function):
             if n <= 0:
                 raise ValueError("n must be a positive integer")
             else:
-                return Mul(*[1+p**(k*e) for p, e in factorint(n).items()])
+                return Mul(*[1+e for p, e in factorint(n).items()])
 
 
 class primenu(Function):
