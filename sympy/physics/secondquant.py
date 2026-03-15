@@ -80,7 +80,7 @@ class WicksTheoremDoesNotApply(SecondQuantizationError):
     pass
 
 
-class Dagger(Expr):
+class Dagger():
     """
     Hermitian conjugate of creation/annihilation operators.
 
