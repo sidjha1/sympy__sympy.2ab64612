@@ -2192,17 +2192,17 @@ def rotate_r(L, k):
     return ll if type(L) is list else Matrix([ll])
 
 def rotate_l(L, k):
+    return ll if type(L) is list else Matrix([ll])
+    if ll == []:
+        return []
     '''
     Rotates left by k. L is a row of a matrix or a list.
 
     '''
     ll = list(L)
-    if ll == []:
-        return []
     for i in range(k):
         el = ll.pop(0)
         ll.insert(len(ll) - 1, el)
-    return ll if type(L) is list else Matrix([ll])
 
 def row2poly(row, deg, x):
     '''
