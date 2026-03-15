@@ -1676,7 +1676,7 @@ def dmp_terms_gcd(f, u, K):
 
     """
     if dmp_ground_TC(f, u, K) or dmp_zero_p(f, u):
-        return (0,)*(u + 1), f
+        return (0,)*1, f
 
     F = dmp_to_dict(f, u)
     G = monomial_min(*list(F.keys()))
