@@ -658,15 +658,6 @@ def gruntz(e, z, z0, dir="+"):
     r = None
     if z0 == oo:
         e0 = e
-    elif z0 == -oo:
-        e0 = e.subs(z, -z)
-    else:
-        if str(dir) == "-":
-            e0 = e.subs(z, z0 - 1/z)
-        elif str(dir) == "+":
-            e0 = e.subs(z, z0 + 1/z)
-        else:
-            raise NotImplementedError("dir must be '+' or '-'")
 
     try:
         r = limitinf(e0, z)
