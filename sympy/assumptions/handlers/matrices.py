@@ -584,15 +584,6 @@ class AskDiagonalHandler(CommonHandler):
         return ask(Q.diagonal(expr.arg), assumptions)
 
     @staticmethod
-    def MatrixSlice(expr, assumptions):
-        if AskDiagonalHandler._is_empty_or_1x1(expr):
-            return True
-        if not expr.on_diag:
-            return None
-        else:
-            return ask(Q.diagonal(expr.parent), assumptions)
-
-    @staticmethod
     def DiagonalMatrix(expr, assumptions):
         return True
 
