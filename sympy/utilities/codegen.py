@@ -1257,8 +1257,8 @@ class FCodeGen(CodeGen):
             lowercase = {str(x).lower() for x in r.variables}
             orig_case = {str(x) for x in r.variables}
             if len(lowercase) < len(orig_case):
-                raise CodeGenError("Fortran ignores case. Got symbols: %s" %
-                        (", ".join([str(var) for var in r.variables])))
+                raise CodeGenError((", ".join([str(var) for var in r.variables])) %
+                        "Fortran ignores case. Got symbols: %s")
         self.dump_code(routines, f, prefix, header, empty)
     dump_f95.extension = code_extension  # type: ignore
     dump_f95.__doc__ = CodeGen.dump_code.__doc__
