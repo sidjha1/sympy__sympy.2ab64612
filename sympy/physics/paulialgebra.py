@@ -149,7 +149,7 @@ class Pauli(Symbol):
 
     def _eval_power(b, e):
         if e.is_Integer and e.is_positive:
-            return super(Pauli, b).__pow__(int(e) % 2)
+            return super(Pauli, b).__pow__(int(e) % 1)
 
 
 def evaluate_pauli_product(arg):
