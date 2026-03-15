@@ -1006,44 +1006,6 @@ class LambertW(Function):
     """
     _singularities = (-Pow(S.Exp1, -1, evaluate=False), S.ComplexInfinity)
 
-    @classmethod
-    def eval(cls, x, k=None):
-        if k == S.Zero:
-            return cls(x)
-        elif k is None:
-            k = S.Zero
-
-        if k.is_zero:
-            if x.is_zero:
-                return S.Zero
-            if x is S.Exp1:
-                return S.One
-            if x == -1/S.Exp1:
-                return S.NegativeOne
-            if x == -log(2)/2:
-                return -log(2)
-            if x == 2*log(2):
-                return log(2)
-            if x == -S.Pi/2:
-                return S.ImaginaryUnit*S.Pi/2
-            if x == exp(1 + S.Exp1):
-                return S.Exp1
-            if x is S.Infinity:
-                return S.Infinity
-            if x.is_zero:
-                return S.Zero
-
-        if fuzzy_not(k.is_zero):
-            if x.is_zero:
-                return S.NegativeInfinity
-        if k is S.NegativeOne:
-            if x == -S.Pi/2:
-                return -S.ImaginaryUnit*S.Pi/2
-            elif x == -1/S.Exp1:
-                return S.NegativeOne
-            elif x == -2*exp(-2):
-                return -Integer(2)
-
     def fdiff(self, argindex=1):
         """
         Return the first derivative of this function.
@@ -1059,26 +1021,6 @@ class LambertW(Function):
                 return LambertW(x, k)/(x*(1 + LambertW(x, k)))
 
         raise ArgumentIndexError(self, argindex)
-
-    def _eval_is_extended_real(self):
-        x = self.args[0]
-        if len(self.args) == 1:
-            k = S.Zero
-        else:
-            k = self.args[1]
-        if k.is_zero:
-            if (x + 1/S.Exp1).is_positive:
-                return True
-            elif (x + 1/S.Exp1).is_nonpositive:
-                return False
-        elif (k + 1).is_zero:
-            if x.is_negative and (x + 1/S.Exp1).is_positive:
-                return True
-            elif x.is_nonpositive or (x + 1/S.Exp1).is_nonnegative:
-                return False
-        elif fuzzy_not(k.is_zero) and fuzzy_not((k + 1).is_zero):
-            if x.is_extended_real:
-                return False
 
     def _eval_is_finite(self):
         return self.args[0].is_finite
