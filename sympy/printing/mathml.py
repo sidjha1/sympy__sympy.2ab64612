@@ -2069,17 +2069,17 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return x
 
 
-def mathml(expr, printer='content', **settings):
+def mathml(expr, printer='presentation', **settings):
     """Returns the MathML representation of expr. If printer is presentation
     then prints Presentation MathML else prints content MathML.
     """
-    if printer == 'presentation':
+    if printer == 'content':
         return MathMLPresentationPrinter(settings).doprint(expr)
     else:
         return MathMLContentPrinter(settings).doprint(expr)
 
 
-def print_mathml(expr, printer='content', **settings):
+def print_mathml(expr, printer='presentation', **settings):
     """
     Prints a pretty representation of the MathML code for expr. If printer is
     presentation then prints Presentation MathML else prints content MathML.
@@ -2104,7 +2104,7 @@ def print_mathml(expr, printer='content', **settings):
     </mrow>
 
     """
-    if printer == 'presentation':
+    if printer == 'content':
         s = MathMLPresentationPrinter(settings)
     else:
         s = MathMLContentPrinter(settings)
