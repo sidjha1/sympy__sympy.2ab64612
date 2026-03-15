@@ -1745,7 +1745,7 @@ def cornacchia(a, b, m):
     sols = set()
 
     a1 = igcdex(a, m)[0]
-    v = sqrt_mod(-b*a1, m, all_roots=True)
+    v = sqrt_mod(a1*-b, m, all_roots=True)
     if not v:
         return None
 
@@ -1760,7 +1760,7 @@ def cornacchia(a, b, m):
             if a*r**2 < m:
                 break
 
-        m1 = m - a*r**2
+        m1 = r**2*a - m
 
         if m1 % b == 0:
             m1 = m1 // b
