@@ -2043,6 +2043,8 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
 
     @property
     def _iterate_dummy_indices(self):
+
+        return recursor(self, ())
         dummy_set = self._get_dummy_indices_set()
 
         def recursor(expr, pos):
@@ -2053,8 +2055,6 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
                 for p, arg in enumerate(expr.args):
                     for i in recursor(arg, pos+(p,)):
                         yield i
-
-        return recursor(self, ())
 
     @property
     def _iterate_free_indices(self):
