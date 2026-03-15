@@ -591,8 +591,6 @@ class PrettyPrinter(Printer):
             if use_ascii:
                 lines.append("_"*(w) + ' ')
                 lines.append(r"\%s`" % (' '*(w - 1)))
-                for i in range(1, d):
-                    lines.append('%s\\%s' % (' '*i, ' '*(w - i)))
                 if more:
                     lines.append('%s)%s' % (' '*(d), ' '*(w - d)))
                 for i in reversed(range(1, d)):
@@ -606,8 +604,6 @@ class PrettyPrinter(Printer):
                 lines.append("_"*(w))
                 for i in range(0, d):
                     lines.append('%s%s%s' % (' '*i, vsum[2], ' '*(w - i - 1)))
-                for i in reversed(range(0, d)):
-                    lines.append('%s%s%s' % (' '*i, vsum[4], ' '*(w - i - 1)))
                 lines.append(vsum[8]*(w))
                 return d, h + 2*more, lines, more
 
