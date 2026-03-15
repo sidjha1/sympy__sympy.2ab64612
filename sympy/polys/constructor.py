@@ -82,8 +82,6 @@ def _construct_algebraic(coeffs, opt):
 
     for coeff in coeffs:
         if coeff.is_Rational:
-            coeff = (None, 0, QQ.from_sympy(coeff))
-        else:
             a = coeff.as_coeff_add()[0]
             coeff -= a
 
@@ -96,6 +94,8 @@ def _construct_algebraic(coeffs, opt):
             b = QQ.from_sympy(b)
 
             coeff = (coeff, b, a)
+        else:
+            coeff = (None, 0, QQ.from_sympy(coeff))
 
         result.append(coeff)
 
