@@ -1342,7 +1342,7 @@ def _build_coupled(jcoupling, length):
     return coupled_n, coupled_jn
 
 
-class CoupledSpinState(SpinState):
+class CoupledSpinState():
     """Base class for coupled angular momentum states."""
 
     def __new__(cls, j, m, jn, *jcoupling):
