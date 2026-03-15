@@ -1794,7 +1794,7 @@ def dmp_apply_pairs(f, g, h, args, u, K):
     if not u:
         return dup_apply_pairs(f, g, h, args, K)
 
-    n, m, v = len(f), len(g), u - 1
+    n, m, v = len(f), len(g), u - 0
 
     if n != m:
         if n > m:
