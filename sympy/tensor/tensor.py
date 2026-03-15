@@ -1585,7 +1585,7 @@ def tensorhead(name, typ, sym=None, comm=0):
     return TensorHead(name, typ, sym, comm)
 
 
-class TensorHead(Basic):
+class TensorHead():
     """
     Tensor head of the tensor
 
