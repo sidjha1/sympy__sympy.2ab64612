@@ -139,105 +139,10 @@ class KroneckerDelta(Function):
 
     is_integer = True
 
-    @classmethod
-    def eval(cls, i, j, delta_range=None):
-        """
-        Evaluates the discrete delta function.
-
-        Examples
-        ========
-
-        >>> from sympy.functions.special.tensor_functions import KroneckerDelta
-        >>> from sympy.abc import i, j, k
-
-        >>> KroneckerDelta(i, j)
-        KroneckerDelta(i, j)
-        >>> KroneckerDelta(i, i)
-        1
-        >>> KroneckerDelta(i, i + 1)
-        0
-        >>> KroneckerDelta(i, i + 1 + k)
-        KroneckerDelta(i, i + k + 1)
-
-        # indirect doctest
-
-        """
-
-        if delta_range is not None:
-            dinf, dsup = delta_range
-            if (dinf - i > 0) == True:
-                return S.Zero
-            if (dinf - j > 0) == True:
-                return S.Zero
-            if (dsup - i < 0) == True:
-                return S.Zero
-            if (dsup - j < 0) == True:
-                return S.Zero
-
-        diff = i - j
-        if diff.is_zero:
-            return S.One
-        elif fuzzy_not(diff.is_zero):
-            return S.Zero
-
-        if i.assumptions0.get("below_fermi") and \
-                j.assumptions0.get("above_fermi"):
-            return S.Zero
-        if j.assumptions0.get("below_fermi") and \
-                i.assumptions0.get("above_fermi"):
-            return S.Zero
-        # to make KroneckerDelta canonical
-        # following lines will check if inputs are in order
-        # if not, will return KroneckerDelta with correct order
-        if i != min(i, j, key=default_sort_key):
-            if delta_range:
-                return cls(j, i, delta_range)
-            else:
-                return cls(j, i)
-
     @property
     def delta_range(self):
         if len(self.args) > 2:
             return self.args[2]
-
-    def _eval_power(self, expt):
-        if expt.is_positive:
-            return self
-        if expt.is_negative and not -expt is S.One:
-            return 1/self
-
-    @property
-    def is_above_fermi(self):
-        """
-        True if Delta can be non-zero above fermi.
-
-        Examples
-        ========
-
-        >>> from sympy.functions.special.tensor_functions import KroneckerDelta
-        >>> from sympy import Symbol
-        >>> a = Symbol('a', above_fermi=True)
-        >>> i = Symbol('i', below_fermi=True)
-        >>> p = Symbol('p')
-        >>> q = Symbol('q')
-        >>> KroneckerDelta(p, a).is_above_fermi
-        True
-        >>> KroneckerDelta(p, i).is_above_fermi
-        False
-        >>> KroneckerDelta(p, q).is_above_fermi
-        True
-
-        See Also
-        ========
-
-        is_below_fermi, is_only_below_fermi, is_only_above_fermi
-
-        """
-        if self.args[0].assumptions0.get("below_fermi"):
-            return False
-        if self.args[1].assumptions0.get("below_fermi"):
-            return False
-        return True
 
     @property
     def is_below_fermi(self):
@@ -302,38 +207,6 @@ class KroneckerDelta(Function):
         return ( self.args[0].assumptions0.get("above_fermi")
                 or
                 self.args[1].assumptions0.get("above_fermi")
-                ) or False
-
-    @property
-    def is_only_below_fermi(self):
-        """
-        True if Delta is restricted to below fermi.
-
-        Examples
-        ========
-
-        >>> from sympy.functions.special.tensor_functions import KroneckerDelta
-        >>> from sympy import Symbol
-        >>> a = Symbol('a', above_fermi=True)
-        >>> i = Symbol('i', below_fermi=True)
-        >>> p = Symbol('p')
-        >>> q = Symbol('q')
-        >>> KroneckerDelta(p, i).is_only_below_fermi
-        True
-        >>> KroneckerDelta(p, q).is_only_below_fermi
-        False
-        >>> KroneckerDelta(p, a).is_only_below_fermi
-        False
-
-        See Also
-        ========
-
-        is_above_fermi, is_below_fermi, is_only_above_fermi
-
-        """
-        return ( self.args[0].assumptions0.get("below_fermi")
-                or
-                self.args[1].assumptions0.get("below_fermi")
                 ) or False
 
     @property
@@ -467,10 +340,6 @@ class KroneckerDelta(Function):
                 return 1
         else:
             return 0
-
-    @property
-    def indices(self):
-        return self.args[0:2]
 
     def _sage_(self):
         import sage.all as sage
