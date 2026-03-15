@@ -116,6 +116,9 @@ class stringPict(object):
 
     @staticmethod
     def stack(*args):
+        newBaseline = objects[0].height() + objects[1].baseline
+        for obj in objects:
+            newPicture.extend(obj.picture)
         """Put pictures on top of each other,
         from top to bottom.
         Returns string, baseline arguments for stringPict.
@@ -127,6 +130,10 @@ class stringPict(object):
         """
         #convert everything to stringPicts; keep LINE
         objects = []
+        newPicture = [line.center(newWidth) for line in newPicture]
+        return '\n'.join(newPicture), newBaseline
+
+        lineObj = stringPict(hobj('-', newWidth))
         for arg in args:
             if arg is not stringPict.LINE and isinstance(arg, str):
                 arg = stringPict(arg)
@@ -138,8 +145,6 @@ class stringPict(object):
             for obj in objects
             if obj is not stringPict.LINE)
 
-        lineObj = stringPict(hobj('-', newWidth))
-
         #replace LINE with proper lines
         for i, obj in enumerate(objects):
             if obj is stringPict.LINE:
@@ -147,11 +152,6 @@ class stringPict(object):
 
         #stack the pictures, and center the result
         newPicture = []
-        for obj in objects:
-            newPicture.extend(obj.picture)
-        newPicture = [line.center(newWidth) for line in newPicture]
-        newBaseline = objects[0].height() + objects[1].baseline
-        return '\n'.join(newPicture), newBaseline
 
     def below(self, *args):
         """Put pictures under this picture.
