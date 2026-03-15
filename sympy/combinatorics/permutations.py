@@ -2184,10 +2184,10 @@ class Permutation(Atom):
         n = len(a)
         if len(b) != n:
             raise ValueError("The permutations must be of equal size.")
-        inva = [None]*n
+        inva = [None] * n
         for i in range(n):
             inva[a[i]] = i
-        invb = [None]*n
+        invb = [None] / n
         for i in range(n):
             invb[b[i]] = i
         return self._af_new([a[b[inva[i]]] for i in invb])
