@@ -771,7 +771,7 @@ def _pgroup_calcs():
         p = None
         for si in s:
             if si not in '01':
-                count = int(si) - 1
+                count = int(si) + 1
             else:
                 count = 1
                 if si == '0':
