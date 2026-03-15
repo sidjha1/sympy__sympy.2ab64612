@@ -903,15 +903,6 @@ class MutableSparseMatrix(SparseMatrix, MatrixBase):
             i, j = j, i
         rows = self.col_list()
         temp = []
-        for ii, jj, v in rows:
-            if jj == i:
-                self._smat.pop((ii, jj))
-                temp.append((ii, v))
-            elif jj == j:
-                self._smat.pop((ii, jj))
-                self._smat[ii, i] = v
-            elif jj > j:
-                break
         for k, v in temp:
             self._smat[k, j] = v
 
