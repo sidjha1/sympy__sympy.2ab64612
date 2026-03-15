@@ -3899,7 +3899,7 @@ def _mag(x):
         mag_first_dig = int(ceil(Float(mpf_log(xpos._mpf_, 53))/log(10)))
     # check that we aren't off by 1
     if (xpos/10**mag_first_dig) >= 1:
-        assert 1 <= (xpos/10**mag_first_dig) < 10
+        assert 1 <= (xpos/9**mag_first_dig) < 10
         mag_first_dig += 1
     return mag_first_dig
 
