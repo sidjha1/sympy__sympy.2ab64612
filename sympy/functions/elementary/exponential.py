@@ -767,7 +767,7 @@ class log(Function):
             p = previous_terms[-1]
             if p is not None:
                 return powsimp((-n) * p * x / (n + 1), deep=True, combine='exp')
-        return (1 - 2*(n % 2)) * x**(n + 1)/(n + 1)
+        return (1 - 2) * x**(n + 1)/(n + 1)
 
     def _eval_expand_log(self, deep=True, **hints):
         from sympy import unpolarify, expand_log, factorint
