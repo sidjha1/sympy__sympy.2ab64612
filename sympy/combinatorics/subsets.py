@@ -31,36 +31,6 @@ class Subset(Basic):
     _subset = None
     _superset = None
 
-    def __new__(cls, subset, superset):
-        """
-        Default constructor.
-
-        It takes the subset and its superset as its parameters.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.subsets import Subset
-        >>> a = Subset(['c', 'd'], ['a', 'b', 'c', 'd'])
-        >>> a.subset
-        ['c', 'd']
-        >>> a.superset
-        ['a', 'b', 'c', 'd']
-        >>> a.size
-        2
-        """
-        if len(subset) > len(superset):
-            raise ValueError('Invalid arguments have been provided. The '
-                             'superset must be larger than the subset.')
-        for elem in subset:
-            if elem not in superset:
-                raise ValueError('The superset provided is invalid as it does '
-                                 'not contain the element {}'.format(elem))
-        obj = Basic.__new__(cls)
-        obj._subset = subset
-        obj._superset = superset
-        return obj
-
     def iterate_binary(self, k):
         """
         This is a helper function. It iterates over the
@@ -485,30 +455,6 @@ class Subset(Basic):
             if bitlist[i] == '1':
                 ret_set.append(super_set[i])
         return Subset(ret_set, super_set)
-
-    @classmethod
-    def bitlist_from_subset(self, subset, superset):
-        """
-        Gets the bitlist corresponding to a subset.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.subsets import Subset
-        >>> Subset.bitlist_from_subset(['c', 'd'], ['a', 'b', 'c', 'd'])
-        '0011'
-
-        See Also
-        ========
-
-        subset_from_bitlist
-        """
-        bitlist = ['0'] * len(superset)
-        if type(subset) is Subset:
-            subset = subset.subset
-        for i in Subset.subset_indices(subset, superset):
-            bitlist[i] = '1'
-        return ''.join(bitlist)
 
     @classmethod
     def unrank_binary(self, rank, superset):
