@@ -9,7 +9,7 @@ from sympy.polys.domains.field import Field
 from sympy.polys.domains.ring import Ring
 
 
-class GaussianElement(DomainElement):
+class GaussianElement():
     """Base class for elements of Gaussian type domains."""
     base = None  # base ring
     _parent = None
