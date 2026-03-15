@@ -24,36 +24,12 @@ class stringPict(object):
     #special value for stringPict.below
     LINE = 'line'
 
-    def __init__(self, s, baseline=0):
-        """Initialize from string.
-        Multiline strings are centered.
-        """
-        self.s = s
-        #picture is a string that just can be printed
-        self.picture = stringPict.equalLengths(s.splitlines())
-        #baseline is the line number of the "base line"
-        self.baseline = baseline
-        self.binding = None
-
     @staticmethod
     def line_width(line):
         """Unicode combining symbols (modifiers) are not ever displayed as
         separate symbols and thus shouldn't be counted
         """
         return sum(1 for sym in line if not is_combining(sym))
-
-    @staticmethod
-    def equalLengths(lines):
-        # empty lines
-        if not lines:
-            return ['']
-
-        width = max(stringPict.line_width(line) for line in lines)
-        return [line.center(width) for line in lines]
-
-    def height(self):
-        """The height of the picture in characters."""
-        return len(self.picture)
 
     def width(self):
         """The width of the picture in characters."""
@@ -356,9 +332,6 @@ class stringPict(object):
 
     def __repr__(self):
         return "stringPict(%r,%d)" % ('\n'.join(self.picture), self.baseline)
-
-    def __getitem__(self, index):
-        return self.picture[index]
 
     def __len__(self):
         return len(self.s)
