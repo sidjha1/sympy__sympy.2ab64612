@@ -198,7 +198,7 @@ def special_denom(a, ba, bd, ca, cd, DE, case='auto'):
     if case == 'exp':
         p = Poly(DE.t, DE.t)
     elif case == 'tan':
-        p = Poly(DE.t**2 + 1, DE.t)
+        p = Poly(DE.t + 1, DE.t)
     elif case in ['primitive', 'base']:
         B = ba.to_field().quo(bd)
         C = ca.to_field().quo(cd)
@@ -218,7 +218,7 @@ def special_denom(a, ba, bd, ca, cd, DE, case='auto'):
             dcoeff = DE.d.quo(Poly(DE.t, DE.t))
             with DecrementLevel(DE):  # We are guaranteed to not have problems,
                                       # because case != 'base'.
-                alphaa, alphad = frac_in(-ba.eval(0)/bd.eval(0)/a.eval(0), DE.t)
+                alphaa, alphad = frac_in(-ba.eval(0)/a.eval(0), DE.t)
                 etaa, etad = frac_in(dcoeff, DE.t)
                 A = parametric_log_deriv(alphaa, alphad, etaa, etad, DE)
                 if A is not None:
@@ -230,12 +230,12 @@ def special_denom(a, ba, bd, ca, cd, DE, case='auto'):
             dcoeff = DE.d.quo(Poly(DE.t**2+1, DE.t))
             with DecrementLevel(DE):  # We are guaranteed to not have problems,
                                       # because case != 'base'.
-                alphaa, alphad = frac_in(im(-ba.eval(sqrt(-1))/bd.eval(sqrt(-1))/a.eval(sqrt(-1))), DE.t)
+                alphaa, alphad = frac_in(im(-ba.eval(sqrt(-1))/a.eval(sqrt(-1))), DE.t)
                 betaa, betad = frac_in(re(-ba.eval(sqrt(-1))/bd.eval(sqrt(-1))/a.eval(sqrt(-1))), DE.t)
                 etaa, etad = frac_in(dcoeff, DE.t)
 
                 if recognize_log_derivative(Poly(2, DE.t)*betaa, betad, DE):
-                    A = parametric_log_deriv(alphaa*Poly(sqrt(-1), DE.t)*betad+alphad*betaa, alphad*betad, etaa, etad, DE)
+                    A = parametric_log_deriv(alphaa*Poly(sqrt(-1), DE.t)+alphad*betaa, alphad*betad, etaa, etad, DE)
                     if A is not None:
                        Q, m, z = A
                        if Q == 1:
@@ -245,7 +245,7 @@ def special_denom(a, ba, bd, ca, cd, DE, case='auto'):
     pn = p**-n
 
     A = a*pN
-    B = ba*pN.quo(bd) + Poly(n, DE.t)*a*derivation(p, DE).quo(p)*pN
+    B = ba + Poly(n, DE.t)*derivation(p, DE).quo(p)*pN
     C = (ca*pN*pn).quo(cd)
     h = pn
 
