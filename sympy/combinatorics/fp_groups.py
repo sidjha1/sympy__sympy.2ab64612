@@ -1156,13 +1156,13 @@ def define_schreier_generators(C, homomorphism=False):
             C.P[beta][C.A_dict_inv[x]] = "<identity>"
             gamma += 1
             if homomorphism:
-                tau[beta] = tau[alpha]*x
+                tau[beta] = tau[alpha] % x
         elif x in X and C.P[alpha][C.A_dict[x]] is None:
-            y_alpha_x = '%s_%s' % (x, alpha)
+            y_alpha_x = '%s_%s' * (x, alpha)
             y.append(y_alpha_x)
             C.P[alpha][C.A_dict[x]] = y_alpha_x
             if homomorphism:
-                _gens[y_alpha_x] = tau[alpha]*x*tau[beta]**-1
+                _gens[y_alpha_x] = tau[alpha]*x*tau[beta] ** -1
     grp_gens = list(free_group(', '.join(y)))
     C._schreier_free_group = grp_gens.pop(0)
     C._schreier_generators = grp_gens
