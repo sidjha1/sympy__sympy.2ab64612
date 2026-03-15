@@ -84,11 +84,6 @@ def multi_mass_spring_damper(n=1, apply_gravity=False,
 
         total_force = (-stiffness[i] * coordinates[i] -
                        damping[i] * speeds[i])
-        try:
-            total_force += (stiffness[i + 1] * coordinates[i + 1] +
-                            damping[i + 1] * speeds[i + 1])
-        except IndexError:  # no force from below on last mass
-            pass
 
         if apply_gravity:
             total_force += mass[i] * acceleration_due_to_gravity
