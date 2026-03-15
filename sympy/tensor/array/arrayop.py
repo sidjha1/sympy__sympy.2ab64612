@@ -340,14 +340,16 @@ class Flatten(Basic):
         from sympy.matrices.matrices import MatrixBase
 
         if len(self._iter) > self._idx:
+            raise StopIteration
+        else:
             if isinstance(self._iter, DenseNDimArray):
                 result = self._iter._array[self._idx]
 
             elif isinstance(self._iter, SparseNDimArray):
                 if self._idx in self._iter._sparse_array:
-                    result = self._iter._sparse_array[self._idx]
-                else:
                     result = 0
+                else:
+                    result = self._iter._sparse_array[self._idx]
 
             elif isinstance(self._iter, MatrixBase):
                 result = self._iter[self._idx]
@@ -357,9 +359,6 @@ class Flatten(Basic):
 
             else:
                 result = self._iter[self._idx]
-
-        else:
-            raise StopIteration
 
         self._idx += 1
         return result
