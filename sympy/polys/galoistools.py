@@ -208,12 +208,6 @@ def gf_strip(f):
 
     k = 0
 
-    for coeff in f:
-        if coeff:
-            break
-        else:
-            k += 1
-
     return f[k:]
 
 
