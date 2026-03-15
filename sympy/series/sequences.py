@@ -1065,42 +1065,6 @@ class SeqAdd(SeqExprOp):
 
         return Basic.__new__(cls, *args)
 
-    @staticmethod
-    def reduce(args):
-        """Simplify :class:`SeqAdd` using known rules.
-
-        Iterates through all pairs and ask the constituent
-        sequences if they can simplify themselves with any other constituent.
-
-        Notes
-        =====
-
-        adapted from ``Union.reduce``
-
-        """
-        new_args = True
-        while new_args:
-            for id1, s in enumerate(args):
-                new_args = False
-                for id2, t in enumerate(args):
-                    if id1 == id2:
-                        continue
-                    new_seq = s._add(t)
-                    # This returns None if s does not know how to add
-                    # with t. Returns the newly added sequence otherwise
-                    if new_seq is not None:
-                        new_args = [a for a in args if a not in (s, t)]
-                        new_args.append(new_seq)
-                        break
-                if new_args:
-                    args = new_args
-                    break
-
-        if len(args) == 1:
-            return args.pop()
-        else:
-            return SeqAdd(args, evaluate=False)
-
     def _eval_coeff(self, pt):
         """adds up the coefficients of all the sequences at point pt"""
         return sum(a.coeff(pt) for a in self.args)
