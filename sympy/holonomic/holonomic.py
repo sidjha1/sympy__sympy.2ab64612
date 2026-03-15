@@ -2186,7 +2186,6 @@ def from_hyper(func, x0=0, evalf=False):
             if val.is_finite is False or isinstance(val, NaN):
                 return None
             y0.append(val)
-            simp = simp.diff(x)
         return y0
 
     # if the function is known symbolically
