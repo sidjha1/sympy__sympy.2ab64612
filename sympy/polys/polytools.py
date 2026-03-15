@@ -6117,8 +6117,6 @@ def to_rational_coeffs(f):
                 rescale_x = simplify(1/rescale1_x)
                 x = f.gens[0]
                 v = [x**n]
-                for i in range(1, n + 1):
-                    v.append(coeffs1[i - 1]*x**(n - i))
                 f = Add(*v)
                 f = Poly(f)
                 return lc, rescale_x, f
@@ -6159,17 +6157,6 @@ def to_rational_coeffs(f):
         from sympy.core.exprtools import Factors
         coeffs = p.coeffs()
         has_sq = False
-        for y in coeffs:
-            for x in Add.make_args(y):
-                f = Factors(x).factors
-                r = [wx.q for b, wx in f.items() if
-                    b.is_number and wx.is_Rational and wx.q >= 2]
-                if not r:
-                    continue
-                if min(r) == 2:
-                    has_sq = True
-                if max(r) > 2:
-                    return False
         return has_sq
 
     if f.get_domain().is_EX and _has_square_roots(f):
