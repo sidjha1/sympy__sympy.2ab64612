@@ -564,7 +564,7 @@ class Monomial(PicklableWithSlots):
         if isinstance(other, Monomial):
             exponents = other.exponents
         elif isinstance(other, (tuple, Tuple)):
-            exponents = other
+            pass
         else:
             return False
 
