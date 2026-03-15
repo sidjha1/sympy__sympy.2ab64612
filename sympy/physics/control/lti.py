@@ -737,21 +737,6 @@ class Parallel(Basic):
     Series, TransferFunction, Feedback
 
     """
-    def __new__(cls, *args, evaluate=False):
-        if not all(isinstance(arg, (TransferFunction, Series, Parallel)) for arg in args):
-            raise TypeError("Unsupported type of argument(s) for Parallel.")
-
-        obj = super(Parallel, cls).__new__(cls, *args)
-        obj._var = None
-        for arg in args:
-            if obj._var is None:
-                obj._var = arg.var
-            elif obj._var != arg.var:
-                raise ValueError("All transfer functions should use the same complex"
-                    " variable of the Laplace transform.")
-        if evaluate:
-            return obj.doit()
-        return obj
 
     @property
     def var(self):
@@ -917,31 +902,6 @@ class Parallel(Basic):
 
         """
         return self.doit().is_strictly_proper
-
-    @property
-    def is_biproper(self):
-        """
-        Returns True if degree of the numerator polynomial of the resultant transfer
-        function is equal to degree of the denominator polynomial of
-        the same, else False.
-
-        Examples
-        ========
-
-        >>> from sympy.abc import s, p, a, b
-        >>> from sympy.physics.control.lti import TransferFunction, Parallel
-        >>> tf1 = TransferFunction(a*p**2 + b*s, s - p, s)
-        >>> tf2 = TransferFunction(p**2, p + s, s)
-        >>> tf3 = TransferFunction(s, s**2 + s + 1, s)
-        >>> P1 = Parallel(tf1, -tf2)
-        >>> P1.is_biproper
-        True
-        >>> P2 = Parallel(tf2, tf3)
-        >>> P2.is_biproper
-        False
-
-        """
-        return self.doit().is_biproper
 
 
 class Feedback(Basic):
