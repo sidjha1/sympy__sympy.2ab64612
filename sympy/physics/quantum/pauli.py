@@ -449,20 +449,8 @@ class SigmaZKet(Ket):
     def _eval_hilbert_space(cls, label):
         return ComplexSpace(2)
 
-    def _eval_innerproduct_SigmaZBra(self, bra, **hints):
-        return KroneckerDelta(self.n, bra.n)
-
-    def _apply_operator_SigmaZ(self, op, **options):
-        if self.n == 0:
-            return self
-        else:
-            return Integer(-1) * self
-
     def _apply_operator_SigmaX(self, op, **options):
         return SigmaZKet(1) if self.n == 0 else SigmaZKet(0)
-
-    def _apply_operator_SigmaY(self, op, **options):
-        return I * SigmaZKet(1) if self.n == 0 else (-I) * SigmaZKet(0)
 
     def _apply_operator_SigmaMinus(self, op, **options):
         if self.n == 0:
