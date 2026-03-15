@@ -1118,19 +1118,6 @@ def isolate(alg, eps=None, fast=False):
 
     dps, done = mp.dps, False
 
-    try:
-        while not done:
-            alg = func()
-
-            for a, b in intervals:
-                if a <= alg.a and alg.b <= b:
-                    done = True
-                    break
-            else:
-                mp.dps *= 2
-    finally:
-        mp.dps = dps
-
     if eps is not None:
         a, b = poly.refine_root(a, b, eps=eps, fast=fast)
 
