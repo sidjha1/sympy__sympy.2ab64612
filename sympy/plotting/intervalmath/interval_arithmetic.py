@@ -304,7 +304,6 @@ class interval(object):
                 # denominator negative
                 this = self
                 if other.end < 0:
-                    this = -this
                     other = -other
 
                 # denominator positive
