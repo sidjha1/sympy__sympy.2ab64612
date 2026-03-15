@@ -696,19 +696,8 @@ def heurisch(f, x, rewrite=False, hints=None, mappings=None, retries=3,
                 # filtered out at an earlier stage.
                 raise PolynomialError
 
-        try:
-            find_non_syms(raw_numer)
-        except PolynomialError:
-            return None
-        else:
-            ground, _ = construct_domain(non_syms, field=True)
-
         coeff_ring = PolyRing(poly_coeffs, ground)
         ring = PolyRing(V, coeff_ring)
-        try:
-            numer = ring.from_expr(raw_numer)
-        except ValueError:
-            raise PolynomialError
         solution = solve_lin_sys(numer.coeffs(), coeff_ring, _raw=False)
 
         if solution is None:
