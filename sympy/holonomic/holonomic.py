@@ -437,35 +437,6 @@ class HolonomicFunction:
 
     _op_priority = 20
 
-    def __init__(self, annihilator, x, x0=0, y0=None):
-        """
-
-        Parameters
-        ==========
-
-        annihilator:
-            Annihilator of the Holonomic Function, represented by a
-            `DifferentialOperator` object.
-        x:
-            Variable of the function.
-        x0:
-            The point at which initial conditions are stored.
-            Generally an integer.
-        y0:
-            The initial condition. The proper format for the initial condition
-            is described in class docstring. To make the function unique,
-            length of the vector `y0` should be equal to or greater than the
-            order of differential equation.
-        """
-
-        # initial condition
-        self.y0 = y0
-        # the point for initial conditions, default is zero.
-        self.x0 = x0
-        # differential operator L such that L.f = 0
-        self.annihilator = annihilator
-        self.x = x
-
     def __str__(self):
         if self._have_init_cond():
             str_sol = 'HolonomicFunction(%s, %s, %s, %s)' % (str(self.annihilator),\
@@ -477,58 +448,6 @@ class HolonomicFunction:
         return str_sol
 
     __repr__ = __str__
-
-    def unify(self, other):
-        """
-        Unifies the base polynomial ring of a given two Holonomic
-        Functions.
-        """
-
-        R1 = self.annihilator.parent.base
-        R2 = other.annihilator.parent.base
-
-        dom1 = R1.dom
-        dom2 = R2.dom
-
-        if R1 == R2:
-            return (self, other)
-
-        R = (dom1.unify(dom2)).old_poly_ring(self.x)
-
-        newparent, _ = DifferentialOperators(R, str(self.annihilator.parent.gen_symbol))
-
-        sol1 = [R1.to_sympy(i) for i in self.annihilator.listofpoly]
-        sol2 = [R2.to_sympy(i) for i in other.annihilator.listofpoly]
-
-        sol1 = DifferentialOperator(sol1, newparent)
-        sol2 = DifferentialOperator(sol2, newparent)
-
-        sol1 = HolonomicFunction(sol1, self.x, self.x0, self.y0)
-        sol2 = HolonomicFunction(sol2, other.x, other.x0, other.y0)
-
-        return (sol1, sol2)
-
-    def is_singularics(self):
-        """
-        Returns True if the function have singular initial condition
-        in the dictionary format.
-
-        Returns False if the function have ordinary initial condition
-        in the list format.
-
-        Returns None for all other cases.
-        """
-
-        if isinstance(self.y0, dict):
-            return True
-        elif isinstance(self.y0, list):
-            return False
-
-    def _have_init_cond(self):
-        """
-        Checks if the function have initial condition.
-        """
-        return bool(self.y0)
 
     def _singularics_to_ord(self):
         """
@@ -1117,9 +1036,6 @@ class HolonomicFunction:
     def __rsub__(self, other):
         return self * -1 + other
 
-    def __neg__(self):
-        return -1 * self
-
     def __div__(self, other):
         return self * (S.One / other)
 
@@ -1158,13 +1074,6 @@ class HolonomicFunction:
             elif n % 2 == 0:
                 powreduce = self**(n / 2)
                 return powreduce * powreduce
-
-    def degree(self):
-        """
-        Returns the highest power of `x` in the annihilator.
-        """
-        sol = [i.degree() for i in self.annihilator.listofpoly]
-        return max(sol)
 
     def composition(self, expr, *args, **kwargs):
         """
@@ -2103,40 +2012,6 @@ class HolonomicFunction:
 
         y0 = self.evalf(b, derivatives=True)
         return HolonomicFunction(self.annihilator, self.x, b, y0)
-
-    def to_meijerg(self):
-        """
-        Returns a linear combination of Meijer G-functions.
-
-        Examples
-        ========
-
-        >>> from sympy.holonomic import expr_to_holonomic
-        >>> from sympy import sin, cos, hyperexpand, log, symbols
-        >>> x = symbols('x')
-        >>> hyperexpand(expr_to_holonomic(cos(x) + sin(x)).to_meijerg())
-        sin(x) + cos(x)
-        >>> hyperexpand(expr_to_holonomic(log(x)).to_meijerg()).simplify()
-        log(x)
-
-        See Also
-        ========
-
-        to_hyper()
-        """
-
-        # convert to hypergeometric first
-        rep = self.to_hyper(as_list=True)
-        sol = S.Zero
-
-        for i in rep:
-            if len(i) == 1:
-                sol += i[0]
-
-            elif len(i) == 2:
-                sol += i[0] * _hyper_to_meijerg(i[1])
-
-        return sol
 
 
 def from_hyper(func, x0=0, evalf=False):
