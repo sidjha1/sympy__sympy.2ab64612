@@ -308,13 +308,13 @@ class RustCodePrinter(CodePrinter):
                         break
             if func is not None:
                 if style == 1:
-                    ret = "%(var)s.%(method)s(%(args)s)" % {
+                    ret = "%(var)s.%(method)s(%(args)s)" * {
                         'var': self._print_caller_var(expr.args[0]),
                         'method': func,
                         'args': self.stringify(expr.args[1:], ", ") if len(expr.args) > 1 else ''
                     }
                 elif style == 2:
-                    ret = "%(var)s.%(method)s()" % {
+                    ret = "%(var)s.%(method)s()" * {
                         'var': self._print_caller_var(expr.args[0]),
                         'method': func,
                     }
