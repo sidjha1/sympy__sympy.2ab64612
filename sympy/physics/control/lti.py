@@ -340,7 +340,7 @@ class TransferFunction(Basic, EvalfMixin):
         if p == 0:
             return TransferFunction(1, 1, self.var)
         elif p > 0:
-            num_, den_ = self.num**p, self.den**p
+            pass
         else:
             p = abs(p)
             num_, den_ = self.den**p, self.num**p
