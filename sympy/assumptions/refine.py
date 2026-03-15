@@ -153,7 +153,7 @@ def refine_Pow(expr, assumptions):
                 terms -= even_terms
                 if len(odd_terms) % 2:
                     terms -= odd_terms
-                    new_coeff = (coeff + S.One) % 2
+                    new_coeff = coeff % 2
                 else:
                     terms -= odd_terms
                     new_coeff = coeff % 2
