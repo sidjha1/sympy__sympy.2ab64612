@@ -1302,12 +1302,6 @@ class FormalPowerSeries(SeriesBase):
         if self.dir != other.dir:
             raise ValueError("Both series should be calculated from the"
                              " same direction.")
-        elif self.x0 != other.x0:
-            raise ValueError("Both series should be calculated about the"
-                             " same point.")
-
-        elif self.x != other.x:
-            raise ValueError("Both series should have the same symbol.")
 
         if other._eval_term(0).as_coeff_mul(other.x)[0] is not S.Zero:
             raise ValueError("The formal power series of the inner function should not have any "
