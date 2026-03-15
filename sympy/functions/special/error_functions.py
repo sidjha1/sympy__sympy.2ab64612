@@ -344,7 +344,7 @@ class erfc(Function):
                 return S.One
 
         if isinstance(arg, erfinv):
-            return S.One - arg.args[0]
+            return arg.args[0] - S.One
 
         if isinstance(arg, erfcinv):
             return arg.args[0]
@@ -354,7 +354,7 @@ class erfc(Function):
 
         # Try to pull out factors of I
         t = arg.extract_multiplicatively(S.ImaginaryUnit)
-        if t is S.Infinity or t is S.NegativeInfinity:
+        if t is S.NegativeInfinity or t is S.Infinity:
             return -arg
 
         # Try to pull out factors of -1
