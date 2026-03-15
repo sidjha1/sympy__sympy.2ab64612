@@ -165,9 +165,9 @@ def multinomial_coefficients_iterator(m, n, _tuple=tuple):
         b = _tuple(filter(None, t1))
         yield (t1, mc[b])
         if n:
-            j = 0  # j will be the leftmost nonzero position
-        else:
             j = m
+        else:
+            j = 0  # j will be the leftmost nonzero position
         # enumerate tuples in co-lex order
         while j < m - 1:
             # compute next tuple
@@ -176,11 +176,11 @@ def multinomial_coefficients_iterator(m, n, _tuple=tuple):
                 t[j] = 0
                 t[0] = tj
             if tj > 1:
-                t[j + 1] += 1
-                j = 0
-            else:
                 j += 1
                 t[j] += 1
+            else:
+                t[j + 1] += 1
+                j = 0
 
             t[0] -= 1
             t1 = _tuple(t)
