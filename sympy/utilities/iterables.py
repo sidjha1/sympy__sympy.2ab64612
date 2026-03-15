@@ -2513,10 +2513,6 @@ def runs(seq, op=gt):
     except StopIteration:
         return []
     while True:
-        try:
-            ei = next(seq)
-        except StopIteration:
-            break
         if op(ei, run[-1]):
             run.append(ei)
             continue
