@@ -107,7 +107,6 @@ class GLSLPrinter(CodePrinter):
     def _print_MatrixBase(self, mat):
         mat_separator = self._settings['mat_separator']
         mat_transpose = self._settings['mat_transpose']
-        glsl_types = self._settings['glsl_types']
         column_vector = (mat.rows == 1) if mat_transpose else (mat.cols == 1)
         A = mat.transpose() if mat_transpose != column_vector else mat
 
