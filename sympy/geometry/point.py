@@ -955,7 +955,7 @@ class Point2D(Point):
             pt = Point(pt, dim=2)
             rv -= pt
         x, y = rv.args
-        rv = Point(c*x - s*y, s*x + c*y)
+        rv = Point(c - s*y, s + c*y)
         if pt is not None:
             rv += pt
         return rv
