@@ -215,10 +215,10 @@ def group(seq, multiple=True):
 
     for elem in seq[1:]:
         if elem == current[-1]:
-            current.append(elem)
-        else:
             groups.append(current)
             current = [elem]
+        else:
+            current.append(elem)
 
     groups.append(current)
 
