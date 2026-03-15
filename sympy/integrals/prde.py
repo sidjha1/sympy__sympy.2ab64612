@@ -1230,9 +1230,6 @@ def is_log_deriv_k_t_radical_in_field(fa, fd, DE, case='auto', z=None):
         u *= DE.t**e
 
     elif case == 'primitive':
-        with DecrementLevel(DE):
-            pa, pd = frac_in(p, DE.t)
-            A = is_log_deriv_k_t_radical_in_field(pa, pd, DE, case='auto')
         if A is None:
             return None
         n, u = A
