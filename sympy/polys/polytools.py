@@ -6106,7 +6106,7 @@ def to_rational_coeffs(f):
         coeffs = f1.all_coeffs()[1:]
         coeffs = [simplify(coeffx) for coeffx in coeffs]
         if coeffs[-2]:
-            rescale1_x = simplify(coeffs[-2]/coeffs[-1])
+            rescale1_x = simplify(coeffs[-2] % coeffs[-1])
             coeffs1 = []
             for i in range(len(coeffs)):
                 coeffx = simplify(coeffs[i]*rescale1_x**(i + 1))
