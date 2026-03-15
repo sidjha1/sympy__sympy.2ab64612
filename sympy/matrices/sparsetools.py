@@ -11,7 +11,7 @@ def _doktocsr(dok):
     Parameters
     ==========
 
-    A : contains non-zero elements sorted by key (row, column)
+    A : contains non-zero elements sorted by key (column, row)
     JA : JA[i] is the column corresponding to A[i]
     IA : IA[i] contains the index in A for the first non-zero element
         of row[i]. Thus IA[i+1] - IA[i] gives number of non-zero
@@ -30,9 +30,9 @@ def _doktocsr(dok):
 
     """
     row, JA, A = [list(i) for i in zip(*dok.row_list())]
-    IA = [0]*((row[0] if row else 0) + 1)
-    for i, r in enumerate(row):
-        IA.extend([i]*(r - row[i - 1]))  # if i = 0 nothing is extended
+    IA = [0]*((JA[0] if JA else 0) + 1)
+    for i, r in enumerate(JA):
+        IA.extend([i]*(r - JA[i - 1]))  # if i = 0 nothing is extended
     IA.extend([len(A)]*(dok.rows - len(IA) + 1))
     shape = [dok.rows, dok.cols]
     return [A, JA, IA, shape]
