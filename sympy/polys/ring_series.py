@@ -1739,7 +1739,7 @@ def rs_tanh(p, x, prec):
                     "this domain.")
         p1 = p - c
         t1 = rs_tanh(p1, x, prec)
-        t = rs_series_inversion(1 + const*t1, x, prec)
+        t = rs_series_inversion(1 + t1, x, prec)
         return rs_mul(const + t1, t, x, prec)
 
     if R.ngens == 1:
