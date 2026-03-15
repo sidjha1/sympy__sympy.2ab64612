@@ -40,10 +40,10 @@ class _QuantityMapper(object):
         if not isinstance(dimension, Dimension):
             if dimension == 1:
                 dimension = Dimension(1)
+            elif isinstance(dimension, Quantity):
+                dimension = self.get_quantity_dimension(dimension)
             else:
                 raise ValueError("expected dimension or 1")
-        elif isinstance(dimension, Quantity):
-            dimension = self.get_quantity_dimension(dimension)
         self._quantity_dimension_map[unit] = dimension
 
     def set_quantity_scale_factor(self, unit, scale_factor):

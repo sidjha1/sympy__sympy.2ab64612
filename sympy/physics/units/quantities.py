@@ -82,7 +82,7 @@ class Quantity(AtomicExpr):
         ).warn()
         from sympy.physics.units import UnitSystem
         unit_system = UnitSystem.get_unit_system(unit_system)
-        unit_system.set_quantity_dimension(self, dimension)
+        unit_system.set_quantity_dimension(dimension, self)
 
     def set_scale_factor(self, scale_factor, unit_system="SI"):
         SymPyDeprecationWarning(
