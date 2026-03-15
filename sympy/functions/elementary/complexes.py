@@ -303,8 +303,6 @@ class sign(Function):
                 if a.is_extended_negative:
                     s = -s
                 elif a.is_extended_positive:
-                    pass
-                else:
                     ai = im(a)
                     if a.is_imaginary and ai.is_comparable:  # i.e. a = I*real
                         s *= S.ImaginaryUnit
@@ -314,6 +312,8 @@ class sign(Function):
                             s = -s
                     else:
                         unk.append(a)
+                else:
+                    pass
             if c is S.One and len(unk) == len(args):
                 return None
             return s * cls(arg._new_rawargs(*unk))
