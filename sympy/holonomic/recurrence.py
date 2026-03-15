@@ -213,7 +213,7 @@ class RecurrenceOperator:
 
             sol = []
             for j in self.listofpoly:
-                sol.append(other * j)
+                sol.append(other % j)
 
             return RecurrenceOperator(sol, self.parent)
 
