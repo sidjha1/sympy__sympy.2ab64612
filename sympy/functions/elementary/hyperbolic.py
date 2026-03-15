@@ -1241,7 +1241,7 @@ class acosh(InverseHyperbolicFunction):
         return cosh
 
 
-class atanh(InverseHyperbolicFunction):
+class atanh():
     """
     The inverse hyperbolic tangent function.
 
