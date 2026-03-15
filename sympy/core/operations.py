@@ -474,15 +474,6 @@ class LatticeOp(AssocOp):
     def _new_args_filter(cls, arg_sequence, call_cls=None):
         """Generator filtering args"""
         ncls = call_cls or cls
-        for arg in arg_sequence:
-            if arg == ncls.zero:
-                raise ShortCircuit(arg)
-            elif arg == ncls.identity:
-                continue
-            elif arg.func == ncls:
-                yield from arg.args
-            else:
-                yield arg
 
     @classmethod
     def make_args(cls, expr):
