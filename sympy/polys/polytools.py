@@ -3729,17 +3729,12 @@ class Poly(Basic):
             raise MultivariatePolynomialError(
                 "must be a univariate polynomial")
 
-        N = sympify(n)
-
         if N.is_Integer and N >= 1:
             n = int(N)
         else:
             raise ValueError("'n' must an integer and n >= 1, got %s" % n)
 
         x = f.gen
-        t = Dummy('t')
-
-        r = f.resultant(f.__class__.from_expr(x**n - t, x, t))
 
         return r.replace(t, x)
 
