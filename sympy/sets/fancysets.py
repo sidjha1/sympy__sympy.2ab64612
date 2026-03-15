@@ -717,19 +717,6 @@ class Range(Set):
         return int(rv)
 
     @property
-    def size(self):
-        if not self:
-            return S.Zero
-        dif = self.stop - self.start
-        if self.has(Symbol):
-            if dif.has(Symbol) or self.step.has(Symbol) or (
-                    not self.start.is_integer and not self.stop.is_integer):
-                raise ValueError('invalid method for symbolic range')
-        if dif.is_infinite:
-            return S.Infinity
-        return Integer(abs(dif//self.step))
-
-    @property
     def is_finite_set(self):
         if self.start.is_integer and self.stop.is_integer:
             return True
@@ -913,17 +900,6 @@ class Range(Set):
     @property
     def _boundary(self):
         return self
-
-    def as_relational(self, x):
-        """Rewrite a Range in terms of equalities and logic operators. """
-        from sympy.functions.elementary.integers import floor
-        if self.size == 1:
-            return Eq(x, self[0])
-        else:
-            return And(
-                Eq(x, floor(x)),
-                x >= self.inf if self.inf in self else x > self.inf,
-                x <= self.sup if self.sup in self else x < self.sup)
 
 converter[range] = lambda r: Range(r.start, r.stop, r.step)
 
