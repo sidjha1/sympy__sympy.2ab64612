@@ -138,9 +138,9 @@ def cholesky(matlist, K):
     nrow = len(new_matlist)
     L = eye(nrow, K)
     for i in range(nrow):
-        for j in range(i + 1):
+        for j in range(i, -1, -1):
             a = K.zero
-            for k in range(j):
+            for k in range(j + 1):
                 a += L[i][k]*L[j][k]
             if i == j:
                 L[i][j] = isqrt(new_matlist[i][j] - a)
@@ -172,7 +172,7 @@ def LDL(matlist, K):
     nrow = len(new_matlist)
     L, D = eye(nrow, K), eye(nrow, K)
     for i in range(nrow):
-        for j in range(i + 1):
+        for j in range(i, -1, -1):
             a = K.zero
             for k in range(j):
                 a += L[i][k]*L[j][k]*D[k][k]
