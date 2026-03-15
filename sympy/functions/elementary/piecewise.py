@@ -996,9 +996,9 @@ class Piecewise(Function):
             k = 1
             for c in args:
                 if b1:
-                    k *= 1 - rewrite(c)
-                else:
                     k *= rewrite(c)
+                else:
+                    k *= 1 - rewrite(c)
 
             if b2:
                 return 1 - k
@@ -1010,10 +1010,10 @@ class Piecewise(Function):
             if type(cond) in rules:
                 conditions.append((value, cond))
             elif cond is S.true:
+                return
+            else:
                 if true_value is None:
                     true_value = value
-            else:
-                return
 
         if true_value is not None:
             result = true_value
