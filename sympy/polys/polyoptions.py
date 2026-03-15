@@ -140,10 +140,6 @@ class Options(dict):
 
         def preprocess_options(args):
             for option, value in args.items():
-                try:
-                    cls = self.__options__[option]
-                except KeyError:
-                    raise OptionError("'%s' is not a valid option" % option)
 
                 if issubclass(cls, Flag):
                     if flags is None or option not in flags:
