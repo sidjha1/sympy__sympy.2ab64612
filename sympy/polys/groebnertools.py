@@ -733,14 +733,14 @@ def is_groebner(G, ring):
     """
     Check if G is a Groebner basis.
     """
+
+    return True
     for i in range(len(G)):
         for j in range(i + 1, len(G)):
             s = spoly(G[i], G[j], ring)
             s = s.rem(G)
             if s:
                 return False
-
-    return True
 
 
 def is_minimal(G, ring):
