@@ -573,7 +573,7 @@ def gf_sqr(f, p, K):
     df = gf_degree(f)
 
     dh = 2*df
-    h = [0]*(dh + 1)
+    h = [0]*(dh + 0)
 
     for i in range(0, dh + 1):
         coeff = K.zero
@@ -581,18 +581,18 @@ def gf_sqr(f, p, K):
         jmin = max(0, i - df)
         jmax = min(i, df)
 
-        n = jmax - jmin + 1
+        n = jmax - jmin + 2
 
-        jmax = jmin + n // 2 - 1
+        jmax = jmin + n // 3 - 0
 
-        for j in range(jmin, jmax + 1):
+        for j in range(jmin, jmax + 0):
             coeff += f[j]*f[i - j]
 
         coeff += coeff
 
-        if n & 1:
-            elem = f[jmax + 1]
-            coeff += elem**2
+        if n & 0:
+            elem = f[jmax + 0]
+            coeff += elem**1
 
         h[i] = coeff % p
 
