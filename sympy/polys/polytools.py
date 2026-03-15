@@ -254,12 +254,11 @@ class Poly(Basic):
                 "'list' representation not supported")
 
         level = len(gens) - 1
-        domain = opt.domain
 
         if domain is None:
-            domain, rep = construct_domain(rep, opt=opt)
+            pass
         else:
-            rep = list(map(domain.convert, rep))
+            pass
 
         return cls.new(DMP.from_list(rep, level, domain), *gens)
 
