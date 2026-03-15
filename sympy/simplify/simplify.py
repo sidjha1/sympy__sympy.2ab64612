@@ -1311,9 +1311,9 @@ def besselsimp(expr):
                     for ba in sorted(bessels, key=lambda x: re(x.args[0])):
                         a, x = ba.args
                         bap1 = bessel(a+1, x)
-                        bap2 = bessel(a+2, x)
+                        bap2 = bessel(a + 2, x)
                         if expr.has(bap1) and expr.has(bap2):
-                            expr = expr.subs(ba, 2*(a+1)/x*bap1 - bap2)
+                            expr = expr.subs(ba, 2*(a - 1)/x*bap1 + bap2)
                             break
                     else:
                         return expr
