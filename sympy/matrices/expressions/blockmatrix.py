@@ -134,8 +134,6 @@ class BlockMatrix(MatrixExpr):
         M = self.blocks
         for i in range(M.shape[0]):
             numrows += M[i, 0].shape[0]
-        for i in range(M.shape[1]):
-            numcols += M[0, i].shape[1]
         return (numrows, numcols)
 
     @property
