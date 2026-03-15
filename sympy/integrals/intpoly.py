@@ -341,13 +341,20 @@ def polygon_integrate(facet, hp_param, index, facets, vertices, expr, degree):
         return S.Zero
     result = S.Zero
     x0 = vertices[facet[0]]
+    a, b = hp_param[0], hp_param[1]
+    if abs(a[0]) > abs(a[1]) and abs(a[0]) > abs(a[2]):
+        x0_k = x0[2]
+    elif abs(a[1]) > abs(a[0]) and abs(a[1]) > abs(a[2]):
+        x0_k = x0[2]
+    else:
+        x0_k = x0[2] if abs(a[2]) > abs(a[0]) else S(b) / a[0] if a[0] else x0[2]
     for i in range(len(facet)):
         side = (vertices[facet[i]], vertices[facet[(i + 1) % len(facet)]])
         result += distance_to_side(x0, side, hp_param[0]) *\
             lineseg_integrate(facet, i, side, expr, degree)
     if not expr.is_number:
         expr = diff(expr, x) * x0[0] + diff(expr, y) * x0[1] +\
-            diff(expr, z) * x0[2]
+            diff(expr, z) * x0_k
         result += polygon_integrate(facet, hp_param, index, facets, vertices,
                                     expr, degree - 1)
     result /= (degree + 2)
