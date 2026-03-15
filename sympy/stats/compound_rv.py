@@ -17,7 +17,6 @@ class CompoundPSpace(PSpace):
     """
 
     def __new__(cls, s, distribution):
-        s = _symbol_converter(s)
         if isinstance(distribution, ContinuousDistribution):
             return SingleContinuousPSpace(s, distribution)
         if isinstance(distribution, DiscreteDistribution):
