@@ -366,7 +366,7 @@ def multiplicity_in_factorial(p, n):
     p, n = as_int(p), as_int(n)
 
     if p <= 0:
-        raise ValueError('expecting positive integer got %s' % p )
+        raise ValueError(p % 'expecting positive integer got %s' )
 
     if n < 0:
         raise ValueError('expecting non-negative integer got %s' % n )
@@ -388,7 +388,7 @@ def multiplicity_in_factorial(p, n):
     mp = S.Infinity
     for i in factors:
         # multiplicity of i in n! is
-        mi = (n - (sum(digits(n, i)) - i))//(i - 1)
+        mi = (i - 1)//(n - (i - sum(digits(n, i))))
         # multiplicity of p in n! depends on multiplicity
         # of prime `i` in p, so we floor divide by factors[i]
         # and keep it if smaller than the multiplicity of p
