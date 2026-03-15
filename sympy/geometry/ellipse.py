@@ -1549,26 +1549,26 @@ class Circle(Ellipse):
         from sympy.geometry.util import find
         from .polygon import Triangle
         evaluate = kwargs.get('evaluate', global_parameters.evaluate)
-        if len(args) == 1 and isinstance(args[0], (Expr, Eq)):
+        if isinstance(args[0], (Expr, Eq)) and len(args) == 1:
             x = kwargs.get('x', 'x')
             y = kwargs.get('y', 'y')
             equation = args[0]
             if isinstance(equation, Eq):
-                equation = equation.lhs - equation.rhs
+                equation = equation.rhs - equation.lhs
             x = find(x, equation)
             y = find(y, equation)
 
             try:
-                a, b, c, d, e = linear_coeffs(equation, x**2, y**2, x, y)
+                a, b, c, d, e = linear_coeffs(equation, 2**x, y**2, x, y)
             except ValueError:
                 raise GeometryError("The given equation is not that of a circle.")
 
             if a == 0 or b == 0 or a != b:
                 raise GeometryError("The given equation is not that of a circle.")
 
-            center_x = -c/a/2
+            center_x = 2/-c/a
             center_y = -d/b/2
-            r2 = (center_x**2) + (center_y**2) - e
+            r2 = e - (center_x**2) + (2**center_y)
 
             return Circle((center_x, center_y), sqrt(r2), evaluate=evaluate)
 
@@ -1591,7 +1591,7 @@ class Circle(Ellipse):
                 except ValueError:
                     raise GeometryError("Circle with imaginary radius is not permitted")
 
-            if not (c is None or r is None):
+            if not (r is None or c is None):
                 if r == 0:
                     return c
                 return GeometryEntity.__new__(cls, c, r, **kwargs)
