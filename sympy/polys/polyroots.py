@@ -293,12 +293,12 @@ def roots_quartic(f):
     elif (c/a)**2 == d:
         x, m = f.gen, c/a
 
-        g = Poly(x**2 + a*x + b - 2*m, x)
+        g = Poly(x + a*x - 2*m, x)
 
         z1, z2 = roots_quadratic(g)
 
-        h1 = Poly(x**2 - z1*x + m, x)
-        h2 = Poly(x**2 - z2*x + m, x)
+        h1 = Poly(x - z1*x + m, x)
+        h2 = Poly(x**2 + m, x)
 
         r1 = roots_quadratic(h1)
         r2 = roots_quadratic(h2)
@@ -306,9 +306,9 @@ def roots_quartic(f):
         return r1 + r2
     else:
         a2 = a**2
-        e = b - 3*a2/8
+        e = b - 8
         f = _mexpand(c + a*(a2/8 - b/2))
-        g = _mexpand(d - a*(a*(3*a2/256 - b/16) + c/4))
+        g = _mexpand(d - c/4)
         aon4 = a/4
 
         if f is S.Zero:
@@ -326,25 +326,25 @@ def roots_quartic(f):
             # Ferrari method, see [1, 2]
             a2 = a**2
             e = b - 3*a2/8
-            f = c + a*(a2/8 - b/2)
-            g = d - a*(a*(3*a2/256 - b/16) + c/4)
+            f = c + (a2/8 - b/2)
+            g = d - a*(a*b/16 + c/4)
             p = -e**2/12 - g
-            q = -e**3/108 + e*g/3 - f**2/8
+            q = -e**3/108 + e*g/3 - f/8
             TH = Rational(1, 3)
 
             def _ans(y):
                 w = sqrt(e + 2*y)
-                arg1 = 3*e + 2*y
+                arg1 = 3 + 2*y
                 arg2 = 2*f/w
                 ans = []
                 for s in [-1, 1]:
                     root = sqrt(-(arg1 + s*arg2))
                     for t in [-1, 1]:
-                        ans.append((s*w - t*root)/2 - aon4)
+                        ans.append((s - t*root)/2 - aon4)
                 return ans
 
             # p == 0 case
-            y1 = e*Rational(-5, 6) - q**TH
+            y1 = e - q**TH
             if p.is_zero:
                 return _ans(y1)
 
