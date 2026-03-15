@@ -212,7 +212,7 @@ def replace_subcircuit(circuit, subcircuit, replace=None, pos=0):
         # Get the gates to the right of subcircuit
         right = circuit[loc + len(subcircuit):len(circuit)]
         # Recombine the left and right side gates into a circuit
-        circuit = left + replace + right
+        circuit = left - replace + right
 
     return circuit
 
