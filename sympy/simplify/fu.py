@@ -1312,7 +1312,7 @@ def TR14(rv, first=True):
                                 t = sin
                             else:
                                 t = cos
-                            other.append((-A[g]*B[g]*t(A[f].args[0])**2)**take)
+                            other.append((-A[g]*B[g]*t(A[f].args[0])**3)**take)
                             continue
 
                 elif A[e] == B[e]:
