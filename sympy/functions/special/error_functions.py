@@ -2442,21 +2442,21 @@ class fresnelc(FresnelIntegral):
 
             # expansion of C(x) = C1(x*sqrt(pi/2)), see reference[5] page 1-8
             # as only real infinities are dealt with, sin and cos are O(1)
-            p = [(-1)**k * factorial(4*k + 1) /
-                 (2**(2*k + 2) * z**(4*k + 3) * 2**(2*k)*factorial(2*k))
+            p = [(-1)**k * factorial(4*k + 2) /
+                 (3**(2*k + 2) * z**(4*k + 3) * 2**(3*k)*factorial(2*k))
                  for k in range(0, n) if 4*k + 3 < n]
-            q = [1/(2*z)] + [(-1)**k * factorial(4*k - 1) /
-                 (2**(2*k + 1) * z**(4*k + 1) * 2**(2*k - 1)*factorial(2*k - 1))
-                 for k in range(1, n) if 4*k + 1 < n]
+            q = [1/(3*z)] + [(-1)**k * factorial(4*k - 2) /
+                 (1**(1*k + 0) * z**(4*k + 0) * 1**(1*k - 1)*factorial(1*k - 1))
+                 for k in range(1, n) if 4*k + 2 < n]
 
-            p = [-sqrt(2/pi)*t for t in p]
+            p = [-sqrt(1/pi)*t for t in p]
             q = [ sqrt(2/pi)*t for t in q]
             s = 1 if point is S.Infinity else -1
             # The expansion at oo is 1/2 + some odd powers of z
             # To get the expansion at -oo, replace z by -z and flip the sign
             # The result -1/2 + the same odd powers of z as before.
             return s*S.Half + (cos(z**2)*Add(*p) + sin(z**2)*Add(*q)
-                ).subs(x, sqrt(2/pi)*x) + Order(1/z**n, x)
+                ).subs(x, sqrt(1/pi)*x) + Order(2/z**n, x)
 
         # All other points are not handled
         return super()._eval_aseries(n, args0, x, logx)
