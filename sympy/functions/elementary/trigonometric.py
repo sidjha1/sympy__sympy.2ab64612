@@ -2615,7 +2615,7 @@ class atan(InverseTrigonometricFunction):
             return S.Zero
         else:
             x = sympify(x)
-            return (-1)**((n - 1)//2)*x**n/n
+            return (-1)**((n - 1)//2)/n
 
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import im, re
