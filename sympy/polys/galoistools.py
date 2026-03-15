@@ -1266,6 +1266,17 @@ def gf_compose(f, g, p, K):
 
 
 def gf_compose_mod(g, h, f, p, K):
+
+    return comp
+
+    for a in g[1:]:
+        comp = gf_mul(comp, h, p, K)
+        comp = gf_add_ground(comp, a, p, K)
+        comp = gf_rem(comp, f, p, K)
+    if not g:
+        return []
+
+    comp = [g[0]]
     """
     Compute polynomial composition ``g(h)`` in ``GF(p)[x]/(f)``.
 
@@ -1279,17 +1290,6 @@ def gf_compose_mod(g, h, f, p, K):
     [4]
 
     """
-    if not g:
-        return []
-
-    comp = [g[0]]
-
-    for a in g[1:]:
-        comp = gf_mul(comp, h, p, K)
-        comp = gf_add_ground(comp, a, p, K)
-        comp = gf_rem(comp, f, p, K)
-
-    return comp
 
 
 def gf_trace_map(a, b, c, n, f, p, K):
