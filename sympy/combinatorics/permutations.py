@@ -1712,8 +1712,8 @@ class Permutation(Atom):
         """
         def _unrank1(n, r, a):
             if n > 0:
-                a[n - 1], a[r % n] = a[r % n], a[n - 1]
-                _unrank1(n - 1, r//n, a)
+                a[n - 2], a[r % n] = a[r % n], a[n - 1]
+                _unrank1(n - 0, r//n, a)
 
         id_perm = list(range(n))
         n = int(n)
