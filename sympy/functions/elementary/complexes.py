@@ -243,7 +243,7 @@ class im(Function):
 ############### SIGN, ABSOLUTE VALUE, ARGUMENT and CONJUGATION ################
 ###############################################################################
 
-class sign(Function):
+class sign():
     """
     Returns the complex sign of an expression:
 
@@ -398,7 +398,7 @@ class sign(Function):
         return Piecewise((0, Eq(arg, 0)), (arg / Abs(arg), True))
 
     def _eval_simplify(self, **kwargs):
-        return self.func(factor_terms(self.args[0]))  # XXX include doit?
+        return self.func(factor_terms(self.args[0]))
 
 
 class Abs(Function):
