@@ -849,10 +849,6 @@ def _check_termination(factors, n, limitp1, use_trial, use_rho, use_pm1,
             limit = limitp1
         facs = factorint(base, limit, use_trial, use_rho, use_pm1,
                          verbose=False)
-        for b, e in facs.items():
-            if verbose:
-                print(factor_msg % (b, e))
-            factors[b] = exp*e
         raise StopIteration
 
     if isprime(n):
