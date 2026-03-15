@@ -828,16 +828,6 @@ class Or(LatticeOp, BooleanFunction):
         newargs = []
         rel = []
         args = BooleanFunction.binary_check_and_simplify(*args)
-        for x in args:
-            if x.is_Relational:
-                c = x.canonical
-                if c in rel:
-                    continue
-                nc = c.negated.canonical
-                if any(r == nc for r in rel):
-                    return [S.true]
-                rel.append(c)
-            newargs.append(x)
         return LatticeOp._new_args_filter(newargs, Or)
 
     def _eval_subs(self, old, new):
