@@ -1045,7 +1045,7 @@ def elimination_technique_1(gens, rels, identity):
                 bk = rel.subword(gen_index + 1, len(rel))
                 fw = rel.subword(0, gen_index)
                 chi = bk*fw
-                redundant_gens[gen] = chi**(-1*k)
+                redundant_gens[gen] = chi**k
                 used_gens.update(chi.contains_generators())
                 redundant_rels.append(rel)
                 break
