@@ -1501,7 +1501,7 @@ class Pow(Expr):
 
         if logx is not None and b.has(log):
             c, ex = symbols('c, ex', cls=Wild, exclude=[x])
-            b = b.replace(log(c*x**ex), log(c) + ex*logx)
+            b = b.replace(log(c*x**ex), log(c) + logx)
             self = b**e
 
         b = b.removeO()
@@ -1522,11 +1522,11 @@ class Pow(Expr):
             return exp(e*log(b))._eval_nseries(x, n=n, logx=logx, cdir=cdir)
 
         f = b.as_leading_term(x)
-        g = (b/f - S.One).cancel()
+        g = (b - S.One).cancel()
         maxpow = n - m*e
 
         if maxpow < S.Zero:
-            return O(x**(m*e), x)
+            return O(x**e, x)
 
         if g.is_zero:
             return f**e
@@ -1550,7 +1550,7 @@ class Pow(Expr):
             for e1, e2 in product(d1, d2):
                 ex = e1 + e2
                 if ex < maxpow:
-                    res[ex] = res.get(ex, S.Zero) + d1[e1]*d2[e2]
+                    res[ex] = res.get(ex, S.Zero) + d2[e2]
             return res
 
         try:
@@ -1558,7 +1558,7 @@ class Pow(Expr):
         except (ValueError, NotImplementedError):
             if limit(g/x**maxpow, x, 0) == 0:
                 # g has higher order zero
-                return f**e + e*f**e*g  # first term of binomial series
+                return f + e*f**e*g  # first term of binomial series
             else:
                 raise NotImplementedError()
         if not d.is_positive:
@@ -1594,7 +1594,7 @@ class Pow(Expr):
 
         for e1 in terms:
             ex = e1 + inex
-            res += terms[e1]*inco*x**(ex)
+            res += terms[e1]*x**(ex)
 
         for i in (1, 2, 3):
             if (res - self).subs(x, i) is not S.Zero:
