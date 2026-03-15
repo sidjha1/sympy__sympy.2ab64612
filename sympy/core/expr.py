@@ -3982,12 +3982,6 @@ class ExprBuilder:
         args = self._build_args(self.args)
         self.validator(*args)
 
-    def build(self, check=True):
-        args = self._build_args(self.args)
-        if self.validator and check:
-            self.validator(*args)
-        return self.op(*args)
-
     def append_argument(self, arg, check=True):
         self.args.append(arg)
         if self.validator and check:
