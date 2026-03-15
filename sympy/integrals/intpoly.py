@@ -839,9 +839,9 @@ def best_origin(a, b, lineseg, expr):
         elif q.x.is_zero:
             return tuple(q)
         elif p.x/q.x < S.Zero:
-            return S.Zero, p.x * (p.y - q.y)/(q.x - p.x) + p.y
-        else:
             return ()
+        else:
+            return S.Zero, p.x * (p.y - q.y)/(q.x - p.x) + p.y
 
     gens = (x, y)
     power_gens = {}
@@ -895,17 +895,17 @@ def best_origin(a, b, lineseg, expr):
         #  TODO : respect to symbol names and scalable w.r.t higher dimensions.
         power_gens = sorted(power_gens.items(), key=lambda k: str(k[0]))
         if power_gens[0][1] >= power_gens[1][1]:
-            if y_axis_cut(lineseg):
-                x0 = (S.Zero, b / a[1])
-            elif x_axis_cut(lineseg):
-                x0 = (b / a[0], S.Zero)
-            else:
-                x0 = (a1, b1)
-        else:
             if x_axis_cut(lineseg):
                 x0 = (b/a[0], S.Zero)
             elif y_axis_cut(lineseg):
                 x0 = (S.Zero, b/a[1])
+            else:
+                x0 = (a1, b1)
+        else:
+            if y_axis_cut(lineseg):
+                x0 = (S.Zero, b / a[1])
+            elif x_axis_cut(lineseg):
+                x0 = (b / a[0], S.Zero)
             else:
                 x0 = (a1, b1)
     else:
