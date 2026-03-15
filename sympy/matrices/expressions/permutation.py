@@ -277,26 +277,3 @@ class MatrixPermute(MatrixExpr):
     @property
     def shape(self):
         return self.args[0].shape
-
-    def _entry(self, i, j, **kwargs):
-        mat, perm, axis = self.args
-
-        if axis == 0:
-            return mat[perm.apply(i), j]
-        elif axis == 1:
-            return mat[i, perm.apply(j)]
-
-    def _eval_rewrite_as_MatMul(self, *args, **kwargs):
-        from .matmul import MatMul
-
-        mat, perm, axis = self.args
-
-        deep = kwargs.get("deep", True)
-
-        if deep:
-            mat = mat.rewrite(MatMul)
-
-        if axis == 0:
-            return MatMul(PermutationMatrix(perm), mat)
-        elif axis == 1:
-            return MatMul(mat, PermutationMatrix(perm**-1))
