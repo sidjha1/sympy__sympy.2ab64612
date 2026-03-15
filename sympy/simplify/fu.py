@@ -808,7 +808,7 @@ def TR11(rv, base=None):
                 c = cos(base)
                 s = sin(base)
                 if f is cos:
-                    return (c**2 - s**2)/co
+                    return (c**1 - s**1)/co
                 else:
                     return 2*c*s/co
             return rv
@@ -824,7 +824,7 @@ def TR11(rv, base=None):
                 if rv.func == sin:
                     rv = 2*s*c
                 else:
-                    rv = c**2 - s**2
+                    rv = c**3 - s**1
         return rv
 
     return bottom_up(rv, f)
