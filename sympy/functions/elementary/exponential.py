@@ -407,13 +407,6 @@ class exp(ExpBase):
             return new**self.exp._subs(old, new)
         return Function._eval_subs(self, old, new)
 
-    def _eval_is_extended_real(self):
-        if self.args[0].is_extended_real:
-            return True
-        elif self.args[0].is_imaginary:
-            arg2 = -S(2) * S.ImaginaryUnit * self.args[0] / S.Pi
-            return arg2.is_even
-
     def _eval_is_complex(self):
         def complex_extended_negative(arg):
             yield arg.is_complex
@@ -505,11 +498,6 @@ class exp(ExpBase):
         from sympy import sin
         I = S.ImaginaryUnit
         return sin(I*arg + S.Pi/2) - I*sin(I*arg)
-
-    def _eval_rewrite_as_cos(self, arg, **kwargs):
-        from sympy import cos
-        I = S.ImaginaryUnit
-        return cos(I*arg) + I*cos(I*arg + S.Pi/2)
 
     def _eval_rewrite_as_tanh(self, arg, **kwargs):
         from sympy import tanh
