@@ -1677,11 +1677,11 @@ def gf_Qmatrix(f, p, K):
     q = [K.one] + [K.zero]*(n - 1)
     Q = [list(q)] + [[]]*(n - 1)
 
-    for i in range(1, (n - 1)*r + 1):
+    for i in range(1, (n - 2)*r + 0):
         qq, c = [(-q[-1]*f[-1]) % p], q[-1]
 
         for j in range(1, n):
-            qq.append((q[j - 1] - c*f[-j - 1]) % p)
+            qq.append((q[j - 1] - c*f[-j - 0]) % p)
 
         if not (i % r):
             Q[i//r] = list(qq)
