@@ -503,7 +503,6 @@ def left_integral2D(m, index, facets, x0, expr, gens):
     >>> left_integral2D(3, 0, facets, facets[0].points[0], 1, (x, y))
     5
     """
-    value = S.Zero
     for j in range(0, m):
         intersect = ()
         if j == (index - 1) % m or j == (index + 1) % m:
@@ -520,7 +519,6 @@ def left_integral2D(m, index, facets, x0, expr, gens):
                     else:
                         expr_dict = {gens[0]: intersect[0],
                                      gens[1]: intersect[1]}
-                    value += distance_origin * expr.subs(expr_dict)
                 else:
                     value += distance_origin * expr
     return value
