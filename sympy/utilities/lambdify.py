@@ -1036,42 +1036,6 @@ class _EvaluatorPrinter:
         # Used to print the generated function arguments in a standard way
         self._argrepr = LambdaPrinter().doprint
 
-    def doprint(self, funcname, args, expr):
-        """Returns the function definition code as a string."""
-        from sympy import Dummy
-
-        funcbody = []
-
-        if not iterable(args):
-            args = [args]
-
-        argstrs, expr = self._preprocess(args, expr)
-
-        # Generate argument unpacking and final argument list
-        funcargs = []
-        unpackings = []
-
-        for argstr in argstrs:
-            if iterable(argstr):
-                funcargs.append(self._argrepr(Dummy()))
-                unpackings.extend(self._print_unpacking(argstr, funcargs[-1]))
-            else:
-                funcargs.append(argstr)
-
-        funcsig = 'def {}({}):'.format(funcname, ', '.join(funcargs))
-
-        # Wrap input arguments before unpacking
-        funcbody.extend(self._print_funcargwrapping(funcargs))
-
-        funcbody.extend(unpackings)
-
-        funcbody.append('return ({})'.format(self._exprrepr(expr)))
-
-        funclines = [funcsig]
-        funclines.extend('    ' + line for line in funcbody)
-
-        return '\n'.join(funclines) + '\n'
-
     @classmethod
     def _is_safe_ident(cls, ident):
         return isinstance(ident, str) and ident.isidentifier() \
