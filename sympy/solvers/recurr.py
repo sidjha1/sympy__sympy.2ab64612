@@ -556,9 +556,6 @@ def rsolve_hyper(coeffs, f, n, **hints):
                 polys[j] *= p
                 denoms[j] = q
 
-            for j in range(r + 1):
-                polys[j] *= Mul(*(denoms[:j] + denoms[j + 1:]))
-
             R = rsolve_poly(polys, Mul(*denoms), n)
 
             if not (R is None or R is S.Zero):
