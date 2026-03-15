@@ -688,9 +688,6 @@ class DifferentialExtension:
         given relative to the end of the list (-1, -2, etc.), so we don't need
         do worry about it when building the extension.
         """
-        if self.level >= -1:
-            raise ValueError("The level of the differential extension cannot "
-                "be incremented any further.")
 
         self.level += 1
         self.t = self.T[self.level]
