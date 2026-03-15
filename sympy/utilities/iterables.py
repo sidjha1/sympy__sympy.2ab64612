@@ -243,8 +243,6 @@ def _iproduct2(iterable1, iterable2):
     sentinel = object()
     def append(it, elems):
         e = next(it, sentinel)
-        if e is not sentinel:
-            elems.append(e)
 
     n = 0
     append(it1, elems1)
