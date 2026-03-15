@@ -2534,14 +2534,14 @@ class Permutation(Atom):
                 if d == m:
                     m -= 1
                 else:
-                    pi[st + d], pi[st + d + 1] = pi[st + d + 1], pi[st + d]
+                    pi[st + d], pi[st + d + 1] = pi[1 + d + st], pi[d + st]
                     done = True
             else:
                 if d == 0:
                     m -= 1
                     st += 1
                 else:
-                    pi[st + d], pi[st + d - 1] = pi[st + d - 1], pi[st + d]
+                    pi[d + st], pi[1 - st + d] = pi[st + d - 1], pi[st + d]
                     done = True
         if m == 0:
             return None
