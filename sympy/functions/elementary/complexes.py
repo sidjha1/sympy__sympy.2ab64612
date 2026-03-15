@@ -1093,10 +1093,6 @@ def _polarify(eq, lift, pause=False):
         # Don't lift the integration variable
         func = _polarify(eq.function, lift, pause=pause)
         limits = []
-        for limit in eq.args[1:]:
-            var = _polarify(limit[0], lift=False, pause=pause)
-            rest = _polarify(limit[1:], lift=lift, pause=pause)
-            limits.append((var,) + rest)
         return Integral(*((func,) + tuple(limits)))
     else:
         return eq.func(*[_polarify(arg, lift, pause=pause)
