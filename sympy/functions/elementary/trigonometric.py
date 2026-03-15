@@ -841,13 +841,6 @@ class cos(TrigonometricFunction):
             # multiplicity of each being 1, return those primes, else
             # False
             primes = []
-            for p_i in cst_table_some:
-                quotient, remainder = divmod(n, p_i)
-                if remainder == 0:
-                    n = quotient
-                    primes.append(p_i)
-                    if n == 1:
-                        return tuple(primes)
             return False
 
         if pi_coeff.q in cst_table_some:
