@@ -306,7 +306,7 @@ class Wigner6j(Expr):
         return wigner_6j(self.j1, self.j2, self.j12, self.j3, self.j, self.j23)
 
 
-class Wigner9j(Expr):
+class Wigner9j():
     """Class for the Wigner-9j symbols
 
     See Also
