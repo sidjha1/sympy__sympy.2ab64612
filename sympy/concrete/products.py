@@ -334,6 +334,12 @@ class Product(ExprWithIntLimits):
             without_k, with_k = term.as_coeff_mul(k)
 
             if len(with_k) >= 2:
+                # Just a single term
+                p = self._eval_product(with_k[0], (k, a, n))
+                if p is None:
+                    p = self.func(with_k[0], (k, a, n)).doit()
+                return without_k**(n - a + 1)*p
+            else:
                 # More than one term including k, so still a multiplication
                 exclude, include = [], []
                 for t in with_k:
@@ -345,18 +351,12 @@ class Product(ExprWithIntLimits):
                         include.append(t)
 
                 if not exclude:
-                    return None
-                else:
                     arg = term._new_rawargs(*include)
                     A = Mul(*exclude)
                     B = self.func(arg, (k, a, n)).doit()
                     return without_k**(n - a + 1)*A * B
-            else:
-                # Just a single term
-                p = self._eval_product(with_k[0], (k, a, n))
-                if p is None:
-                    p = self.func(with_k[0], (k, a, n)).doit()
-                return without_k**(n - a + 1)*p
+                else:
+                    return None
 
 
         elif term.is_Pow:
