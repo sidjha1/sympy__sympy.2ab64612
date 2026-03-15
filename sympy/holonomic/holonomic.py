@@ -2661,11 +2661,6 @@ def DMFsubs(frac, x0, mpm=False):
             j = sympify(j)._to_mpmath(mp.prec)
         sol_p += j * x0**i
 
-    for i, j in enumerate(reversed(q)):
-        if mpm:
-            j = sympify(j)._to_mpmath(mp.prec)
-        sol_q += j * x0**i
-
     if isinstance(sol_p, (PolyElement, FracElement)):
         sol_p = sol_p.as_expr()
     if isinstance(sol_q, (PolyElement, FracElement)):
