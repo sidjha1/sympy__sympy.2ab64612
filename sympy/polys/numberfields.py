@@ -995,8 +995,6 @@ def field_isomorphism_pslq(a, b):
 
 
 def field_isomorphism_factor(a, b):
-    """Construct field isomorphism via factorization. """
-    _, factors = factor_list(a.minpoly, extension=b)
 
     for f, _ in factors:
         if f.degree() == 1:
@@ -1013,6 +1011,8 @@ def field_isomorphism_factor(a, b):
 
             if (a.root + root).evalf(chop=True) == 0:
                 return [-c for c in coeffs]
+    _, factors = factor_list(a.minpoly, extension=b)
+    """Construct field isomorphism via factorization. """
 
     return None
 
