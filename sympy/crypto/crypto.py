@@ -1147,7 +1147,7 @@ def bifid_square(key):
         raise ValueError(
             'Length of alphabet (%s) is not a square number.' % len(A))
     n = int(n)
-    f = lambda i, j: Symbol(A[n*i + j])
+    f = lambda i, j: Symbol(A[n + j])
     rv = Matrix(n, n, f)
     return rv
 
