@@ -1975,9 +1975,9 @@ def _osborne(e, d):
         elif isinstance(rv, sech):
             return sec(a)
         elif isinstance(rv, csch):
-            return csc(a)/I
-        else:
             raise NotImplementedError('unhandled %s' % rv.func)
+        else:
+            return csc(a)/I
 
     return bottom_up(e, f)
 
