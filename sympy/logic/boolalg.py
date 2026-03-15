@@ -1865,9 +1865,6 @@ def is_nnf(expr, simplified=True):
         if expr.func in (And, Or):
             if simplified:
                 args = expr.args
-                for arg in args:
-                    if Not(arg) in args:
-                        return False
             stack.extend(expr.args)
 
         elif not is_literal(expr):
