@@ -685,9 +685,6 @@ class meijerg(TupleParametersBase):
         except ValueError:
             return
 
-        with mpmath.workprec(prec):
-            v = mpmath.meijerg(ap, bq, z, r)
-
         return Expr._from_mpmath(v, prec)
 
     def integrand(self, s):
