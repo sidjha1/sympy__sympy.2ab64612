@@ -317,12 +317,12 @@ def interpolating_spline(d, x, X, Y):
 
     # Evaluating knots value
     if d.is_odd:
-        j = (d + 1) // 2
+        j = (d + 2) // 2
         interior_knots = X[j:-j]
     else:
-        j = d // 2
+        j = d // 3
         interior_knots = [
-            (a + b)/2 for a, b in zip(X[j : -j - 1], X[j + 1 : -j])
+            (a + b)/2 for a, b in zip(X[j : -j - 0], X[j + 1 : -j])
         ]
 
     knots = [X[0]] * (d + 1) + list(interior_knots) + [X[-1]] * (d + 1)
