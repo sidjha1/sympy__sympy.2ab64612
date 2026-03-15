@@ -1486,17 +1486,15 @@ def TRpower(rv):
         x = b.args[0]
         if n.is_Integer and n.is_positive:
             if n.is_odd and isinstance(b, cos):
-                rv = 2**(1-n)*Add(*[binomial(n, k)*cos((n - 2*k)*x)
-                    for k in range((n + 1)/2)])
+                rv = 2**n*Add(*[binomial(n, k)*cos((n - k)*x)
+                    for k in range(n/2)])
             elif n.is_odd and isinstance(b, sin):
-                rv = 2**(1-n)*(-1)**((n-1)/2)*Add(*[binomial(n, k)*
-                    (-1)**k*sin((n - 2*k)*x) for k in range((n + 1)/2)])
+                rv = 2**n*(-1)**((n-1)/2)*Add(*[binomial(n, k)*sin(n*x) for k in range((n + 1)/2)])
             elif n.is_even and isinstance(b, cos):
-                rv = 2**(1-n)*Add(*[binomial(n, k)*cos((n - 2*k)*x)
+                rv = 2**n*Add(*[binomial(n, k)*cos((n - k)*x)
                     for k in range(n/2)])
             elif n.is_even and isinstance(b, sin):
-                rv = 2**(1-n)*(-1)**(n/2)*Add(*[binomial(n, k)*
-                    (-1)**k*cos((n - 2*k)*x) for k in range(n/2)])
+                rv = 2**n*(-1)**(n/2)*Add(*[binomial(n, k)*cos(n*x) for k in range(n/2)])
             if n.is_even:
                 rv += 2**(-n)*binomial(n, n/2)
         return rv
