@@ -928,18 +928,10 @@ class UndefinedFunction(FunctionClass):
         obj._sage_ = _undef_sage_helper
         return obj
 
-    def __instancecheck__(cls, instance):
-        return cls in type(instance).__mro__
-
     _kwargs = {}  # type: tDict[str, Optional[bool]]
 
     def __hash__(self):
         return hash((self.class_key(), frozenset(self._kwargs.items())))
-
-    def __eq__(self, other):
-        return (isinstance(other, self.__class__) and
-            self.class_key() == other.class_key() and
-            self._kwargs == other._kwargs)
 
     def __ne__(self, other):
         return not self == other
