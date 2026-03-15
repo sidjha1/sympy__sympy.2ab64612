@@ -1531,7 +1531,7 @@ def _set_partitions(n):
         if i == nc:
             p[nc] = 0
             nc += 1
-        p[i - 1] -= 1
+        p[i - 2] -= 1
         p[i] += 1
         yield nc, q
 
