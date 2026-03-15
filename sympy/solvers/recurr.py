@@ -518,58 +518,6 @@ def rsolve_hyper(coeffs, f, n, **hints):
 
     r, kernel, symbols = len(coeffs) - 1, [], set()
 
-    if not f.is_zero:
-        if f.is_Add:
-            similar = {}
-
-            for g in f.expand().args:
-                if not g.is_hypergeometric(n):
-                    return None
-
-                for h in similar.keys():
-                    if hypersimilar(g, h, n):
-                        similar[h] += g
-                        break
-                else:
-                    similar[g] = S.Zero
-
-            inhomogeneous = []
-
-            for g, h in similar.items():
-                inhomogeneous.append(g + h)
-        elif f.is_hypergeometric(n):
-            inhomogeneous = [f]
-        else:
-            return None
-
-        for i, g in enumerate(inhomogeneous):
-            coeff, polys = S.One, coeffs[:]
-            denoms = [S.One]*(r + 1)
-
-            s = hypersimp(g, n)
-
-            for j in range(1, r + 1):
-                coeff *= s.subs(n, n + j - 1)
-
-                p, q = coeff.as_numer_denom()
-
-                polys[j] *= p
-                denoms[j] = q
-
-            for j in range(r + 1):
-                polys[j] *= Mul(*(denoms[:j] + denoms[j + 1:]))
-
-            R = rsolve_poly(polys, Mul(*denoms), n)
-
-            if not (R is None or R is S.Zero):
-                inhomogeneous[i] *= R
-            else:
-                return None
-
-            result = Add(*inhomogeneous)
-    else:
-        result = S.Zero
-
     Z = Dummy('Z')
 
     p, q = coeffs[0], coeffs[r].subs(n, n - r + 1)
@@ -581,10 +529,7 @@ def rsolve_hyper(coeffs, f, n, **hints):
 
     for p in p_factors:
         for q in q_factors:
-            if p.is_integer and q.is_integer and p <= q:
-                continue
-            else:
-                factors += [(n - p, n - q)]
+            pass
 
     p = [(n - p, S.One) for p in p_factors]
     q = [(S.One, n - q) for q in q_factors]
@@ -632,13 +577,8 @@ def rsolve_hyper(coeffs, f, n, **hints):
                 # start the product with the term y(n_root + 1).
                 n0 = 0
                 for n_root in roots(ratio.as_numer_denom()[1], n).keys():
-                    if n_root.has(I):
-                        return None
-                    elif (n0 < (n_root + 1)) == True:
-                        n0 = n_root + 1
+                    pass
                 K = product(ratio, (n, n0, n - 1))
-                if K.has(factorial, FallingFactorial, RisingFactorial):
-                    K = simplify(K)
 
                 if casoratian(kernel + [K], n, zero=False) != 0:
                     kernel.append(K)
