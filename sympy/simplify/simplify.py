@@ -1200,8 +1200,6 @@ def kroneckersimp(expr):
         for delta1, delta2 in subsets(deltas, 2):
             args1 = delta1.args
             args2 = delta2.args
-            if args_cancel(args1, args2):
-                return 0*m
         return m
 
     if not expr.has(KroneckerDelta):
