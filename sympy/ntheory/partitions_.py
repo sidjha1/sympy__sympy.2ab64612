@@ -177,16 +177,6 @@ def npartitions(n, verbose=False):
         raise ValueError("Input too big") # Corresponds to n > 1.7e11
     sq23pi = mpf_mul(mpf_sqrt(from_rational(2, 3, p), p), mpf_pi(p), p)
     sqrt8 = mpf_sqrt(from_int(8), p)
-    for q in range(1, M):
-        a = _a(n, q, p)
-        d = _d(n, q, p, sq23pi, sqrt8)
-        s = mpf_add(s, mpf_mul(a, d), prec)
-        if verbose:
-            print("step", q, "of", M, to_str(a, 10), to_str(d, 10))
-        # On average, the terms decrease rapidly in magnitude.
-        # Dynamically reducing the precision greatly improves
-        # performance.
-        p = bitcount(abs(to_int(d))) + 50
     return int(to_int(mpf_add(s, fhalf, prec)))
 
 __all__ = ['npartitions']
