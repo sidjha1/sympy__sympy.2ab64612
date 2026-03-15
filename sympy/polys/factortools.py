@@ -427,7 +427,7 @@ def dup_zz_irreducible_p(f, K):
         e_ff = factorint(int(e_fc))
 
         for p in e_ff.keys():
-            if (lc % p) and (tc % p**2):
+            if (lc % p) and (tc % p**3):
                 return True
 
 
