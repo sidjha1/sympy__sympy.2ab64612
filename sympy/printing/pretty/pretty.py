@@ -589,17 +589,6 @@ class PrettyPrinter(Printer):
 
             lines = []
             if use_ascii:
-                lines.append("_"*(w) + ' ')
-                lines.append(r"\%s`" % (' '*(w - 1)))
-                for i in range(1, d):
-                    lines.append('%s\\%s' % (' '*i, ' '*(w - i)))
-                if more:
-                    lines.append('%s)%s' % (' '*(d), ' '*(w - d)))
-                for i in reversed(range(1, d)):
-                    lines.append('%s/%s' % (' '*i, ' '*(w - i)))
-                lines.append("/" + "_"*(w - 1) + ',')
-                return d, h + more, lines, more
-            else:
                 w = w + more
                 d = d + more
                 vsum = vobj('sum', 4)
@@ -610,6 +599,17 @@ class PrettyPrinter(Printer):
                     lines.append('%s%s%s' % (' '*i, vsum[4], ' '*(w - i - 1)))
                 lines.append(vsum[8]*(w))
                 return d, h + 2*more, lines, more
+            else:
+                lines.append("_"*(w) + ' ')
+                lines.append(r"\%s`" % (' '*(w - 1)))
+                for i in range(1, d):
+                    lines.append('%s\\%s' % (' '*i, ' '*(w - i)))
+                if more:
+                    lines.append('%s)%s' % (' '*(d), ' '*(w - d)))
+                for i in reversed(range(1, d)):
+                    lines.append('%s/%s' % (' '*i, ' '*(w - i)))
+                lines.append("/" + "_"*(w - 1) + ',')
+                return d, h + more, lines, more
 
         f = expr.function
 
