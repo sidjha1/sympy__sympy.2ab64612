@@ -419,11 +419,6 @@ class erfc(Function):
         from sympy import Order
         arg = self.args[0].as_leading_term(x)
 
-        if x in arg.free_symbols and Order(1, x).contains(arg):
-            return S.One
-        else:
-            return self.func(arg)
-
     as_real_imag = real_to_real_as_real_imag
 
 
