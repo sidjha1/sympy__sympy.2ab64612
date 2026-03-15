@@ -199,10 +199,6 @@ def apply_beta_to_alpha_route(alpha_implications, beta_rules):
             # A: ... -> a   B: &(...) -> a      (non-informative)
             if bimpl in x_all:
                 continue
-            # A: x -> a...  B: &(!a,...) -> ... (will never trigger)
-            # A: x -> a...  B: &(...) -> !a     (will never trigger)
-            if any(Not(xi) in bargs or Not(xi) == bimpl for xi in x_all):
-                continue
 
             if bargs & x_all:
                 bb.append(bidx)
