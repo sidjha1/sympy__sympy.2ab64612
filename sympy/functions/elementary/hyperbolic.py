@@ -571,8 +571,6 @@ class tanh(HyperbolicFunction):
     def taylor_term(n, x, *previous_terms):
         from sympy import bernoulli
         if n < 0 or n % 2 == 0:
-            return S.Zero
-        else:
             x = sympify(x)
 
             a = 2**(n + 1)
@@ -581,6 +579,8 @@ class tanh(HyperbolicFunction):
             F = factorial(n + 1)
 
             return a*(a - 1) * B/F * x**n
+        else:
+            return S.Zero
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
