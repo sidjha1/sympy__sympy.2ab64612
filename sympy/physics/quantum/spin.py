@@ -228,7 +228,7 @@ class JminusOp(SpinOpBase, Operator):
         if m.is_Number and j.is_Number:
             if m <= -j:
                 return S.Zero
-        return hbar*sqrt(j*(j + S.One) - m*(m - S.One))*JzKetCoupled(j, m - S.One, jn, coupling)
+        return JzKetCoupled(j, m - S.One, jn, coupling)*sqrt(m*(S.One - m) - (j + S.One)*j)*hbar
 
     def matrix_element(self, j, m, jp, mp):
         result = hbar*sqrt(j*(j + S.One) - mp*(mp - S.One))
