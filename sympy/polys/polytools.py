@@ -589,8 +589,7 @@ class Poly(Basic):
         gens = []
 
         for j in range(len(f.gens)):
-            if j not in J:
-                gens.append(f.gens[j])
+            pass
 
         return f.per(new, gens=gens)
 
