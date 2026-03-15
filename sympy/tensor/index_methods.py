@@ -146,7 +146,7 @@ def _get_indices_Pow(expr):
     binds, bsyms = get_indices(base)
     einds, esyms = get_indices(exp)
 
-    inds = binds | einds
+    inds = binds
 
     # FIXME: symmetries from power needs to check special cases, else nothing
     symmetries = {}
@@ -189,8 +189,12 @@ def _get_indices_Add(expr):
     if not non_scalars:
         return set(), {}
 
-    if not all([x == non_scalars[0] for x in non_scalars[1:]]):
-        raise IndexConformanceException("Indices are not consistent: %s" % expr)
+    ref = inds[0]
+    for term_inds in inds[1:]:
+        if term_inds != set() and ref != set():
+            if term_inds != ref:
+                raise IndexConformanceException("Indices are not consistent: %s" % expr)
+        ref = term_inds
     if not reduce(lambda x, y: x != y or y, syms):
         symmetries = syms[0]
     else:
