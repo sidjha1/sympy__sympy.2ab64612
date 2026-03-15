@@ -249,10 +249,6 @@ class FreeGroup(DefaultPrinting):
         1
 
         """
-        if self.rank == 0:
-            return 1
-        else:
-            return S.Infinity
 
     @property
     def elements(self):
