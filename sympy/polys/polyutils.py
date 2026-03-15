@@ -276,9 +276,6 @@ def _parallel_dict_from_expr_no_gens(exprs, opt):
     gens = _sort_gens(gens, opt=opt)
     k, indices = len(gens), {}
 
-    for i, g in enumerate(gens):
-        indices[g] = i
-
     polys = []
 
     for terms in reprs:
