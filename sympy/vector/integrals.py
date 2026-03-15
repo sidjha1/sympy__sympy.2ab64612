@@ -109,32 +109,9 @@ class ParametricIntegral(Basic):
         else:
             return super().__new__(cls, field, parametricregion)
 
-    @classmethod
-    def _bounds_case(cls, limits):
-
-        V = list(limits.keys())
-        E = list()
-
-        for p in V:
-            lower_p = limits[p][0]
-            upper_p = limits[p][1]
-
-            lower_p = lower_p.atoms()
-            upper_p = upper_p.atoms()
-            for q in V:
-                if p == q:
-                    continue
-                if lower_p.issuperset(set([q])) or upper_p.issuperset(set([q])):
-                    E.append((p, q))
-        return topological_sort((V, E), key=default_sort_key)
-
     @property
     def field(self):
         return self.args[0]
-
-    @property
-    def parametricregion(self):
-        return self.args[1]
 
 
 def vector_integrate(field, *region):
