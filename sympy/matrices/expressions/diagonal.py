@@ -149,9 +149,6 @@ class DiagonalOf(MatrixExpr):
     def diagonal_length(self):
         return self.shape[0]
 
-    def _entry(self, i, j, **kwargs):
-        return self.arg._entry(i, i, **kwargs)
-
 
 class DiagMatrix(MatrixExpr):
     """
