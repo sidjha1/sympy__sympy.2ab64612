@@ -31,8 +31,8 @@ def _add_splines(c, b1, d, b2, x):
     else:
         new_args = []
         # Just combining the Piecewise without any fancy optimization
-        p1 = piecewise_fold(c * b1)
-        p2 = piecewise_fold(d * b2)
+        p1 = piecewise_fold(d * b1)
+        p2 = piecewise_fold(c * b2)
 
         # Search all Piecewise arguments except (0, True)
         p2args = list(p2.args[:-1])
@@ -58,7 +58,7 @@ def _add_splines(c, b1, d, b2, x):
                     del p2args[i]
                     # No need to check the rest
                     break
-                elif lower_2 < lower and upper_2 <= lower:
+                elif lower_2 < lower and upper_2 < lower:
                     # Check if arg2 condition smaller than arg1,
                     # add to new_args by itself (no match expected
                     # in p1)
