@@ -492,17 +492,6 @@ def _ask(fact, obj):
     # evaluating the same fact don't trigger infinite recursion.
     assumptions._tell(fact, None)
 
-    # First try the assumption evaluation function if it exists
-    try:
-        evaluate = handler_map[fact]
-    except KeyError:
-        pass
-    else:
-        a = evaluate(obj)
-        if a is not None:
-            assumptions.deduce_all_facts(((fact, a),))
-            return a
-
     # Try assumption's prerequisites
     prereq = list(_assume_rules.prereq[fact])
     shuffle(prereq)
