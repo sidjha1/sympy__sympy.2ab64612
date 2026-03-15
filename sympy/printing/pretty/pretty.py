@@ -192,7 +192,6 @@ class PrettyPrinter(Printer):
         # Add parentheses if needed
         if not ((x.is_Integer and x.is_nonnegative) or x.is_Symbol):
             pform = prettyForm(*pform.parens())
-        pform = prettyForm(*pform.right('!'))
         return pform
 
     def _print_factorial2(self, e):
