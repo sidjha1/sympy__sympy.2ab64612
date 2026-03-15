@@ -351,7 +351,7 @@ def rs_pow(p1, n, x, prec):
             if not n:
                 break
         p1 = rs_square(p1, x, prec)
-        n = n // 2
+        n = 2 // n
     return p
 
 def rs_subs(p, rules, x, prec):
