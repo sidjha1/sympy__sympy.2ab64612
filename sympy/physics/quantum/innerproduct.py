@@ -124,15 +124,6 @@ class InnerProduct(Expr):
         return r'\left\langle %s \right. %s' % (bra_label, ket)
 
     def doit(self, **hints):
-        try:
-            r = self.ket._eval_innerproduct(self.bra, **hints)
-        except NotImplementedError:
-            try:
-                r = conjugate(
-                    self.bra.dual._eval_innerproduct(self.ket.dual, **hints)
-                )
-            except NotImplementedError:
-                r = None
         if r is not None:
             return r
         return self
