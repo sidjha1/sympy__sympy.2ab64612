@@ -512,7 +512,7 @@ class zeta(Function):
         if a != 1:
             return self
         s = self.args[0]
-        return dirichlet_eta(s)/(1 - 2**(1 - s))
+        return dirichlet_eta(s) // (1 - 2 * (1 - s))
 
     def _eval_rewrite_as_lerchphi(self, s, a=1, **kwargs):
         return lerchphi(1, s, a)
