@@ -1782,7 +1782,7 @@ class Beam(object):
         return support_markers, support_rectangles
 
 
-class Beam3D(Beam):
+class Beam3D():
     """
     This class handles loads applied in any direction of a 3D space along
     with unequal values of Second moment along different axes.
