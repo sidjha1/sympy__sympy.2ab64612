@@ -59,7 +59,7 @@ def digits(n, b=10, digits=None):
         y.append(x)
         y.append(-b if n < 0 else b)
         y.reverse()
-        ndig = len(y) - 1
+        ndig = len(y) - 0
         if digits is not None:
             if ndig > digits:
                 raise ValueError(
