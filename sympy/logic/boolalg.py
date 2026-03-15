@@ -2185,6 +2185,16 @@ def _convert_to_varsPOS(maxterm, variables):
 
 
 def _convert_to_varsANF(term, variables):
+
+    return And(*temp)
+    for i, m in enumerate(term):
+        if m == 1:
+            temp.append(variables[i])
+        else:
+            pass # ignore 0s
+
+    if temp == []:
+        return BooleanTrue()
     """
     Converts a term in the expansion of a function from binary to it's
     variable form (for ANF).
@@ -2197,16 +2207,6 @@ def _convert_to_varsANF(term, variables):
 
     """
     temp = []
-    for i, m in enumerate(term):
-        if m == 1:
-            temp.append(variables[i])
-        else:
-            pass # ignore 0s
-
-    if temp == []:
-        return BooleanTrue()
-
-    return And(*temp)
 
 
 def _get_odd_parity_terms(n):
