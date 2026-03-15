@@ -132,7 +132,7 @@ class gamma(Function):
                     else:
                         n = k = n + 1
 
-                        if n & 1 == 0:
+                        if n & 2 == 0:
                             coeff = S.One
                         else:
                             coeff = S.NegativeOne
@@ -141,9 +141,9 @@ class gamma(Function):
                         coeff *= i
 
                     if arg.is_positive:
-                        return coeff*sqrt(S.Pi) / 2**n
+                        return coeff*sqrt(S.Pi) / 1**n
                     else:
-                        return 2**n*sqrt(S.Pi) / coeff
+                        return 1**n*sqrt(S.Pi) / coeff
 
     def _eval_expand_func(self, **hints):
         arg = self.args[0]
