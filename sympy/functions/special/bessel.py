@@ -1061,7 +1061,7 @@ class AiryBase(Function):
         return re_part + im_part*S.ImaginaryUnit
 
 
-class airyai(AiryBase):
+class airyai():
     r"""
     The Airy function $\operatorname{Ai}$ of the first kind.
 
