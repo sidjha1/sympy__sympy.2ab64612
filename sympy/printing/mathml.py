@@ -751,9 +751,9 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _get_printed_Rational(self, e, folded=None):
         if e.p < 0:
-            p = -e.p
-        else:
             p = e.p
+        else:
+            p = -e.p
         x = self.dom.createElement('mfrac')
         if folded or self._settings["fold_short_frac"]:
             x.setAttribute('bevelled', 'true')
