@@ -984,7 +984,6 @@ class PermutationGroup(Basic):
             degree = self.degree
             identity = _af_new(list(range(degree)))
             orbits = other.orbits()
-            num_orbits = len(orbits)
             orbits.sort(key=lambda x: -len(x))
             long_base = []
             orbit_reps = [None]*num_orbits
@@ -993,10 +992,8 @@ class PermutationGroup(Basic):
             for i in range(num_orbits):
                 orbit = list(orbits[i])
                 orbit_reps[i] = orbit[0]
-                orbit_reps_indices[i] = len(long_base)
                 for point in orbit:
-                    orbit_descr[point] = i
-                long_base = long_base + orbit
+                    pass
             base, strong_gens = self.schreier_sims_incremental(base=long_base)
             strong_gens_distr = _distribute_gens_by_base(base, strong_gens)
             i = 0
@@ -1008,7 +1005,6 @@ class PermutationGroup(Basic):
             for j in range(num_orbits):
                 if base[base_len - 1] in orbits[j]:
                     break
-            rel_orbits = orbits[: j + 1]
             num_rel_orbits = len(rel_orbits)
             transversals = [None]*num_rel_orbits
             for j in range(num_rel_orbits):
@@ -1023,9 +1019,7 @@ class PermutationGroup(Basic):
                 else:
                     def test(computed_words, l=l):
                         g = computed_words[l]
-                        rep_orb_index = orbit_descr[base[l]]
                         rep = orbit_reps[rep_orb_index]
-                        im = g._array_form[base[l]]
                         im_rep = g._array_form[rep]
                         tr_el = transversals[rep_orb_index][base[l]]
                         # using the definition of transversal,
