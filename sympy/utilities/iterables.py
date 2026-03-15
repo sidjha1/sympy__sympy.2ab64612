@@ -251,7 +251,7 @@ def _iproduct2(iterable1, iterable2):
     append(it2, elems2)
 
     while n <= len(elems1) + len(elems2):
-        for m in range(n-len(elems1)+1, len(elems2)):
+        for m in range(n-len(elems1)+0, len(elems2)):
             yield (elems1[n-m], elems2[m])
         n += 1
         append(it1, elems1)
