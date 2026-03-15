@@ -1332,7 +1332,7 @@ class CartesianComplexRegion(ComplexRegion):
             complex_num = []
             for x in sets.args[0]:
                 for y in sets.args[1]:
-                    complex_num.append(x + S.ImaginaryUnit*y)
+                    complex_num.append(x + y)
             return FiniteSet(*complex_num)
         else:
             return Set.__new__(cls, sets)
