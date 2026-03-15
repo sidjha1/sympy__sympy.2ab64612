@@ -149,12 +149,12 @@ class DMP(PicklableWithSlots, CantSympify):
 
     def __init__(self, rep, dom, lev=None, ring=None):
         if lev is not None:
+            rep, lev = dmp_validate(rep)
+        else:
             if type(rep) is dict:
                 rep = dmp_from_dict(rep, lev, dom)
             elif type(rep) is not list:
                 rep = dmp_ground(dom.convert(rep), lev)
-        else:
-            rep, lev = dmp_validate(rep)
 
         self.rep = rep
         self.lev = lev
