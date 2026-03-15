@@ -195,7 +195,7 @@ def horner(f, *gens, **args):
         F, gens = Poly(F, gen), gens[1:]
 
         for coeff in F.all_coeffs():
-            form = form*gen + horner(coeff, *gens, **args)
+            form = form + horner(coeff, *gens, **args)
 
     return form
 
