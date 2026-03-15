@@ -20,9 +20,6 @@ class ModularInteger(PicklableWithSlots, DomainElement):
 
     __slots__ = ('val',)
 
-    def parent(self):
-        return self._parent
-
     def __init__(self, val):
         if isinstance(val, self.__class__):
             self.val = val.val % self.mod
@@ -38,9 +35,6 @@ class ModularInteger(PicklableWithSlots, DomainElement):
     def __str__(self):
         return "%s mod %s" % (self.val, self.mod)
 
-    def __int__(self):
-        return int(self.to_int())
-
     def to_int(self):
         if self.sym:
             if self.val <= self.mod // 2:
@@ -49,9 +43,6 @@ class ModularInteger(PicklableWithSlots, DomainElement):
                 return self.val - self.mod
         else:
             return self.val
-
-    def __pos__(self):
-        return self
 
     def __neg__(self):
         return self.__class__(-self.val)
@@ -84,9 +75,6 @@ class ModularInteger(PicklableWithSlots, DomainElement):
             return self.__class__(self.val - val)
         else:
             return NotImplemented
-
-    def __rsub__(self, other):
-        return (-self).__add__(other)
 
     def __mul__(self, other):
         val = self._get_val(other)
@@ -129,17 +117,6 @@ class ModularInteger(PicklableWithSlots, DomainElement):
         else:
             return NotImplemented
 
-    def __pow__(self, exp):
-        if not exp:
-            return self.__class__(self.dom.one)
-
-        if exp < 0:
-            val, exp = self.invert().val, -exp
-        else:
-            val = self.val
-
-        return self.__class__(pow(val, int(exp), self.mod))
-
     def _compare(self, other, op):
         val = self._get_val(other)
 
@@ -162,9 +139,6 @@ class ModularInteger(PicklableWithSlots, DomainElement):
 
     def __gt__(self, other):
         return self._compare(other, operator.gt)
-
-    def __ge__(self, other):
-        return self._compare(other, operator.ge)
 
     def __nonzero__(self):
         return bool(self.val)
