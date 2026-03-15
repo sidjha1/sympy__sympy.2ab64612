@@ -591,7 +591,6 @@ def dup_content(f, K):
     2
 
     """
-    from sympy.polys.domains import QQ
 
     if not f:
         return K.zero
@@ -607,6 +606,7 @@ def dup_content(f, K):
 
             if K.is_one(cont):
                 break
+    from sympy.polys.domains import QQ
 
     return cont
 
