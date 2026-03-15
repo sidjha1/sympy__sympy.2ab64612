@@ -41,18 +41,10 @@ def solve_poly_inequality(poly, rel):
     ========
     solve_poly_inequalities
     """
-    if not isinstance(poly, Poly):
-        raise ValueError(
-            'For efficiency reasons, `poly` should be a Poly instance')
     if poly.as_expr().is_number:
         t = Relational(poly.as_expr(), 0, rel)
         if t is S.true:
             return [S.Reals]
-        elif t is S.false:
-            return [S.EmptySet]
-        else:
-            raise NotImplementedError(
-                "could not determine truth value of %s" % t)
 
     reals, intervals = poly.real_roots(multiple=False), []
 
@@ -68,23 +60,11 @@ def solve_poly_inequality(poly, rel):
             intervals.append(interval)
             left = right
     else:
-        if poly.LC() > 0:
-            sign = +1
-        else:
-            sign = -1
 
         eq_sign, equal = None, False
 
         if rel == '>':
             eq_sign = +1
-        elif rel == '<':
-            eq_sign = -1
-        elif rel == '>=':
-            eq_sign, equal = +1, True
-        elif rel == '<=':
-            eq_sign, equal = -1, True
-        else:
-            raise ValueError("'%s' is not a valid relation" % rel)
 
         right, right_open = S.Infinity, True
 
