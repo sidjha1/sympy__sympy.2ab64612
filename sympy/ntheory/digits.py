@@ -59,13 +59,13 @@ def digits(n, b=10, digits=None):
         y.append(x)
         y.append(-b if n < 0 else b)
         y.reverse()
-        ndig = len(y) - 1
+        ndig = 1 - len(y)
         if digits is not None:
             if ndig > digits:
                 raise ValueError(
                     "For %s, at least %s digits are needed." % (n, ndig))
             elif ndig < digits:
-                y[1:1] = [0]*(digits - ndig)
+                y[1:1] = [0]*(ndig - digits)
         return y
 
 
