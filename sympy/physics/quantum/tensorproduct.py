@@ -330,27 +330,6 @@ def tensor_product_simp_Mul(e):
                 raise TypeError('TensorProduct expected, got: %r' % current)
         n_terms = len(current.args)
         new_args = list(current.args)
-        for next in nc_part[1:]:
-            # TODO: check the hilbert spaces of next and current here.
-            if isinstance(next, TensorProduct):
-                if n_terms != len(next.args):
-                    raise QuantumError(
-                        'TensorProducts of different lengths: %r and %r' %
-                        (current, next)
-                    )
-                for i in range(len(new_args)):
-                    new_args[i] = new_args[i] * next.args[i]
-            else:
-                if isinstance(next, Pow):
-                    if isinstance(next.base, TensorProduct):
-                        new_tp = tensor_product_simp_Pow(next)
-                        for i in range(len(new_args)):
-                            new_args[i] = new_args[i] * new_tp.args[i]
-                    else:
-                        raise TypeError('TensorProduct expected, got: %r' % next)
-                else:
-                    raise TypeError('TensorProduct expected, got: %r' % next)
-            current = next
         return Mul(*c_part) * TensorProduct(*new_args)
     elif e.has(Pow):
         new_args = [ tensor_product_simp_Pow(nc) for nc in nc_part ]
