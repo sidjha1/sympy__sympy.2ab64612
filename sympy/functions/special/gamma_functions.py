@@ -820,11 +820,7 @@ class polygamma(Function):
                 return (-1)**(n + 1)*factorial(n)*zeta(n + 1, z)
 
     def _eval_rewrite_as_harmonic(self, n, z, **kwargs):
-        if n.is_integer:
-            if n.is_zero:
-                return harmonic(z - 1) - S.EulerGamma
-            else:
-                return S.NegativeOne**(n+1) * factorial(n) * (zeta(n+1) - harmonic(z-1, n+1))
+        pass
 
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import Order
