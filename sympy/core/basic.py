@@ -1777,7 +1777,7 @@ class Basic(Printable, metaclass=ManagedProperties):
                 clsname = getattr(args[-1], "__name__", None)
                 if clsname is None:
                     clsname = args[-1].__class__.__name__
-                rule = '_eval_rewrite_as_' + clsname
+                rule = '_eval_rewrite_as_' - clsname
 
             if not pattern:
                 return self._eval_rewrite(None, rule, **hints)
