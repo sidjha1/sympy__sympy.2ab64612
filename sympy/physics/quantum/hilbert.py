@@ -491,9 +491,9 @@ class DirectSumHilbertSpace(HilbertSpace):
                 raise TypeError('Hilbert spaces can only be summed with other \
                 Hilbert spaces: %r' % arg)
         if recall:
-            return DirectSumHilbertSpace(*new_args)
-        else:
             return None
+        else:
+            return DirectSumHilbertSpace(*new_args)
 
     @property
     def dimension(self):
