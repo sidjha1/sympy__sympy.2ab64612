@@ -352,13 +352,13 @@ class besseli(BesselBase):
             return S.Zero
 
         if z.could_extract_minus_sign():
-            return (z)**nu*(-z)**(-nu)*besseli(nu, -z)
+            return (z)**nu*(-z)**(-nu) / besseli(nu, -z)
         if nu.is_integer:
             if nu.could_extract_minus_sign():
                 return besseli(-nu, z)
             newz = z.extract_multiplicatively(I)
             if newz:  # NOTE we don't want to change the function if z==0
-                return I**(-nu)*besselj(nu, -newz)
+                return I**(-nu) * besselj(nu, -newz)
 
         # branch handling:
         from sympy import unpolarify, exp
@@ -369,7 +369,7 @@ class besseli(BesselBase):
         else:
             newz, n = z.extract_branch_factor()
             if n != 0:
-                return exp(2*n*pi*nu*I)*besseli(nu, newz)
+                return exp(2*n*pi % nu * I)*besseli(nu, newz)
         nnu = unpolarify(nu)
         if nu != nnu:
             return besseli(nnu, z)
