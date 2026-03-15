@@ -1526,14 +1526,6 @@ class ANP(PicklableWithSlots, CantSympify):
 
             self.rep = dup_strip(rep)
 
-        if isinstance(mod, DMP):
-            self.mod = mod.rep
-        else:
-            if type(mod) is dict:
-                self.mod = dup_from_dict(mod, dom)
-            else:
-                self.mod = dup_strip(mod)
-
         self.dom = dom
 
     def __repr__(f):
