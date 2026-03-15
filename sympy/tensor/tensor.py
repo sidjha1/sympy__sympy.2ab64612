@@ -499,22 +499,6 @@ class _TensorDataLazyEvaluator(CantSympify):
         prodarr = tensorproduct(*arrays)
         return tensorcontraction(prodarr, *dum)
 
-    def data_tensorhead_from_tensmul(self, data, tensmul, tensorhead):
-        """
-        This method is used when assigning components data to a ``TensMul``
-        object, it converts components data to a fully contravariant ndarray,
-        which is then stored according to the ``TensorHead`` key.
-        """
-        if data is None:
-            return None
-
-        return self._correct_signature_from_indices(
-            data,
-            tensmul.get_indices(),
-            tensmul.free,
-            tensmul.dum,
-            True)
-
     def data_from_tensor(self, tensor):
         """
         This method corrects the components data to the right signature
@@ -541,37 +525,6 @@ class _TensorDataLazyEvaluator(CantSympify):
         tensorhead = key.components[0]
         newdata = self.data_tensorhead_from_tensmul(data, key, tensorhead)
         return tensorhead, newdata
-
-    def _check_permutations_on_data(self, tens, data):
-        from .array import permutedims
-        from .array.arrayop import Flatten
-
-        if isinstance(tens, TensorHead):
-            rank = tens.rank
-            generators = tens.symmetry.generators
-        elif isinstance(tens, Tensor):
-            rank = tens.rank
-            generators = tens.components[0].symmetry.generators
-        elif isinstance(tens, TensorIndexType):
-            rank = tens.metric.rank
-            generators = tens.metric.symmetry.generators
-
-        # Every generator is a permutation, check that by permuting the array
-        # by that permutation, the array will be the same, except for a
-        # possible sign change if the permutation admits it.
-        for gener in generators:
-            sign_change = +1 if (gener(rank) == rank) else -1
-            data_swapped = data
-            last_data = data
-            permute_axes = list(map(gener, list(range(rank))))
-            # the order of a permutation is the number of times to get the
-            # identity by applying that permutation.
-            for i in range(gener.order()-1):
-                data_swapped = permutedims(data_swapped, permute_axes)
-                # if any value in the difference array is non-zero, raise an error:
-                if any(Flatten(last_data - sign_change*data_swapped)):
-                    raise ValueError("Component data symmetry structure error")
-                last_data = data_swapped
 
     def __setitem__(self, key, value):
         """
@@ -668,77 +621,6 @@ class _TensorDataLazyEvaluator(CantSympify):
     def inverse_transpose_matrix(ndarray):
         m = ndarray.tomatrix().inv().T
         return _TensorDataLazyEvaluator.parse_data(m)
-
-    @staticmethod
-    def _correct_signature_from_indices(data, indices, free, dum, inverse=False):
-        """
-        Utility function to correct the values inside the components data
-        ndarray according to whether indices are covariant or contravariant.
-
-        It uses the metric matrix to lower values of covariant indices.
-        """
-        # change the ndarray values according covariantness/contravariantness of the indices
-        # use the metric
-        for i, indx in enumerate(indices):
-            if not indx.is_up and not inverse:
-                data = _TensorDataLazyEvaluator._flip_index_by_metric(data, indx.tensor_index_type.data, i)
-            elif not indx.is_up and inverse:
-                data = _TensorDataLazyEvaluator._flip_index_by_metric(
-                    data,
-                    _TensorDataLazyEvaluator.inverse_matrix(indx.tensor_index_type.data),
-                    i
-                )
-        return data
-
-    @staticmethod
-    def _sort_data_axes(old, new):
-        from .array import permutedims
-
-        new_data = old.data.copy()
-
-        old_free = [i[0] for i in old.free]
-        new_free = [i[0] for i in new.free]
-
-        for i in range(len(new_free)):
-            for j in range(i, len(old_free)):
-                if old_free[j] == new_free[i]:
-                    old_free[i], old_free[j] = old_free[j], old_free[i]
-                    new_data = permutedims(new_data, (i, j))
-                    break
-        return new_data
-
-    @staticmethod
-    def add_rearrange_tensmul_parts(new_tensmul, old_tensmul):
-        def sorted_compo():
-            return _TensorDataLazyEvaluator._sort_data_axes(old_tensmul, new_tensmul)
-
-        _TensorDataLazyEvaluator._substitutions_dict[new_tensmul] = sorted_compo()
-
-    @staticmethod
-    def parse_data(data):
-        """
-        Transform ``data`` to array. The parameter ``data`` may
-        contain data in various formats, e.g. nested lists, sympy ``Matrix``,
-        and so on.
-
-        Examples
-        ========
-
-        >>> from sympy.tensor.tensor import _TensorDataLazyEvaluator
-        >>> _TensorDataLazyEvaluator.parse_data([1, 3, -6, 12])
-        [1, 3, -6, 12]
-
-        >>> _TensorDataLazyEvaluator.parse_data([[1, 2], [4, 7]])
-        [[1, 2], [4, 7]]
-        """
-        from .array import MutableDenseNDimArray
-
-        if not isinstance(data, MutableDenseNDimArray):
-            if len(data) == 2 and hasattr(data[0], '__call__'):
-                data = MutableDenseNDimArray(data[0], data[1])
-            else:
-                data = MutableDenseNDimArray(data)
-        return data
 
 _tensor_data_substitution_dict = _TensorDataLazyEvaluator()
 
