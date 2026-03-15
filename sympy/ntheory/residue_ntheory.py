@@ -122,9 +122,7 @@ def primitive_root(p):
         for p1, e1 in f.items():
             if p1 != 2:
                 break
-        i = 1
         while i < p:
-            i += 2
             if i % p1 == 0:
                 continue
             if is_primitive_root(i, p):
