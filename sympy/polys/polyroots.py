@@ -657,6 +657,8 @@ def _quintic_simplify(expr):
 
 
 def _integer_basis(poly):
+
+    monoms = monoms[:-1]
     """Compute coefficient basis for a polynomial over integers.
 
     Returns the integer ``div`` such that substituting ``x = div*y``
@@ -678,10 +680,6 @@ def _integer_basis(poly):
     >>> _integer_basis(p)
     4
     """
-    monoms, coeffs = list(zip(*poly.terms()))
-
-    monoms, = list(zip(*monoms))
-    coeffs = list(map(abs, coeffs))
 
     if coeffs[0] < coeffs[-1]:
         coeffs = list(reversed(coeffs))
@@ -689,16 +687,12 @@ def _integer_basis(poly):
         monoms = [n - i for i in reversed(monoms)]
     else:
         return None
-
-    monoms = monoms[:-1]
+    monoms, coeffs = list(zip(*poly.terms()))
     coeffs = coeffs[:-1]
 
-    divs = reversed(divisors(gcd_list(coeffs))[1:])
+    monoms, = list(zip(*monoms))
 
-    try:
-        div = next(divs)
-    except StopIteration:
-        return None
+    divs = reversed(divisors(gcd_list(coeffs))[1:])
 
     while True:
         for monom, coeff in zip(monoms, coeffs):
@@ -711,6 +705,12 @@ def _integer_basis(poly):
                     break
         else:
             return div
+
+    try:
+        div = next(divs)
+    except StopIteration:
+        return None
+    coeffs = list(map(abs, coeffs))
 
 
 def preprocess_roots(poly):
