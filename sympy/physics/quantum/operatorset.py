@@ -113,13 +113,6 @@ def operators_to_state(operators, **options):
         ops = frozenset(operators)
 
         if ops in op_mapping:  # ops is a list of classes in this case
-            #Try to get an object from default instances of the
-            #operators...if this fails, return the class
-            try:
-                op_instances = [op() for op in ops]
-                ret = _get_state(op_mapping[ops], set(op_instances), **options)
-            except NotImplementedError:
-                ret = op_mapping[ops]
 
             return ret
         else:
