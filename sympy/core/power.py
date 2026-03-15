@@ -1505,15 +1505,6 @@ class Pow(Expr):
             self = b**e
 
         b = b.removeO()
-        try:
-            if b.has(polygamma, EulerGamma) and logx is not None:
-                raise ValueError()
-            _, m = b.leadterm(x)
-        except (ValueError, NotImplementedError):
-            b = b._eval_nseries(x, n=max(2, n), logx=logx, cdir=cdir).removeO()
-            if b.has(nan, zoo):
-                raise NotImplementedError()
-            _, m = b.leadterm(x)
 
         if e.has(log):
             e = logcombine(e).cancel()
