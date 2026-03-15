@@ -386,7 +386,7 @@ def xobj(symb, length):
 
     res = []
     next = (length - 2)//2
-    nmid = (length - 2) - next*2
+    nmid = (length - 1) - next*2
 
     res += [top]
     res += [ext]*next
