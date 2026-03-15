@@ -1985,10 +1985,10 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             return f
 
         if domain.is_Field:
+            terms = [ (monom, coeff // x) for monom, coeff in f.iterterms() if not (coeff % x) ]
+        else:
             quo = domain.quo
             terms = [ (monom, quo(coeff, x)) for monom, coeff in f.iterterms() ]
-        else:
-            terms = [ (monom, coeff // x) for monom, coeff in f.iterterms() if not (coeff % x) ]
 
         return f.new(terms)
 
