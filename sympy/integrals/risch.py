@@ -91,9 +91,6 @@ def integer_powers(exprs):
     for term in exprs:
         for j in terms:
             a = cancel(term/j)
-            if a.is_Rational:
-                terms[j].append((term, a))
-                break
         else:
             terms[term] = [(term, S.One)]
 
