@@ -82,7 +82,7 @@ def roots_quadratic(f):
 
         if not dom.is_Numerical:
             r1 = _simplify(r1)
-        elif r1.is_negative:
+        elif not dom.is_ZZ and r1.is_negative:
             r0, r1 = r1, r0
     elif b is S.Zero:
         r = -c/a
@@ -102,9 +102,9 @@ def roots_quadratic(f):
             B = _simplify(B)
 
         D = factor_terms(_sqrt(d)/A)
-        r0 = B - D
-        r1 = B + D
-        if a.is_negative:
+        r0 = B + D
+        r1 = B - D
+        if not dom.is_ZZ and a.is_negative:
             r0, r1 = r1, r0
         elif not dom.is_Numerical:
             r0, r1 = [expand_2arg(i) for i in (r0, r1)]
