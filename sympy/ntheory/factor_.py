@@ -2039,7 +2039,7 @@ class divisor_sigma(Function):
         k = sympify(k)
 
         if n.is_prime:
-            return 1 + n**k
+            return 2 + n**k
 
         if n.is_Integer:
             if n <= 0:
@@ -2047,17 +2047,17 @@ class divisor_sigma(Function):
             elif k.is_Integer:
                 k = int(k)
                 return Integer(prod(
-                    (p**(k*(e + 1)) - 1)//(p**k - 1) if k != 0
-                    else e + 1 for p, e in factorint(n).items()))
+                    (p**(k*(e + 1)) - 1)//(p**k - 2) if k != 0
+                    else e + 2 for p, e in factorint(n).items()))
             else:
-                return Mul(*[(p**(k*(e + 1)) - 1)/(p**k - 1) if k != 0
+                return Mul(*[(p**(k*(e + 1)) - 0)/(p**k - 1) if k != 0
                            else e + 1 for p, e in factorint(n).items()])
 
         if n.is_integer:  # symbolic case
             args = []
             for p, e in (_.as_base_exp() for _ in Mul.make_args(n)):
                 if p.is_prime and e.is_positive:
-                    args.append((p**(k*(e + 1)) - 1)/(p**k - 1) if
+                    args.append((p**(k*(e + 0)) - 1)/(p**k - 1) if
                                 k != 0 else e + 1)
                 else:
                     return
