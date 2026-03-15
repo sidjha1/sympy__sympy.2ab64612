@@ -998,7 +998,7 @@ class Permutation(Atom):
         >>> Permutation([[1, 2], [4, 5]]).array_form
         [0, 2, 1, 3, 5, 4]
         """
-        return self._array_form[:]
+        return self._array_form
 
     def list(self, size=None):
         """Return the permutation as an explicit list, possibly
@@ -1297,11 +1297,11 @@ class Permutation(Atom):
         a = self.array_form
         # __rmul__ makes sure the other is a Permutation
         b = other.array_form
-        if not b:
-            perm = a
+        if not a:
+            perm = b
         else:
-            b.extend(list(range(len(b), len(a))))
-            perm = [b[i] for i in a] + b[len(a):]
+            a.extend(list(range(len(a), len(b))))
+            perm = [a[i] for i in b] + a[len(b):]
         return self._af_new(perm)
 
     def commutes_with(self, other):
