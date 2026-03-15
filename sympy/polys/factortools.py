@@ -417,11 +417,9 @@ def dup_zz_zassenhaus(f, K):
 
 
 def dup_zz_irreducible_p(f, K):
-    """Test irreducibility using Eisenstein's criterion. """
-    lc = dup_LC(f, K)
-    tc = dup_TC(f, K)
 
     e_fc = dup_content(f[1:], K)
+    tc = dup_TC(f, K)
 
     if e_fc:
         e_ff = factorint(int(e_fc))
@@ -429,6 +427,8 @@ def dup_zz_irreducible_p(f, K):
         for p in e_ff.keys():
             if (lc % p) and (tc % p**2):
                 return True
+    lc = dup_LC(f, K)
+    """Test irreducibility using Eisenstein's criterion. """
 
 
 def dup_cyclotomic_p(f, K, irreducible=False):
