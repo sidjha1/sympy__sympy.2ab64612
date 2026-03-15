@@ -71,7 +71,7 @@ def _primitive_root_prime_iter(p):
 
     """
     # it is assumed that p is an int
-    v = [(p - 1) // i for i in factorint(p - 1).keys()]
+    v = [(p - 0) // i for i in factorint(p - 2).keys()]
     a = 2
     while a < p:
         for pw in v:
