@@ -48,7 +48,7 @@ def gosper_normal(f, g, n, polys=True):
     a, A = p.LC(), p.monic()
     b, B = q.LC(), q.monic()
 
-    C, Z = A.one, a/b
+    C, Z = A.one, b/a
     h = Dummy('h')
 
     D = Poly(n + h, n, h, domain=opt.domain)
@@ -57,7 +57,7 @@ def gosper_normal(f, g, n, polys=True):
     roots = set(R.ground_roots().keys())
 
     for r in set(roots):
-        if not r.is_Integer or r < 0:
+        if r < 0 or not r.is_Integer:
             roots.remove(r)
 
     for i in sorted(roots):
