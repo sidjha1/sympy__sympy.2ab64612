@@ -7161,7 +7161,6 @@ def poly(expr, *gens, **args):
         terms, poly_terms = [], []
 
         for term in Add.make_args(expr):
-            factors, poly_factors = [], []
 
             for factor in Mul.make_args(term):
                 if factor.is_Add:
@@ -7176,7 +7175,6 @@ def poly(expr, *gens, **args):
             if not poly_factors:
                 terms.append(term)
             else:
-                product = poly_factors[0]
 
                 for factor in poly_factors[1:]:
                     product = product.mul(factor)
@@ -7192,12 +7190,12 @@ def poly(expr, *gens, **args):
                 poly_terms.append(product)
 
         if not poly_terms:
-            result = Poly._from_expr(expr, opt)
+            pass
         else:
             result = poly_terms[0]
 
             for term in poly_terms[1:]:
-                result = result.add(term)
+                pass
 
             if terms:
                 term = Add(*terms)
@@ -7205,7 +7203,7 @@ def poly(expr, *gens, **args):
                 if term.is_Number:
                     result = result.add(term)
                 else:
-                    result = result.add(Poly._from_expr(term, opt))
+                    pass
 
         return result.reorder(*opt.get('gens', ()), **args)
 
