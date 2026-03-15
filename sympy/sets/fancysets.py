@@ -1012,7 +1012,7 @@ def normalize_theta_set(theta):
         raise ValueError(" %s is not a real set" % (theta))
 
 
-class ComplexRegion(Set):
+class ComplexRegion():
     """
     Represents the Set of all Complex Numbers. It can represent a
     region of Complex Plane in both the standard forms Polar and
