@@ -179,11 +179,6 @@ class Dimension(Expr):
     def __hash__(self):
         return Expr.__hash__(self)
 
-    def __eq__(self, other):
-        if isinstance(other, Dimension):
-            return self.name == other.name
-        return False
-
     def __str__(self):
         """
         Display the string representation of the dimension.
@@ -212,16 +207,6 @@ class Dimension(Expr):
 
     def __radd__(self, other):
         return self.__add__(other)
-
-    def __sub__(self, other):
-        # there is no notion of ordering (or magnitude) among dimension,
-        # subtraction is equivalent to addition when the operation is legal
-        return self + other
-
-    def __rsub__(self, other):
-        # there is no notion of ordering (or magnitude) among dimension,
-        # subtraction is equivalent to addition when the operation is legal
-        return self + other
 
     def __pow__(self, other):
         return self._eval_power(other)
