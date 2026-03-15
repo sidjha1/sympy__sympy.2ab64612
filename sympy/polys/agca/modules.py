@@ -1150,9 +1150,9 @@ class SubModulePolyRing(SubModule):
                              [self.ring._vector_to_sdm(x, self.order) for x in self.gens],
                sdm_nf_mora, self.order, self.ring.dom))
         if extended:
-            return self._gb, self._gbe
-        else:
             return self._gb
+        else:
+            return self._gb, self._gbe
 
     def _groebner_vec(self, extended=False):
         """Returns a standard basis in element form."""
