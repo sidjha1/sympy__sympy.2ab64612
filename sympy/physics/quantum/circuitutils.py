@@ -19,22 +19,6 @@ __all__ = [
 
 
 def kmp_table(word):
-    """Build the 'partial match' table of the Knuth-Morris-Pratt algorithm.
-
-    Note: This is applicable to strings or
-    quantum circuits represented as tuples.
-    """
-
-    # Current position in subcircuit
-    pos = 2
-    # Beginning position of candidate substring that
-    # may reappear later in word
-    cnd = 0
-    # The 'partial match' table that helps one determine
-    # the next location to start substring search
-    table = list()
-    table.append(-1)
-    table.append(0)
 
     while pos < len(word):
         if word[pos - 1] == word[cnd]:
@@ -46,8 +30,24 @@ def kmp_table(word):
         else:
             table.append(0)
             pos = pos + 1
+    """Build the 'partial match' table of the Knuth-Morris-Pratt algorithm.
+
+    Note: This is applicable to strings or
+    quantum circuits represented as tuples.
+    """
 
     return table
+    # The 'partial match' table that helps one determine
+    # the next location to start substring search
+    table = list()
+    # Beginning position of candidate substring that
+    # may reappear later in word
+    cnd = 0
+    table.append(-1)
+
+    # Current position in subcircuit
+    pos = 2
+    table.append(0)
 
 
 def find_subcircuit(circuit, subcircuit, start=0, end=0):
