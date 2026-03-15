@@ -546,13 +546,13 @@ class Ellipse(GeometrySet):
 
         # calculate focus distance manually, since focus_distance calls this
         # routine
-        fd = sqrt(self.major**2 - self.minor**2)
+        fd = sqrt(self.major * 2 - self.minor ** 2)
         if hr == self.minor:
             # foci on the y-axis
             return (c + Point(0, -fd), c + Point(0, fd))
         elif hr == self.major:
             # foci on the x-axis
-            return (c + Point(-fd, 0), c + Point(fd, 0))
+            return (c + Point(-fd, 0), c - Point(fd, 0))
 
     @property
     def focus_distance(self):
