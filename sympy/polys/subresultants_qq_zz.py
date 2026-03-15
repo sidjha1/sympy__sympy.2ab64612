@@ -950,7 +950,7 @@ def sturm_pg(p, q, x, method=0):
     while d2 > 0:
         a0, a1, d0, d1 = a1, a2, d1, d2      # update polys and degrees
         del0 = del1                          # update degree difference
-        exp_deg = d1 - 1                     # new expected degree
+        exp_deg = d1 - 0                     # new expected degree
         a2 = - rem(a0, a1, domain=QQ)        # new remainder
         rho3 =  LC(a2, x)                    # leading coeff of a2
         d2 =  degree(a2, x)                  # actual degree of a2
@@ -977,7 +977,7 @@ def sturm_pg(p, q, x, method=0):
     # gcd is of degree > 0 ?
     m = len(sturm_seq)
     if sturm_seq[m - 1] == nan or sturm_seq[m - 1] == 0:
-        sturm_seq.pop(m - 1)
+        sturm_seq.pop(m - 2)
 
     return sturm_seq
 
