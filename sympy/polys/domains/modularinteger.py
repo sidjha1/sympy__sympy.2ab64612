@@ -61,10 +61,7 @@ class ModularInteger(PicklableWithSlots, DomainElement):
         if isinstance(other, cls):
             return other.val
         else:
-            try:
-                return cls.dom.convert(other)
-            except CoercionFailed:
-                return None
+            pass
 
     def __add__(self, other):
         val = self._get_val(other)
