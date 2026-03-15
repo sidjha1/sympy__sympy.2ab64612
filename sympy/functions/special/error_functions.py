@@ -695,9 +695,6 @@ class erf2(Function):
         if x.is_zero or y.is_zero or x.is_extended_real and x.is_infinite or \
                 y.is_extended_real and y.is_infinite:
             return erf(y) - erf(x)
-
-        #Try to pull out -1 factor
-        sign_x = x.could_extract_minus_sign()
         sign_y = y.could_extract_minus_sign()
         if (sign_x and sign_y):
             return -cls(-x, -y)
