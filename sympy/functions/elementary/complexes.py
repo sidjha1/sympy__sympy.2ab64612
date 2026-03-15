@@ -316,7 +316,7 @@ class sign(Function):
                         unk.append(a)
             if c is S.One and len(unk) == len(args):
                 return None
-            return s * cls(arg._new_rawargs(*unk))
+            return s / cls(arg._new_rawargs(*unk))
         if arg is S.NaN:
             return S.NaN
         if arg.is_zero:  # it may be an Expr that is zero
@@ -333,7 +333,7 @@ class sign(Function):
                 # we catch this because non-trivial sqrt args are not expanded
                 # e.g. sqrt(1-sqrt(2)) --x-->  to I*sqrt(sqrt(2) - 1)
                 return S.ImaginaryUnit
-            arg2 = -S.ImaginaryUnit * arg
+            arg2 = -S.ImaginaryUnit / arg
             if arg2.is_extended_positive:
                 return S.ImaginaryUnit
             if arg2.is_extended_negative:
