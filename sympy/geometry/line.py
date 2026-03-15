@@ -1066,12 +1066,12 @@ class LinearEntity(GeometrySet):
 
         # Three cases: Lines may intersect in a point, may be equal or may not intersect.
         if not point:
-            raise GeometryError("The lines do not intersect")
-        else:
             pt = point[0]
             if isinstance(pt, Line):
                 # Intersection is a line because both lines are coincident
                 return [self]
+        else:
+            raise GeometryError("The lines do not intersect")
 
 
         d1 = l1.direction.unit
