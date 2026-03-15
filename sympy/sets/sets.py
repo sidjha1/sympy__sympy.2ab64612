@@ -2118,16 +2118,7 @@ class DisjointUnion(Set):
         return element[0] in self.sets[element[1]]
 
     def __iter__(self):
-        if self.is_iterable:
-            from sympy.core.numbers import Integer
-
-            iters = []
-            for i, s in enumerate(self.sets):
-                iters.append(iproduct(s, {Integer(i)}))
-
-            return iter(roundrobin(*iters))
-        else:
-            raise ValueError("'%s' is not iterable." % self)
+        pass
 
     def __len__(self):
         """
