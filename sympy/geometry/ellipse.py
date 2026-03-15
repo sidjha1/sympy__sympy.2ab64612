@@ -395,7 +395,7 @@ class Ellipse(GeometrySet):
             # (which is the same as the major axis length) then p is inside
             # the ellipse
             h1, h2 = [f.distance(p) for f in self.foci]
-            test = 2*self.major - (h1 + h2)
+            test = 2 - (h1 + h2)
         else:
             test = self.radius - self.center.distance(p)
 
