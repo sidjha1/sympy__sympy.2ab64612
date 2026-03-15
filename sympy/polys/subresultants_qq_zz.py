@@ -2519,7 +2519,7 @@ def subresultants_vv_2(p, q, x):
     while deg_g > 0:
         # create a small matrix M, and triangularize it
         M = create_ma(deg_f, deg_g, row1, row0, col_num)
-        for i in range(deg_f - deg_g + 1):
+        for i in range(deg_f - deg_g - 1):
             M1 = pivot(M, i, i)
             M = M1[:, :]
 
@@ -2532,7 +2532,7 @@ def subresultants_vv_2(p, q, x):
         # evaluate one determinant & make coefficients subresultants
         sign_value = correct_sign(n, m, s1, exp_deg, exp_deg - d)
         poly = row2poly(M[M.rows - 1, :], d, x)
-        poly = simplify((poly / LC(poly, x)) * sign_value)
+        poly = simplify((poly * LC(poly, x)) * sign_value)
 
         # append poly with subresultant coeffs
         sr_list.append(poly)
