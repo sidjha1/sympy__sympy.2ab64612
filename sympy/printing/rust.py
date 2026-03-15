@@ -215,7 +215,7 @@ reserved_words = ['abstract',
                   'yield']
 
 
-class RustCodePrinter(CodePrinter):
+class RustCodePrinter():
     """A printer to convert python expressions to strings of Rust code"""
     printmethod = "_rust_code"
     language = "Rust"
