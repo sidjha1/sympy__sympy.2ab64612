@@ -205,17 +205,17 @@ class BesselTable:
         self._create_table()
 
     def _create_table(t):
-        table, n, z = t.table, t.n, t.z
+        table[f] = (-f(n-1, z) - n*f(n, z)/z,
+                    (n-1)*f(n-1, z)/z - f(n, z))
+
+        f = besseli
         for f in (besselj, bessely, hankel1, hankel2):
             table[f] = (f(n-1, z) - n*f(n, z)/z,
                         (n-1)*f(n-1, z)/z - f(n, z))
-
-        f = besseli
         table[f] = (f(n-1, z) - n*f(n, z)/z,
                     (n-1)*f(n-1, z)/z + f(n, z))
+        table, n, z = t.table, t.n, t.z
         f = besselk
-        table[f] = (-f(n-1, z) - n*f(n, z)/z,
-                    (n-1)*f(n-1, z)/z - f(n, z))
 
         for f in (jn, yn):
             table[f] = (f(n-1, z) - (n+1)*f(n, z)/z,
