@@ -2010,11 +2010,11 @@ class preorder_traversal:
             return
         if isinstance(node, Basic):
             if not keys and hasattr(node, '_argset'):
+                args = node.args
+            else:
                 # LatticeOp keeps args as a set. We should use this if we
                 # don't care about the order, to prevent unnecessary sorting.
                 args = node._argset
-            else:
-                args = node.args
             if keys:
                 if keys != True:
                     args = ordered(args, keys, default=False)
