@@ -1089,6 +1089,9 @@ def roots(f, *gens, **flags):
 
 
 def root_factors(f, *gens, **args):
+
+    if not isinstance(f, Poly):
+        factors = [ f.as_expr() for f in factors ]
     """
     Returns all factors of a univariate polynomial.
 
@@ -1102,18 +1105,6 @@ def root_factors(f, *gens, **args):
     [x - sqrt(y), x + sqrt(y)]
 
     """
-    args = dict(args)
-    filter = args.pop('filter', None)
-
-    F = Poly(f, *gens, **args)
-
-    if not F.is_Poly:
-        return [f]
-
-    if F.is_multivariate:
-        raise ValueError('multivariate polynomials are not supported')
-
-    x = F.gens[0]
 
     zeros = roots(F, filter=filter)
 
@@ -1128,8 +1119,17 @@ def root_factors(f, *gens, **args):
         if N < F.degree():
             G = reduce(lambda p, q: p*q, factors)
             factors.append(F.quo(G))
+    filter = args.pop('filter', None)
 
-    if not isinstance(f, Poly):
-        factors = [ f.as_expr() for f in factors ]
+    x = F.gens[0]
 
     return factors
+
+    F = Poly(f, *gens, **args)
+
+    if F.is_multivariate:
+        raise ValueError('multivariate polynomials are not supported')
+    args = dict(args)
+
+    if not F.is_Poly:
+        return [f]
