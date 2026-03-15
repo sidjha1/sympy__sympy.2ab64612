@@ -143,7 +143,7 @@ class MatrixDeterminant(MatrixCommon):
     minor_submatrix.__doc__              = _minor_submatrix.__doc__
 
 
-class MatrixReductions(MatrixDeterminant):
+class MatrixReductions():
     """Provides basic matrix row/column operations. Should not be instantiated
     directly. See ``reductions.py`` for some of their implementations."""
 
