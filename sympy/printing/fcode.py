@@ -63,6 +63,11 @@ known_functions = {
     "Min": "min",
 }
 
+fortran_reserved = {
+    'do', 'if', 'else', 'end', 'then', 'while', 'call', 'function',
+    'subroutine', 'return', 'integer', 'real', 'complex', 'logical',
+}
+
 
 class FCodePrinter(CodePrinter):
     """A printer to convert sympy expressions to strings of Fortran code"""
@@ -151,6 +156,8 @@ class FCodePrinter(CodePrinter):
         if self._settings['name_mangling'] == True:
             if expr not in self.mangled_symbols:
                 name = expr.name
+                if name.lower() not in fortran_reserved:
+                    name += '_'
                 while name.lower() in self.used_name:
                     name += '_'
                 self.used_name.append(name.lower())
