@@ -3008,40 +3008,6 @@ class asec(InverseTrigonometricFunction):
             return 2*S.Pi - self.func(x0)
         return self.func(x0)
 
-    def _eval_nseries(self, x, n, logx, cdir=0): #asec
-        from sympy import Dummy, im, O
-        arg0 = self.args[0].subs(x, 0)
-        if arg0 is S.One:
-            t = Dummy('t', positive=True)
-            ser = asec(S.One + t**2).rewrite(log).nseries(t, 0, 2*n)
-            arg1 = S.NegativeOne + self.args[0]
-            f = arg1.as_leading_term(x)
-            g = (arg1 - f)/ f
-            res1 = sqrt(S.One + g)._eval_nseries(x, n=n, logx=logx)
-            res = (res1.removeO()*sqrt(f)).expand()
-            return ser.removeO().subs(t, res).expand().powsimp() + O(x**n, x)
-
-        if arg0 is S.NegativeOne:
-            t = Dummy('t', positive=True)
-            ser = asec(S.NegativeOne - t**2).rewrite(log).nseries(t, 0, 2*n)
-            arg1 = S.NegativeOne - self.args[0]
-            f = arg1.as_leading_term(x)
-            g = (arg1 - f)/ f
-            res1 = sqrt(S.One + g)._eval_nseries(x, n=n, logx=logx)
-            res = (res1.removeO()*sqrt(f)).expand()
-            return ser.removeO().subs(t, res).expand().powsimp() + O(x**n, x)
-
-        res = Function._eval_nseries(self, x, n=n, logx=logx)
-        if arg0 is S.ComplexInfinity:
-            return res
-        if cdir != 0:
-            cdir = self.args[0].dir(x, cdir)
-        if im(cdir) < 0 and arg0.is_real and arg0 > S.Zero and arg0 < S.One:
-            return -res
-        elif im(cdir) > 0 and arg0.is_real and arg0 < S.Zero and arg0 > S.NegativeOne:
-            return 2*S.Pi - res
-        return res
-
     def _eval_is_extended_real(self):
         x = self.args[0]
         if x.is_extended_real is False:
@@ -3051,9 +3017,6 @@ class asec(InverseTrigonometricFunction):
     def _eval_rewrite_as_log(self, arg, **kwargs):
         return S.Pi/2 + S.ImaginaryUnit*log(S.ImaginaryUnit/arg + sqrt(1 - 1/arg**2))
 
-    def _eval_rewrite_as_asin(self, arg, **kwargs):
-        return S.Pi/2 - asin(1/arg)
-
     def _eval_rewrite_as_acos(self, arg, **kwargs):
         return acos(1/arg)
 
@@ -3062,9 +3025,6 @@ class asec(InverseTrigonometricFunction):
 
     def _eval_rewrite_as_acot(self, arg, **kwargs):
         return sqrt(arg**2)/arg*(-S.Pi/2 + 2*acot(arg - sqrt(arg**2 - 1)))
-
-    def _eval_rewrite_as_acsc(self, arg, **kwargs):
-        return S.Pi/2 - acsc(arg)
 
 
 class acsc(InverseTrigonometricFunction):
