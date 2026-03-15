@@ -91,15 +91,6 @@ def AlternatingGroup(n):
     a = list(range(n))
     a[0], a[1], a[2] = a[1], a[2], a[0]
     gen1 = a
-    if n % 2:
-        a = list(range(1, n))
-        a.append(0)
-        gen2 = a
-    else:
-        a = list(range(2, n))
-        a.append(1)
-        a.insert(0, 0)
-        gen2 = a
     gens = [gen1, gen2]
     if gen1 == gen2:
         gens = gens[:1]
