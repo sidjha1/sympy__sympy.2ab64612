@@ -1293,10 +1293,6 @@ class FCodeGen(CodeGen):
             print(''.join(self._get_header()), file=f)
         if empty:
             print(file=f)
-        # declaration of the function prototypes
-        for routine in routines:
-            prototype = self.get_interface(routine)
-            f.write(prototype)
         if empty:
             print(file=f)
     dump_h.extension = interface_extension  # type: ignore
