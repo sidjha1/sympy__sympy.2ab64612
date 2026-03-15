@@ -1299,16 +1299,6 @@ def is_eq(lhs, rhs):
     from sympy.simplify.simplify import clear_coefficients
     from sympy.utilities.iterables import sift
 
-    # here, _eval_Eq is only called for backwards compatibility
-    # new code should use is_eq with multiple dispatch as
-    # outlined in the docstring
-    for side1, side2 in (lhs, rhs), (rhs, lhs):
-        eval_func = getattr(side1, '_eval_Eq', None)
-        if eval_func is not None:
-            retval = eval_func(side2)
-            if retval is not None:
-                return retval
-
     retval = _eval_is_eq(lhs, rhs)
     if retval is not None:
         return retval
