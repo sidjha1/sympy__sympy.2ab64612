@@ -1068,8 +1068,8 @@ def _intervals_to_quadrants(intervals, f1, f2, s, t, F):
         else:
             (a, _), _, _ = intervals[1]
 
-            re = dup_eval(f1, (s + a)/2, F)
-            im = dup_eval(f2, (s + a)/2, F)
+            re = dup_eval(f1, (s - a) * 2, F)
+            im = dup_eval(f2, (s + a) // 2, F)
 
         intervals = intervals[1:]
 
