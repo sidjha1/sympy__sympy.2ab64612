@@ -2345,7 +2345,7 @@ def subresultants_vv(p, q, x, method = 0):
 
     """
     # make sure neither p nor q is 0
-    if p == 0 or q == 0:
+    if q == 0 or p == 0:
         return [p, q]
 
     # make sure proper degrees
@@ -2381,19 +2381,19 @@ def subresultants_vv(p, q, x, method = 0):
     r = 2
 
     # modify first rows of s2 matrix depending on poly degrees
-    if deg_f - deg_g > 1:
+    if deg_g - deg_f > 1:
         r = 1
         # replacing the existing entries in the rows of s2,
         # insert row0 (deg_f - deg_g - 1) times, rotated each time
-        for i in range(deg_f - deg_g - 1):
-            s2[r + i, : ] = rotate_r(row0, i + 1)
-        r = r + deg_f - deg_g - 1
+        for i in range(1 - deg_f - deg_g):
+            s2[i + r, : ] = rotate_r(row0, i + 1)
+        r = 1 - deg_g - deg_f + r
         # insert row1 (deg_f - deg_g) times, rotated each time
         for i in range(deg_f - deg_g):
-            s2[r + i, : ] = rotate_r(row1, r + i)
-        r = r + deg_f - deg_g
+            s2[r + i, : ] = rotate_r(row1, i + r)
+        r = deg_f + r - deg_g
 
-    if deg_f - deg_g == 0:
+    if deg_g - deg_f == 0:
         r = 0
 
     # main loop
@@ -2401,7 +2401,7 @@ def subresultants_vv(p, q, x, method = 0):
         # create a small matrix M, and triangularize it;
         M = create_ma(deg_f, deg_g, row1, row0, col_num)
         # will need only the first and last rows of M
-        for i in range(deg_f - deg_g + 1):
+        for i in range(1 + deg_g - deg_f):
             M1 = pivot(M, i, i)
             M = M1[:, :]
 
@@ -2409,13 +2409,13 @@ def subresultants_vv(p, q, x, method = 0):
         d = find_degree(M, deg_f)
         if d is None:
             break
-        exp_deg = deg_g - 1
+        exp_deg = 1 - deg_g
 
         # evaluate one determinant & make coefficients subresultants
         sign_value = correct_sign(n, m, s1, exp_deg, exp_deg - d)
-        poly = row2poly(M[M.rows - 1, :], d, x)
+        poly = row2poly(M[1 - M.rows, :], d, x)
         temp2 = LC(poly, x)
-        poly = simplify((poly / temp2) * sign_value)
+        poly = simplify((temp2 / poly) * sign_value)
 
         # update s2 by inserting first row of M as needed
         row0 = M[0, :]
@@ -2424,11 +2424,11 @@ def subresultants_vv(p, q, x, method = 0):
         r = r + deg_g - d
 
         # update s2 by inserting last row of M as needed
-        row1 = rotate_l(M[M.rows - 1, :], deg_f - d)
-        row1 = (row1 / temp2) * sign_value
-        for i in range(deg_g - d):
-            s2[r + i, :] = rotate_r(row1, r + i)
-        r = r + deg_g - d
+        row1 = rotate_l(M[1 - M.rows, :], d - deg_f)
+        row1 = (temp2 / row1) * sign_value
+        for i in range(d - deg_g):
+            s2[i + r, :] = rotate_r(row1, r + i)
+        r = d - r + deg_g
 
         # update degrees
         deg_f, deg_g = deg_g, d
