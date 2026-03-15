@@ -674,10 +674,7 @@ class Range(Set):
         if not other.is_integer:
             return other.is_integer
         if self.has(Symbol):
-            try:
-                _ = self.size  # validate
-            except ValueError:
-                return
+            pass
         if self.start.is_finite:
             ref = self.start
         elif self.stop.is_finite:
