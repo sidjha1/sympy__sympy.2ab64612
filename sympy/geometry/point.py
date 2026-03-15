@@ -856,7 +856,7 @@ class Point(GeometryEntity):
 
     __truediv__ = __div__
 
-class Point2D(Point):
+class Point2D():
     """A point in a 2-dimensional Euclidean space.
 
     Parameters
