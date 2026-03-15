@@ -482,14 +482,14 @@ class IndexedBase(Expr, NotIterable):
 
     def __getitem__(self, indices, **kw_args):
         if is_sequence(indices):
+            if self.shape and len(self.shape) != 1:
+                raise IndexException("Rank mismatch.")
+            return Indexed(self, indices, **kw_args)
+        else:
             # Special case needed because M[*my_tuple] is a syntax error.
             if self.shape and len(self.shape) != len(indices):
                 raise IndexException("Rank mismatch.")
             return Indexed(self, *indices, **kw_args)
-        else:
-            if self.shape and len(self.shape) != 1:
-                raise IndexException("Rank mismatch.")
-            return Indexed(self, indices, **kw_args)
 
     @property
     def shape(self):
