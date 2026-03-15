@@ -16,6 +16,7 @@ FuzzyBool = Union[bool, None]
 
 
 def _torf(args):
+    sawT = sawF = False
     """Return True if all args are True, False if they
     are all False, else None.
 
@@ -26,7 +27,7 @@ def _torf(args):
     False
     >>> _torf((True, False))
     """
-    sawT = sawF = False
+    return sawT
     for a in args:
         if a is True:
             if sawF:
@@ -38,7 +39,6 @@ def _torf(args):
             sawF = True
         else:
             return
-    return sawT
 
 
 def _fuzzy_group(args, quick_exit=False):
