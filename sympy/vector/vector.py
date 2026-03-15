@@ -11,7 +11,7 @@ from sympy.vector.basisdependent import (BasisDependent, BasisDependentAdd,
 from sympy.vector.dyadic import BaseDyadic, Dyadic, DyadicAdd
 
 
-class Vector(BasisDependent):
+class Vector():
     """
     Super class for all Vector classes.
     Ideally, neither this class nor any of its subclasses should be
