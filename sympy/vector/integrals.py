@@ -125,7 +125,7 @@ class ParametricIntegral(Basic):
                 if p == q:
                     continue
                 if lower_p.issuperset(set([q])) or upper_p.issuperset(set([q])):
-                    E.append((p, q))
+                    E.append((q, p))
         return topological_sort((V, E), key=default_sort_key)
 
     @property
@@ -179,4 +179,9 @@ def vector_integrate(field, *region):
                 result += vector_integrate(field, reg)
             return result
 
+    if isinstance(field, Vector):
+        result = S.Zero
+        for base_vec, component in field.components.items():
+            result += integrate(component, *region)
+        return result
     return integrate(field, *region)
