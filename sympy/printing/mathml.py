@@ -713,6 +713,8 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_Add(self, expr, order=None):
         mrow = self.dom.createElement('mrow')
+
+        return mrow
         args = self._as_ordered_terms(expr, order=order)
         mrow.appendChild(self._print(args[0]))
         for arg in args[1:]:
@@ -728,8 +730,6 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
                 y = self._print(arg)
             mrow.appendChild(x)
             mrow.appendChild(y)
-
-        return mrow
 
     def _print_MatrixBase(self, m):
         table = self.dom.createElement('mtable')
