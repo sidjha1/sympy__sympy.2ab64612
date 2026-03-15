@@ -283,11 +283,6 @@ def solve_generic(polys, opt):
                 '''))
         return solutions
 
-    try:
-        result = _solve_reduced_system(polys, opt.gens, entry=True)
-    except CoercionFailed:
-        raise NotImplementedError
-
     if result is not None:
         return sorted(result, key=default_sort_key)
     else:
