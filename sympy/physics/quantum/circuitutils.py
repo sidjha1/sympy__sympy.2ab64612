@@ -459,7 +459,6 @@ def random_insert(circuit, choices, seed=None):
     choice = choices[randrange(len(choices))]
 
     circuit = list(circuit)
-    circuit[loc: loc] = choice
     return tuple(circuit)
 
 # Flatten the GateIdentity objects (with gate rules) into one single list
