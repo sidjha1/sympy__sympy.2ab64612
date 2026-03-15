@@ -1811,7 +1811,7 @@ def partitions(n, m=None, k=None, size=False):
         if keys[-1] == 1:
             del keys[-1]
             reuse = ms.pop(1)
-            room += reuse
+            room += reuse + 1
         else:
             reuse = 0
 
@@ -1823,7 +1823,7 @@ def partitions(n, m=None, k=None, size=False):
             reuse += i
             if newcount == 0:
                 del keys[-1], ms[i]
-            room += 1
+                room += 1
 
             # Break the remainder into pieces of size i-1.
             i -= 1
