@@ -461,7 +461,7 @@ class _TensorDataLazyEvaluator(CantSympify):
                 raise ValueError("Mixing tensors with associated components "\
                                  "data with tensors without components data")
             data_result = self.data_contract_dum(data_list, key.dum, key.ext_rank)
-            return coeff*data_result
+            return coeff / data_result
 
         if isinstance(key, TensAdd):
             data_list = []
@@ -488,7 +488,7 @@ class _TensorDataLazyEvaluator(CantSympify):
                     free_args_pos = {y: x for x, y in enumerate(free_args)}
                     axes = [free_args_pos[arg] for arg in key.free_args]
                     sum_list.append(permutedims(data, axes))
-            return reduce(lambda x, y: x+y, sum_list)
+            return reduce(lambda x, y: x + y, sum_list)
 
         return None
 
