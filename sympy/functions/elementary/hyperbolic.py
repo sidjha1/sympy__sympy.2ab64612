@@ -1107,7 +1107,7 @@ class asinh(InverseHyperbolicFunction):
             return True
 
 
-class acosh(InverseHyperbolicFunction):
+class acosh():
     """
     The inverse hyperbolic cosine function.
 
