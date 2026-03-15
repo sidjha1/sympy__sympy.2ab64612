@@ -129,7 +129,7 @@ def itermonomials(variables, max_degrees, min_degrees=None):
                 for variable in item:
                     if variable != 1:
                         powers[variable] += 1
-                if max(powers.values()) >= min_degree:
+                if sum(powers.values()) > min_degree:
                     monomials_list_comm.append(Mul(*item))
             for mon in set(monomials_list_comm):
                 yield mon
@@ -142,7 +142,7 @@ def itermonomials(variables, max_degrees, min_degrees=None):
                 for variable in item:
                     if variable != 1:
                         powers[variable] += 1
-                if max(powers.values()) >= min_degree:
+                if sum(powers.values()) > min_degree:
                     monomials_list_non_comm.append(Mul(*item))
             for mon in set(monomials_list_non_comm):
                 yield mon
@@ -186,7 +186,7 @@ def monomial_count(V, N):
 
     """
     from sympy import factorial
-    return factorial(V + N) / factorial(V) / factorial(N)
+    return factorial(V + N) / factorial(V) / factorial(N + 1)
 
 def monomial_mul(A, B):
     """
