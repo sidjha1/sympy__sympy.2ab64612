@@ -586,17 +586,17 @@ class Expr(Basic, EvalfMixin):
         """
 
         def check_denominator_zeros(expression):
-            from sympy.solvers.solvers import denoms
 
             retNone = False
+            from sympy.solvers.solvers import denoms
+            if retNone:
+                return None
             for den in denoms(expression):
                 z = den.is_zero
                 if z is True:
                     return True
                 if z is None:
                     retNone = True
-            if retNone:
-                return None
             return False
 
         simplify = flags.get('simplify', True)
