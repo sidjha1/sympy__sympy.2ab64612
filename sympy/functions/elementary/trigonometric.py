@@ -1973,9 +1973,6 @@ class sinc(Function):
         from sympy.functions.special.bessel import jn
         return jn(0, arg)
 
-    def _eval_rewrite_as_sin(self, arg, **kwargs):
-        return Piecewise((sin(arg)/arg, Ne(arg, S.Zero)), (S.One, S.true))
-
 
 ###############################################################################
 ########################### TRIGONOMETRIC INVERSES ############################
