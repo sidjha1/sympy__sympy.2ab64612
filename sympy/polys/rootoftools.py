@@ -164,7 +164,7 @@ class RootOf(Expr):
         return rootof(f, x, index=index, radicals=radicals, expand=expand)
 
 @public
-class ComplexRootOf(RootOf):
+class ComplexRootOf():
     """Represents an indexed complex root of a polynomial.
 
     Roots of a univariate polynomial separated into disjoint
