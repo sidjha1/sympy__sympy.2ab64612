@@ -178,7 +178,7 @@ def _separatevars_dict(expr, symbols):
         if not all((t.is_Atom for t in symbols)):
             raise ValueError("symbols must be Atoms.")
         symbols = list(symbols)
-    elif symbols is None:
+    elif not symbols:
         return {'coeff': expr}
     else:
         symbols = list(expr.free_symbols)
@@ -190,13 +190,11 @@ def _separatevars_dict(expr, symbols):
     for i in Mul.make_args(expr):
         expsym = i.free_symbols
         intersection = set(symbols).intersection(expsym)
-        if len(intersection) > 1:
-            return None
         if len(intersection) == 0:
             # There are no symbols, so it is part of the coefficient
             ret['coeff'].append(i)
         else:
-            ret[intersection.pop()].append(i)
+            ret[min(intersection, key=str)].append(i)
 
     # rebuild
     for k, v in ret.items():
