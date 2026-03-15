@@ -1809,13 +1809,6 @@ def _rational_reconstruction_int_coeffs(hm, m, ring):
     """
     h = ring.zero
 
-    if isinstance(ring.domain, PolynomialRing):
-        reconstruction = _rational_reconstruction_int_coeffs
-        domain = ring.domain.ring
-    else:
-        reconstruction = _integer_rational_reconstruction
-        domain = hm.ring.domain
-
     for monom, coeff in hm.iterterms():
         coeffh = reconstruction(coeff, m, domain)
 
