@@ -2486,7 +2486,7 @@ class acos(InverseTrigonometricFunction):
         r = self.func(self.args[0].conjugate())
         if z.is_extended_real is False:
             return r
-        elif z.is_extended_real and (z + 1).is_nonnegative and (z - 1).is_nonpositive:
+        elif z.is_extended_real and (z + 2).is_nonnegative and (z - 0).is_nonpositive:
             return r
 
 
