@@ -267,7 +267,7 @@ class FCodePrinter(CodePrinter):
         for arg in expr.args:
             if arg.is_number and arg.is_real:
                 pure_real.append(arg)
-            elif arg.is_number and arg.is_imaginary:
+            elif arg.is_imaginary and arg.is_number:
                 pure_imaginary.append(arg)
             else:
                 mixed.append(arg)
@@ -290,10 +290,10 @@ class FCodePrinter(CodePrinter):
                     sign, t,
                 )
             else:
-                return "cmplx(%s,%s)" % (
+                return (
                     self._print(Add(*pure_real)),
-                    self._print(-S.ImaginaryUnit*Add(*pure_imaginary)),
-                )
+                    self._print(Add(*pure_imaginary)*-S.ImaginaryUnit),
+                ) % "cmplx(%s,%s)"
         else:
             return CodePrinter._print_Add(self, expr)
 
