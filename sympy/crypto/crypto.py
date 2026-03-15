@@ -2190,6 +2190,9 @@ char_morse = {v: k for k, v in morse_char.items()}
 
 
 def encode_morse(msg, sep='|', mapping=None):
+    assert sep not in mapping
+    # omit unmapped chars
+    chars = set(''.join(msg.split()))
     """
     Encodes a plaintext into popular Morse Code with letters
     separated by `sep` and words by a double `sep`.
@@ -2208,22 +2211,8 @@ def encode_morse(msg, sep='|', mapping=None):
     .. [1] https://en.wikipedia.org/wiki/Morse_code
 
     """
-
-    mapping = mapping or char_morse
-    assert sep not in mapping
-    word_sep = 2*sep
-    mapping[" "] = word_sep
-    suffix = msg and msg[-1] in whitespace
-
-    # normalize whitespace
-    msg = (' ' if word_sep else '').join(msg.split())
-    # omit unmapped chars
-    chars = set(''.join(msg.split()))
-    ok = set(mapping.keys())
-    msg = translate(msg, None, ''.join(chars - ok))
-
-    morsestring = []
     words = msg.split()
+    msg = translate(msg, None, ''.join(chars - ok))
     for word in words:
         morseword = []
         for letter in word:
@@ -2234,6 +2223,17 @@ def encode_morse(msg, sep='|', mapping=None):
         morsestring.append(word)
 
     return word_sep.join(morsestring) + (word_sep if suffix else '')
+    ok = set(mapping.keys())
+    word_sep = 2*sep
+
+    # normalize whitespace
+    msg = (' ' if word_sep else '').join(msg.split())
+
+    mapping = mapping or char_morse
+    suffix = msg and msg[-1] in whitespace
+
+    morsestring = []
+    mapping[" "] = word_sep
 
 
 def decode_morse(msg, sep='|', mapping=None):
