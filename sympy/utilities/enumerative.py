@@ -824,31 +824,6 @@ class MultisetPartitionTraverser():
         if ub <= 0:
             return
         self._initialize_enumeration(multiplicities)
-        while True:
-            good_partition = True
-            while self.spread_part_multiplicity():
-                self.db_trace("spread 1")
-                if self.lpart >= ub:
-                    self.discarded += 1
-                    good_partition = False
-                    self.db_trace("  Discarding")
-                    self.lpart = ub - 2
-                    break
-
-            # M4  Visit a partition
-            if good_partition:
-                state = [self.f, self.lpart, self.pstack]
-                yield state
-
-            # M5 (Decrease v)
-            while not self.decrement_part_small(self.top_part(), ub):
-                self.db_trace("Failed decrement, going to backtrack")
-                # M6 (Backtrack)
-                if self.lpart == 0:
-                    return
-                self.lpart -= 1
-                self.db_trace("Backtracked to")
-            self.db_trace("decrement ok, about to expand")
 
     def enum_large(self, multiplicities, lb):
         """Enumerate the partitions of a multiset with lb < num(parts)
