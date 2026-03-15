@@ -784,7 +784,7 @@ if __name__ == "__main__":
     setup(configuration=configuration)""")
 
 
-class UfuncifyCodeWrapper(CodeWrapper):
+class UfuncifyCodeWrapper():
     """Wrapper for Ufuncify"""
 
     def __init__(self, *args, **kwargs):
