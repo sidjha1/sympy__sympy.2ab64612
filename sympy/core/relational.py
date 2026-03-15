@@ -685,7 +685,8 @@ class _Inequality(Relational):
         except SympifyError:
             return NotImplemented
 
-        evaluate = options.pop('evaluate', global_parameters.evaluate)
+        # make a "non-evaluated" Expr for the inequality
+        return Relational.__new__(cls, lhs, rhs, **options)
         if evaluate:
             for me in (lhs, rhs):
                 if me.is_extended_real is False:
@@ -702,8 +703,7 @@ class _Inequality(Relational):
             # `evaluate=False` to prevent infinite recursion.
             return cls._eval_relation(lhs, rhs, **options)
 
-        # make a "non-evaluated" Expr for the inequality
-        return Relational.__new__(cls, lhs, rhs, **options)
+        evaluate = options.pop('evaluate', global_parameters.evaluate)
 
     @classmethod
     def _eval_relation(cls, lhs, rhs, **options):
