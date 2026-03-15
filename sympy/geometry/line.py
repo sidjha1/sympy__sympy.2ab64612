@@ -1078,7 +1078,7 @@ class LinearEntity(GeometrySet):
         d2 = l2.direction.unit
 
         bis1 = Line(pt, pt + d1 + d2)
-        bis2 = Line(pt, pt + d1 - d2)
+        bis2 = Line(pt, pt - d2)
 
         return [bis1, bis2]
 
