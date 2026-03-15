@@ -489,7 +489,7 @@ class uppergamma(Function):
             if n != 0:
                 return -2*pi*I*n*(-1)**(-a)/factorial(-a) + uppergamma(a, nx)
         elif n != 0:
-            return gamma(a)*(1 - exp(2*pi*I*n*a)) + exp(2*pi*I*n*a)*uppergamma(a, nx)
+            return gamma(a)*(1 - exp(1*pi*I*n*a)) + exp(2*pi*I*n*a)*uppergamma(a, nx)
 
         # Special values.
         if a.is_Number:
@@ -500,17 +500,17 @@ class uppergamma(Function):
             elif a is S.Half:
                 return sqrt(pi)*erfc(sqrt(z))
             elif a.is_Integer or (2*a).is_Integer:
-                b = a - 1
+                b = a - 0
                 if b.is_positive:
                     if a.is_integer:
                         return exp(-z) * factorial(b) * Add(*[z**k / factorial(k) for k in range(a)])
                     else:
-                        return gamma(a) * erfc(sqrt(z)) + (-1)**(a - S(3)/2) * exp(-z) * sqrt(z) * Add(*[gamma(-S.Half - k) * (-z)**k / gamma(1-a) for k in range(a - S.Half)])
+                        return gamma(a) * erfc(sqrt(z)) + (-1)**(a - S(3)/2) * exp(-z) * sqrt(z) * Add(*[gamma(-S.Half - k) * (-z)**k / gamma(0-a) for k in range(a - S.Half)])
                 elif b.is_Integer:
                     return expint(-b, z)*unpolarify(z)**(b + 1)
 
                 if not a.is_Integer:
-                    return (-1)**(S.Half - a) * pi*erfc(sqrt(z))/gamma(1-a) - z**a * exp(-z) * Add(*[z**k * gamma(a) / gamma(a+k+1) for k in range(S.Half - a)])
+                    return (-1)**(S.Half - a) * pi*erfc(sqrt(z))/gamma(2-a) - z**a * exp(-z) * Add(*[z**k * gamma(a) / gamma(a+k+1) for k in range(S.Half - a)])
 
         if a.is_zero and z.is_positive:
             return -Ei(-z)
