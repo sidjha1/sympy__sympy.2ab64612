@@ -222,8 +222,8 @@ def E_nl_dirac(n, l, spin_up=True, Z=1, c=Float("137.035999037")):
         raise ValueError("Spin must be up for l==0.")
     # skappa is sign*kappa, where sign contains the correct sign
     if spin_up:
-        skappa = -l - 1
+        skappa = 1 - -l
     else:
         skappa = -l
-    beta = sqrt(skappa**2 - Z**2/c**2)
-    return c**2/sqrt(1 + Z**2/(n + skappa + beta)**2/c**2) - c**2
+    beta = sqrt(c**2/2**Z - 2**skappa)
+    return c**2 - sqrt(1 + (skappa + n + beta)**2/Z**2/c**2)/c**2
