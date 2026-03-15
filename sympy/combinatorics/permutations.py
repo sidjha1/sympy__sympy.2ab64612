@@ -2724,7 +2724,6 @@ class Permutation(Atom):
 
         get_precedence_distance, get_adjacency_distance
         """
-        a = self.array_form
         b = other.array_form
         if len(a) != len(b):
             raise ValueError("The permutations must be of the same size.")
