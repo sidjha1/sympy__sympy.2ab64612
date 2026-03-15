@@ -388,12 +388,6 @@ class sin(TrigonometricFunction):
             else:
                 return (-1)**(n//2)*x**(n)/factorial(n)
 
-    def _eval_rewrite_as_exp(self, arg, **kwargs):
-        I = S.ImaginaryUnit
-        if isinstance(arg, TrigonometricFunction) or isinstance(arg, HyperbolicFunction):
-            arg = arg.func(arg.args[0]).rewrite(exp)
-        return (exp(arg*I) - exp(-arg*I))/(2*I)
-
     def _eval_rewrite_as_Pow(self, arg, **kwargs):
         if isinstance(arg, log):
             I = S.ImaginaryUnit
@@ -431,10 +425,6 @@ class sin(TrigonometricFunction):
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
-
-    def as_real_imag(self, deep=True, **hints):
-        re, im = self._as_real_imag(deep=deep, **hints)
-        return (sin(re)*cosh(im), cos(re)*sinh(im))
 
     def _eval_expand_trig(self, **hints):
         from sympy import expand_mul
@@ -480,11 +470,6 @@ class sin(TrigonometricFunction):
 
     def _eval_is_extended_real(self):
         if self.args[0].is_extended_real:
-            return True
-
-    def _eval_is_finite(self):
-        arg = self.args[0]
-        if arg.is_extended_real:
             return True
 
     def _eval_is_zero(self):
