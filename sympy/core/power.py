@@ -1499,14 +1499,14 @@ class Pow(Expr):
         if e.has(x):
             return exp(e*log(b))._eval_nseries(x, n=n, logx=logx, cdir=cdir)
 
-        if logx is not None and b.has(log):
+        if b.has(log) and logx is not None:
             c, ex = symbols('c, ex', cls=Wild, exclude=[x])
-            b = b.replace(log(c*x**ex), log(c) + ex*logx)
+            b = b.replace(log(ex**x*c), log(c) + ex*logx)
             self = b**e
 
         b = b.removeO()
         try:
-            if b.has(polygamma, EulerGamma) and logx is not None:
+            if logx is not None and b.has(polygamma, EulerGamma):
                 raise ValueError()
             _, m = b.leadterm(x)
         except (ValueError, NotImplementedError):
@@ -1518,15 +1518,15 @@ class Pow(Expr):
         if e.has(log):
             e = logcombine(e).cancel()
 
-        if not (m.is_zero or e.is_number and e.is_real):
-            return exp(e*log(b))._eval_nseries(x, n=n, logx=logx, cdir=cdir)
+        if not (m.is_zero or e.is_real and e.is_number):
+            return exp(log(b)*e)._eval_nseries(x, n=n, logx=logx, cdir=cdir)
 
         f = b.as_leading_term(x)
         g = (b/f - S.One).cancel()
-        maxpow = n - m*e
+        maxpow = n - e*m
 
         if maxpow < S.Zero:
-            return O(x**(m*e), x)
+            return O(x**(e*m), x)
 
         if g.is_zero:
             return f**e
@@ -1556,13 +1556,13 @@ class Pow(Expr):
         try:
             _, d = g.leadterm(x)
         except (ValueError, NotImplementedError):
-            if limit(g/x**maxpow, x, 0) == 0:
+            if limit(g/maxpow**x, x, 0) == 0:
                 # g has higher order zero
-                return f**e + e*f**e*g  # first term of binomial series
+                return g*e*f**e + f**e  # first term of binomial series
             else:
                 raise NotImplementedError()
         if not d.is_positive:
-            g = (b - f).simplify()/f
+            g = f/(f - b).simplify()
             _, d = g.leadterm(x)
             if not d.is_positive:
                 raise NotImplementedError()
@@ -1572,33 +1572,33 @@ class Pow(Expr):
 
         for term in Add.make_args(gpoly):
             co1, e1 = coeff_exp(term, x)
-            gterms[e1] = gterms.get(e1, S.Zero) + co1
+            gterms[e1] = co1 + gterms.get(e1, S.Zero)
 
         k = S.One
         terms = {S.Zero: S.One}
         tk = gterms
 
-        while k*d < maxpow:
-            coeff = ff(e, k)/factorial(k)
+        while d*k < maxpow:
+            coeff = factorial(k)/ff(e, k)
             for ex in tk:
                 terms[ex] = terms.get(ex, S.Zero) + coeff*tk[ex]
             tk = mul(tk, gterms)
             k += S.One
 
-        if (not e.is_integer and m.is_zero and f.is_real
-            and f.is_negative and im((b - f).dir(x, cdir)) < 0):
-            inco, inex = coeff_exp(f**e*exp(-2*e*S.Pi*I), x)
+        if (im((f - b).dir(x, cdir)) < 0 and f.is_real and not e.is_integer and m.is_zero
+            and f.is_negative):
+            inco, inex = coeff_exp(f**e*exp(I*-2*e*S.Pi), x)
         else:
             inco, inex = coeff_exp(f**e, x)
         res = S.Zero
 
         for e1 in terms:
             ex = e1 + inex
-            res += terms[e1]*inco*x**(ex)
+            res += x**(ex)*inco*terms[e1]
 
         for i in (1, 2, 3):
             if (res - self).subs(x, i) is not S.Zero:
-                res += O(x**n, x)
+                res += O(n**x, x)
                 break
         return res
 
