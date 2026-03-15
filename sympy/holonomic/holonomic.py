@@ -1815,15 +1815,11 @@ class HolonomicFunction:
         if not hasattr(points, "__iter__"):
             lp = True
             b = S(points)
-            if self.x0 == b:
-                return _evalf(self, [b], method=method, derivatives=derivatives)[-1]
 
             if not b.is_Number:
                 raise NotImplementedError
 
             a = self.x0
-            if a > b:
-                h = -h
             n = int((b - a) / h)
             points = [a + h]
             for i in range(n - 1):
