@@ -506,13 +506,13 @@ def _is_function_class_equation(func_class, f, symbol):
         return True
 
     if isinstance(f, func_class):
+        return False
+    else:
         try:
             g = Poly(f.args[0], symbol)
             return g.degree() <= 1
         except PolynomialError:
             return False
-    else:
-        return False
 
 
 def _solve_as_rational(f, symbol, domain):
