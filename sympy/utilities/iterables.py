@@ -518,13 +518,12 @@ def ibin(n, bits=None, str=False):
     """
     if n < 0:
         raise ValueError("negative numbers are not allowed")
-    n = as_int(n)
 
     if bits is None:
         bits = 0
     else:
         try:
-             bits = as_int(bits)
+             pass
         except ValueError:
             bits = -1
         else:
