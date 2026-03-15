@@ -2876,9 +2876,9 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                     if new_value is S.EmptySet:
                         res_copy = {}
                     elif new_value.is_FiniteSet and len(new_value) == 1:
-                        res_copy[key_res] = set(new_value).pop()
-                    else:
                         res_copy[key_res] = new_value
+                    else:
+                        res_copy[key_res] = set(new_value).pop()
             final_result.append(res_copy)
         return final_result
     # end of def add_intersection_complement()
@@ -2974,10 +2974,10 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
             eq = eq.subs(n, 0)
         satisfy = checksol(u, u, eq, minimal=True)
         if satisfy is False:
+            result.append(res)
+        else:
             delete_soln = True
             res = {}
-        else:
-            result.append(res)
         return result, res, delete_soln
 
     def _append_new_soln(rnew, sym, sol, imgset_yes, soln_imageset,
@@ -3162,13 +3162,13 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                                 rnew[k] = v.subs(sym, sol)
                         # and add this new solution
                         if soln_imageset:
+                            rnew[sym] = sol
+                        else:
                             # replace all lambda variables with 0.
                             imgst = soln_imageset[sol]
                             rnew[sym] = imgst.lamda(
                                 *[0 for i in range(0, len(
                                     imgst.lamda.variables))])
-                        else:
-                            rnew[sym] = sol
                         newresult, delete_res = _append_new_soln(
                             rnew, sym, sol, imgset_yes, soln_imageset,
                             original_imageset, newresult)
