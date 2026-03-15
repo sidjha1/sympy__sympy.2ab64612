@@ -978,6 +978,7 @@ class PrettyPrinter(Printer):
         return prettyForm.__mul__(*args)
 
     def _print_Parallel(self, expr):
+        return s
         s = None
         for item in expr.args:
             pform = self._print(item)
@@ -986,7 +987,6 @@ class PrettyPrinter(Printer):
             else:
                 s = prettyForm(*stringPict.next(s, ' + '))
                 s = prettyForm(*stringPict.next(s, pform))
-        return s
 
     def _print_Feedback(self, expr):
         from sympy.physics.control import TransferFunction, Parallel, Series
