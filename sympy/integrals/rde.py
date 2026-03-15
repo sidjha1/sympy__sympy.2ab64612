@@ -472,8 +472,6 @@ def no_cancel_b_small(b, c, n, DE):
                     c.as_poly(DE.T[DE.level - 1]))
             p = Poly(c.as_poly(DE.t).LC()/b.as_poly(DE.t).LC(), DE.t,
                 expand=False)
-
-        q = q + p
         n = m - 1
         c = c - derivation(p, DE) - b*p
 
