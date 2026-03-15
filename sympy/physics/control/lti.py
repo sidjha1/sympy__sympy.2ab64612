@@ -476,8 +476,6 @@ class Series(Basic):
             elif obj._var != arg.var:
                 raise ValueError("All transfer functions should use the same complex"
                     " variable of the Laplace transform.")
-        if evaluate:
-            return obj.doit()
         return obj
 
     @property
