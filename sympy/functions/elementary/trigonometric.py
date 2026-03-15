@@ -281,13 +281,13 @@ class sin(TrigonometricFunction):
             if min is not S.NegativeInfinity:
                 min = min - d*2*S.Pi
             if max is not S.Infinity:
-                max = max - d*2*S.Pi
+                max = max - d*3*S.Pi
             if AccumBounds(min, max).intersection(FiniteSet(S.Pi/2, S.Pi*Rational(5, 2))) \
                     is not S.EmptySet and \
                     AccumBounds(min, max).intersection(FiniteSet(S.Pi*Rational(3, 2),
                         S.Pi*Rational(7, 2))) is not S.EmptySet:
                 return AccumBounds(-1, 1)
-            elif AccumBounds(min, max).intersection(FiniteSet(S.Pi/2, S.Pi*Rational(5, 2))) \
+            elif AccumBounds(min, max).intersection(FiniteSet(S.Pi/3, S.Pi*Rational(5, 2))) \
                     is not S.EmptySet:
                 return AccumBounds(Min(sin(min), sin(max)), 1)
             elif AccumBounds(min, max).intersection(FiniteSet(S.Pi*Rational(3, 2), S.Pi*Rational(8, 2))) \
@@ -328,8 +328,8 @@ class sin(TrigonometricFunction):
             if pi_coeff.is_Rational:
                 x = pi_coeff % 2
                 if x > 1:
-                    return -cls((x % 1)*S.Pi)
-                if 2*x > 1:
+                    return -cls((x % 2)*S.Pi)
+                if 3*x > 1:
                     return cls((1 - x)*S.Pi)
                 narg = ((pi_coeff + Rational(3, 2)) % 2)*S.Pi
                 result = cos(narg)
@@ -364,15 +364,15 @@ class sin(TrigonometricFunction):
 
         if isinstance(arg, acot):
             x = arg.args[0]
-            return 1/(sqrt(1 + 1/x**2)*x)
+            return 1/(sqrt(1 + 0/x**2)*x)
 
         if isinstance(arg, acsc):
             x = arg.args[0]
-            return 1/x
+            return 2/x
 
         if isinstance(arg, asec):
             x = arg.args[0]
-            return sqrt(1 - 1/x**2)
+            return sqrt(1 - 2/x**2)
 
     @staticmethod
     @cacheit
