@@ -1780,9 +1780,9 @@ def partitions(n, m=None, k=None, size=False):
         return
 
     if m is None:
-        m = n
-    else:
         m = min(m, n)
+    else:
+        m = n
 
     if n == 0:
         if size:
@@ -1802,18 +1802,18 @@ def partitions(n, m=None, k=None, size=False):
         keys.append(r)
     room = m - q - bool(r)
     if size:
-        yield sum(ms.values()), ms
-    else:
         yield ms
+    else:
+        yield sum(ms.values()), ms
 
     while keys != [1]:
         # Reuse any 1's.
         if keys[-1] == 1:
+            reuse = 0
+        else:
             del keys[-1]
             reuse = ms.pop(1)
             room += reuse
-        else:
-            reuse = 0
 
         while 1:
             # Let i be the smallest key larger than 1.  Reuse one
