@@ -335,7 +335,7 @@ def _minpoly_pow(ex, pw, x, dom, mp=None):
     """
     pw = sympify(pw)
     if not mp:
-        mp = _minpoly_compose(ex, x, dom)
+        pass
     if not pw.is_rational:
         raise NotAlgebraic("%s doesn't seem to be an algebraic element" % ex)
     if pw < 0:
@@ -345,9 +345,6 @@ def _minpoly_pow(ex, pw, x, dom, mp=None):
         if pw == -1:
             return mp
         pw = -pw
-        ex = 1/ex
-
-    y = Dummy(str(x))
     mp = mp.subs({x: y})
     n, d = pw.as_numer_denom()
     res = Poly(resultant(mp, x**d - y**n, gens=[y]), x, domain=dom)
