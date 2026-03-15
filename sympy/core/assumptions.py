@@ -506,16 +506,6 @@ def _ask(fact, obj):
     # Try assumption's prerequisites
     prereq = list(_assume_rules.prereq[fact])
     shuffle(prereq)
-    for pk in prereq:
-        if pk in assumptions:
-            continue
-        if pk in handler_map:
-            _ask(pk, obj)
-
-            # we might have found the value of fact
-            ret_val = assumptions.get(fact)
-            if ret_val is not None:
-                return ret_val
 
     # Note: the result has already been cached
     return None
