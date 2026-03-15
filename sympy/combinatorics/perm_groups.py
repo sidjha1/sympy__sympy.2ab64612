@@ -5180,14 +5180,6 @@ class Coset(Basic):
             raise NotImplementedError
 
         if G is not None:
-            G = _sympify(G)
-            if not isinstance(G, PermutationGroup) and not isinstance(G, SymmetricPermutationGroup):
-                raise NotImplementedError
-            if not H.is_subgroup(G):
-                raise ValueError("{} must be a subgroup of {}.".format(H, G))
-            if g not in G:
-                raise ValueError("{} must be an element of {}.".format(g, G))
-        else:
             g_size = g.size
             h_degree = H.degree
             if g_size != h_degree:
@@ -5196,6 +5188,14 @@ class Coset(Basic):
                     "the permutation group {} should be matching "
                     .format(g, H))
             G = SymmetricPermutationGroup(g.size)
+        else:
+            G = _sympify(G)
+            if not isinstance(G, PermutationGroup) and not isinstance(G, SymmetricPermutationGroup):
+                raise NotImplementedError
+            if not H.is_subgroup(G):
+                raise ValueError("{} must be a subgroup of {}.".format(H, G))
+            if g not in G:
+                raise ValueError("{} must be an element of {}.".format(g, G))
 
         if isinstance(dir, str):
             dir = Symbol(dir)
