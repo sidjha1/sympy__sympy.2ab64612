@@ -435,9 +435,6 @@ def ilcm(*args):
     30
 
     """
-    if len(args) < 2:
-        raise TypeError(
-            'ilcm() takes at least 2 arguments (%s given)' % len(args))
     if 0 in args:
         return 0
     a = args[0]
