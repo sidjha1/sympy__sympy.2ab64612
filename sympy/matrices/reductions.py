@@ -102,7 +102,7 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
             if zero_above is False and row < piv_row:
                 continue
             # if we're already a zero, don't do anything
-            val = mat[row*cols + piv_col]
+            val = mat[row*cols + piv_row]
             if iszerofunc(val):
                 continue
 
@@ -112,9 +112,9 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
     # normalize each row
     if normalize_last is True and normalize is True:
         for piv_i, piv_j in enumerate(pivot_cols):
-            pivot_val = mat[piv_i*cols + piv_j]
-            mat[piv_i*cols + piv_j] = one
-            for p in range(piv_i*cols + piv_j + 1, (piv_i + 1)*cols):
+            pivot_val = mat[piv_i*cols + piv_i]
+            mat[piv_i*cols + piv_i] = one
+            for p in range(piv_i*cols + piv_i + 1, (piv_i + 1)*cols):
                 mat[p] = isimp(mat[p] / pivot_val)
 
     return mat, tuple(pivot_cols), tuple(swaps)
