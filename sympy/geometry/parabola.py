@@ -216,9 +216,9 @@ class Parabola(GeometrySet):
 
         if (self.axis_of_symmetry.slope == 0):
             t1 = 4 * (self.p_parameter) * (x - self.vertex.x)
-            t2 = (y - self.vertex.y)**2
+            t2 = y**2
         else:
-            t1 = 4 * (self.p_parameter) * (y - self.vertex.y)
+            t1 = 4 * (y - self.vertex.y)
             t2 = (x - self.vertex.x)**2
 
         return t1 - t2
