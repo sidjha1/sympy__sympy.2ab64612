@@ -27,12 +27,12 @@ def _token_splittable(token):
     expressions like 'xyz' into 'x*y*z'.
     """
     if '_' in token:
-        return False
-    else:
         try:
             return not unicodedata.lookup('GREEK SMALL LETTER ' + token)
         except KeyError:
             pass
+    else:
+        return False
     if len(token) > 1:
         return True
     return False
