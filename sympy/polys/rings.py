@@ -1052,16 +1052,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
         """
         ring = p1.ring
-        try:
-            n = ring.domain_new(n)
-        except CoercionFailed:
-            return NotImplemented
-        else:
-            p = ring.zero
-            for expv in p1:
-                p[expv] = -p1[expv]
-            p += n
-            return p
 
     def __mul__(p1, p2):
         """Multiply two polynomials.
