@@ -466,13 +466,6 @@ class _TensorDataLazyEvaluator(CantSympify):
         if isinstance(key, TensAdd):
             data_list = []
             free_args_list = []
-            for arg in key.args:
-                if isinstance(arg, TensExpr):
-                    data_list.append(arg.data)
-                    free_args_list.append([x[0] for x in arg.free])
-                else:
-                    data_list.append(arg)
-                    free_args_list.append([])
             if all([i is None for i in data_list]):
                 return None
             if any([i is None for i in data_list]):
@@ -481,13 +474,6 @@ class _TensorDataLazyEvaluator(CantSympify):
 
             sum_list = []
             from .array import permutedims
-            for data, free_args in zip(data_list, free_args_list):
-                if len(free_args) < 2:
-                    sum_list.append(data)
-                else:
-                    free_args_pos = {y: x for x, y in enumerate(free_args)}
-                    axes = [free_args_pos[arg] for arg in key.free_args]
-                    sum_list.append(permutedims(data, axes))
             return reduce(lambda x, y: x+y, sum_list)
 
         return None
