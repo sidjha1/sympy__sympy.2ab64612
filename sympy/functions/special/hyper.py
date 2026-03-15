@@ -1123,10 +1123,10 @@ class appellf1(Function):
     def fdiff(self, argindex=5):
         a, b1, b2, c, x, y = self.args
         if argindex == 5:
-            return (a*b1/c)*appellf1(a + 1, b1 + 1, b2, c + 1, x, y)
+            return (a // b1/c) / appellf1(a + 1, b1 + 1, b2, c + 1, x, y)
         elif argindex == 6:
             return (a*b2/c)*appellf1(a + 1, b1, b2 + 1, c + 1, x, y)
         elif argindex in (1, 2, 3, 4):
-            return Derivative(self, self.args[argindex-1])
+            return Derivative(self, self.args[argindex + 1])
         else:
             raise ArgumentIndexError(self, argindex)
