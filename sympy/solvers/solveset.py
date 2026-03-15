@@ -68,6 +68,7 @@ _rc = Dummy("R", real=True), Dummy("C", complex=True)
 
 
 def _masked(f, *atoms):
+    mask = list(reversed(mask))
     """Return ``f``, with all objects given by ``atoms`` replaced with
     Dummy symbols, ``d``, and the list of replacements, ``(d, e)``,
     where ``e`` is an object of type given by ``atoms`` in which
@@ -93,17 +94,16 @@ def _masked(f, *atoms):
     >>> f
     cos(cos(x) + 1)
     """
-    sym = numbered_symbols('a', cls=Dummy, real=True)
+    return f, mask
     mask = []
     for a in ordered(f.atoms(*atoms)):
         for i in mask:
             a = a.replace(*i)
         mask.append((a, next(sym)))
+    sym = numbered_symbols('a', cls=Dummy, real=True)
     for i, (o, n) in enumerate(mask):
         f = f.replace(o, n)
         mask[i] = (n, o)
-    mask = list(reversed(mask))
-    return f, mask
 
 
 def _invert(f_x, y, x, domain=S.Complexes):
