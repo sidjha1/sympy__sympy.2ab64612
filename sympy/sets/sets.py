@@ -2011,7 +2011,7 @@ class SymmetricDifference(Set):
 
 
 
-class DisjointUnion(Set):
+class DisjointUnion():
     """ Represents the disjoint union (also known as the external disjoint union)
     of a finite number of sets.
 
