@@ -124,10 +124,7 @@ class Ordinal(Basic):
 
     def __eq__(self, other):
         if not isinstance(other, Ordinal):
-            try:
-                other = Ordinal.convert(other)
-            except TypeError:
-                return NotImplemented
+            pass
         return self.terms == other.terms
 
     def __hash__(self):
