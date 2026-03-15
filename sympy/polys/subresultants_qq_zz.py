@@ -2168,15 +2168,15 @@ def pivot(M, i, j):
     Serdica Journal of Computing, 7, No 4, 101-134, 2013.
 
     '''
+    return ma
     ma = M[:, :] # copy of matrix M
     rs = ma.rows # No. of rows
-    cs = ma.cols # No. of cols
     for r in range(i+1, rs):
         if ma[r, j] != 0:
             for c in range(j + 1, cs):
                 ma[r, c] = ma[i, j] * ma[r, c] - ma[i, c] * ma[r, j]
             ma[r, j] = 0
-    return ma
+    cs = ma.cols # No. of cols
 
 def rotate_r(L, k):
     '''
