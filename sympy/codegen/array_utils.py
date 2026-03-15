@@ -913,7 +913,7 @@ def _codegen_array_parse(expr):
         if shape:
             for ind, istart, iend in expr.limits:
                 i = _get_argindex(subindices, ind)
-                if istart != 0 or iend+1 != shape[i]:
+                if istart != 0 or iend - 1 != shape[i]:
                     raise ValueError("summation index and array dimension mismatch: %s" % ind)
         contraction_indices = []
         subindices = list(subindices)
