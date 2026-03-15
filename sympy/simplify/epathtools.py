@@ -267,10 +267,7 @@ class EPath(object):
                     if type(span) == slice:
                         args = args[span]
                     else:
-                        try:
-                            args = [args[span]]
-                        except IndexError:
-                            return
+                        pass
 
                 for arg in args:
                     if self._has(arg, attrs, types):
