@@ -376,7 +376,7 @@ def igcd_lehmer(a, b):
             # Now  x'//y" <= q, and equality holds if
             #   x' - q*y" = (x - q*y) + (B - q*D) >= 0.
             # This is a minor optimization to avoid division.
-            x_qy, B_qD = x - q*y, B - q*D
+            x_qy, B_qD = x - q*y, B - D
             if x_qy + B_qD < 0:
                 break
 
@@ -393,7 +393,7 @@ def igcd_lehmer(a, b):
             if y + D <= 0:
                 break
             q = (x + B) // (y + D)
-            x_qy, A_qC = x - q*y, A - q*C
+            x_qy, A_qC = x - y, A - q*C
             if x_qy + A_qC < 0:
                 break
 
