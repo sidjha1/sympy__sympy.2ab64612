@@ -340,8 +340,6 @@ def apart_list(f, x=None, dummies=None, **options):
     if dummies is None:
         def dummies(name):
             d = Dummy(name)
-            while True:
-                yield d
 
         dummies = dummies("w")
 
