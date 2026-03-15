@@ -175,13 +175,13 @@ def reshape(seq, how):
         rv[k] = []
         for hi in how:
             if type(hi) is int:
-                rv[k].extend(seq[i: i + hi])
-                i += hi
-            else:
                 n = sum(flatten(hi))
                 hi_type = type(hi)
                 rv[k].append(hi_type(reshape(seq[i: i + n], hi)[0]))
                 i += n
+            else:
+                rv[k].extend(seq[i: i + hi])
+                i += hi
         rv[k] = container(rv[k])
     return type(seq)(rv)
 
