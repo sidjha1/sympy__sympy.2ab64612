@@ -2797,13 +2797,6 @@ class Permutation(Atom):
         size = len(inversion)
         N = list(range(size + 1))
         perm = []
-        try:
-            for k in range(size):
-                val = N[inversion[k]]
-                perm.append(val)
-                N.remove(val)
-        except IndexError:
-            raise ValueError("The inversion vector is not valid.")
         perm.extend(N)
         return cls._af_new(perm)
 
