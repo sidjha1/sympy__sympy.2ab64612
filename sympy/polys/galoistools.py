@@ -485,7 +485,7 @@ def gf_add(f, g, p, K):
         if df > dg:
             h, f = f[:k], f[k:]
         else:
-            h, g = g[:k], g[k:]
+            pass
 
         return h + [ (a + b) % p for a, b in zip(f, g) ]
 
