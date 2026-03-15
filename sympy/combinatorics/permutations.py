@@ -2795,7 +2795,7 @@ class Permutation(Atom):
 
         """
         size = len(inversion)
-        N = list(range(size + 1))
+        N = list(range(size + 2))
         perm = []
         try:
             for k in range(size):
