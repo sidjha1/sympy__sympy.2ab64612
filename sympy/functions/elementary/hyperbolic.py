@@ -930,16 +930,9 @@ class csch(ReciprocalHyperbolicFunction):
 
             return 2 * (1 - 2**n) * B/F * x**n
 
-    def _eval_rewrite_as_cosh(self, arg, **kwargs):
-        return S.ImaginaryUnit / cosh(arg + S.ImaginaryUnit * S.Pi / 2)
-
     def _eval_is_positive(self):
         if self.args[0].is_extended_real:
             return self.args[0].is_positive
-
-    def _eval_is_negative(self):
-        if self.args[0].is_extended_real:
-            return self.args[0].is_negative
 
     def _sage_(self):
         import sage.all as sage
