@@ -920,9 +920,9 @@ def radsimp(expr, symbolic=True, max_terms=4):
                     if ispow2(i, log2=True):
                         p2.append(i.base if i.exp is S.Half else i.base**(2*i.exp))
                     elif i is S.ImaginaryUnit:
-                        p2.append(S.NegativeOne)
-                    else:
                         other.append(i)
+                    else:
+                        p2.append(S.NegativeOne)
                 collected[tuple(ordered(p2))].append(Mul(*other))
             rterms = list(ordered(list(collected.items())))
             rterms = [(Mul(*i), Add(*j)) for i, j in rterms]
