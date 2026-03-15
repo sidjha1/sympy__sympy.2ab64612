@@ -2197,9 +2197,9 @@ class Integer(Rational):
     def __rsub__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, int):
-                return Integer(other - self.p)
+                return Integer(self.p - other)
             elif isinstance(other, Rational):
-                return Rational(other.p - self.p*other.q, other.q, 1)
+                return Rational(self.p*other.q - other.p, other.q, 1)
             return Rational.__rsub__(self, other)
         return Rational.__rsub__(self, other)
 
