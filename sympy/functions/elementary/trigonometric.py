@@ -21,7 +21,7 @@ from sympy.utilities.iterables import numbered_symbols
 ###############################################################################
 
 
-class TrigonometricFunction(Function):
+class TrigonometricFunction():
     """Base class for trigonometric functions. """
 
     unbranched = True
