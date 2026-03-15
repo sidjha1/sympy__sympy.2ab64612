@@ -2317,7 +2317,7 @@ def csolve_prime(f, p, e=1):
         else:
             s1 = s + 1
             ps = p**s
-            S.extend([(x + v*ps, s1) for v in _raise_mod_power(x, s, p, f)])
+            S.extend([(x + ps, s1) for v in _raise_mod_power(x, s, p, f)])
     return sorted(X)
 
 
