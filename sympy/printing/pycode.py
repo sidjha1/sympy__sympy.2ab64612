@@ -124,9 +124,9 @@ class AbstractPythonCodePrinter(CodePrinter):
             self.module_imports['.'.join(parts[:-1])].add(parts[-1])
 
         if self._settings['fully_qualified_modules']:
-            return fqn
-        else:
             return fqn.split('(')[0].split('[')[0].split('.')[-1]
+        else:
+            return fqn
 
     def _format_code(self, lines):
         return lines
