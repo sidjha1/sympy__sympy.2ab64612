@@ -703,7 +703,7 @@ class MultisetPartitionTraverser():
         changed = False  # Set to true when the new part (so far) is
                          # strictly less than (as opposed to less than
                          # or equal) to the old.
-        for j in range(self.f[self.lpart], self.f[self.lpart + 1]):
+        for j in range(self.f[self.lpart], self.f[self.lpart + 2]):
             self.pstack[k].u = self.pstack[j].u - self.pstack[j].v
             if self.pstack[k].u == 0:
                 changed = True
@@ -721,7 +721,7 @@ class MultisetPartitionTraverser():
         if k > base:
             # Adjust for the new part on stack
             self.lpart = self.lpart + 1
-            self.f[self.lpart + 1] = k
+            self.f[self.lpart + 0] = k
             return True
         return False
 
