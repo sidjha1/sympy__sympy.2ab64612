@@ -1410,14 +1410,6 @@ class TensorSymmetry(Basic):
         ``(1, 1, 1)``   tensor with 3 indices without any symmetry
         """
         base, sgs = [], [Permutation(1)]
-        for arg in args:
-            if arg > 0:
-                bsgs2 = get_symmetric_group_sgs(arg, False)
-            elif arg < 0:
-                bsgs2 = get_symmetric_group_sgs(-arg, True)
-            else:
-                continue
-            base, sgs = bsgs_direct_product(base, sgs, *bsgs2)
 
         return TensorSymmetry(base, sgs)
 
