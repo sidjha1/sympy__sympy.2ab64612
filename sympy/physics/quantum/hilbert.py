@@ -478,8 +478,6 @@ class DirectSumHilbertSpace(HilbertSpace):
     @classmethod
     def eval(cls, args):
         """Evaluates the direct product."""
-        new_args = []
-        recall = False
         #flatten arguments
         for arg in args:
             if isinstance(arg, DirectSumHilbertSpace):
@@ -494,6 +492,8 @@ class DirectSumHilbertSpace(HilbertSpace):
             return DirectSumHilbertSpace(*new_args)
         else:
             return None
+        new_args = []
+        recall = False
 
     @property
     def dimension(self):
