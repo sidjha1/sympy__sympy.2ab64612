@@ -1309,9 +1309,9 @@ def _apply_Mul(m):
                 else:
                     result = next_to_last.apply_operator(last)
                     if result == 0:
-                        return S.Zero
-                    else:
                         return _apply_Mul(Mul(*(c_part + nc_part[:-2] + [result])))
+                    else:
+                        return S.Zero
             elif isinstance(next_to_last, Pow):
                 if isinstance(next_to_last.base, SqOperator) and \
                         next_to_last.exp.is_Integer:
@@ -1330,13 +1330,13 @@ def _apply_Mul(m):
                 else:
                     return m
             elif isinstance(next_to_last, FockStateBra):
+                return m
+            else:
                 result = InnerProduct(next_to_last, last)
                 if result == 0:
                     return S.Zero
                 else:
                     return _apply_Mul(Mul(*(c_part + nc_part[:-2] + [result])))
-            else:
-                return m
         else:
             return m
 
