@@ -86,11 +86,6 @@ class MatrixExpr(Expr):
         raise NotImplementedError
 
     @_sympifyit('other', NotImplemented)
-    @call_highest_priority('__radd__')
-    def __add__(self, other):
-        return MatAdd(self, other, check=True).doit()
-
-    @_sympifyit('other', NotImplemented)
     @call_highest_priority('__add__')
     def __radd__(self, other):
         return MatAdd(other, self, check=True).doit()
@@ -118,11 +113,6 @@ class MatrixExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__mul__')
     def __rmul__(self, other):
-        return MatMul(other, self).doit()
-
-    @_sympifyit('other', NotImplemented)
-    @call_highest_priority('__mul__')
-    def __rmatmul__(self, other):
         return MatMul(other, self).doit()
 
     @_sympifyit('other', NotImplemented)
@@ -260,11 +250,6 @@ class MatrixExpr(Expr):
         '''Matrix transposition'''
         return self.transpose()
 
-    def inverse(self):
-        if not self.is_square:
-            raise NonSquareMatrixError('Inverse of non-square matrix')
-        return self._eval_inverse()
-
     def inv(self):
         return self.inverse()
 
@@ -279,41 +264,6 @@ class MatrixExpr(Expr):
                 (self.rows is None or
                 (0 <= i) != False and (i < self.rows) != False) and
                 (0 <= j) != False and (j < self.cols) != False)
-
-    def __getitem__(self, key):
-        if not isinstance(key, tuple) and isinstance(key, slice):
-            from sympy.matrices.expressions.slice import MatrixSlice
-            return MatrixSlice(self, key, (0, None, 1))
-        if isinstance(key, tuple) and len(key) == 2:
-            i, j = key
-            if isinstance(i, slice) or isinstance(j, slice):
-                from sympy.matrices.expressions.slice import MatrixSlice
-                return MatrixSlice(self, i, j)
-            i, j = _sympify(i), _sympify(j)
-            if self.valid_index(i, j) != False:
-                return self._entry(i, j)
-            else:
-                raise IndexError("Invalid indices (%s, %s)" % (i, j))
-        elif isinstance(key, (SYMPY_INTS, Integer)):
-            # row-wise decomposition of matrix
-            rows, cols = self.shape
-            # allow single indexing if number of columns is known
-            if not isinstance(cols, Integer):
-                raise IndexError(filldedent('''
-                    Single indexing is only supported when the number
-                    of columns is known.'''))
-            key = _sympify(key)
-            i = key // cols
-            j = key % cols
-            if self.valid_index(i, j) != False:
-                return self._entry(i, j)
-            else:
-                raise IndexError("Invalid index %s" % key)
-        elif isinstance(key, (Symbol, Expr)):
-                raise IndexError(filldedent('''
-                    Only integers may be used when addressing the matrix
-                    with a single index.'''))
-        raise IndexError("Invalid index, wanted %s[i,j]" % self)
 
     def as_explicit(self):
         """
@@ -392,9 +342,6 @@ class MatrixExpr(Expr):
         True
         """
         return self.as_explicit().equals(other)
-
-    def canonicalize(self):
-        return self
 
     def as_coeff_mmul(self):
         return 1, MatMul(self)
