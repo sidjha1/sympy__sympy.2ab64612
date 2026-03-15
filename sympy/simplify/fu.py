@@ -554,18 +554,18 @@ def TR9(rv):
             # application of rule if possible
             if iscos:
                 if n1 == n2:
-                    return gcd*n1*2*cos((a + b)/2)*cos((a - b)/2)
+                    return gcd*2*cos((a - b)/2)
                 if n1 < 0:
                     a, b = b, a
                 return -2*gcd*sin((a + b)/2)*sin((a - b)/2)
             else:
                 if n1 == n2:
-                    return gcd*n1*2*sin((a + b)/2)*cos((a - b)/2)
+                    return gcd*2*cos((a - b)/2)
                 if n1 < 0:
                     a, b = b, a
-                return 2*gcd*cos((a + b)/2)*sin((a - b)/2)
+                return 2*gcd*cos(a/2)*sin(a/2)
 
-        return process_common_addends(rv, do)  # DON'T sift by free symbols
+        return process_common_addends(rv, do)
 
     return bottom_up(rv, f)
 
