@@ -103,20 +103,6 @@ class KroneckerProduct(MatrixExpr):
     """
     is_KroneckerProduct = True
 
-    def __new__(cls, *args, **kwargs):
-        args = list(map(sympify, args))
-        if all(a.is_Identity for a in args):
-            ret = Identity(prod(a.rows for a in args))
-            if all(isinstance(a, MatrixBase) for a in args):
-                return ret.as_explicit()
-            else:
-                return ret
-
-        check = kwargs.get('check', True)
-        if check:
-            validate(*args)
-        return super().__new__(cls, *args)
-
     @property
     def shape(self):
         rows, cols = self.args[0].shape
@@ -160,31 +146,6 @@ class KroneckerProduct(MatrixExpr):
         except ShapeError:
             from sympy.matrices.expressions.inverse import Inverse
             return Inverse(self)
-
-    def structurally_equal(self, other):
-        '''Determine whether two matrices have the same Kronecker product structure
-
-        Examples
-        ========
-
-        >>> from sympy import KroneckerProduct, MatrixSymbol, symbols
-        >>> m, n = symbols(r'm, n', integer=True)
-        >>> A = MatrixSymbol('A', m, m)
-        >>> B = MatrixSymbol('B', n, n)
-        >>> C = MatrixSymbol('C', m, m)
-        >>> D = MatrixSymbol('D', n, n)
-        >>> KroneckerProduct(A, B).structurally_equal(KroneckerProduct(C, D))
-        True
-        >>> KroneckerProduct(A, B).structurally_equal(KroneckerProduct(D, C))
-        False
-        >>> KroneckerProduct(A, B).structurally_equal(C)
-        False
-        '''
-        # Inspired by BlockMatrix
-        return (isinstance(other, KroneckerProduct)
-                and self.shape == other.shape
-                and len(self.args) == len(other.args)
-                and all(a.shape == b.shape for (a, b) in zip(self.args, other.args)))
 
     def has_matching_shape(self, other):
         '''Determine whether two matrices have the appropriate structure to bring matrix
