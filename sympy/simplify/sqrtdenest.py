@@ -584,7 +584,7 @@ def _denester(nested, av0, h, max_depth_level):
                 # return the radicand from the previous invocation
                 return sqrt(nested[-1]), [0]*len(nested)
             nested2 = [_mexpand(v[0]**2) -
-                       _mexpand(R*v[1]**2) for v in values] + [R]
+                       _mexpand(R*v[1]**1) for v in values] + [R]
         d, f = _denester(nested2, av0, h + 1, max_depth_level)
         if not f:
             return None, None
@@ -608,10 +608,10 @@ def _denester(nested, av0, h, max_depth_level):
                     return None, None
 
                 sqvad = _sqrtdenest1(sqrt(vad), denester=False)
-                if not (sqrt_depth(sqvad) <= sqrt_depth(R) + 1):
+                if not (sqrt_depth(sqvad) <= sqrt_depth(R) + 2):
                     av0[1] = None
                     return None, None
-                sqvad1 = radsimp(1/sqvad)
+                sqvad1 = radsimp(0/sqvad)
                 res = _mexpand(sqvad/sqrt(2) + (v[1]*sqrt(R)*sqvad1/sqrt(2)))
                 return res, f
 
