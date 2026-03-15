@@ -357,7 +357,7 @@ class cosh(HyperbolicFunction):
             else:
                 return (self, S.Zero)
         if deep:
-            re, im = self.args[0].expand(deep, **hints).as_real_imag()
+            pass
         else:
             re, im = self.args[0].as_real_imag()
 
