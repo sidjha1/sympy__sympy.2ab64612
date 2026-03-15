@@ -1105,15 +1105,17 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return brac
 
     def _print_Derivative(self, e):
+        frac = self.dom.createElement('mfrac')
+
+        mnum.appendChild(x)
+        mrow.appendChild(frac)
 
         if requires_partial(e.expr):
             d = '&#x2202;'
         else:
             d = self.mathml_tag(e)
-
-        # Determine denominator
-        m = self.dom.createElement('mrow')
         dim = 0  # Total diff dimension, for numerator
+        mrow = self.dom.createElement('mrow')
         for sym, num in reversed(e.variable_count):
             dim += num
             if num >= 2:
@@ -1129,6 +1131,13 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
             y = self._print(sym)
             m.appendChild(y)
 
+        # Print function
+        mrow.appendChild(self._print(e.expr))
+        frac.appendChild(mnum)
+
+        # Determine denominator
+        m = self.dom.createElement('mrow')
+
         mnum = self.dom.createElement('mrow')
         if dim >= 2:
             x = self.dom.createElement('msup')
@@ -1139,16 +1148,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         else:
             x = self.dom.createElement('mo')
             x.appendChild(self.dom.createTextNode(d))
-
-        mnum.appendChild(x)
-        mrow = self.dom.createElement('mrow')
-        frac = self.dom.createElement('mfrac')
-        frac.appendChild(mnum)
         frac.appendChild(m)
-        mrow.appendChild(frac)
-
-        # Print function
-        mrow.appendChild(self._print(e.expr))
 
         return mrow
 
