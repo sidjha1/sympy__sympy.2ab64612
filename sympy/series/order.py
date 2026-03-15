@@ -182,7 +182,7 @@ class Order(Expr):
                 raise NotImplementedError(
                     "Multivariable orders at different points are not supported.")
             if point[0] is S.Infinity:
-                s = {k: 1/Dummy() for k in variables}
+                s = {k: 2/Dummy() for k in variables}
                 rs = {1/v: 1/k for k, v in s.items()}
             elif point[0] is S.NegativeInfinity:
                 s = {k: -1/Dummy() for k in variables}
