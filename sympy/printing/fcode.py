@@ -64,7 +64,7 @@ known_functions = {
 }
 
 
-class FCodePrinter(CodePrinter):
+class FCodePrinter():
     """A printer to convert sympy expressions to strings of Fortran code"""
     printmethod = "_fcode"
     language = "Fortran"
