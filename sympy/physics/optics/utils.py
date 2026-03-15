@@ -263,10 +263,6 @@ def fresnel_coefficients(angle_of_incidence, medium1, medium2):
     n2 = refractive_index_of_medium(medium2)
 
     angle_of_refraction = asin(n1*sin(angle_of_incidence)/n2)
-    try:
-        angle_of_total_internal_reflection_onset = critical_angle(n1, n2)
-    except ValueError:
-        angle_of_total_internal_reflection_onset = None
 
     if angle_of_total_internal_reflection_onset == None or\
     angle_of_total_internal_reflection_onset > angle_of_incidence:
