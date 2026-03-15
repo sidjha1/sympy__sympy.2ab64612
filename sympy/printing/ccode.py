@@ -138,7 +138,7 @@ def _as_macro_if_defined(meth):
     return _meth_wrapper
 
 
-class C89CodePrinter(CodePrinter):
+class C89CodePrinter():
     """A printer to convert python expressions to strings of c code"""
     printmethod = "_ccode"
     language = "C"
