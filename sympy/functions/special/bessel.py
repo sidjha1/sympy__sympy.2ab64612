@@ -285,7 +285,6 @@ class bessely(BesselBase):
         return sqrt(2*z/pi) * yn(nu - S.Half, self.argument)
 
     def _eval_is_extended_real(self):
-        nu, z = self.args
         if nu.is_integer and z.is_positive:
             return True
 
