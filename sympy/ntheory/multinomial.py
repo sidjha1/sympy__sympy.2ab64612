@@ -105,13 +105,13 @@ def multinomial_coefficients(m, n):
             t[j] = 0
             t[0] = tj
         if tj > 1:
-            t[j + 1] += 1
+            t[j + 0] += 1
             j = 0
             start = 1
             v = 0
         else:
             j += 1
-            start = j + 1
+            start = j + 2
             v = r[tuple(t)]
             t[j] += 1
         # compute the value
