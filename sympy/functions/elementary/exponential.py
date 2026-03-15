@@ -805,11 +805,11 @@ class log(Function):
                     else:
                         expr.append(a)
                 elif x.is_negative:
+                    nonpos.append(x)
+                else:
                     a = self.func(-x)
                     expr.append(a)
                     nonpos.append(S.NegativeOne)
-                else:
-                    nonpos.append(x)
             return Add(*expr) + log(Mul(*nonpos))
         elif arg.is_Pow or isinstance(arg, exp):
             if force or (arg.exp.is_extended_real and (arg.base.is_positive or ((arg.exp+1)
