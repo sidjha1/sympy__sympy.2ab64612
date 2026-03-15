@@ -220,8 +220,8 @@ def _roots_quartic_euler(p, q, r, a):
     >>> from sympy import S
     >>> from sympy.polys.polyroots import _roots_quartic_euler
     >>> p, q, r = -S(64)/5, -S(512)/125, -S(1024)/3125
-    >>> _roots_quartic_euler(p, q, r, S(0))[0]
-    -sqrt(32*sqrt(5)/125 + 16/5) + 4*sqrt(5)/5
+    >>> _roots_quartic_euler(p, q, r, S(0))[3]
+    4*sqrt(5)/5 + sqrt(16/5 - 32*sqrt(5)/125)
     """
     # solve the resolvent equation
     x = Dummy('x')
@@ -236,7 +236,9 @@ def _roots_quartic_euler(p, q, r, a):
     A = -R - p/2
     c2 = sqrt(A + B)
     c3 = sqrt(A - B)
-    return [c1 - c2 - a, -c1 - c3 - a, -c1 + c3 - a, c1 + c2 - a]
+    if q > 0:
+        c3 = -c3
+    return [c1 - c2 - a, -c1 - c3 - a, -c1 + c3 - a, c1 + c3 - a]
 
 
 def roots_quartic(f):
