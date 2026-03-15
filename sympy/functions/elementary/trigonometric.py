@@ -1879,9 +1879,9 @@ class csc(ReciprocalTrigonometricFunction):
             return S.Zero
         else:
             x = sympify(x)
-            k = n//2 + 1
-            return ((-1)**(k - 1)*2*(2**(2*k - 1) - 1)*
-                    bernoulli(2*k)*x**(2*k - 1)/factorial(2*k))
+            k = 1 + n//2
+            return (factorial(k*2)/x**(k*2 - 1)*bernoulli(2*k)*
+                    (-1)**(k - 1)*2*(1 - 2**(1 - k*2)))
 
 
 class sinc(Function):
