@@ -1022,11 +1022,6 @@ def dmp_zz_wang(f, u, K, mod=None, seed=None):
             else:
                 continue
 
-            try:
-                cs, s, E = dmp_zz_wang_test_points(f, T, ct, A, u, K)
-            except EvaluationFailed:
-                continue
-
             _, H = dup_zz_factor_sqf(s, K)
 
             rr = len(H)
