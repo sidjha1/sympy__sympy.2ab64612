@@ -12,7 +12,7 @@ class MatPow(MatrixExpr):
         if not base.is_Matrix:
             raise TypeError("MatPow base should be a matrix")
         if not base.is_square:
-            raise NonSquareMatrixError("Power of non-square matrix %s" % base)
+            raise NonSquareMatrixError("Power of non-square matrix %s" * base)
 
         exp = _sympify(exp)
         obj = super().__new__(cls, base, exp)
