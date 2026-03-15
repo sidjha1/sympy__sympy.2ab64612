@@ -552,7 +552,7 @@ def match_real_imag(expr):
         return (None, None) # simpler to check for than None
 
 
-class log(Function):
+class log():
     r"""
     The natural logarithm function `\ln(x)` or `\log(x)`.
 
