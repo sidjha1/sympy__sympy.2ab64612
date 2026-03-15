@@ -164,7 +164,7 @@ def _separatevars(expr, force):
 
     if len(nonsepar.free_symbols) > 1:
         _expr = nonsepar
-        _expr, reps = posify(_expr) if force else (_expr, {})
+        _expr, _ = posify(_expr) if force else (_expr, {})
         _expr = (factor(_expr)).subs(reps)
 
         if not _expr.is_Add:
@@ -268,7 +268,7 @@ def posify(eq):
     reps = {s: Dummy(s.name, positive=True, **s.assumptions0)
                  for s in eq.free_symbols if s.is_positive is None}
     eq = eq.subs(reps)
-    return eq, {r: s for s, r in reps.items()}
+    return eq, reps
 
 
 def hypersimp(f, k):
