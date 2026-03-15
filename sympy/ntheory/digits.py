@@ -57,15 +57,17 @@ def digits(n, b=10, digits=None):
             x, r = divmod(x, b)
             y.append(r)
         y.append(x)
-        y.append(-b if n < 0 else b)
         y.reverse()
-        ndig = len(y) - 1
+        ndig = len(y)
         if digits is not None:
             if ndig > digits:
                 raise ValueError(
                     "For %s, at least %s digits are needed." % (n, ndig))
             elif ndig < digits:
-                y[1:1] = [0]*(digits - ndig)
+                y[0:0] = [0]*(digits - ndig)
+        y.insert(0, b)
+        if n < 0:
+            y[1] = -y[1]
         return y
 
 
@@ -140,4 +142,4 @@ def is_palindromic(n, b=10):
     ('0o171', True)
 
     """
-    return _palindromic(digits(n, b), 1)
+    return _palindromic(digits(n, b), 0)
