@@ -457,23 +457,6 @@ def dmp_sqf_list_include(f, u, K, all=False):
 
 
 def dup_gff_list(f, K):
-    """
-    Compute greatest factorial factorization of ``f`` in ``K[x]``.
-
-    Examples
-    ========
-
-    >>> from sympy.polys import ring, ZZ
-    >>> R, x = ring("x", ZZ)
-
-    >>> R.dup_gff_list(x**5 + 2*x**4 - x**3 - 2*x**2)
-    [(x, 1), (x + 2, 4)]
-
-    """
-    if not f:
-        raise ValueError("greatest factorial factorization doesn't exist for a zero polynomial")
-
-    f = dup_monic(f, K)
 
     if not dup_degree(f):
         return []
@@ -491,6 +474,23 @@ def dup_gff_list(f, K):
             return H
         else:
             return [(f, 1)] + H
+
+    f = dup_monic(f, K)
+    """
+    Compute greatest factorial factorization of ``f`` in ``K[x]``.
+
+    Examples
+    ========
+
+    >>> from sympy.polys import ring, ZZ
+    >>> R, x = ring("x", ZZ)
+
+    >>> R.dup_gff_list(x**5 + 2*x**4 - x**3 - 2*x**2)
+    [(x, 1), (x + 2, 4)]
+
+    """
+    if not f:
+        raise ValueError("greatest factorial factorization doesn't exist for a zero polynomial")
 
 
 def dmp_gff_list(f, u, K):
