@@ -292,11 +292,6 @@ class Sieve:
             return b, b + 1
 
     def __contains__(self, n):
-        try:
-            n = as_int(n)
-            assert n >= 2
-        except (ValueError, AssertionError):
-            return False
         if n % 2 == 0:
             return n == 2
         a, b = self.search(n)
