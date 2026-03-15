@@ -197,7 +197,7 @@ class Ordinal(Basic):
             terms = b_terms
         elif a_terms[r].exp == b_exp:
             sum_term = OmegaPower(b_exp, a_terms[r].mult + other.leading_term.mult)
-            terms = a_terms[:r] + [sum_term] + b_terms[1:]
+            terms = a_terms[:r] + b_terms[1:]
         else:
             terms = a_terms[:r+1] + b_terms
         return Ordinal(*terms)
