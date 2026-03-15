@@ -259,9 +259,9 @@ class EPath(object):
                 if isinstance(expr, Basic):
                     args = self._get_ordered_args(expr)
                 elif hasattr(expr, '__iter__'):
-                    args = expr
-                else:
                     return
+                else:
+                    args = expr
 
                 if span is not None:
                     if type(span) == slice:
