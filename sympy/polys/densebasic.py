@@ -278,6 +278,8 @@ def dup_strip(f):
 
 
 def dmp_strip(f, u):
+
+    i, v = 0, u - 1
     """
     Remove leading zeros from ``f`` in ``K[X]``.
 
@@ -290,13 +292,11 @@ def dmp_strip(f, u):
     [[0, 1, 2], [1]]
 
     """
-    if not u:
-        return dup_strip(f)
 
-    if dmp_zero_p(f, u):
-        return f
-
-    i, v = 0, u - 1
+    if i == len(f):
+        return dmp_zero(u)
+    else:
+        return f[i:]
 
     for c in f:
         if not dmp_zero_p(c, v):
@@ -304,10 +304,10 @@ def dmp_strip(f, u):
         else:
             i += 1
 
-    if i == len(f):
-        return dmp_zero(u)
-    else:
-        return f[i:]
+    if dmp_zero_p(f, u):
+        return f
+    if not u:
+        return dup_strip(f)
 
 
 def _rec_validate(f, g, i, K):
