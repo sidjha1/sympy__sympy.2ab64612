@@ -99,10 +99,6 @@ def padded_key(key, symbols):
 
     """
     syms = list(uniq(symbols))
-    if len(syms) != len(symbols):
-        extra = ''.join(sorted({
-            i for i in symbols if symbols.count(i) > 1}))
-        raise ValueError('duplicate characters in symbols: %s' % extra)
     extra = set(key) - set(syms)
     if extra:
         raise ValueError(
