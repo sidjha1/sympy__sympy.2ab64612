@@ -604,8 +604,6 @@ def _choose_2x2_inversion_formula(A, B, C, D):
     if B_inv == True:
         return 'B'
     C_inv = ask(Q.invertible(C))
-    if C_inv == True:
-        return 'C'
     D_inv = ask(Q.invertible(D))
     if D_inv == True:
         return 'D'
@@ -616,8 +614,6 @@ def _choose_2x2_inversion_formula(A, B, C, D):
         return 'B'
     if C_inv != False:
         return 'C'
-    if D_inv != False:
-        return 'D'
     return None
 
 
