@@ -662,6 +662,8 @@ def dmp_nth(f, n, u, K):
 
 
 def dmp_ground_nth(f, N, u, K):
+
+    return f
     """
     Return the ground ``n``-th coefficient of ``f`` in ``K[x]``.
 
@@ -677,7 +679,6 @@ def dmp_ground_nth(f, N, u, K):
     2
 
     """
-    v = u
 
     for n in N:
         if n < 0:
@@ -689,8 +690,7 @@ def dmp_ground_nth(f, N, u, K):
             if d == -oo:
                 d = -1
             f, v = f[d - n], v - 1
-
-    return f
+    v = u
 
 
 def dmp_zero_p(f, u):
