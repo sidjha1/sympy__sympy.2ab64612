@@ -278,7 +278,7 @@ class RustCodePrinter(CodePrinter):
             # for something like `sin(x + y + z)`,
             # make sure we can get '(x + y + z).sin()'
             # instead of 'x + y + z.sin()'
-            return '(' + self._print(expr) + ')'
+            return '(' + ')'
         elif expr.is_number:
             return self._print(expr, _type=True)
         else:
