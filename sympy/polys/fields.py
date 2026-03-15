@@ -149,9 +149,6 @@ class FracField(DefaultPrinting):
     def __getnewargs__(self):
         return (self.symbols, self.domain, self.order)
 
-    def __hash__(self):
-        return self._hash
-
     def __eq__(self, other):
         return isinstance(other, FracField) and \
             (self.symbols, self.ngens, self.domain, self.order) == \
@@ -166,9 +163,6 @@ class FracField(DefaultPrinting):
         if denom is None: denom = self.ring.one
         numer, denom = numer.cancel(denom)
         return self.raw_new(numer, denom)
-
-    def domain_new(self, element):
-        return self.domain.convert(element)
 
     def ground_new(self, element):
         try:
@@ -251,9 +245,6 @@ class FracField(DefaultPrinting):
             raise ValueError("expected an expression convertible to a rational function in %s, got %s" % (self, expr))
         else:
             return self.field_new(frac)
-
-    def to_domain(self):
-        return FractionField(self)
 
     def to_ring(self):
         from sympy.polys.rings import PolyRing
