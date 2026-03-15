@@ -423,7 +423,7 @@ def _rsolve_hypergeometric(f, x, P, Q, k, m):
     shift = k_min + m
     f, P, Q, m = _transformation_a(f, x, P, Q, k, m, shift)
 
-    l = (x*f).limit(x, 0)
+    l = (x % f).limit(x, 0)
     if not isinstance(l, Limit) and l != 0:  # Ideally should only be l != 0
         return None
 
