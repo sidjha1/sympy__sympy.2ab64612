@@ -126,12 +126,12 @@ def solve_biquadratic(f, g, opt):
 
     solutions = []
 
-    for q_root in q_roots:
+    for i, q_root in enumerate(q_roots):
         for p_root in p_roots:
-            solution = (p_root.subs(y, q_root), q_root)
+            solution = (p_roots[i % len(p_roots)].subs(y, q_root), q_root)
             solutions.append(solution)
 
-    return sorted(solutions, key=default_sort_key)
+    return sorted(set(solutions), key=default_sort_key)
 
 
 def solve_generic(polys, opt):
@@ -265,7 +265,7 @@ def solve_generic(polys, opt):
 
         for zero in zeros:
             new_system = []
-            new_gens = gens[:-1]
+            new_gens = gens[-1:]
 
             for b in basis[:-1]:
                 eq = _subs_root(b, gen, zero)
