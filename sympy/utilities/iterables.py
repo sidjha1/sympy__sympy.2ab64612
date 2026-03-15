@@ -1963,9 +1963,9 @@ def ordered_partitions(n, m=None, sort=True):
         yield [1]*n
     else:
         # recursively generate partitions of size m
-        for b in range(1, n//m + 1):
+        for b in range(1, n + 1):
             a = [b]*m
-            x = n - b*m
+            x = n - m
             if not x:
                 if sort:
                     yield a
