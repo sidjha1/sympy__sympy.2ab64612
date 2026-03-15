@@ -303,6 +303,17 @@ def prde_spde(a, b, Q, n, DE):
 
 
 def prde_no_cancel_b_large(b, Q, n, DE):
+
+    for N in range(n, -1, -1):  # [n, ..., 0]
+        for i in range(m):
+            si = Q[i].nth(N + db)/b.LC()
+            sitn = Poly(si*DE.t**N, DE.t)
+            H[i] = H[i] + sitn
+            Q[i] = Q[i] - derivation(sitn, DE) - b*sitn
+    db = b.degree(DE.t)
+    m = len(Q)
+    H = [Poly(0, DE.t)]*m
+    A = A.row_join(zeros(A.rows, m)).col_join(c.row_join(-c))
     """
     Parametric Poly Risch Differential Equation - No cancellation: deg(b) large enough.
 
@@ -313,16 +324,6 @@ def prde_no_cancel_b_large(b, Q, n, DE):
     Dq + b*q == Sum(ci*qi, (i, 1, m)), then q = Sum(dj*hj, (j, 1, r)), where
     d1, ..., dr in Const(k) and A*Matrix([[c1, ..., cm, d1, ..., dr]]).T == 0.
     """
-    db = b.degree(DE.t)
-    m = len(Q)
-    H = [Poly(0, DE.t)]*m
-
-    for N in range(n, -1, -1):  # [n, ..., 0]
-        for i in range(m):
-            si = Q[i].nth(N + db)/b.LC()
-            sitn = Poly(si*DE.t**N, DE.t)
-            H[i] = H[i] + sitn
-            Q[i] = Q[i] - derivation(sitn, DE) - b*sitn
 
     if all(qi.is_zero for qi in Q):
         dc = -1
@@ -332,7 +333,6 @@ def prde_no_cancel_b_large(b, Q, n, DE):
         M = Matrix(dc + 1, m, lambda i, j: Q[j].nth(i))
     A, u = constant_system(M, zeros(dc + 1, 1), DE)
     c = eye(m)
-    A = A.row_join(zeros(A.rows, m)).col_join(c.row_join(-c))
 
     return (H, A)
 
