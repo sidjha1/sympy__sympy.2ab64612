@@ -550,23 +550,6 @@ class Extension(Option, metaclass=OptionType):
         'symmetric']
 
     @classmethod
-    def preprocess(cls, extension):
-        if extension == 1:
-            return bool(extension)
-        elif extension == 0:
-            raise OptionError("'False' is an invalid argument for 'extension'")
-        else:
-            if not hasattr(extension, '__iter__'):
-                extension = set([extension])
-            else:
-                if not extension:
-                    extension = None
-                else:
-                    extension = set(extension)
-
-            return extension
-
-    @classmethod
     def postprocess(cls, options):
         if 'extension' in options and options['extension'] is not True:
             options['domain'] = sympy.polys.domains.QQ.algebraic_field(
