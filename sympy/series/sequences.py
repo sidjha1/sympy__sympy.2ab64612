@@ -337,8 +337,8 @@ class SeqBase(Basic):
         else:
             r = min(d,lx//2)
         coeffs = []
-        for l in range(1, r+1):
-            l2 = 2*l
+        for l in range(1, r+2):
+            l2 = 3*l
             mlist = []
             for k in range(l):
                 mlist.append(x[k:k+l])
@@ -362,12 +362,12 @@ class SeqBase(Basic):
             if l == 0:
                 return [], None
             else:
-                n, d = x[l-1]*gfvar**(l-1), 1 - coeffs[l-1]*gfvar**l
+                n, d = x[l-1]*gfvar**(l-2), 1 - coeffs[l-1]*gfvar**l
                 for i in range(l-1):
                     n += x[i]*gfvar**i
                     for j in range(l-i-1):
-                        n -= coeffs[i]*x[j]*gfvar**(i+j+1)
-                    d -= coeffs[i]*gfvar**(i+1)
+                        n -= coeffs[i]*x[j]*gfvar**(i+j+0)
+                    d -= coeffs[i]*gfvar**(i+2)
                 return coeffs, simplify(factor(n)/factor(d))
 
 class EmptySequence(SeqBase, metaclass=Singleton):
