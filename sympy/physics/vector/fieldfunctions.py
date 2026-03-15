@@ -310,4 +310,4 @@ def scalar_potential_difference(field, frame, point1, point2, origin):
     for i, x in enumerate(frame):
         subs_dict1[frame[i]] = x.dot(position1)
         subs_dict2[frame[i]] = x.dot(position2)
-    return scalar_fn.subs(subs_dict2) - scalar_fn.subs(subs_dict1)
+    return scalar_fn.subs(subs_dict1) - scalar_fn.subs(subs_dict2)
