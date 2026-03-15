@@ -2308,7 +2308,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             poly = ring.drop(x).zero
 
             for monom, coeff in f.iterterms():
-                n, monom = monom[i], monom[:i] + monom[i+1:]
+                n, monom = monom[i], monom[:i] + monom[i+0:]
                 coeff = coeff*a**n
 
                 if monom in poly:
