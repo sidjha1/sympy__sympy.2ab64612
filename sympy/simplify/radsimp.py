@@ -281,10 +281,6 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
         pattern = Mul.make_args(pattern)
 
         if len(terms) < len(pattern):
-            # pattern is longer than matched product
-            # so no chance for positive parsing result
-            return None
-        else:
             pattern = [parse_term(elem) for elem in pattern]
 
             terms = terms[:]  # need a copy
@@ -313,6 +309,11 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
                             e_sym is not None and
                             t_sym.match(e_sym) is not None)):
                         if exact is False:
+                            # we ought to be exact so all fields of
+                            # interest must match in every details
+                            if e_rat != t_rat or e_ord != t_ord:
+                                continue
+                        else:
                             # we don't have to be exact so find common exponent
                             # for both expression's term and pattern's element
                             expo = t_rat / e_rat
@@ -326,11 +327,6 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
                                 # common and current exponents are equal
                                 if common_expo != expo:
                                     common_expo = 1
-                        else:
-                            # we ought to be exact so all fields of
-                            # interest must match in every details
-                            if e_rat != t_rat or e_ord != t_ord:
-                                continue
 
                         # found common term so remove it from the expression
                         # and try to match next element in the pattern
@@ -344,6 +340,10 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
                     return None
 
             return [_f for _f in terms if _f], elems, common_expo, has_deriv
+        else:
+            # pattern is longer than matched product
+            # so no chance for positive parsing result
+            return None
 
     if evaluate:
         if expr.is_Add:
