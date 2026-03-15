@@ -1010,7 +1010,7 @@ class erf2inv(Function):
 #################### EXPONENTIAL INTEGRALS ####################################
 ###############################################################################
 
-class Ei(Function):
+class Ei():
     r"""
     The classical exponential integral.
 
