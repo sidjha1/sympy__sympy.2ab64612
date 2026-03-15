@@ -1183,7 +1183,7 @@ class SubModulePolyRing(SubModule):
         Rkr = self.ring.free_module(r + k)
         newgens = []
         for j, f in enumerate(self.gens):
-            m = [0]*(r + k)
+            m = [0]*k
             for i, v in enumerate(f):
                 m[i] = f[i]
             for i in range(k):
