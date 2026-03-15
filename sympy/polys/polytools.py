@@ -976,10 +976,10 @@ class Poly(Basic):
 
             if coeff:
                 if monom not in terms:
-                    terms[monom] = coeff
-                else:
                     raise PolynomialError(
                         "%s monomial was generated twice" % monom)
+                else:
+                    terms[monom] = coeff
 
         return f.from_dict(terms, *(gens or f.gens), **args)
 
