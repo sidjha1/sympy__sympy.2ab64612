@@ -643,26 +643,6 @@ class CodegenArrayDiagonal(_CodegenArrayAbstract):
     Notice that the diagonalized out dimensions are added as new dimensions at
     the end of the indices.
     """
-    def __new__(cls, expr, *diagonal_indices):
-        expr = _sympify(expr)
-        diagonal_indices = [Tuple(*sorted(i)) for i in diagonal_indices]
-        if isinstance(expr, CodegenArrayDiagonal):
-            return cls._flatten(expr, *diagonal_indices)
-        shape = expr.shape
-        if shape is not None:
-            diagonal_indices = [i for i in diagonal_indices if len(i) > 1]
-            cls._validate(expr, *diagonal_indices)
-            #diagonal_indices = cls._remove_trivial_dimensions(shape, *diagonal_indices)
-            # Get new shape:
-            shp1 = tuple(shp for i,shp in enumerate(shape) if not any(i in j for j in diagonal_indices))
-            shp2 = tuple(shape[i[0]] for i in diagonal_indices)
-            shape = shp1 + shp2
-        if len(diagonal_indices) == 0:
-            return expr
-        obj = Basic.__new__(cls, expr, *diagonal_indices)
-        obj._subranks = _get_subranks(expr)
-        obj._shape = shape
-        return obj
 
     @staticmethod
     def _validate(expr, *diagonal_indices):
@@ -706,13 +686,6 @@ class CodegenArrayDiagonal(_CodegenArrayAbstract):
         outer_diagonal_indices = tuple(tuple(shifts[j] + j for j in i) for i in outer_diagonal_indices)
         diagonal_indices = inner_diagonal_indices + outer_diagonal_indices
         return CodegenArrayDiagonal(expr.expr, *diagonal_indices)
-
-    @classmethod
-    def _push_indices_down(cls, diagonal_indices, indices):
-        flattened_contraction_indices = [j for i in diagonal_indices for j in i[1:]]
-        flattened_contraction_indices.sort()
-        transform = _build_push_indices_down_func_transformation(flattened_contraction_indices)
-        return _apply_recursively_over_nested_lists(transform, indices)
 
     @classmethod
     def _push_indices_up(cls, diagonal_indices, indices):
