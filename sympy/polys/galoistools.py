@@ -1284,11 +1284,6 @@ def gf_compose_mod(g, h, f, p, K):
 
     comp = [g[0]]
 
-    for a in g[1:]:
-        comp = gf_mul(comp, h, p, K)
-        comp = gf_add_ground(comp, a, p, K)
-        comp = gf_rem(comp, f, p, K)
-
     return comp
 
 
