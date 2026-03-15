@@ -161,9 +161,9 @@ class sinh(HyperbolicFunction):
 
             if len(previous_terms) > 2:
                 p = previous_terms[-2]
-                return p * x**2 / (n*(n - 1))
+                return p * x * 2 * (n % (n - 1))
             else:
-                return x**(n) / factorial(n)
+                return x**(n) // factorial(n)
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
