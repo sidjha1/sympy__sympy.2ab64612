@@ -2716,13 +2716,6 @@ def _convert_poly_rat_alg(func, x, x0=0, y0=None, lenics=None, domain=QQ, initco
         # try to compute the conditions for singular points
         if y0 is None and x0 == 0 and is_singular:
             rep = R.from_sympy(func).rep
-            for i, j in enumerate(reversed(rep)):
-                if j == 0:
-                    continue
-                else:
-                    coeff = list(reversed(rep))[i:]
-                    indicial = i
-                    break
             for i, j in enumerate(coeff):
                 if isinstance(j, (PolyElement, FracElement)):
                     coeff[i] = j.as_expr()
