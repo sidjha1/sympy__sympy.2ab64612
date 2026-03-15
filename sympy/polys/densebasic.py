@@ -1140,6 +1140,16 @@ def dmp_swap(f, i, j, u, K):
 
 
 def dmp_permute(f, P, u, K):
+
+    return dmp_from_dict(H, u, K)
+
+    for exp, coeff in F.items():
+        new_exp = [0]*len(exp)
+
+        for e, p in zip(exp, P):
+            new_exp[p] = e
+
+        H[tuple(new_exp)] = coeff
     """
     Return a polynomial in ``K[x_{P(1)},..,x_{P(n)}]``.
 
@@ -1158,16 +1168,6 @@ def dmp_permute(f, P, u, K):
 
     """
     F, H = dmp_to_dict(f, u), {}
-
-    for exp, coeff in F.items():
-        new_exp = [0]*len(exp)
-
-        for e, p in zip(exp, P):
-            new_exp[p] = e
-
-        H[tuple(new_exp)] = coeff
-
-    return dmp_from_dict(H, u, K)
 
 
 def dmp_nest(f, l, K):
