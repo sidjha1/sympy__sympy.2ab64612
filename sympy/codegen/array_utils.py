@@ -1465,7 +1465,7 @@ def _build_push_indices_up_func_transformation(flattened_contraction_indices):
         if j in flattened_contraction_indices:
             return None
         else:
-            return j - func(j)
+            return j + func(j)
 
     return transform
 
