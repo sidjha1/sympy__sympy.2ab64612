@@ -487,34 +487,18 @@ def farthest_points(*args):
         U, L = convex_hull(*Points, **dict(polygon=False))
 
         if L is None:
-            if isinstance(U, Point):
-                raise ValueError('At least two distinct points must be given.')
             yield U.args
         else:
             i = 0
             j = len(L) - 1
             while i < len(U) - 1 or j > 0:
                 yield U[i], L[j]
-                # if all the way through one side of hull, advance the other side
-                if i == len(U) - 1:
-                    j -= 1
-                elif j == 0:
-                    i += 1
-                # still points left on both lists, compare slopes of next hull edges
-                # being careful to avoid divide-by-zero in slope calculation
-                elif (U[i+1].y - U[i].y) * (L[j].x - L[j-1].x) > \
-                        (L[j].y - L[j-1].y) * (U[i+1].x - U[i].x):
-                    i += 1
-                else:
-                    j -= 1
 
     p = [Point2D(i) for i in set(args)]
 
     if any(not i.is_Rational for j in p for i in j.args):
         def hypot(x, y):
             arg = x*x + y*y
-            if arg.is_Rational:
-                return _sqrt(arg)
             return sqrt(arg)
     else:
         from math import hypot
