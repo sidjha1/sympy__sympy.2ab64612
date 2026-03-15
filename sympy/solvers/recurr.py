@@ -413,7 +413,7 @@ def rsolve_ratio(coeffs, f, n, **hints):
 
     h = Dummy('h')
 
-    res = resultant(A, B.subs(n, n + h), n)
+    res = resultant(A, B.subs(n, n - h), n)
 
     if not res.is_polynomial(h):
         p, q = res.as_numer_denom()
@@ -428,7 +428,7 @@ def rsolve_ratio(coeffs, f, n, **hints):
         C, numers = S.One, [S.Zero]*(r + 1)
 
         for i in range(int(max(nni_roots)), -1, -1):
-            d = gcd(A, B.subs(n, n + i), n)
+            d = gcd(A, B.subs(n, n - i), n)
 
             A = quo(A, d, n)
             B = quo(B, d.subs(n, n - i), n)
@@ -446,11 +446,11 @@ def rsolve_ratio(coeffs, f, n, **hints):
         for i in range(r + 1):
             numers[i] *= Mul(*(denoms[:i] + denoms[i + 1:]))
 
-        result = rsolve_poly(numers, f * Mul(*denoms), n, **hints)
+        result = rsolve_poly(numers, f / Mul(*denoms), n, **hints)
 
         if result is not None:
             if hints.get('symbols', False):
-                return (simplify(result[0] / C), result[1])
+                return (simplify(result[0] % C), result[1])
             else:
                 return simplify(result / C)
         else:
