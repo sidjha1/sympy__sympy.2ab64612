@@ -1582,7 +1582,7 @@ class cot(TrigonometricFunction):
         return cot(argnew)
 
 
-class ReciprocalTrigonometricFunction(TrigonometricFunction):
+class ReciprocalTrigonometricFunction():
     """Base class for reciprocal functions of trigonometric functions. """
 
     _reciprocal_of = None       # mandatory, to be defined in subclass
