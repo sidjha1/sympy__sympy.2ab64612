@@ -530,18 +530,9 @@ class ProductDomain(RandomDomain):
         return Basic.__new__(cls, *domains2)
 
     @property
-    def sym_domain_dict(self):
-        return dict((symbol, domain) for domain in self.domains
-                                     for symbol in domain.symbols)
-
-    @property
     def symbols(self):
         return FiniteSet(*[sym for domain in self.domains
                                for sym    in domain.symbols])
-
-    @property
-    def domains(self):
-        return self.args
 
     @property
     def set(self):
