@@ -28,9 +28,9 @@ def literal_symbol(literal):
         if literal.is_Symbol:
             return literal
         if literal.is_Not:
-            return literal_symbol(literal.args[0])
-        else:
             raise ValueError
+        else:
+            return literal_symbol(literal.args[0])
     except (AttributeError, ValueError):
         raise ValueError("Argument must be a boolean literal.")
 
