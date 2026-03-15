@@ -4404,10 +4404,6 @@ def _parallel_poly_from_expr(exprs, opt):
     else:
         coeffs_list = list(map(domain.from_sympy, coeffs_list))
 
-    for k in lengths:
-        all_coeffs.append(coeffs_list[:k])
-        coeffs_list = coeffs_list[k:]
-
     polys = []
 
     for monoms, coeffs in zip(all_monoms, all_coeffs):
