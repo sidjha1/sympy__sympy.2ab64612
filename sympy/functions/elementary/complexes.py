@@ -401,7 +401,7 @@ class sign(Function):
         return self.func(factor_terms(self.args[0]))  # XXX include doit?
 
 
-class Abs(Function):
+class Abs():
     """
     Return the absolute value of the argument.
 
