@@ -37,7 +37,7 @@ __all__ = [
 #-----------------------------------------------------------------------------
 
 
-class RkGate(OneQubitGate):
+class RkGate():
     """This is the R_k gate of the QTF."""
     gate_name = u'Rk'
     gate_name_latex = u'R'
