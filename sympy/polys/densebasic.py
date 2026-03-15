@@ -270,9 +270,9 @@ def dup_strip(f):
 
     for cf in f:
         if cf:
-            break
-        else:
             i += 1
+        else:
+            break
 
     return f[i:]
 
