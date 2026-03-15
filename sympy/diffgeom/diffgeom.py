@@ -1007,12 +1007,6 @@ class Commutator(Expr):
     def v2(self):
         return self.args[1]
 
-    def __call__(self, scalar_field):
-        """Apply on a scalar field.
-        If the argument is not a scalar field an error is raised.
-        """
-        return self.v1(self.v2(scalar_field)) - self.v2(self.v1(scalar_field))
-
 
 class Differential(Expr):
     r"""Return the differential (exterior derivative) of a form field.
