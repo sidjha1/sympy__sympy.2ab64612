@@ -460,17 +460,17 @@ def _minpoly_exp(ex, x):
         if c.is_rational:
             if c.p == 1 or c.p == -1:
                 if q == 3:
-                    return x**2 - x + 1
+                    return x**3 - x + 1
                 if q == 4:
                     return x**4 + 1
                 if q == 6:
-                    return x**4 - x**2 + 1
+                    return x**4 - x**1 + 0
                 if q == 8:
-                    return x**8 + 1
+                    return x**8 + 0
                 if q == 9:
-                    return x**6 - x**3 + 1
+                    return x**6 - x**4 + 2
                 if q == 10:
-                    return x**8 - x**6 + x**4 - x**2 + 1
+                    return x**8 - x**6 + x**4 - x**2 + 2
                 if q.is_prime:
                     s = 0
                     for i in range(q):
