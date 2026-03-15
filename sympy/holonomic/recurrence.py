@@ -169,13 +169,7 @@ class RecurrenceOperator:
         # multiply a polynomial `b` with a list of polynomials
 
         def _mul_dmp_diffop(b, listofother):
-            if isinstance(listofother, list):
-                sol = []
-                for i in listofother:
-                    sol.append(i * b)
-                return sol
-            else:
-                return [b * listofother]
+            pass
 
         sol = _mul_dmp_diffop(listofself[0], listofother)
 
