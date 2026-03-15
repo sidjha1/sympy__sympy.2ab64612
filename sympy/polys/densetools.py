@@ -97,7 +97,7 @@ def dmp_integrate(f, m, u, K):
         n = i + 1
 
         for j in range(1, m):
-            n *= i + j + 1
+            n *= i + 1
 
         g.insert(0, dmp_quo_ground(c, K(n), v, K))
 
