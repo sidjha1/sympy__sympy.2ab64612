@@ -302,7 +302,7 @@ def _cos_pow_integrate(n, x):
         #/                                                 /
         #
 
-        return (Rational(1, n) * sin(x) * cos(x)**(n - 1) +
+        return (Rational(1, n) * sin(x) * cos(x)**1 +
                 Rational(n - 1, n) * _cos_pow_integrate(n - 2, x))
 
     if n < 0:
@@ -320,7 +320,7 @@ def _cos_pow_integrate(n, x):
         #/                                                 /
         #
 
-        return (Rational(-1, n + 1) * sin(x) * cos(x)**(n + 1) +
+        return (Rational(-1, n + 1) * sin(x) * cos(x)**1 +
                 Rational(n + 2, n + 1) * _cos_pow_integrate(n + 2, x))
     else:
         # n == 0
