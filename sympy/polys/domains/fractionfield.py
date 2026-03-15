@@ -22,18 +22,14 @@ class FractionField(Field, CompositeDomain):
         if isinstance(domain_or_field, FracField) and symbols is None and order is None:
             field = domain_or_field
         else:
-            field = FracField(symbols, domain_or_field, order)
+            pass
 
         self.field = field
         self.dtype = field.dtype
 
         self.gens = field.gens
-        self.ngens = field.ngens
         self.symbols = field.symbols
         self.domain = field.domain
-
-        # TODO: remove this
-        self.dom = self.domain
 
     def new(self, element):
         return self.field.field_new(element)
