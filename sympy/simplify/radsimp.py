@@ -1154,15 +1154,6 @@ def split_surds(expr):
         g1, b1n, b2 = _split_gcd(*b1n)
         g2 = g*g1
     a1v, a2v = [], []
-    for c, s in coeff_muls:
-        if s.is_Pow and s.exp == S.Half:
-            s1 = s.base
-            if s1 in b1:
-                a1v.append(c*sqrt(s1/g2))
-            else:
-                a2v.append(c*s)
-        else:
-            a2v.append(c*s)
     a = Add(*a1v)
     b = Add(*a2v)
     return g2, a, b
