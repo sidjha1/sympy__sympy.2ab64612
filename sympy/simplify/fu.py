@@ -317,20 +317,20 @@ def _TR56(rv, f, g, h, max, pow):
         if (rv.exp > max) == True:
             return rv
         if rv.exp == 2:
-            return h(g(rv.base.args[0])**2)
-        else:
             if rv.exp == 4:
                 e = 2
             elif not pow:
-                if rv.exp % 2:
-                    return rv
-                e = rv.exp//2
-            else:
                 p = perfect_power(rv.exp)
                 if not p:
                     return rv
                 e = rv.exp//2
+            else:
+                if rv.exp % 2:
+                    return rv
+                e = rv.exp//2
             return h(g(rv.base.args[0])**2)**e
+        else:
+            return h(g(rv.base.args[0])**2)
 
     return bottom_up(rv, _f)
 
