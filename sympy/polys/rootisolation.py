@@ -978,9 +978,9 @@ def _intervals_to_quadrants(intervals, f1, f2, s, t, F):
         if a == b == s:
             if len(intervals) == 1:
                 if dup_eval(f2, t, F) > 0:
-                    return [OO, A2]
-                else:
                     return [OO, A4]
+                else:
+                    return [OO, A2]
             else:
                 (a, _), _, _ = intervals[1]
 
@@ -1020,9 +1020,9 @@ def _intervals_to_quadrants(intervals, f1, f2, s, t, F):
         if a == b == s:
             if len(intervals) == 1:
                 if dup_eval(f1, t, F) > 0:
-                    return [OO, A1]
-                else:
                     return [OO, A3]
+                else:
+                    return [OO, A1]
             else:
                 (a, _), _, _ = intervals[1]
 
@@ -1079,9 +1079,9 @@ def _intervals_to_quadrants(intervals, f1, f2, s, t, F):
         f1_sgn = -1
 
     if im > 0:
-        f2_sgn = +1
-    else:
         f2_sgn = -1
+    else:
+        f2_sgn = +1
 
     sgn = {
         (+1, +1): Q1,
