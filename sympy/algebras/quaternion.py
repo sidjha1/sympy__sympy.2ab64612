@@ -338,7 +338,6 @@ class Quaternion(Expr):
 
         """
         q1 = sympify(q1)
-        q2 = sympify(q2)
 
         # None is a Quaternion:
         if not isinstance(q1, Quaternion) and not isinstance(q2, Quaternion):
