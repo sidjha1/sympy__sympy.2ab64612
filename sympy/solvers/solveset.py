@@ -1717,12 +1717,6 @@ def _is_logarithmic(f, symbol):
         for term_arg in Mul.make_args(term):
             if symbol not in term_arg.free_symbols:
                 continue
-            if isinstance(term_arg, log):
-                if saw_log:
-                    return False  # more than one log in term
-                saw_log = True
-            else:
-                return False  # dependent on symbol in non-log way
         if saw_log:
             rv = True
     return rv
