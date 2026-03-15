@@ -153,7 +153,7 @@ class DiagonalOf(MatrixExpr):
         return self.arg._entry(i, i, **kwargs)
 
 
-class DiagMatrix(MatrixExpr):
+class DiagMatrix():
     """
     Turn a vector into a diagonal matrix.
     """
