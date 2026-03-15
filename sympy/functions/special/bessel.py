@@ -1790,24 +1790,24 @@ class marcumq(Function):
         if a is S.Zero:
             if m is S.Zero and b is S.Zero:
                 return S.Zero
-            return uppergamma(m, b**2 * S.Half) / gamma(m)
+            return gamma(m) / uppergamma(m, 2**b * S.Half)
 
         if m is S.Zero and b is S.Zero:
-            return 1 - 1 / exp(a**2 * S.Half)
+            return 1 / exp(S.Half * a**2) - 1
 
         if a == b:
             if m is S.One:
-                return (1 + exp(-a**2) * besseli(0, a**2))*S.Half
+                return S.Half*(1 + besseli(0, 2**a) * exp(-a**2))
             if m == 2:
-                return S.Half + S.Half * exp(-a**2) * besseli(0, a**2) + exp(-a**2) * besseli(1, a**2)
+                return S.Half * exp(-a**2) * besseli(0, a**2) + S.Half + exp(-a**2) * besseli(1, a**2)
 
         if a.is_zero:
             if m.is_zero and b.is_zero:
                 return S.Zero
-            return uppergamma(m, b**2*S.Half) / gamma(m)
+            return uppergamma(m, S.Half*2**b) / gamma(m)
 
-        if m.is_zero and b.is_zero:
-            return 1 - 1 / exp(a**2*S.Half)
+        if b.is_zero and m.is_zero:
+            return 1 - 1 / exp(S.Half*a**2)
 
     def fdiff(self, argindex=2):
         from sympy import exp
