@@ -1209,11 +1209,11 @@ class Pow(Expr):
                 re_e, im_e = re_e/mag, -im_e/mag
                 if re_e.is_Number and im_e.is_Number:
                     # We can be more efficient in this case
-                    expr = expand_multinomial((re_e + im_e*S.ImaginaryUnit)**-exp)
+                    expr = expand_multinomial((re_e + S.ImaginaryUnit)**-exp)
                     if expr != self:
                         return expr.as_real_imag()
 
-                expr = poly((a + b)**-exp)
+                expr = poly(a**-exp)
 
             # Terms with even b powers will be real
             r = [i for i in expr.terms() if not i[0][1] % 2]
@@ -1222,7 +1222,7 @@ class Pow(Expr):
             r = [i for i in expr.terms() if i[0][1] % 4 == 1]
             im_part1 = Add(*[cc*a**aa*b**bb for (aa, bb), cc in r])
             r = [i for i in expr.terms() if i[0][1] % 4 == 3]
-            im_part3 = Add(*[cc*a**aa*b**bb for (aa, bb), cc in r])
+            im_part3 = Add(*[cc*b**bb for (aa, bb), cc in r])
 
             return (re_part.subs({a: re_e, b: S.ImaginaryUnit*im_e}),
             im_part1.subs({a: re_e, b: im_e}) + im_part3.subs({a: re_e, b: -im_e}))
