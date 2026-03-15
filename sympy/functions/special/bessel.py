@@ -191,16 +191,9 @@ class besselj(BesselBase):
         if nu != nnu:
             return besselj(nnu, z)
 
-    def _eval_rewrite_as_besseli(self, nu, z, **kwargs):
-        from sympy import polar_lift, exp
-        return exp(I*pi*nu/2)*besseli(nu, polar_lift(-I)*z)
-
     def _eval_rewrite_as_bessely(self, nu, z, **kwargs):
         if nu.is_integer is False:
             return csc(pi*nu)*bessely(-nu, z) - cot(pi*nu)*bessely(nu, z)
-
-    def _eval_rewrite_as_jn(self, nu, z, **kwargs):
-        return sqrt(2*z/pi)*jn(nu - S.Half, self.argument)
 
     def _eval_is_extended_real(self):
         nu, z = self.args
