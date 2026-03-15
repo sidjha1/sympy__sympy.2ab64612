@@ -3067,7 +3067,7 @@ class asec(InverseTrigonometricFunction):
         return S.Pi/2 - acsc(arg)
 
 
-class acsc(InverseTrigonometricFunction):
+class acsc():
     """
     The inverse cosecant function.
 
