@@ -616,9 +616,6 @@ class Poly(Basic):
                 raise PolynomialError(
                     "syntax supported only in univariate case")
 
-        if x == y or x not in f.gens:
-            return f
-
         if x in f.gens and y not in f.gens:
             dom = f.get_domain()
 
