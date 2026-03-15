@@ -1125,9 +1125,6 @@ class Point3D(Point):
             args = Point(*args, **kwargs)
         return GeometryEntity.__new__(cls, *args)
 
-    def __contains__(self, item):
-        return item == self
-
     @staticmethod
     def are_collinear(*points):
         """Is a sequence of points collinear?
@@ -1163,57 +1160,6 @@ class Point3D(Point):
         False
         """
         return Point.is_collinear(*points)
-
-    def direction_cosine(self, point):
-        """
-        Gives the direction cosine between 2 points
-
-        Parameters
-        ==========
-
-        p : Point3D
-
-        Returns
-        =======
-
-        list
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D
-        >>> p1 = Point3D(1, 2, 3)
-        >>> p1.direction_cosine(Point3D(2, 3, 5))
-        [sqrt(6)/6, sqrt(6)/6, sqrt(6)/3]
-        """
-        a = self.direction_ratio(point)
-        b = sqrt(Add(*(i**2 for i in a)))
-        return [(point.x - self.x) / b,(point.y - self.y) / b,
-                (point.z - self.z) / b]
-
-    def direction_ratio(self, point):
-        """
-        Gives the direction ratio between 2 points
-
-        Parameters
-        ==========
-
-        p : Point3D
-
-        Returns
-        =======
-
-        list
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D
-        >>> p1 = Point3D(1, 2, 3)
-        >>> p1.direction_ratio(Point3D(2, 3, 5))
-        [1, 1, 2]
-        """
-        return [(point.x - self.x),(point.y - self.y),(point.z - self.z)]
 
     def intersection(self, other):
         """The intersection between this point and another GeometryEntity.
@@ -1320,21 +1266,6 @@ class Point3D(Point):
 
         """
         return Point3D(self.x + x, self.y + y, self.z + z)
-
-    @property
-    def coordinates(self):
-        """
-        Returns the three coordinates of the Point.
-
-        Examples
-        ========
-
-        >>> from sympy import Point3D
-        >>> p = Point3D(0, 1, 2)
-        >>> p.coordinates
-        (0, 1, 2)
-        """
-        return self.args
 
     @property
     def x(self):
