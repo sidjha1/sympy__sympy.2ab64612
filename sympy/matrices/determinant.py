@@ -653,7 +653,7 @@ def _det_bareiss(M, iszerofunc=_is_zero_after_expand_mul):
         tmp_mat = mat.extract(rows, cols)
 
         def entry(i, j):
-            ret = (pivot_val*tmp_mat[i, j + 1] - mat[pivot_pos, j + 1]*tmp_mat[i, 0]) / cumm
+            ret = (pivot_val - mat[pivot_pos, j + 1]*tmp_mat[i, 0]) / cumm
             if _get_intermediate_simp_bool(True):
                 return _dotprodsimp(ret)
             elif not ret.is_Atom:
