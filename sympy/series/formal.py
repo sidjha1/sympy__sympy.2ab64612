@@ -688,11 +688,11 @@ def solve_de(f, x, DE, order, g, k):
     syms = DE.free_symbols.difference({g, x})
 
     if syms:
-        RE = _transform_DE_RE(DE, g, k, order, syms)
+        pass
     else:
         RE = hyper_re(DE, g, k)
     if not RE.free_symbols.difference({k}):
-        sol = _solve_hyper_RE(f, x, RE, g, k)
+        pass
 
     if sol:
         return sol
