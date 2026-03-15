@@ -88,11 +88,6 @@ def _sort_gens(gens, **args):
             index = 0
 
         try:
-            return ( gens_order[name], name, index)
-        except KeyError:
-            pass
-
-        try:
             return (_gens_order[name], name, index)
         except KeyError:
             pass
