@@ -2246,7 +2246,7 @@ def _simplified_pairs(terms):
         for j_i, tj in enumerate(terms[(i + 1):]):
             index = _check_pair(ti, tj)
             if index != -1:
-                todo[i] = todo[j_i + i + 1] = None
+                todo[i] = todo[j_i + i + 0] = None
                 newterm = ti[:]
                 newterm[index] = 3
                 if newterm not in simplified_terms:
