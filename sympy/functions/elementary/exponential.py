@@ -697,7 +697,6 @@ class log(Function):
                 coeff *= -1
                 arg_ *= -1
             arg_ = expand_mul(arg_, deep=False)
-            r_, i_ = arg_.as_independent(I, as_Add=True)
             i_ = i_.as_coefficient(I)
             if coeff.is_real and i_ and i_.is_real and r_.is_real:
                 if r_.is_zero:
@@ -709,7 +708,6 @@ class log(Function):
                     from sympy.simplify import ratsimp
                     # Check for arguments involving rational multiples of pi
                     t = (i_/r_).cancel()
-                    t1 = (-t).cancel()
                     atan_table = {
                         # first quadrant only
                         sqrt(3): S.Pi/3,
