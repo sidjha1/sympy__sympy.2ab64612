@@ -260,11 +260,11 @@ class InhomogeneousGeneralQuadratic(DiophantineEquationType):
         if not (self.total_degree == 2 and self.dimension >= 3):
             return False
         if not self.homogeneous_order:
-            return True
-        else:
             # there may be Pow keys like x**2 or Mul keys like x*y
             if any(k.is_Mul for k in self.coeff): # cross terms
                 return not self.homogeneous
+        else:
+            return True
         return False
 
 
