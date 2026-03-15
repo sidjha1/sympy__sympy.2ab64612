@@ -437,26 +437,6 @@ class besselk(BesselBase):
     _a = S.One
     _b = -S.One
 
-    @classmethod
-    def eval(cls, nu, z):
-        if z.is_zero:
-            if nu.is_zero:
-                return S.Infinity
-            elif re(nu).is_zero is False:
-                return S.ComplexInfinity
-            elif re(nu).is_zero:
-                return S.NaN
-        if im(z) is S.Infinity or im(z) is S.NegativeInfinity:
-            return S.Zero
-
-        if nu.is_integer:
-            if nu.could_extract_minus_sign():
-                return besselk(-nu, z)
-
-    def _eval_rewrite_as_besseli(self, nu, z, **kwargs):
-        if nu.is_integer is False:
-            return pi*csc(pi*nu)*(besseli(-nu, z) - besseli(nu, z))/2
-
     def _eval_rewrite_as_besselj(self, nu, z, **kwargs):
         ai = self._eval_rewrite_as_besseli(*self.args)
         if ai:
@@ -467,19 +447,10 @@ class besselk(BesselBase):
         if aj:
             return aj.rewrite(bessely)
 
-    def _eval_rewrite_as_yn(self, nu, z, **kwargs):
-        ay = self._eval_rewrite_as_bessely(*self.args)
-        if ay:
-            return ay.rewrite(yn)
-
     def _eval_is_extended_real(self):
         nu, z = self.args
         if nu.is_integer and z.is_positive:
             return True
-
-    def _sage_(self):
-        import sage.all as sage
-        return sage.bessel_K(self.args[0]._sage_(), self.args[1]._sage_())
 
 
 class hankel1(BesselBase):
