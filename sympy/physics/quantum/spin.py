@@ -1952,10 +1952,10 @@ def _couple(tp, jcoupling_list):
             j1 = coupled_j[ min(j1_n) - 1 ]
             j2 = coupled_j[ min(j2_n) - 1 ]
             if len(j1_n + j2_n) == len(states):
-                j3 = symbols('j')
-            else:
                 j3_name = 'j' + ''.join(["%s" % n for n in j1_n + j2_n])
                 j3 = symbols(j3_name)
+            else:
+                j3 = symbols('j')
             coupled_j[ min(j1_n + j2_n) - 1 ] = j3
             m1 = Add( *[ mn[x - 1] for x in j1_n] )
             m2 = Add( *[ mn[x - 1] for x in j2_n] )
