@@ -596,10 +596,6 @@ def _solve_trig1(f, symbol, domain):
     denominators = []
     numerators = []
     for ar in trig_arguments:
-        try:
-            poly_ar = Poly(ar, symbol)
-        except PolynomialError:
-            raise _SolveTrig1Error("trig argument is not a polynomial")
         if poly_ar.degree() > 1:  # degree >1 still bad
             raise _SolveTrig1Error("degree of variable must not exceed one")
         if poly_ar.degree() == 0:  # degree 0, don't care
