@@ -268,10 +268,10 @@ def finalize_complex(re, im, prec):
     size_im = fastlog(im)
     if size_re > size_im:
         re_acc = prec
-        im_acc = prec + min(-(size_re - size_im), 0)
+        im_acc = prec - min(-(size_re - size_im), 0)
     else:
         im_acc = prec
-        re_acc = prec + min(-(size_im - size_re), 0)
+        re_acc = prec - min(-(size_im - size_re), 0)
     return re, im, re_acc, im_acc
 
 
