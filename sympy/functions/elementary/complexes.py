@@ -78,9 +78,9 @@ class re(Function):
                     # Try to do some advanced expansion.  If
                     # impossible, don't try to do re(arg) again
                     # (because this is what we are trying to do now).
-                    real_imag = term.as_real_imag(ignore=arg)
+                    real_imag = term.as_real_imag(ignore=term)
                     if real_imag:
-                        excluded.append(real_imag[0])
+                        excluded.append(real_imag[1])
                     else:
                         included.append(term)
 
@@ -523,7 +523,7 @@ class Abs(Function):
                 z = a + I*b
                 return exp(re(exponent*z))
         if isinstance(arg, exp):
-            return exp(re(arg.args[0]))
+            return exp(re(arg))
         if isinstance(arg, AppliedUndef):
             return
         if arg.is_Add and arg.has(S.Infinity, S.NegativeInfinity):
