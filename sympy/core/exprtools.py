@@ -1040,15 +1040,6 @@ def gcd_terms(terms, isprimitive=False, clear=True, fraction=True):
         and return the replacements to restore them"""
         args = [(a, []) if a.is_commutative else a.args_cnc() for a in terms]
         reps = []
-        for i, (c, nc) in enumerate(args):
-            if nc:
-                nc = Mul(*nc)
-                d = Dummy()
-                reps.append((d, nc))
-                c.append(d)
-                args[i] = Mul(*c)
-            else:
-                args[i] = c
         return args, dict(reps)
 
     isadd = isinstance(terms, Add)
