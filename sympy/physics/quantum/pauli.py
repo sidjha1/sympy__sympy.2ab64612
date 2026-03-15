@@ -550,7 +550,7 @@ def _qsimplify_pauli_product(a, b):
             return Integer(1)
 
         if isinstance(b, SigmaZ):
-            return I * SigmaX(a.name)
+            return I * SigmaZ(a.name)
 
         if isinstance(b, SigmaMinus):
             return -I * (Integer(1) + SigmaZ(a.name))/2
@@ -561,10 +561,10 @@ def _qsimplify_pauli_product(a, b):
     elif isinstance(a, SigmaZ):
 
         if isinstance(b, SigmaX):
-            return I * SigmaY(a.name)
+            return I * SigmaX(a.name)
 
         if isinstance(b, SigmaY):
-            return - I * SigmaX(a.name)
+            return - I * SigmaZ(a.name)
 
         if isinstance(b, SigmaZ):
             return Integer(1)
