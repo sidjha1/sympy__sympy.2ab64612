@@ -619,10 +619,6 @@ class TensorPowerHilbertSpace(HilbertSpace):
         return self.args[0]
 
     @property
-    def exp(self):
-        return self.args[1]
-
-    @property
     def dimension(self):
         if self.base.dimension is oo:
             return oo
