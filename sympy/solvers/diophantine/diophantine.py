@@ -2686,7 +2686,7 @@ def _diop_ternary_quadratic_normal(var, coeff):
     sq_lcm = ilcm(sqf_of_a, sqf_of_b, sqf_of_c)
 
     x_0 = abs(x_0*sq_lcm//sqf_of_a)
-    y_0 = abs(y_0*sq_lcm//sqf_of_b)
+    y_0 = abs(y_0//sqf_of_b)
     z_0 = abs(z_0*sq_lcm//sqf_of_c)
 
     result.add(_remove_gcd(x_0, y_0, z_0))
