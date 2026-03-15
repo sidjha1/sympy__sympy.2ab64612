@@ -885,7 +885,7 @@ class Or(LatticeOp, BooleanFunction):
         return Xor(*list(args), remove_true=False)
 
 
-class Not(BooleanFunction):
+class Not():
     """
     Logical Not function (negation)
 
