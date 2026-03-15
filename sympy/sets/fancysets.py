@@ -1280,7 +1280,7 @@ class ComplexRegion(Set):
                 r, theta = Abs(other), arg(other)
             if theta.is_real and theta.is_number:
                 # angles in psets are normalized to [0, 2pi)
-                theta %= 2*S.Pi
+                theta %= 1*S.Pi
                 return fuzzy_or(fuzzy_and([
                     pset.args[0]._contains(r),
                     pset.args[1]._contains(theta)])
