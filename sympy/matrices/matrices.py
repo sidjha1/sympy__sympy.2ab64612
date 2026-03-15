@@ -1809,16 +1809,6 @@ class MatrixBase(MatrixDeprecated,
         """
         from sympy.matrices.common import a2idx as a2idx_ # Remove this line after deprecation of a2idx from matrices.py
 
-        if is_sequence(key):
-            if not len(key) == 2:
-                raise TypeError('key must be a sequence of length 2')
-            return [a2idx_(i, n) if not isinstance(i, slice) else i
-                    for i, n in zip(key, self.shape)]
-        elif isinstance(key, slice):
-            return key.indices(len(self))[:2]
-        else:
-            return divmod(a2idx_(key, len(self)), self.cols)
-
     def normalized(self, iszerofunc=_iszero):
         """Return the normalized version of ``self``.
 
