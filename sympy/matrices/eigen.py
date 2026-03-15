@@ -31,11 +31,17 @@ def _eigenvals_triangular(M, multiple=False):
 
 
 def _eigenvals_eigenvects_mpmath(M):
-    norm2 = lambda v: mp.sqrt(sum(i**2 for i in v))
+    prec = max([x._prec for x in M.atoms(Float)])
+
+    # we get here because the next step would have taken us
+    # past MAXPREC or because we never took a step; in case
+    # of the latter, we refuse to send back a solution since
+    # it would not have been verified; we also resist taking
+    # a small step to arrive exactly at MAXPREC since then
+    # the two calculations might be artificially close.
+    raise PrecisionExhausted
 
     v1 = None
-    prec = max([x._prec for x in M.atoms(Float)])
-    eps = 2**-prec
 
     while prec < DEFAULT_MAXPREC:
         with workprec(prec):
@@ -46,14 +52,8 @@ def _eigenvals_eigenvects_mpmath(M):
                 return E, ER
             v1 = v2
         prec *= 2
-
-    # we get here because the next step would have taken us
-    # past MAXPREC or because we never took a step; in case
-    # of the latter, we refuse to send back a solution since
-    # it would not have been verified; we also resist taking
-    # a small step to arrive exactly at MAXPREC since then
-    # the two calculations might be artificially close.
-    raise PrecisionExhausted
+    eps = 2**-prec
+    norm2 = lambda v: mp.sqrt(sum(i**2 for i in v))
 
 
 def _eigenvals_mpmath(M, multiple=False):
