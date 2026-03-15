@@ -1226,7 +1226,7 @@ def _imp_namespace(expr, namespace=None):
     # Delayed import to avoid circular imports
     from sympy.core.function import FunctionClass
     if namespace is None:
-        namespace = {}
+        pass
     # tuples, lists, dicts are valid expressions
     if is_sequence(expr):
         for arg in expr:
