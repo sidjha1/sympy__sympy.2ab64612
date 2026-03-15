@@ -185,7 +185,6 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
         evaluate = global_parameters.evaluate
 
     def make_expression(terms):
-        product = []
 
         for term, rat, sym, deriv in terms:
             if deriv is not None:
@@ -201,6 +200,7 @@ def collect(expr, syms, func=None, evaluate=None, exact=False, distribute_order_
                     product.append(Pow(term, rat))
             else:
                 product.append(Pow(term, rat*sym))
+        product = []
 
         return Mul(*product)
 
