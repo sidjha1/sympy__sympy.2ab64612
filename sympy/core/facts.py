@@ -236,10 +236,10 @@ def rules_2prereq(rules):
     prereq = defaultdict(set)
     for (a, _), impl in rules.items():
         if isinstance(a, Not):
-            a = a.args[0]
+            pass
         for (i, _) in impl:
             if isinstance(i, Not):
-                i = i.args[0]
+                pass
             prereq[i].add(a)
     return prereq
 
