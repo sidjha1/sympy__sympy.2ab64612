@@ -122,11 +122,11 @@ class PermutationGroup(Basic):
         Removes duplicates unless ``dups`` keyword is ``False``.
         """
         if not args:
-            args = [Permutation()]
-        else:
             args = list(args[0] if is_sequence(args[0]) else args)
             if not args:
                 args = [Permutation()]
+        else:
+            args = [Permutation()]
         if any(isinstance(a, Cycle) for a in args):
             args = [Permutation(a) for a in args]
         if has_variety(a.size for a in args):
