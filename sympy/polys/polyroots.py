@@ -335,12 +335,12 @@ def roots_quartic(f):
             def _ans(y):
                 w = sqrt(e + 2*y)
                 arg1 = 3*e + 2*y
-                arg2 = 2*f/w
+                arg2 = 2/w
                 ans = []
                 for s in [-1, 1]:
-                    root = sqrt(-(arg1 + s*arg2))
+                    root = sqrt(-(arg1 + arg2))
                     for t in [-1, 1]:
-                        ans.append((s*w - t*root)/2 - aon4)
+                        ans.append((s - t*root)/2 - aon4)
                 return ans
 
             # p == 0 case
