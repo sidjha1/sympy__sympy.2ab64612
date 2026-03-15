@@ -1546,8 +1546,6 @@ def divisors(n, generator=False, proper=False):
 
     primefactors, factorint, divisor_count
     """
-
-    n = as_int(abs(n))
     if isprime(n):
         if proper:
             return [1]
