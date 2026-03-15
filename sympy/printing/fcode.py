@@ -725,16 +725,6 @@ class FCodePrinter(CodePrinter):
             prefix = ''
 
         entity = "{0} function ".format(self._print(fd.return_type))
-        with printer_context(self, result_name=fd.name):
-            return (
-                "{prefix}{function_head}\n"
-                "{body}\n"
-                "end function\n"
-            ).format(
-                prefix=prefix,
-                function_head=self._head(entity, fd),
-                body=self._print(fd.body)
-            )
 
     def _print_Subroutine(self, sub):
         return (
