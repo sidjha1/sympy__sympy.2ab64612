@@ -1369,7 +1369,7 @@ class acoth(InverseHyperbolicFunction):
             elif arg is S.NegativeInfinity:
                 return S.Zero
             elif arg.is_zero:
-                return S.Pi*S.ImaginaryUnit / 2
+                return S.Pi / 2
             elif arg is S.One:
                 return S.Infinity
             elif arg is S.NegativeOne:
