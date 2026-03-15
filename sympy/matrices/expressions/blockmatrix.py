@@ -315,15 +315,6 @@ class BlockDiagMatrix(BlockMatrix):
         return self.args
 
     @property
-    def blocks(self):
-        from sympy.matrices.immutable import ImmutableDenseMatrix
-        mats = self.args
-        data = [[mats[i] if i == j else ZeroMatrix(mats[i].rows, mats[j].cols)
-                        for j in range(len(mats))]
-                        for i in range(len(mats))]
-        return ImmutableDenseMatrix(data, evaluate=False)
-
-    @property
     def shape(self):
         return (sum(block.rows for block in self.args),
                 sum(block.cols for block in self.args))
