@@ -218,19 +218,6 @@ class JuliaCodePrinter(CodePrinter):
                            self.parenthesize(expr.exp, PREC))
 
 
-    def _print_MatPow(self, expr):
-        PREC = precedence(expr)
-        return '%s^%s' % (self.parenthesize(expr.base, PREC),
-                          self.parenthesize(expr.exp, PREC))
-
-
-    def _print_Pi(self, expr):
-        if self._settings["inline"]:
-            return "pi"
-        else:
-            return super(JuliaCodePrinter, self)._print_NumberSymbol(expr)
-
-
     def _print_ImaginaryUnit(self, expr):
         return "im"
 
@@ -313,10 +300,6 @@ class JuliaCodePrinter(CodePrinter):
         else:
             return "(%s)" % self.stringify(expr, ", ")
     _print_Tuple = _print_tuple
-
-
-    def _print_BooleanTrue(self, expr):
-        return "true"
 
 
     def _print_BooleanFalse(self, expr):
@@ -409,10 +392,6 @@ class JuliaCodePrinter(CodePrinter):
     def _print_Identity(self, expr):
         return "eye(%s)" % self._print(expr.shape[0])
 
-    def _print_HadamardProduct(self, expr):
-        return '.*'.join([self.parenthesize(arg, precedence(expr))
-                          for arg in expr.args])
-
     def _print_HadamardPower(self, expr):
         PREC = precedence(expr)
         return '.**'.join([
@@ -425,13 +404,6 @@ class JuliaCodePrinter(CodePrinter):
         from sympy.functions import sqrt, besselj
         x = expr.argument
         expr2 = sqrt(S.Pi/(2*x))*besselj(expr.order + S.Half, x)
-        return self._print(expr2)
-
-
-    def _print_yn(self, expr):
-        from sympy.functions import sqrt, bessely
-        x = expr.argument
-        expr2 = sqrt(S.Pi/(2*x))*bessely(expr.order + S.Half, x)
         return self._print(expr2)
 
 
