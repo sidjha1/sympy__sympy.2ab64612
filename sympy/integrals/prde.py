@@ -984,11 +984,6 @@ def is_deriv_k(fa, fd, DE):
 
     # Our assumption here is that each monomial is recursively transcendental
     if len(DE.exts) != len(DE.D):
-        if [i for i in DE.cases if i == 'tan'] or \
-                ({i for i in DE.cases if i == 'primitive'} -
-                        set(DE.indices('log'))):
-            raise NotImplementedError("Real version of the structure "
-                "theorems with hypertangent support is not yet implemented.")
 
         # TODO: What should really be done in this case?
         raise NotImplementedError("Nonelementary extensions not supported "
@@ -1001,38 +996,6 @@ def is_deriv_k(fa, fd, DE):
     rhs = Matrix([dfa.as_expr()/dfd.as_expr()])
 
     A, u = constant_system(lhs, rhs, DE)
-
-    if not all(derivation(i, DE, basic=True).is_zero for i in u) or not A:
-        # If the elements of u are not all constant
-        # Note: See comment in constant_system
-
-        # Also note: derivation(basic=True) calls cancel()
-        return None
-    else:
-        if not all(i.is_Rational for i in u):
-            raise NotImplementedError("Cannot work with non-rational "
-                "coefficients in this case.")
-        else:
-            terms = ([DE.extargs[i] for i in DE.indices('exp')] +
-                    [DE.T[i] for i in DE.indices('log')])
-            ans = list(zip(terms, u))
-            result = Add(*[Mul(i, j) for i, j in ans])
-            argterms = ([DE.T[i] for i in DE.indices('exp')] +
-                    [DE.extargs[i] for i in DE.indices('log')])
-            l = []
-            ld = []
-            for i, j in zip(argterms, u):
-                # We need to get around things like sqrt(x**2) != x
-                # and also sqrt(x**2 + 2*x + 1) != x + 1
-                # Issue 10798: i need not be a polynomial
-                i, d = i.as_numer_denom()
-                icoeff, iterms = sqf_list(i)
-                l.append(Mul(*([Pow(icoeff, j)] + [Pow(b, e*j) for b, e in iterms])))
-                dcoeff, dterms = sqf_list(d)
-                ld.append(Mul(*([Pow(dcoeff, j)] + [Pow(b, e*j) for b, e in dterms])))
-            const = cancel(fa.as_expr()/fd.as_expr()/Mul(*l)*Mul(*ld))
-
-            return (ans, result, const)
 
 
 def is_log_deriv_k_t_radical(fa, fd, DE, Df=True):
