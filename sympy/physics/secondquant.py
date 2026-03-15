@@ -1100,19 +1100,6 @@ class FermionState(FockState):
             else:
                 return S.Zero
 
-        elif self._only_below_fermi(i):
-            if present:
-                return S.Zero
-            else:
-                return self._add_orbit(i)
-        else:
-            if present:
-                hole = Dummy("i", below_fermi=True)
-                return KroneckerDelta(i, hole)*self._add_orbit(i)
-            else:
-                particle = Dummy("a", above_fermi=True)
-                return KroneckerDelta(i, particle)*self._remove_orbit(i)
-
     @classmethod
     def _only_below_fermi(cls, i):
         """
