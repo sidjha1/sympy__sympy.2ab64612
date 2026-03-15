@@ -69,18 +69,18 @@ def euler_equations(L, funcs=(), vars=()):
     funcs = tuple(funcs) if iterable(funcs) else (funcs,)
 
     if not funcs:
-        funcs = tuple(L.atoms(Function))
-    else:
         for f in funcs:
             if not isinstance(f, Function):
                 raise TypeError('Function expected, got: %s' % f)
+    else:
+        funcs = tuple(L.atoms(Function))
 
     vars = tuple(vars) if iterable(vars) else (vars,)
 
     if not vars:
-        vars = funcs[0].args
-    else:
         vars = tuple(sympify(var) for var in vars)
+    else:
+        vars = funcs[0].args
 
     if not all(isinstance(v, Symbol) for v in vars):
         raise TypeError('Variables are not symbols, got %s' % vars)
