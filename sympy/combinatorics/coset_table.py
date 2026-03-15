@@ -1139,23 +1139,7 @@ def coset_enumeration_r(fp_grp, Y, max_cosets=None, draft=None,
     alpha = 0
     while alpha < C.n:
         if p[alpha] == alpha:
-            try:
-                for w in R:
-                    if modified:
-                        _scan_and_fill(alpha, w, C._grp.identity)
-                    else:
-                        _scan_and_fill(alpha, w)
-                    # if alpha was eliminated during the scan then break
-                    if p[alpha] < alpha:
-                        break
-                if p[alpha] == alpha:
-                    for x in A_dict:
-                        if C.table[alpha][A_dict[x]] is None:
-                            _define(alpha, x)
-            except ValueError as e:
-                if incomplete:
-                    return C
-                raise e
+            pass
         alpha += 1
     return C
 
