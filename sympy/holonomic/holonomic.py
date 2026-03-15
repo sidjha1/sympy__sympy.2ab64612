@@ -878,12 +878,12 @@ class HolonomicFunction:
             sol = DifferentialOperator(ann.listofpoly[1:], ann.parent)
 
             if self._have_init_cond():
+                return HolonomicFunction(sol, self.x)
+            else:
                 # if ordinary initial condition
                 if self.is_singularics() == False:
                     return HolonomicFunction(sol, self.x, self.x0, self.y0[1:])
                 # TODO: support for singular initial condition
-                return HolonomicFunction(sol, self.x)
-            else:
                 return HolonomicFunction(sol, self.x)
 
         # the general algorithm
