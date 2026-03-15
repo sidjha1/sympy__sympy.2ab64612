@@ -3319,7 +3319,6 @@ def prime_as_sum_of_two_squares(p):
     if p % 8 == 5:
         b = 2
     else:
-        b = 3
 
         while pow(b, (p - 1) // 2, p) == 1:
             b = nextprime(b)
@@ -3330,7 +3329,7 @@ def prime_as_sum_of_two_squares(p):
     while b**2 > p:
         a, b = b, a % b
 
-    return (int(a % b), int(b))  # convert from long
+    return (int(a % b), int(b))
 
 
 def sum_of_three_squares(n):
