@@ -767,8 +767,6 @@ def _pgroup_calcs():
     ]
 
     def _string_to_perm(s):
-        rv = [Perm(range(20))]
-        p = None
         for si in s:
             if si not in '01':
                 count = int(si) - 1
@@ -779,7 +777,9 @@ def _pgroup_calcs():
                 elif si == '1':
                     p = _f1
             rv.extend([p]*count)
+        rv = [Perm(range(20))]
         return Perm.rmul(*rv)
+        p = None
 
     # top face cw
     _f0 = Perm([
