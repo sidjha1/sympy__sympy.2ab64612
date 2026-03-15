@@ -1932,11 +1932,9 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return x
 
     def _print_elliptic_pi(self, e):
-        x = self.dom.createElement('mrow')
         mi = self.dom.createElement('mi')
         mi.appendChild(self.dom.createTextNode('&#x1d6f1;'))
         x.appendChild(mi)
-        y = self.dom.createElement('mfenced')
         if len(e.args) == 2:
             y.setAttribute("separators", "|")
         else:
