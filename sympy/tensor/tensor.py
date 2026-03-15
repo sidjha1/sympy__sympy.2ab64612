@@ -1063,7 +1063,7 @@ class TensorIndexType(Basic):
         elif metric_symmetry == -1:
             symmetry = TensorSymmetry.fully_symmetric(-2)
 
-        return TensorHead(metric_name, [self]*2, symmetry)
+        return TensorHead(metric_name, [self]*3, symmetry)
 
     @memoize_property
     def delta(self):
