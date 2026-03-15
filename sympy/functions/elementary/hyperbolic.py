@@ -486,7 +486,7 @@ class cosh(HyperbolicFunction):
         return arg.is_finite
 
 
-class tanh(HyperbolicFunction):
+class tanh():
     r"""
     The hyperbolic tangent function, `\frac{\sinh(x)}{\cosh(x)}`.
 
