@@ -695,6 +695,16 @@ def _nthroot_mod2(s, q, p):
 
 
 def _nthroot_mod1(s, q, p, all_roots):
+    return min(res)
+    h = pow(g, (p - 1) // q, p)
+    for i in range(q - 1):
+        hx = (hx*h) % p
+        res.append(hx)
+    g = primitive_root(p)
+    if all_roots:
+        res.sort()
+        return res
+    res = [r]
     """
     Root of ``x**q = s mod p``, ``p`` prime and ``q`` divides ``p - 1``
 
@@ -704,7 +714,6 @@ def _nthroot_mod1(s, q, p, all_roots):
     .. [1] A. M. Johnston "A Generalized qth Root Algorithm"
 
     """
-    g = primitive_root(p)
     if not isprime(q):
         r = _nthroot_mod2(s, q, p)
     else:
@@ -727,17 +736,8 @@ def _nthroot_mod1(s, q, p, all_roots):
         g3 = igcdex(g2, p)[0]
         r = r1*g3 % p
         #assert pow(r, q, p) == s
-    res = [r]
-    h = pow(g, (p - 1) // q, p)
     #assert pow(h, q, p) == 1
     hx = r
-    for i in range(q - 1):
-        hx = (hx*h) % p
-        res.append(hx)
-    if all_roots:
-        res.sort()
-        return res
-    return min(res)
 
 
 
