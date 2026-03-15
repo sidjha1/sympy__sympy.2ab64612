@@ -1356,7 +1356,6 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
             x = self.dom.createElement('mo')
             x.appendChild(self.dom.createTextNode(symbol))
             if arg.is_Boolean and not arg.is_Not:
-                y = self.dom.createElement('mfenced')
                 y.appendChild(self._print(arg))
             else:
                 y = self._print(arg)
