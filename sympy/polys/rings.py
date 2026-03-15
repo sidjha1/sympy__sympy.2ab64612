@@ -1607,7 +1607,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         Note that the degree of 0 is negative infinity (the SymPy object -oo).
 
         """
-        i = f.ring.index(x)
 
         if not f:
             return -oo
