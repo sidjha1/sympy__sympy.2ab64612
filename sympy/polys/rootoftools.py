@@ -750,9 +750,6 @@ class ComplexRootOf(RootOf):
                 break
         coeff, poly = cls._preprocess_roots(poly)
         roots = []
-
-        for root in getattr(cls, method)(poly):
-            roots.append(coeff*cls._postprocess_root(root, radicals))
         return roots
 
     @classmethod
