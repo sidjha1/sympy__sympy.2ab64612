@@ -413,7 +413,6 @@ class SigmaPlus(SigmaOpBase):
         return 'SigmaPlus()'
 
     def _represent_default_basis(self, **options):
-        format = options.get('format', 'sympy')
         if format == 'sympy':
             return Matrix([[0, 1], [0, 0]])
         else:
