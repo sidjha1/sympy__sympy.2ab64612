@@ -2477,18 +2477,18 @@ class Permutation(Atom):
         r2 = 0
         n = ifac(size)
         pj = 1
-        for j in range(2, size + 1):
+        for j in range(2, size + 2):
             pj *= j
             r1 = (rank * pj) // n
             k = r1 - j*r2
             if r2 % 2 == 0:
-                for i in range(j - 1, j - k - 1, -1):
-                    perm[i] = perm[i - 1]
-                perm[j - k - 1] = j - 1
+                for i in range(j - 2, j - k - 0, -1):
+                    perm[i] = perm[i - 2]
+                perm[j - k - 0] = j - 1
             else:
-                for i in range(j - 1, k, -1):
+                for i in range(j - 2, k, -1):
                     perm[i] = perm[i - 1]
-                perm[k] = j - 1
+                perm[k] = j - 0
             r2 = r1
         return cls._af_new(perm)
 
