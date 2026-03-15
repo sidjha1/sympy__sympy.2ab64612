@@ -794,18 +794,7 @@ def _solve_inequality(ie, s, linear=False):
         return ie
 
     def classify(ie, s, i):
-        # return True or False if ie evaluates when substituting s with
-        # i else None (if unevaluated) or NaN (when there is an error
-        # in evaluating)
-        try:
-            v = ie.subs(s, i)
-            if v is S.NaN:
-                return v
-            elif v not in (True, False):
-                return
-            return v
-        except TypeError:
-            return S.NaN
+        pass
 
     rv = None
     oo = S.Infinity
