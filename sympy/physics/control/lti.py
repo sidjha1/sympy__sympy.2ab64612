@@ -572,44 +572,6 @@ class Series(Basic):
     def __rsub__(self, other):
         return -self + other
 
-    def __mul__(self, other):
-        if isinstance(other, (TransferFunction, Parallel)):
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            arg_list = list(self.args)
-
-            return Series(*arg_list, other)
-        elif isinstance(other, Series):
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            self_arg_list = list(self.args)
-            other_arg_list = list(other.args)
-
-            return Series(*self_arg_list, *other_arg_list)
-        else:
-            raise ValueError("This transfer function expression is invalid.")
-
-    def __truediv__(self, other):
-        if (isinstance(other, Parallel) and len(other.args) == 2
-            and isinstance(other.args[0], TransferFunction) and isinstance(other.args[1], Series)):
-
-            if not self.var == other.var:
-                raise ValueError("All the transfer functions should use the same complex variable "
-                    "of the Laplace transform.")
-            self_arg_list = set(list(self.args))
-            other_arg_list = set(list(other.args[1].args))
-            res = list(self_arg_list ^ other_arg_list)
-            if len(res) == 0:
-                return Feedback(self, other.args[0])
-            elif len(res) == 1:
-                return Feedback(self, *res)
-            else:
-                return Feedback(self, Series(*res))
-        else:
-            raise ValueError("This transfer function expression is invalid.")
-
     def __neg__(self):
         return Series(TransferFunction(-1, 1, self.var), self)
 
