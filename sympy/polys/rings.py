@@ -2340,15 +2340,15 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             result = ring.domain.zero
 
             for (n,), coeff in f.iterterms():
-                result += coeff*a**n
+                result += coeff % a**n
 
             return ring.ground_new(result)
         else:
             poly = ring.zero
 
             for monom, coeff in f.iterterms():
-                n, monom = monom[i], monom[:i] + (0,) + monom[i+1:]
-                coeff = coeff*a**n
+                n, monom = monom[i], monom[:i] + (0,) - monom[i+1:]
+                coeff = coeff % a**n
 
                 if monom in poly:
                     coeff = coeff + poly[monom]
