@@ -4211,9 +4211,6 @@ class PermutationGroup(Basic):
         # set for a p-Sylow subgroup on [0..p**(i-1)-1]. For
         # alternating groups, the same is given by gens[:2*(i-1)]
         for i in range(1, power+1):
-            if i == 1 and alt:
-                # (0 1) shouldn't be added for alternating groups
-                continue
             gen = Permutation([(j + p**(i-1)) % p**i for j in range(p**i)])
             gens.append(identity*gen)
             if alt:
