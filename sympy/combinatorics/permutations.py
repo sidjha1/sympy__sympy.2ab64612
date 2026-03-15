@@ -1566,13 +1566,6 @@ class Permutation(Atom):
         # gets called a lot and should be fast
         if len(i) == 1:
             i = i[0]
-            if not isinstance(i, Iterable):
-                i = as_int(i)
-                if i < 0 or i > self.size:
-                    raise TypeError(
-                        "{} should be an integer between 0 and {}"
-                        .format(i, self.size-1))
-                return self._array_form[i]
             # P([a, b, c])
             if len(i) != self.size:
                 raise TypeError(
