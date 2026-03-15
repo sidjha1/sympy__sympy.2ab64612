@@ -270,10 +270,6 @@ def bound_degree(a, b, cQ, DE, case='auto', parametric=False):
     """
     from sympy.integrals.prde import (parametric_log_deriv, limited_integrate,
         is_log_deriv_k_t_radical_in_field)
-    # TODO: finish writing this and write tests
-
-    if case == 'auto':
-        case = DE.case
 
     da = a.degree(DE.t)
     db = b.degree(DE.t)
@@ -291,77 +287,6 @@ def bound_degree(a, b, cQ, DE, case='auto', parametric=False):
         n = max(0, dc - max(db, da - 1))
         if db == da - 1 and alpha.is_Integer:
             n = max(0, alpha, dc - db)
-
-    elif case == 'primitive':
-        if db > da:
-            n = max(0, dc - db)
-        else:
-            n = max(0, dc - da + 1)
-
-        etaa, etad = frac_in(DE.d, DE.T[DE.level - 1])
-
-        t1 = DE.t
-        with DecrementLevel(DE):
-            alphaa, alphad = frac_in(alpha, DE.t)
-            if db == da - 1:
-                # if alpha == m*Dt + Dz for z in k and m in ZZ:
-                try:
-                    (za, zd), m = limited_integrate(alphaa, alphad, [(etaa, etad)],
-                        DE)
-                except NonElementaryIntegralException:
-                    pass
-                else:
-                    if len(m) != 1:
-                        raise ValueError("Length of m should be 1")
-                    n = max(n, m[0])
-
-            elif db == da:
-                # if alpha == Dz/z for z in k*:
-                    # beta = -lc(a*Dz + b*z)/(z*lc(a))
-                    # if beta == m*Dt + Dw for w in k and m in ZZ:
-                        # n = max(n, m)
-                A = is_log_deriv_k_t_radical_in_field(alphaa, alphad, DE)
-                if A is not None:
-                    aa, z = A
-                    if aa == 1:
-                        beta = -(a*derivation(z, DE).as_poly(t1) +
-                            b*z.as_poly(t1)).LC()/(z.as_expr()*a.LC())
-                        betaa, betad = frac_in(beta, DE.t)
-                        try:
-                            (za, zd), m = limited_integrate(betaa, betad,
-                                [(etaa, etad)], DE)
-                        except NonElementaryIntegralException:
-                            pass
-                        else:
-                            if len(m) != 1:
-                                raise ValueError("Length of m should be 1")
-                            n = max(n, m[0])
-
-    elif case == 'exp':
-        n = max(0, dc - max(db, da))
-        if da == db:
-            etaa, etad = frac_in(DE.d.quo(Poly(DE.t, DE.t)), DE.T[DE.level - 1])
-            with DecrementLevel(DE):
-                alphaa, alphad = frac_in(alpha, DE.t)
-                A = parametric_log_deriv(alphaa, alphad, etaa, etad, DE)
-                if A is not None:
-                    # if alpha == m*Dt/t + Dz/z for z in k* and m in ZZ:
-                        # n = max(n, m)
-                    a, m, z = A
-                    if a == 1:
-                        n = max(n, m)
-
-    elif case in ['tan', 'other_nonlinear']:
-        delta = DE.d.degree(DE.t)
-        lam = DE.d.LC()
-        alpha = cancel(alpha/lam)
-        n = max(0, dc - max(da + delta - 1, db))
-        if db == da + delta - 1 and alpha.is_Integer:
-            n = max(0, alpha, dc - db)
-
-    else:
-        raise ValueError("case must be one of {'exp', 'tan', 'primitive', "
-            "'other_nonlinear', 'base'}, not %s." % case)
 
     return n
 
