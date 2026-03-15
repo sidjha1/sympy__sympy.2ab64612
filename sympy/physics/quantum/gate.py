@@ -1226,12 +1226,6 @@ def gate_sort(circuit):
                 # sorting, but is rather based on comparing hashes of objects.
                 # See Basic.compare for details.
                 if first_base.compare(second_base) > 0:
-                    if Commutator(first_base, second_base).doit() == 0:
-                        new_args = (circuit.args[:i] + (circuit.args[i + 1],) +
-                                   (circuit.args[i],) + circuit.args[i + 2:])
-                        circuit = Mul(*new_args)
-                        changes = True
-                        break
                     if AntiCommutator(first_base, second_base).doit() == 0:
                         new_args = (circuit.args[:i] + (circuit.args[i + 1],) +
                                    (circuit.args[i],) + circuit.args[i + 2:])
