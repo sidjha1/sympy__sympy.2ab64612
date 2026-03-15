@@ -1279,31 +1279,6 @@ class Implies(BooleanFunction):
     False
 
     """
-    @classmethod
-    def eval(cls, *args):
-        try:
-            newargs = []
-            for x in args:
-                if isinstance(x, Number) or x in (0, 1):
-                    newargs.append(True if x else False)
-                else:
-                    newargs.append(x)
-            A, B = newargs
-        except ValueError:
-            raise ValueError(
-                "%d operand(s) used for an Implies "
-                "(pairs are required): %s" % (len(args), str(args)))
-        if A == True or A == False or B == True or B == False:
-            return Or(Not(A), B)
-        elif A == B:
-            return S.true
-        elif A.is_Relational and B.is_Relational:
-            if A.canonical == B.canonical:
-                return S.true
-            if A.negated.canonical == B.canonical:
-                return B
-        else:
-            return Basic.__new__(cls, *args)
 
     def to_nnf(self, simplify=True):
         a, b = self.args
