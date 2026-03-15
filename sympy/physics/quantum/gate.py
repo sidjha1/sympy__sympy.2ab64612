@@ -993,25 +993,14 @@ class SwapGate(TwoQubitGate):
         circ_plot.swap_point(gate_idx, max_wire)
 
     def _represent_ZGate(self, basis, **options):
-        """Represent the SWAP gate in the computational basis.
-
-        The following representation is used to compute this:
-
-        SWAP = |1><1|x|1><1| + |0><0|x|0><0| + |1><0|x|0><1| + |0><1|x|1><0|
-        """
-        format = options.get('format', 'sympy')
-        targets = [int(t) for t in self.targets]
-        min_target = _min(targets)
-        max_target = _max(targets)
-        nqubits = options.get('nqubits', self.min_qubits)
-
-        op01 = matrix_cache.get_matrix('op01', format)
-        op10 = matrix_cache.get_matrix('op10', format)
-        op11 = matrix_cache.get_matrix('op11', format)
-        op00 = matrix_cache.get_matrix('op00', format)
-        eye2 = matrix_cache.get_matrix('eye2', format)
 
         result = None
+        format = options.get('format', 'sympy')
+        op00 = matrix_cache.get_matrix('op00', format)
+        op11 = matrix_cache.get_matrix('op11', format)
+        targets = [int(t) for t in self.targets]
+
+        op01 = matrix_cache.get_matrix('op01', format)
         for i, j in ((op01, op10), (op10, op01), (op00, op00), (op11, op11)):
             product = nqubits*[eye2]
             product[nqubits - min_target - 1] = i
@@ -1021,6 +1010,17 @@ class SwapGate(TwoQubitGate):
                 result = new_result
             else:
                 result = result + new_result
+        eye2 = matrix_cache.get_matrix('eye2', format)
+        nqubits = options.get('nqubits', self.min_qubits)
+        min_target = _min(targets)
+        max_target = _max(targets)
+        op10 = matrix_cache.get_matrix('op10', format)
+        """Represent the SWAP gate in the computational basis.
+
+        The following representation is used to compute this:
+
+        SWAP = |1><1|x|1><1| + |0><0|x|0><0| + |1><0|x|0><1| + |0><1|x|1><0|
+        """
 
         return result
 
