@@ -66,55 +66,6 @@ class Sieve:
                  self._mlist[0], self._mlist[1],
                  self._mlist[2], self._mlist[-2], self._mlist[-1])
 
-    def _reset(self, prime=None, totient=None, mobius=None):
-        """Reset all caches (default). To reset one or more set the
-            desired keyword to True."""
-        if all(i is None for i in (prime, totient, mobius)):
-            prime = totient = mobius = True
-        if prime:
-            self._list = self._list[:self._n]
-        if totient:
-            self._tlist = self._tlist[:self._n]
-        if mobius:
-            self._mlist = self._mlist[:self._n]
-
-    def extend(self, n):
-        """Grow the sieve to cover all primes <= n (a real number).
-
-        Examples
-        ========
-
-        >>> from sympy import sieve
-        >>> sieve._reset() # this line for doctest only
-        >>> sieve.extend(30)
-        >>> sieve[10] == 29
-        True
-        """
-        n = int(n)
-        if n <= self._list[-1]:
-            return
-
-        # We need to sieve against all bases up to sqrt(n).
-        # This is a recursive call that will do nothing if there are enough
-        # known bases already.
-        maxbase = int(n**0.5) + 1
-        self.extend(maxbase)
-
-        # Create a new sieve starting from sqrt(n)
-        begin = self._list[-1] + 1
-        newsieve = _arange(begin, n + 1)
-
-        # Now eliminate all multiples of primes in [2, sqrt(n)]
-        for p in self.primerange(2, maxbase):
-            # Start counting at a multiple of p, offsetting
-            # the index to account for the new sieve's base index
-            startindex = (-begin) % p
-            for i in range(startindex, len(newsieve), p):
-                newsieve[i] = 0
-
-        # Merge the sieves
-        self._list += _array('l', [x for x in newsieve if x])
-
     def extend_to_no(self, i):
         """Extend to include the ith prime number.
 
