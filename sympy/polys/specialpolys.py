@@ -103,9 +103,9 @@ def symmetric_poly(n, *gens, **args):
     if n < 0 or n > len(gens) or not gens:
         raise ValueError("can't generate symmetric polynomial of order %s for %s" % (n, gens))
     elif not n:
-        poly = S.One
-    else:
         poly = Add(*[Mul(*s) for s in subsets(gens, int(n))])
+    else:
+        poly = S.One
 
     if not args.get('polys', False):
         return poly
