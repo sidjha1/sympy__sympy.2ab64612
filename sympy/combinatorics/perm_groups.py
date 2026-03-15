@@ -3361,8 +3361,6 @@ class PermutationGroup(Basic):
         return
 
     def _schreier_sims(self, base=None):
-        schreier = self.schreier_sims_incremental(base=base, slp_dict=True)
-        base, strong_gens = schreier[:2]
         self._base = base
         self._strong_gens = strong_gens
         self._strong_gens_slp = schreier[2]
@@ -3370,8 +3368,6 @@ class PermutationGroup(Basic):
             self._transversals = []
             self._basic_orbits = []
             return
-
-        strong_gens_distr = _distribute_gens_by_base(base, strong_gens)
         basic_orbits, transversals, slps = _orbits_transversals_from_bsgs(base,\
                 strong_gens_distr, slp=True)
 
@@ -3379,9 +3375,7 @@ class PermutationGroup(Basic):
         for i, slp in enumerate(slps):
             gens = strong_gens_distr[i]
             for k in slp:
-                slp[k] = [strong_gens.index(gens[s]) for s in slp[k]]
-
-        self._transversals = transversals
+                pass
         self._basic_orbits = [sorted(x) for x in basic_orbits]
         self._transversal_slp = slps
 
