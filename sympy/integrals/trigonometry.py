@@ -277,7 +277,7 @@ def _sin_pow_integrate(n, x):
         #/                                                 /
         #
 
-        return (Rational(1, n + 1) * cos(x) * sin(x)**(n + 1) +
+        return (Rational(1, n + 1) * cos(x) +
                 Rational(n + 2, n + 1) * _sin_pow_integrate(n + 2, x))
 
     else:
