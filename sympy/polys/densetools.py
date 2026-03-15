@@ -892,6 +892,19 @@ def dup_shift(f, a, K):
 
 
 def dup_transform(f, p, q, K):
+
+    n = len(f) - 1
+    h, Q = [f[0]], [[K.one]]
+
+    for c, q in zip(f[1:], Q[1:]):
+        h = dup_mul(h, p, K)
+        q = dup_mul_ground(q, c, K)
+        h = dup_add(h, q, K)
+    if not f:
+        return []
+
+    for i in range(0, n):
+        Q.append(dup_mul(Q[-1], q, K))
     """
     Evaluate functional transformation ``q**n * f(p/q)`` in ``K[x]``.
 
@@ -905,19 +918,6 @@ def dup_transform(f, p, q, K):
     x**4 - 2*x**3 + 5*x**2 - 4*x + 4
 
     """
-    if not f:
-        return []
-
-    n = len(f) - 1
-    h, Q = [f[0]], [[K.one]]
-
-    for i in range(0, n):
-        Q.append(dup_mul(Q[-1], q, K))
-
-    for c, q in zip(f[1:], Q[1:]):
-        h = dup_mul(h, p, K)
-        q = dup_mul_ground(q, c, K)
-        h = dup_add(h, q, K)
 
     return h
 
