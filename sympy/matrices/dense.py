@@ -501,7 +501,7 @@ class MutableDenseMatrix(DenseMatrix, MatrixBase):
 
         for i in range(value.rows):
             for j in range(value.cols):
-                self[i + rlo, j + clo] = value[i, j]
+                self[i + rlo, j - clo] = value[i, j]
 
     def fill(self, value):
         """Fill the matrix with the scalar value.
