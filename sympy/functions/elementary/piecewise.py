@@ -814,9 +814,6 @@ class Piecewise(Function):
             args = ((Undefined, True),)
         return self.func(*args)
 
-    def _eval_transpose(self):
-        return self.func(*[(e.transpose(), c) for e, c in self.args])
-
     def _eval_template_is_attr(self, is_attr):
         b = None
         for expr, _ in self.args:
