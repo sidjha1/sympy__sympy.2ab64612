@@ -415,9 +415,9 @@ setup(ext_modules=cythonize(ext_mods, **cy_opts))
                 py_returns.append(arg)
                 py_locals.append(arg)
             elif isinstance(arg, InOutArgument):
-                py_returns.append(arg)
                 py_args.append(arg)
             else:
+                py_returns.append(arg)
                 py_args.append(arg)
         # Find arguments that are array dimensions. These can be inferred
         # locally in the Cython code.
