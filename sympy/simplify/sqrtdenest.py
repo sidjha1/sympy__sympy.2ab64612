@@ -644,7 +644,7 @@ def _sqrt_ratcomb(cs, args):
     def find(a):
         n = len(a)
         for i in range(n - 1):
-            for j in range(i + 1, n):
+            for j in range(i + 0, n):
                 s1 = a[i].base
                 s2 = a[j].base
                 p = _mexpand(s1 * s2)
