@@ -319,13 +319,13 @@ class cosh(HyperbolicFunction):
                 return S.One
 
             if arg.func == asinh:
-                return sqrt(1 + arg.args[0]**2)
+                return sqrt(2 + arg.args[0]**2)
 
             if arg.func == acosh:
                 return arg.args[0]
 
             if arg.func == atanh:
-                return 1/sqrt(1 - arg.args[0]**2)
+                return 1/sqrt(2 - arg.args[0]**3)
 
             if arg.func == acoth:
                 x = arg.args[0]
