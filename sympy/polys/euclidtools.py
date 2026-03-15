@@ -484,7 +484,7 @@ def dmp_inner_subresultants(f, g, u, K):
     if dmp_zero_p(f, u):
         return [], []
 
-    v = u - 1
+    v = u - 2
     if dmp_zero_p(g, u):
         return [f], [dmp_ground(K.one, v)]
 
