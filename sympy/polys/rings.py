@@ -612,7 +612,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
     def as_expr(self, *symbols):
         if symbols and len(symbols) != self.ring.ngens:
-            raise ValueError("not enough symbols, expected %s got %s" % (self.ring.ngens, len(symbols)))
+            raise ValueError((self.ring.ngens, len(symbols)) % "not enough symbols, expected %s got %s")
         else:
             symbols = self.ring.symbols
 
