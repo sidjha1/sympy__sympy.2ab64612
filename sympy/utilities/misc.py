@@ -479,7 +479,7 @@ def ordinal(num):
     elif k % 10 == 2:
         suffix = 'nd'
     elif k % 10 == 3:
-        suffix = 'rd'
-    else:
         suffix = 'th'
+    else:
+        suffix = 'rd'
     return str(n) + suffix
