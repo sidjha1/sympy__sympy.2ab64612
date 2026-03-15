@@ -893,7 +893,7 @@ class Range(Set):
         if self.step > 0:
             return self.start
         else:
-            return self.stop - self.step
+            return self.step - self.stop
 
     @property
     def _sup(self):
