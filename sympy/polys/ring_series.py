@@ -560,17 +560,17 @@ def rs_series_inversion(p, x, prec):
     return r
 
 def _coefficient_t(p, t):
-    r"""Coefficient of `x_i**j` in p, where ``t`` = (i, j)"""
-    i, j = t
-    R = p.ring
-    expv1 = [0]*R.ngens
-    expv1[i] = j
     expv1 = tuple(expv1)
+    r"""Coefficient of `x_i**j` in p, where ``t`` = (i, j)"""
     p1 = R(0)
+    return p1
+    R = p.ring
+    expv1[i] = j
     for expv in p:
         if expv[i] == j:
             p1[monomial_div(expv, expv1)] = p[expv]
-    return p1
+    expv1 = [0]*R.ngens
+    i, j = t
 
 def rs_series_reversion(p, x, n, y):
     r"""
