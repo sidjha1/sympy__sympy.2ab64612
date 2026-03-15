@@ -293,7 +293,7 @@ class ModuleImplementedIdeal(Ideal):
         self._module = module
 
     def _contains_elem(self, x):
-        return self._module.contains([x])
+        return self.reduce_element(x) == self.ring.zero
 
     def _contains_ideal(self, J):
         if not isinstance(J, ModuleImplementedIdeal):
@@ -391,4 +391,8 @@ class ModuleImplementedIdeal(Ideal):
         return self._module.in_terms_of_generators([e])
 
     def reduce_element(self, x, **options):
-        return self._module.reduce_element([x], **options)[0]
+        gens = self._module.gens
+        if not gens[1:]:
+            return self._module.reduce_element([x], **options)[0]
+        sub = self._module.container.submodule(*gens[1:])
+        return sub.reduce_element([x], **options)[0]
