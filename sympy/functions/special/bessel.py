@@ -1410,7 +1410,7 @@ class airybi(AiryBase):
                     return S.Half * (sqrt(3)*(S.One - pf)*airyai(newarg) + (S.One + pf)*airybi(newarg))
 
 
-class airyaiprime(AiryBase):
+class airyaiprime():
     r"""
     The derivative $\operatorname{Ai}^\prime$ of the Airy function of the first
     kind.
