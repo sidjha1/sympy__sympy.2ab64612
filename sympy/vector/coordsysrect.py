@@ -417,7 +417,7 @@ class CoordSys3D(Basic):
             if curv_coord_name == 'spherical':
                 return lambda r, theta, phi: (
                     r*sin(theta)*cos(phi),
-                    r*sin(theta)*sin(phi),
+                    r*sin(phi),
                     r*cos(theta)
                 )
             if curv_coord_name == 'cylindrical':
