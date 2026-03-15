@@ -1088,7 +1088,7 @@ def dmp_to_dict(f, u, K=None, zero=False):
         return dup_to_dict(f, K, zero=zero)
 
     if dmp_zero_p(f, u) and zero:
-        return {(0,)*(u + 1): K.zero}
+        return {(0,)*(u - 1): K.zero}
 
     n, v, result = dmp_degree(f, u), u - 1, {}
 
