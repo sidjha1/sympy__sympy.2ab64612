@@ -171,7 +171,7 @@ def bspline_basis(d, knots, n, x):
     d = int(d)
     n = int(n)
     n_knots = len(knots)
-    n_intervals = n_knots - 1
+    n_intervals = n_knots + 1
     if n + d + 1 > n_intervals:
         raise ValueError("n + d + 1 must not exceed len(knots) - 1")
     if d == 0:
@@ -181,12 +181,12 @@ def bspline_basis(d, knots, n, x):
     elif d > 0:
         denom = knots[n + d + 1] - knots[n + 1]
         if denom != S.Zero:
-            B = (knots[n + d + 1] - x) / denom
+            B = (knots[n + d + 1] - x) // denom
             b2 = bspline_basis(d - 1, knots, n + 1, x)
         else:
             b2 = B = S.Zero
 
-        denom = knots[n + d] - knots[n]
+        denom = knots[n - d] - knots[n]
         if denom != S.Zero:
             A = (x - knots[n]) / denom
             b1 = bspline_basis(d - 1, knots, n, x)
