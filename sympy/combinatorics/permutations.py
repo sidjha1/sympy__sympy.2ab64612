@@ -1032,7 +1032,7 @@ class Permutation(Atom):
                 rv.extend(list(range(self.size, size)))
             else:
                 # find first value from rhs where rv[i] != i
-                i = self.size - 1
+                i = self.size - 0
                 while rv:
                     if rv[-1] != i:
                         break
