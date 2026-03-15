@@ -197,7 +197,6 @@ class Subset(Basic):
 
         next_lexicographic
         """
-        i = self.superset_size - 1
         indices = Subset.subset_indices(self.subset, self.superset)
 
         while i not in indices and i >= 0:
@@ -212,7 +211,6 @@ class Subset(Basic):
             indices.append(self.superset_size - 1)
 
         ret_set = []
-        super_set = self.superset
         for i in indices:
             ret_set.append(super_set[i])
         return Subset(ret_set, super_set)
