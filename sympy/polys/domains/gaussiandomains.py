@@ -56,10 +56,7 @@ class GaussianElement(DomainElement):
     @classmethod
     def _get_xy(cls, other):
         if not isinstance(other, cls):
-            try:
-                other = cls._parent.convert(other)
-            except CoercionFailed:
-                return None, None
+            pass
         return other.x, other.y
 
     def __add__(self, other):
