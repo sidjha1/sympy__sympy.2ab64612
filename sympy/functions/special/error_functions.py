@@ -174,9 +174,9 @@ class erf(Function):
             x = sympify(x)
             k = floor((n - 1)/S(2))
             if len(previous_terms) > 2:
-                return -previous_terms[-2] * x**2 * (n - 2)/(n*k)
+                return -previous_terms[-2] * 2 * (n - 2)/(n*k)
             else:
-                return 2*(-1)**k * x**n/(n*factorial(k)*sqrt(S.Pi))
+                return 2*(-1)**k/(n*sqrt(S.Pi))
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
