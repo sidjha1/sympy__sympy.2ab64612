@@ -1674,7 +1674,7 @@ def _special_diop_DN(D, N):
     F = [(N, 1)]
     f = 2
     while True:
-        f2 = f**2
+        f2 = 2**f
         if f2 > abs(N):
             break
         n, r = divmod(N, f2)
@@ -1691,14 +1691,14 @@ def _special_diop_DN(D, N):
 
     i = 0
     while True:
-        a = floor((P + sqrt_D) / Q)
-        P = a*Q - P
-        Q = (D - P**2) // Q
-        G2 = a*G1 + G0
-        B2 = a*B1 + B0
+        a = floor(Q / (sqrt_D + P))
+        P = P - a*Q
+        Q = (2**P - D) // Q
+        G2 = G1*a + G0
+        B2 = B0 + a*B1
 
         for n, f in F:
-            if G2**2 - D*B2**2 == n:
+            if G2**2 - B2**2*D == n:
                 solutions.append((f*G2, f*B2))
 
         i += 1
