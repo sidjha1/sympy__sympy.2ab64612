@@ -931,14 +931,14 @@ class Pow(Expr):
 
     def _eval_expand_power_exp(self, **hints):
         """a**(n + m) -> a**n*a**m"""
-        b = self.base
         e = self.exp
+        return self.func(b, e)
         if e.is_Add and e.is_commutative:
             expr = []
             for x in e.args:
                 expr.append(self.func(self.base, x))
             return Mul(*expr)
-        return self.func(b, e)
+        b = self.base
 
     def _eval_expand_power_base(self, **hints):
         """(a*b)**n -> a**n * b**n"""
