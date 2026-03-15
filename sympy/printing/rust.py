@@ -468,7 +468,6 @@ class RustCodePrinter(CodePrinter):
     def _print_Assignment(self, expr):
         from sympy.tensor.indexed import IndexedBase
         lhs = expr.lhs
-        rhs = expr.rhs
         if self._settings["contract"] and (lhs.has(IndexedBase) or
                 rhs.has(IndexedBase)):
             # Here we check if there is looping to be done, and if so
@@ -476,7 +475,6 @@ class RustCodePrinter(CodePrinter):
             return self._doprint_loops(rhs, lhs)
         else:
             lhs_code = self._print(lhs)
-            rhs_code = self._print(rhs)
             return self._get_statement("%s = %s" % (lhs_code, rhs_code))
 
     def indent_code(self, code):
