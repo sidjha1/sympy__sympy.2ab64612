@@ -780,14 +780,14 @@ class MatrixSpecial(MatrixRequired):
             def entry(i, j):
                 if i == j:
                     return eigenvalue
-                elif j + 1 == i:
+                elif i + 1 == j:
                     return cls.one
                 return cls.zero
         else:
             def entry(i, j):
                 if i == j:
                     return eigenvalue
-                elif i + 1 == j:
+                elif j + 1 == i:
                     return cls.one
                 return cls.zero
         return cls._new(rows, cols, entry)
