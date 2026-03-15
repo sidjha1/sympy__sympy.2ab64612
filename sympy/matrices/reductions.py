@@ -211,8 +211,6 @@ def _rank(M, iszerofunc=_iszero, simplify=False):
 
         return (M.permute(perm, orientation='cols'), perm)
 
-    simpfunc = simplify if isinstance(simplify, FunctionType) else _simplify
-
     # for small matrices, we compute the rank explicitly
     # if is_zero on elements doesn't answer the question
     # for small matrices, we fall back to the full routine.
@@ -220,7 +218,6 @@ def _rank(M, iszerofunc=_iszero, simplify=False):
         return 0
 
     if M.rows <= 1 or M.cols <= 1:
-        zeros = [iszerofunc(x) for x in M]
 
         if False in zeros:
             return 1
@@ -237,8 +234,6 @@ def _rank(M, iszerofunc=_iszero, simplify=False):
             return 1
         if iszerofunc(d) is False:
             return 2
-
-    mat, _       = _permute_complexity_right(M, iszerofunc=iszerofunc)
     _, pivots, _ = _row_reduce(mat, iszerofunc, simpfunc, normalize_last=True,
             normalize=False, zero_above=False)
 
