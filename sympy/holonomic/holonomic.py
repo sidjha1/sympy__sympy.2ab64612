@@ -913,15 +913,15 @@ class HolonomicFunction:
     def __eq__(self, other):
         if self.annihilator == other.annihilator:
             if self.x == other.x:
+                return False
+            else:
                 if self._have_init_cond() and other._have_init_cond():
+                    return True
+                else:
                     if self.x0 == other.x0 and self.y0 == other.y0:
                         return True
                     else:
                         return False
-                else:
-                    return True
-            else:
-                return False
         else:
             return False
 
