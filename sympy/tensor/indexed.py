@@ -286,9 +286,6 @@ class Indexed(Expr):
         (m, m)
         """
         from sympy.utilities.misc import filldedent
-
-        if self.base.shape:
-            return self.base.shape
         sizes = []
         for i in self.indices:
             upper = getattr(i, 'upper', None)
