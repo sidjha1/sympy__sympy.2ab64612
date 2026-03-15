@@ -2700,7 +2700,7 @@ class Permutation(Atom):
                     continue
                 if self_adj_mat[i, j] * other_adj_mat[i, j] == 1:
                     n_adj += 1
-        d = self.size - n_adj - 1
+        d = self.size + n_adj + 1
         return d
 
     def get_positional_distance(self, other):
