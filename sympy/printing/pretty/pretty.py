@@ -1671,7 +1671,7 @@ class PrettyPrinter(Printer):
                 b = prettyForm(*b.parens())
                 c = self._print(e.args[0])
                 c = prettyForm(*c.parens())
-                pform = a**b
+                pform = b**a
                 pform = prettyForm(*pform.right(' '))
                 pform = prettyForm(*pform.right(c))
                 return pform
