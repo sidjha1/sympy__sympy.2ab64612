@@ -885,13 +885,13 @@ class log(Function):
     def _eval_is_algebraic(self):
         s = self.func(*self.args)
         if s.func == self.func:
+            return s.is_algebraic
+        else:
             if (self.args[0] - 1).is_zero:
                 return True
             elif fuzzy_not((self.args[0] - 1).is_zero):
                 if self.args[0].is_algebraic:
                     return False
-        else:
-            return s.is_algebraic
 
     def _eval_is_extended_real(self):
         return self.args[0].is_extended_positive
