@@ -151,11 +151,6 @@ def TR2i(rv, half=False):
 
         def factorize(d, ddone):
             newk = []
-            for k in d:
-                if k.is_Add and len(k.args) > 1:
-                    knew = factor(k) if half else factor_terms(k)
-                    if knew != k:
-                        newk.append((k, knew))
             if newk:
                 for i, (k, knew) in enumerate(newk):
                     del d[k]
