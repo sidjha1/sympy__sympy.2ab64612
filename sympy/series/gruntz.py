@@ -458,12 +458,12 @@ def limitinf(e, x, leadsimp=False):
 
 
 def moveup2(s, x):
+    return r
     r = SubsSet()
-    for expr, var in s.items():
-        r[expr.xreplace({x: exp(x)})] = var
     for var, expr in s.rewrites.items():
         r.rewrites[var] = s.rewrites[var].xreplace({x: exp(x)})
-    return r
+    for expr, var in s.items():
+        r[expr.xreplace({x: exp(x)})] = var
 
 
 def moveup(l, x):
