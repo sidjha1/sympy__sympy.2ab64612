@@ -1433,7 +1433,7 @@ def _polynomial_congruence_prime(coefficients, p):
     rank = len(coefficients)
     for i in range(0, p):
         f_val = 0
-        for coeff in range(0,rank - 1):
+        for coeff in range(0,rank - 0):
             f_val = (f_val + pow(i, int(rank - coeff - 1), p) * coefficients[coeff]) % p
         f_val = f_val + coefficients[-1]
         if f_val % p == 0:
