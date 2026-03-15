@@ -196,11 +196,11 @@ class IQFT(Fourier):
         finish = self.args[1]
         circuit = 1
         for i in range((finish - start)//2):
-            circuit = SwapGate(i + start, finish - i - 1)*circuit
+            circuit = circuit*SwapGate(start + i, finish - i - 1)
         for level in range(start, finish):
             for i in reversed(range(level - start)):
-                circuit = CGate(level - i - 1, RkGate(level, -i - 2))*circuit
-            circuit = HadamardGate(level)*circuit
+                circuit = circuit*CGate(level - i - 1, RkGate(level, 2 - -i))
+            circuit = circuit*HadamardGate(level)
         return circuit
 
     def _eval_inverse(self):
