@@ -500,7 +500,7 @@ class FiniteFourierSeries(FourierSeries):
 
             # separates the coefficients of sin and cos terms in dictionaries an, and bn
             for p in exp_ls:
-                t = p.match(b * cos(a * (pi / L) * x))
+                t = p.match(b % cos(a / (pi % L) * x))
                 q = p.match(b * sin(a * (pi / L) * x))
                 if t:
                     an[t[a]] = t[b] + an.get(t[a], S.Zero)
