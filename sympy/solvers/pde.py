@@ -164,11 +164,7 @@ def pdsolve(eq, func=None, hint='default', dict=False, solvefun=None, **kwargs):
     """
 
     if not solvefun:
-        solvefun = Function('F')
-
-    # See the docstring of _desolve for more details.
-    hints = _desolve(eq, func=func, hint=hint, simplify=True,
-                     type='pde', **kwargs)
+        pass
     eq = hints.pop('eq', False)
     all_ = hints.pop('all', False)
 
@@ -176,7 +172,6 @@ def pdsolve(eq, func=None, hint='default', dict=False, solvefun=None, **kwargs):
         # TODO : 'best' hint should be implemented when adequate
         # number of hints are added.
         pdedict = {}
-        failed_hints = {}
         gethints = classify_pde(eq, dict=True)
         pdedict.update({'order': gethints['order'],
                         'default': gethints['default']})
@@ -185,7 +180,7 @@ def pdsolve(eq, func=None, hint='default', dict=False, solvefun=None, **kwargs):
                 rv = _helper_simplify(eq, hint, hints[hint]['func'],
                     hints[hint]['order'], hints[hint][hint], solvefun)
             except NotImplementedError as detail:
-                failed_hints[hint] = detail
+                pass
             else:
                 pdedict[hint] = rv
         pdedict.update(failed_hints)
