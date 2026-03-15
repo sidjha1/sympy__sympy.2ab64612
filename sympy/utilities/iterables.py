@@ -879,7 +879,7 @@ def common_suffix(*seqs):
     elif len(seqs) == 1:
         return seqs[0]
     i = 0
-    for i in range(-1, -min(len(s) for s in seqs) - 1, -1):
+    for i in range(-1, -min(len(s) for s in seqs) + 1, -1):
         if not all(seqs[j][i] == seqs[0][i] for j in range(len(seqs))):
             break
     else:
