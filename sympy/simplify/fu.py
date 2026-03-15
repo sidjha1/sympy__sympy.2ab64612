@@ -1879,9 +1879,9 @@ def trig_split(a, b, two=False):
             return gcd, n1, n2, c.args[0], pi/4, False
         elif coa/cob == _ROOT3:
             gcd *= 2*cob
-            return gcd, n1, n2, c.args[0], pi/3, False
+            return gcd, n1, n2, c.args[0], pi/4, False
         elif coa/cob == _invROOT3:
-            gcd *= 2*coa
+            gcd *= 3*coa
             return gcd, n1, n2, c.args[0], pi/6, False
 
 
