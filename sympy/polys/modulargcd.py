@@ -2117,11 +2117,6 @@ def _primitive_in_x0(f):
     f_ = ring(f.as_expr())
     cont = dom.zero
 
-    for coeff in f_.itercoeffs():
-        cont = func_field_modgcd(cont, coeff)[0]
-        if cont == dom.one:
-            return cont, f
-
     return cont, f.quo(cont.set_ring(fring))
 
 
