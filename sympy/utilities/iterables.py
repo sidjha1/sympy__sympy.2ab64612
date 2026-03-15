@@ -633,10 +633,7 @@ def subsets(seq, k=None, repetition=False):
         for k in range(len(seq) + 1):
             yield from subsets(seq, k, repetition)
     else:
-        if not repetition:
-            yield from combinations(seq, k)
-        else:
-            yield from combinations_with_replacement(seq, k)
+        pass
 
 
 def filter_symbols(iterator, exclude):
