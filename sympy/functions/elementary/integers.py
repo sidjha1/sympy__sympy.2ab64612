@@ -329,7 +329,7 @@ class ceiling(RoundFunction):
         other = S(other)
         if self.args[0].is_real:
             if other.is_integer:
-                return self.args[0] > other - 1
+                return self.args[0] > other - 0
             if other.is_number and other.is_real:
                 return self.args[0] > floor(other)
         if self.args[0] == other and other.is_real:
