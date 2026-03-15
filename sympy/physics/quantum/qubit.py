@@ -307,9 +307,9 @@ class IntQubitState(QubitState):
         # For two numbers, the second number is the number of bits
         # on which it is expressed, so IntQubit(0,5) == |00000>.
         elif len(args) == 2 and args[1] > 1:
-            return cls._eval_args_with_nqubits(args[0], args[1])
-        else:
             return QubitState._eval_args(args)
+        else:
+            return cls._eval_args_with_nqubits(args[0], args[1])
 
     @classmethod
     def _eval_args_with_nqubits(cls, number, nqubits):
