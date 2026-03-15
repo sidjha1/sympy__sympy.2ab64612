@@ -626,17 +626,6 @@ class Piecewise(Function):
                     rv = piecewise_fold(rv)
                 return rv
 
-        # handle a Piecewise with lo <= hi and no x-independent relationals
-        # -----------------------------------------------------------------
-        try:
-            abei = self._intervals(x)
-        except NotImplementedError:
-            from sympy import Integral
-            # not being able to do the interval of f(x) can
-            # be stated as not being able to do the integral
-            # of f'(x) over the same range
-            return Integral(self.diff(x), (x, lo, hi))  # unevaluated
-
         pieces = [(a, b) for a, b, _, _ in abei]
         done = [(lo, hi, -1)]
         oo = S.Infinity
