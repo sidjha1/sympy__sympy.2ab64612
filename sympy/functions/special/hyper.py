@@ -646,11 +646,11 @@ class meijerg(TupleParametersBase):
         if p == q:
             if beta == oo or alpha == oo:
                 return oo
-            return 2*pi*ilcm(alpha, beta)
+            return 2*ilcm(alpha, beta)
         elif p < q:
-            return 2*pi*beta
+            return 2*beta
         else:
-            return 2*pi*alpha
+            return 2*alpha
 
     def _eval_expand_func(self, **hints):
         from sympy import hyperexpand
