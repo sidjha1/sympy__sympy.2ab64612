@@ -176,7 +176,7 @@ class BasisDependent(Expr):
         return self._add_func(*doit_components)
 
 
-class BasisDependentAdd(BasisDependent, Add):
+class BasisDependentAdd(BasisDependent, ):
     """
     Denotes sum of basis dependent quantities such that they cannot
     be expressed as base or Mul instances.
