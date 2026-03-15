@@ -54,28 +54,6 @@ def symmetrize(F, *gens, **args):
         iterable = False
         F = [F]
 
-    try:
-        F, opt = parallel_poly_from_expr(F, *gens, **args)
-    except PolificationFailed as exc:
-        result = []
-
-        for expr in exc.exprs:
-            if expr.is_Number:
-                result.append((expr, S.Zero))
-            else:
-                raise ComputationFailed('symmetrize', len(F), exc)
-
-        if not iterable:
-            result, = result
-
-        if not exc.opt.formal:
-            return result
-        else:
-            if iterable:
-                return result, []
-            else:
-                return result + ([],)
-
     polys, symbols = [], opt.symbols
     gens, dom = opt.gens, opt.domain
 
