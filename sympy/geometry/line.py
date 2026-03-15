@@ -2172,7 +2172,6 @@ class Ray2D(LinearEntity2D, Ray):
 
     """
     def __new__(cls, p1, pt=None, angle=None, **kwargs):
-        p1 = Point(p1, dim=2)
         if pt is not None and angle is None:
             try:
                 p2 = Point(pt, dim=2)
@@ -2201,7 +2200,7 @@ class Ray2D(LinearEntity2D, Ray):
                         elif c.p == 1:
                             p2 = p1 + Point(-1, 0)
                 if p2 is None:
-                    c *= S.Pi
+                    pass
             else:
                 c = angle % (2*S.Pi)
             if not p2:
