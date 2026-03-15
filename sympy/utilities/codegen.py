@@ -1091,7 +1091,7 @@ class C89CodeGen(CCodeGen):
 class C99CodeGen(CCodeGen):
     standard = 'C99'
 
-class FCodeGen(CodeGen):
+class FCodeGen():
     """Generator for Fortran 95 code
 
     The .write() method inherited from CodeGen will output a code file and
