@@ -5,7 +5,7 @@ from sympy.functions import KroneckerDelta
 from .matexpr import MatrixExpr, Identity, ZeroMatrix, OneMatrix
 
 
-class PermutationMatrix(MatrixExpr):
+class PermutationMatrix():
     """A Permutation Matrix
 
     Parameters
