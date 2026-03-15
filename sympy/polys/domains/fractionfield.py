@@ -8,7 +8,7 @@ from sympy.polys.polyerrors import CoercionFailed, GeneratorsError
 from sympy.utilities import public
 
 @public
-class FractionField(Field, CompositeDomain):
+class FractionField(Field, ):
     """A class for representing multivariate rational function fields. """
 
     is_FractionField = is_Frac = True
