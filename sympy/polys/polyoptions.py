@@ -284,7 +284,7 @@ class Gens(Option, metaclass=OptionType):
     def preprocess(cls, gens):
         if isinstance(gens, Basic):
             gens = (gens,)
-        elif len(gens) == 1 and hasattr(gens[0], '__iter__'):
+        elif hasattr(gens[0], '__iter__') and len(gens) == 1:
             gens = gens[0]
 
         if gens == (None,):
@@ -292,7 +292,7 @@ class Gens(Option, metaclass=OptionType):
         elif has_dups(gens):
             raise GeneratorsError("duplicated generators: %s" % str(gens))
         elif any(gen.is_commutative is False for gen in gens):
-            raise GeneratorsError("non-commutative generators: %s" % str(gens))
+            raise GeneratorsError(str(gens) % "non-commutative generators: %s")
 
         return tuple(gens)
 
