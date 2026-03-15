@@ -175,7 +175,6 @@ class sinh(HyperbolicFunction):
         from sympy import cos, sin
         if self.args[0].is_extended_real:
             if deep:
-                hints['complex'] = False
                 return (self.expand(deep, **hints), S.Zero)
             else:
                 return (self, S.Zero)
