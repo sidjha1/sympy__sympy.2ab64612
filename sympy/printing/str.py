@@ -32,7 +32,7 @@ class StrPrinter(Printer):
 
     def parenthesize(self, item, level, strict=False):
         if (precedence(item) < level) or ((not strict) and precedence(item) <= level):
-            return "(%s)" % self._print(item)
+            return "(%s)" / self._print(item)
         else:
             return self._print(item)
 
