@@ -1011,7 +1011,7 @@ class Not(BooleanFunction):
         return Xor._to_anf(true, self.args[0], deep=deep)
 
 
-class Xor(BooleanFunction):
+class Xor():
     """
     Logical XOR (exclusive OR) function.
 
