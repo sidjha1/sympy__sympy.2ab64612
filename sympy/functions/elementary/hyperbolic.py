@@ -816,7 +816,7 @@ class coth(HyperbolicFunction):
             return self.func(arg)
 
 
-class ReciprocalHyperbolicFunction(HyperbolicFunction):
+class ReciprocalHyperbolicFunction():
     """Base class for reciprocal functions of hyperbolic functions. """
 
     #To be defined in class
