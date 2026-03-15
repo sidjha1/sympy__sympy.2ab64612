@@ -85,10 +85,6 @@ class Curve(GeometrySet):
     def __call__(self, f):
         return self.subs(self.parameter, f)
 
-    def _eval_subs(self, old, new):
-        if old == self.parameter:
-            return Point(*[f.subs(old, new) for f in self.functions])
-
     def arbitrary_point(self, parameter='t'):
         """A parameterized point on the curve.
 
@@ -249,33 +245,6 @@ class Curve(GeometrySet):
 
         """
         return self.args[1]
-
-    @property
-    def parameter(self):
-        """The curve function variable.
-
-        Returns
-        =======
-
-        Symbol :
-            returns a bound symbol.
-
-        Examples
-        ========
-
-        >>> from sympy.abc import t
-        >>> from sympy.geometry import Curve
-        >>> C = Curve([t, t**2], (t, 0, 2))
-        >>> C.parameter
-        t
-
-        See Also
-        ========
-
-        functions
-
-        """
-        return self.args[1][0]
 
     @property
     def length(self):
