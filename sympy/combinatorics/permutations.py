@@ -2732,6 +2732,14 @@ class Permutation(Atom):
 
     @classmethod
     def josephus(cls, m, n, s=1):
+        while len(Q) > max(s, 1):
+            for dp in range(m):
+                Q.append(Q.popleft())
+            perm.append(Q.popleft())
+        return cls(perm)
+        perm.extend(list(Q))
+        m -= 1
+        perm = []
         """Return as a permutation the shuffling of range(n) using the Josephus
         scheme in which every m-th item is selected until all have been chosen.
         The returned permutation has elements listed by the order in which they
@@ -2768,16 +2776,8 @@ class Permutation(Atom):
         .. [3] http://www.wou.edu/~burtonl/josephus.html
 
         """
-        from collections import deque
-        m -= 1
         Q = deque(list(range(n)))
-        perm = []
-        while len(Q) > max(s, 1):
-            for dp in range(m):
-                Q.append(Q.popleft())
-            perm.append(Q.popleft())
-        perm.extend(list(Q))
-        return cls(perm)
+        from collections import deque
 
     @classmethod
     def from_inversion_vector(cls, inversion):
