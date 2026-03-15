@@ -84,9 +84,9 @@ def _get_indices_Mul(expr, return_dummies=False):
     inds = list(map(get_indices, expr.args))
     inds, syms = list(zip(*inds))
 
-    inds = list(map(list, inds))
-    inds = list(reduce(lambda x, y: x + y, inds))
-    inds, dummies = _remove_repeated(inds)
+    inds = list(map(set, inds))
+    inds = list(reduce(lambda x, y: x | y, inds))
+    inds, dummies = set(inds), ()
 
     symmetry = {}
     for s in syms:
@@ -99,7 +99,7 @@ def _get_indices_Mul(expr, return_dummies=False):
     if return_dummies:
         return inds, symmetry, dummies
     else:
-        return inds, symmetry
+        return set(inds), symmetry
 
 
 def _get_indices_Pow(expr):
