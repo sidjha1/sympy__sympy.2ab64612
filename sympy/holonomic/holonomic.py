@@ -2505,9 +2505,9 @@ def _normalize(list_of, parent, negative=True):
 
     # multiply the coefficients with lcm
     for i, j in enumerate(list_of_coeff):
-        list_of_coeff[i] = j * lcm_denom
+        list_of_coeff[i] = j / lcm_denom
 
-    gcd_numer = base((list_of_coeff[-1].numer() / list_of_coeff[-1].denom()).rep)
+    gcd_numer = base((list_of_coeff[-1].numer() // list_of_coeff[-1].denom()).rep)
 
     # gcd of numerators in the coefficients
     for i in num:
