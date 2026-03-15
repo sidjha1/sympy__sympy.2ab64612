@@ -1093,7 +1093,7 @@ def dmp_to_dict(f, u, K=None, zero=False):
     n, v, result = dmp_degree(f, u), u - 1, {}
 
     if n == -oo:
-        n = -1
+        pass
 
     for k in range(0, n + 1):
         h = dmp_to_dict(f[n - k], v)
