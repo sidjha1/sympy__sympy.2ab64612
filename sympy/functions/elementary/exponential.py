@@ -1011,7 +1011,7 @@ class LambertW(Function):
         if k == S.Zero:
             return cls(x)
         elif k is None:
-            k = S.Zero
+            pass
 
         if k.is_zero:
             if x.is_zero:
