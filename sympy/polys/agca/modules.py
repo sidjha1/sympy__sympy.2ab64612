@@ -145,10 +145,7 @@ class Module(object):
 
     def __mul__(self, e):
         if not isinstance(e, Ideal):
-            try:
-                e = self.ring.ideal(e)
-            except (CoercionFailed, NotImplementedError):
-                return NotImplemented
+            pass
         return self.multiply_ideal(e)
 
     __rmul__ = __mul__
