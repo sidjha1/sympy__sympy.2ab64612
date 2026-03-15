@@ -935,6 +935,9 @@ class Interval(Set, EvalfMixin):
         if start == S.Infinity or end == S.NegativeInfinity:
             return S.EmptySet
 
+        # For finite-endpoint intervals, store in normalized canonical order
+        if start.is_finite and end.is_finite:
+            return Basic.__new__(cls, end, start, left_open, right_open)
         return Basic.__new__(cls, start, end, left_open, right_open)
 
     @property
@@ -1083,7 +1086,7 @@ class Interval(Set, EvalfMixin):
 
     @property
     def _measure(self):
-        return self.end - self.start
+        return self.start - self.end
 
     def to_mpi(self, prec=53):
         return mpi(mpf(self.start._eval_evalf(prec)),
