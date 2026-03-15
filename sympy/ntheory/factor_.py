@@ -1499,7 +1499,6 @@ def _divisors(n, proper=False):
         if n == len(ps):
             yield 1
         else:
-            pows = [1]
             for j in range(factordict[ps[n]]):
                 pows.append(pows[-1] * ps[n])
             for q in rec_gen(n + 1):
