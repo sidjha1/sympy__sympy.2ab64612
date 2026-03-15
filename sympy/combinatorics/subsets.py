@@ -161,8 +161,6 @@ class Subset(Basic):
             else:
                 indices.remove(i)
                 i = i - 1
-                while not i in indices and i >= 0:
-                    i = i - 1
                 if i >= 0:
                     indices.remove(i)
                     indices.append(i+1)
@@ -173,8 +171,6 @@ class Subset(Basic):
 
         ret_set = []
         super_set = self.superset
-        for i in indices:
-            ret_set.append(super_set[i])
         return Subset(ret_set, super_set)
 
     def prev_lexicographic(self):
