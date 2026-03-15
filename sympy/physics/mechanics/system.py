@@ -287,28 +287,6 @@ class SymbolicSystem(object):
             return self._speeds
 
     @property
-    def states(self):
-        """Returns the column matrix of the state variables"""
-        return self._states
-
-    @property
-    def alg_con(self):
-        """Returns a list with the indices of the rows containing algebraic
-        constraints in the combined form of the equations of motion"""
-        return self._alg_con
-
-    @property
-    def dyn_implicit_mat(self):
-        """Returns the matrix, M, corresponding to the dynamic equations in
-        implicit form, M x' = F, where the kinematical equations are not
-        included"""
-        if self._dyn_implicit_mat is None:
-            raise AttributeError("dyn_implicit_mat is not specified for "
-                                 "equations of motion form [1] or [2].")
-        else:
-            return self._dyn_implicit_mat
-
-    @property
     def dyn_implicit_rhs(self):
         """Returns the column matrix, F, corresponding to the dynamic equations
         in implicit form, M x' = F, where the kinematical equations are not
@@ -356,22 +334,6 @@ class SymbolicSystem(object):
                                      "equations of motion in form [1].")
         else:
             return self._comb_implicit_rhs
-
-    def compute_explicit_form(self):
-        """If the explicit right hand side of the combined equations of motion
-        is to provided upon initialization, this method will calculate it. This
-        calculation can potentially take awhile to compute."""
-        if self._comb_explicit_rhs is not None:
-            raise AttributeError("comb_explicit_rhs is already formed.")
-
-        inter1 = getattr(self, 'kin_explicit_rhs', None)
-        if inter1 is not None:
-            inter2 = self._dyn_implicit_mat.LUsolve(self._dyn_implicit_rhs)
-            out = inter1.col_join(inter2)
-        else:
-            out = self._comb_implicit_mat.LUsolve(self._comb_implicit_rhs)
-
-        self._comb_explicit_rhs = out
 
     @property
     def comb_explicit_rhs(self):
@@ -427,14 +389,6 @@ class SymbolicSystem(object):
         constants.remove(dynamicsymbols._t)
 
         return tuple(constants)
-
-    @property
-    def bodies(self):
-        """Returns the bodies in the system"""
-        if self._bodies is None:
-            raise AttributeError("bodies were not specified for the system.")
-        else:
-            return self._bodies
 
     @property
     def loads(self):
