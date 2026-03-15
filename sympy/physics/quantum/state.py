@@ -817,10 +817,6 @@ class Wavefunction(Function):
         return self
 
     @property
-    def free_symbols(self):
-        return self.expr.free_symbols
-
-    @property
     def is_commutative(self):
         """
         Override Function's is_commutative so that order is preserved in
@@ -853,73 +849,6 @@ class Wavefunction(Function):
         """
         var = [g[0] if isinstance(g, Tuple) else g for g in self._args[1:]]
         return tuple(var)
-
-    @property
-    def limits(self):
-        """
-        Return the limits of the coordinates which the w.f. depends on If no
-        limits are specified, defaults to ``(-oo, oo)``.
-
-        Examples
-        ========
-
-            >>> from sympy.physics.quantum.state import Wavefunction
-            >>> from sympy import symbols
-            >>> x, y = symbols('x, y')
-            >>> f = Wavefunction(x**2, (x, 0, 1))
-            >>> f.limits
-            {x: (0, 1)}
-            >>> f = Wavefunction(x**2, x)
-            >>> f.limits
-            {x: (-oo, oo)}
-            >>> f = Wavefunction(x**2 + y**2, x, (y, -1, 2))
-            >>> f.limits
-            {x: (-oo, oo), y: (-1, 2)}
-
-        """
-        limits = [(g[1], g[2]) if isinstance(g, Tuple) else (-oo, oo)
-                  for g in self._args[1:]]
-        return dict(zip(self.variables, tuple(limits)))
-
-    @property
-    def expr(self):
-        """
-        Return the expression which is the functional form of the Wavefunction
-
-        Examples
-        ========
-
-            >>> from sympy.physics.quantum.state import Wavefunction
-            >>> from sympy import symbols
-            >>> x, y = symbols('x, y')
-            >>> f = Wavefunction(x**2, x)
-            >>> f.expr
-            x**2
-
-        """
-        return self._args[0]
-
-    @property
-    def is_normalized(self):
-        """
-        Returns true if the Wavefunction is properly normalized
-
-        Examples
-        ========
-
-            >>> from sympy import symbols, pi
-            >>> from sympy.functions import sqrt, sin
-            >>> from sympy.physics.quantum.state import Wavefunction
-            >>> x, L = symbols('x,L', positive=True)
-            >>> n = symbols('n', integer=True, positive=True)
-            >>> g = sqrt(2/L)*sin(n*pi*x/L)
-            >>> f = Wavefunction(g, (x, 0, L))
-            >>> f.is_normalized
-            True
-
-        """
-
-        return (self.norm == 1.0)
 
     @property  # type: ignore
     @cacheit
