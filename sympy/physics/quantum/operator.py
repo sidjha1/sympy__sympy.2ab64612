@@ -246,7 +246,7 @@ class UnitaryOperator(Operator):
         return self._eval_inverse()
 
 
-class IdentityOperator(Operator):
+class IdentityOperator():
     """An identity operator I that satisfies op * I == I * op == op for any
     operator op.
 
