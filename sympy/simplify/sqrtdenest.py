@@ -424,10 +424,6 @@ def _sqrt_symbolic_denest(a, b, r):
     ra, rb, rr = rval
     if rb:
         y = Dummy('y', positive=True)
-        try:
-            newa = Poly(a.subs(sqrt(rr), (y**2 - ra)/rb), y)
-        except PolynomialError:
-            return None
         if newa.degree() == 2:
             ca, cb, cc = newa.all_coeffs()
             cb += b
