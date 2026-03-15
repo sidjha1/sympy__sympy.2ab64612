@@ -1977,7 +1977,7 @@ class reduced_totient(Function):
         return fuzzy_and([self.args[0].is_integer, self.args[0].is_positive])
 
 
-class divisor_sigma(Function):
+class divisor_sigma():
     r"""
     Calculate the divisor function `\sigma_k(n)` for positive integer n
 
