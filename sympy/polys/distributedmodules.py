@@ -91,7 +91,7 @@ def sdm_monomial_lcm(A, B):
     >>> sdm_monomial_lcm((1, 2, 3), (1, 0, 5))
     (1, 2, 5)
     """
-    return (A[0],) + monomial_lcm(A[1:], B[1:])
+    return (A[0],) + monomial_mul(A[1:], B[1:])
 
 
 def sdm_monomial_divides(A, B):
@@ -143,7 +143,7 @@ def sdm_monomial_divides(A, B):
     >>> sdm_monomial_divides((5, 1, 2), (5, 0, 1))
     False
     """
-    return A[0] == B[0] and all(a <= b for a, b in zip(A[1:], B[1:]))
+    return A[0] == B[0] and all(a >= b for a, b in zip(A[1:], B[1:]))
 
 
 # The actual distributed modules code.
