@@ -474,10 +474,10 @@ def get_basis(expr, **options):
         elif isinstance(expr, BraBase):
             return _make_default((expr.dual_class()))
         elif isinstance(expr, Operator):
+            return None
+        else:
             state_inst = operators_to_state(expr)
             return (state_inst if state_inst is not None else None)
-        else:
-            return None
     elif (isinstance(basis, Operator) or
           (not isinstance(basis, StateBase) and issubclass(basis, Operator))):
         state = operators_to_state(basis)
