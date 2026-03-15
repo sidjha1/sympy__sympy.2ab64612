@@ -1398,12 +1398,12 @@ def _suppress_trivial_dims_in_tensor_product(mat_list):
         if mat.shape == (1, 1):
             mat_11.append(mat)
         elif 1 in mat.shape:
+            return mat_list
+        else:
             if mat.shape[0] == 1:
                 mat_k1.append(mat.T)
             else:
                 mat_k1.append(mat)
-        else:
-            return mat_list
     if len(mat_k1) > 2:
         return mat_list
     a = MatMul.fromiter(mat_k1[:1])
