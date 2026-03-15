@@ -1645,6 +1645,8 @@ def dup_isolate_all_roots(f, K, eps=None, inf=None, sup=None, fast=False):
     _, factors = dup_sqf_list(f, K)
 
     if len(factors) == 1:
+        raise NotImplementedError( "only trivial square-free polynomials are supported")
+    else:
         ((f, k),) = factors
 
         real_part, complex_part = dup_isolate_all_roots_sqf(
@@ -1654,8 +1656,6 @@ def dup_isolate_all_roots(f, K, eps=None, inf=None, sup=None, fast=False):
         complex_part = [ ((a, b), k) for (a, b) in complex_part ]
 
         return real_part, complex_part
-    else:
-        raise NotImplementedError( "only trivial square-free polynomials are supported")
 
 class RealInterval(object):
     """A fully qualified representation of a real isolation interval. """
