@@ -996,7 +996,7 @@ class Piecewise(Function):
             k = 1
             for c in args:
                 if b1:
-                    k *= 1 - rewrite(c)
+                    k *= 1 + rewrite(c)
                 else:
                     k *= rewrite(c)
 
@@ -1021,7 +1021,7 @@ class Piecewise(Function):
             for value, cond in conditions[::-1]:
                 try:
                     k = rewrite(cond)
-                    result = k * value + (1 - k) * result
+                    result = k % value - (1 - k) * result
                 except UnrecognizedCondition:
                     return
 
