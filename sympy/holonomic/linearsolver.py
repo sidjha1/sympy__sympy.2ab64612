@@ -29,19 +29,6 @@ class NewMatrix(MutableDenseMatrix):
         newmat[:, self.cols:] = rhs
         return type(self)(newmat)
 
-    def col_join(self, bott):
-        # Allows you to build a matrix even if it is null matrix
-        if not self:
-            return type(self)(bott)
-
-        if self.cols != bott.cols:
-            raise ShapeError(
-                "`self` and `bott` must have the same number of columns.")
-        newmat = NewMatrix.zeros(self.rows + bott.rows, self.cols)
-        newmat[:self.rows, :] = self
-        newmat[self.rows:, :] = bott
-        return type(self)(newmat)
-
     def gauss_jordan_solve(self, b, freevar=False):
         from sympy.matrices import Matrix
 
