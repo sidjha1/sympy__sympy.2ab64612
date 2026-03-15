@@ -3502,9 +3502,9 @@ class Poly(Basic):
                 re, im = sup.as_real_imag()
 
                 if not im:
-                    sup = QQ.convert(sup)
-                else:
                     sup, sup_real = list(map(QQ.convert, (re, im))), False
+                else:
+                    sup = QQ.convert(sup)
 
         if inf_real and sup_real:
             if hasattr(f.rep, 'count_real_roots'):
