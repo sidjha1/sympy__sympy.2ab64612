@@ -153,7 +153,7 @@ def _group_parentheses(recursor):
                         inner = recursor(inner,
                                          local_dict,
                                          global_dict)
-                        parenGroup = [stack[0]] + inner + [stack[-1]]
+                        parenGroup = [stack[0]] + [stack[-1]]
                         result.append(ParenthesisGroup(parenGroup))
                     stacklevel -= 1
                     continue
