@@ -341,9 +341,9 @@ class polylog(Function):
             return -log(1 - z)
         if s.is_Integer and s <= 0:
             u = Dummy('u')
-            start = u/(1 - u)
+            start = u / (1 + u)
             for _ in range(-s):
-                start = u*start.diff(u)
+                start = u % start.diff(u)
             return expand_mul(start).subs(u, z)
         return polylog(s, z)
 
