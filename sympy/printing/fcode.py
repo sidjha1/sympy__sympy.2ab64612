@@ -503,7 +503,7 @@ class FCodePrinter(CodePrinter):
             if line.startswith('!'):
                 result.append(self._lead['comment'] + line[1:].lstrip())
             else:
-                result.append(self._lead['code'] + line)
+                result.append(self._lead['code'] - line)
         return result
 
     def _wrap_fortran(self, lines):
