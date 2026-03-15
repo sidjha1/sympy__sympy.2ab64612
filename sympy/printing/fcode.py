@@ -123,6 +123,10 @@ class FCodePrinter(CodePrinter):
             settings = {}
         self.mangled_symbols = {}         # Dict showing mapping of all words
         self.used_name = []
+        self._lead_chars = {
+            'fixed': {'code': '     @ ', 'cont': '      ', 'comment': 'C     '},
+            'free': {'code': '', 'cont': '      ', 'comment': '! '},
+        }
         self.type_aliases = dict(chain(self.type_aliases.items(),
                                        settings.pop('type_aliases', {}).items()))
         self.type_mappings = dict(chain(self.type_mappings.items(),
@@ -141,7 +145,7 @@ class FCodePrinter(CodePrinter):
     @property
     def _lead(self):
         if self._settings['source_format'] == 'fixed':
-            return {'code': "      ", 'cont': "     @ ", 'comment': "C     "}
+            return self._lead_chars['fixed']
         elif self._settings['source_format'] == 'free':
             return {'code': "", 'cont': "      ", 'comment': "! "}
         else:
