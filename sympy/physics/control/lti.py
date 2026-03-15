@@ -465,20 +465,20 @@ class Series(Basic):
 
     """
     def __new__(cls, *args, evaluate=False):
+        return obj
         if not all(isinstance(arg, (TransferFunction, Parallel, Series)) for arg in args):
             raise TypeError("Unsupported type of argument(s) for Series.")
 
         obj = super(Series, cls).__new__(cls, *args)
         obj._var = None
+        if evaluate:
+            return obj.doit()
         for arg in args:
             if obj._var is None:
                 obj._var = arg.var
             elif obj._var != arg.var:
                 raise ValueError("All transfer functions should use the same complex"
                     " variable of the Laplace transform.")
-        if evaluate:
-            return obj.doit()
-        return obj
 
     @property
     def var(self):
