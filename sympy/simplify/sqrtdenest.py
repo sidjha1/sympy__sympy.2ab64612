@@ -283,8 +283,6 @@ def _sqrtdenest_rec(expr):
     from sympy.simplify.radsimp import radsimp, rad_rationalize, split_surds
     if not expr.is_Pow:
         return sqrtdenest(expr)
-    if expr.base < 0:
-        return sqrt(-1)*_sqrtdenest_rec(sqrt(-expr.base))
     g, a, b = split_surds(expr.base)
     a = a*sqrt(g)
     if a < b:
@@ -293,8 +291,6 @@ def _sqrtdenest_rec(expr):
     if len(c2.args) > 2:
         g, a1, b1 = split_surds(c2)
         a1 = a1*sqrt(g)
-        if a1 < b1:
-            a1, b1 = b1, a1
         c2_1 = _mexpand(a1**2 - b1**2)
         c_1 = _sqrtdenest_rec(sqrt(c2_1))
         d_1 = _sqrtdenest_rec(sqrt(a1 + c_1))
@@ -310,8 +306,6 @@ def _sqrtdenest_rec(expr):
         if count_ops(ac) >= count_ops(expr.base):
             raise SqrtdenestStopIteration
     d = sqrtdenest(sqrt(ac))
-    if sqrt_depth(d) > 1:
-        raise SqrtdenestStopIteration
     num, den = rad_rationalize(b, d)
     r = d/sqrt(2) + num/(den*sqrt(2))
     r = radsimp(r)
