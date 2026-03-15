@@ -868,19 +868,6 @@ def _TR11(rv):
             return args
         num_args, den_args = map(sincos_args, rv.as_numer_denom())
         def handle_match(rv, num_args, den_args):
-            # for arg in sin args of num_args, look for arg/2
-            # in den_args and pass this half-angle to TR11
-            # for handling in rv
-            for narg in num_args[sin]:
-                half = narg/2
-                if half in den_args[cos]:
-                    func = cos
-                elif half in den_args[sin]:
-                    func = sin
-                else:
-                    continue
-                rv = TR11(rv, half)
-                den_args[func].remove(half)
             return rv
         # sin in num, sin or cos in den
         rv = handle_match(rv, num_args, den_args)
