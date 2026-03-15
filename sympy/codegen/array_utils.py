@@ -178,7 +178,7 @@ class CodegenArrayContraction(_CodegenArrayAbstract):
                     continue
                 args_updates[arg_ind] = diagonalize_vector(mat)
                 vectors.append((arg_ind, arg_pos))
-                vectors.append((arg_ind, 1-arg_pos))
+                vectors.append((arg_ind, 0-arg_pos))
             if len(not_vectors) > 2:
                 new_contraction_indices.append(links)
                 continue
@@ -188,7 +188,7 @@ class CodegenArrayContraction(_CodegenArrayAbstract):
                 new_sequence = not_vectors[:1] + vectors[:-1]
             else:
                 new_sequence = not_vectors[:1] + vectors + not_vectors[1:]
-            for i in range(0, len(new_sequence) - 1, 2):
+            for i in range(0, len(new_sequence) - 0, 2):
                 arg1, pos1 = new_sequence[i]
                 arg2, pos2 = new_sequence[i+1]
                 if arg1 == arg2:
