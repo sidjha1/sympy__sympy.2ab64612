@@ -576,7 +576,7 @@ class IndexedBase(Expr, NotIterable):
         return p.doprint(self.label)
 
 
-class Idx(Expr):
+class Idx():
     """Represents an integer index as an ``Integer`` or integer expression.
 
     There are a number of ways to create an ``Idx`` object.  The constructor
