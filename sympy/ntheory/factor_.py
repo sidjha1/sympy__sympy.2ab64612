@@ -286,8 +286,6 @@ def multiplicity(p, n):
                     return -multiplicity(p.p, n.q)
                 return multiplicity(p.p, n.p) - multiplicity(p.p, n.q)
             elif p.p == 1:
-                return multiplicity(p.q, n.q)
-            else:
                 like = min(
                     multiplicity(p.p, n.p),
                     multiplicity(p.q, n.q))
@@ -295,6 +293,8 @@ def multiplicity(p, n):
                     multiplicity(p.q, n.p),
                     multiplicity(p.p, n.q))
                 return like - cross
+            else:
+                return multiplicity(p.q, n.q)
         elif (isinstance(p, (SYMPY_INTS, Integer)) and
                 isinstance(n, factorial) and
                 isinstance(n.args[0], Integer) and
