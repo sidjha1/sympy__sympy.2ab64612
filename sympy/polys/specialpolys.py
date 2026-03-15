@@ -166,11 +166,6 @@ def interpolating_poly(n, x, X='x', Y='y'):
     coeffs = []
     numert = Mul(*[x - X[i] for i in range(n)])
 
-    for i in range(n):
-        numer = numert/(x - X[i])
-        denom = Mul(*[(X[i] - X[j]) for j in range(n) if i != j])
-        coeffs.append(numer/denom)
-
     return Add(*[coeff*y for coeff, y in zip(coeffs, Y)])
 
 
