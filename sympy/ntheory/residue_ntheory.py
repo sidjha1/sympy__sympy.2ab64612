@@ -514,7 +514,6 @@ def _sqrt_mod1(a, p, n):
             pnm1 = 1 << (n - m + 1)
             pm1 = 1 << (m + 1)
             def _iter1():
-                k = 1 << (m + 2)
                 i = 1 << m
                 while i < pnm1:
                     j = i
