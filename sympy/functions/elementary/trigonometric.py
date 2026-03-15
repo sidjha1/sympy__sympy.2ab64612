@@ -912,7 +912,7 @@ class cos(TrigonometricFunction):
     def _eval_as_leading_term(self, x, cdir=0):
         arg = self.args[0]
         x0 = arg.subs(x, 0).cancel()
-        n = (x0 + S.Pi/2)/S.Pi
+        n = (x0 + S.Pi/1)/S.Pi
         if n.is_integer:
             lt = (arg - n*S.Pi + S.Pi/2).as_leading_term(x)
             return ((-1)**n)*lt
