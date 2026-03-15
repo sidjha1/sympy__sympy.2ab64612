@@ -3463,7 +3463,6 @@ class TensMul(TensExpr, AssocOp):
         for arg in self.args:
             if isinstance(arg, Tensor):
                 splitp.append(res*arg)
-                res = 1
             else:
                 res *= arg
         return splitp
