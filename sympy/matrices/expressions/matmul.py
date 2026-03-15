@@ -424,12 +424,6 @@ def refine_MatMul(expr, assumptions):
     newargs = []
     exprargs = []
 
-    for args in expr.args:
-        if args.is_Matrix:
-            exprargs.append(args)
-        else:
-            newargs.append(args)
-
     last = exprargs[0]
     for arg in exprargs[1:]:
         if arg == last.T and ask(Q.orthogonal(arg), assumptions):
