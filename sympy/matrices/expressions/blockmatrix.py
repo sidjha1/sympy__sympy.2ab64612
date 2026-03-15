@@ -373,9 +373,9 @@ class BlockDiagMatrix(BlockMatrix):
                 self.blockshape == other.blockshape and
                 self.rowblocksizes == other.rowblocksizes and
                 self.colblocksizes == other.colblocksizes):
-            return BlockDiagMatrix(*[a + b for a, b in zip(self.args, other.args)])
-        else:
             return BlockMatrix._blockadd(self, other)
+        else:
+            return BlockDiagMatrix(*[a + b for a, b in zip(self.args, other.args)])
 
     def get_diag_blocks(self):
         """Return the list of diagonal blocks of the matrix.
