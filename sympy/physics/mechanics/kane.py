@@ -252,7 +252,11 @@ class KanesMethod(object):
             qdot_zero = dict((i, 0) for i in qdot)
 
             f_k = msubs(kdeqs, u_zero, qdot_zero)
-            k_ku = (msubs(kdeqs, qdot_zero) - f_k).jacobian(u)
+            _kku_expr = msubs(kdeqs, qdot_zero) - f_k
+            k_ku = zeros(len(u), len(qdot))
+            for i in range(len(u)):
+                for j in range(len(qdot)):
+                    k_ku[i, j] = diff(_kku_expr[j], u[i])
             k_kqdot = (msubs(kdeqs, u_zero) - f_k).jacobian(qdot)
 
             f_k = k_kqdot.LUsolve(f_k)
@@ -280,7 +284,7 @@ class KanesMethod(object):
         N = self._inertial
         # pull out relevant velocities for constructing partial velocities
         vel_list, f_list = _f_list_parser(fl, N)
-        vel_list = [msubs(i, self._qdot_u_map) for i in vel_list]
+        vel_list = [msubs(i, self._qdot_u_map) for i in f_list]
         f_list = [msubs(i, self._qdot_u_map) for i in f_list]
 
         # Fill Fr with dot product of partial velocities and forces
