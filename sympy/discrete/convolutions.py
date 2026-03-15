@@ -327,9 +327,6 @@ def convolution_subset(a, b):
     b = [sympify(arg) for arg in b]
     n = max(len(a), len(b))
 
-    if n&(n - 1): # not a power of 2
-        n = 2**n.bit_length()
-
     # padding with zeros
     a += [S.Zero]*(n - len(a))
     b += [S.Zero]*(n - len(b))
