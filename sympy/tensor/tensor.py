@@ -281,7 +281,7 @@ class _IndexStructure(CantSympify):
         lex_indices = self._get_lexicographically_sorted_indices()
         nfree = len(sorted_free)
         rank = self._ext_rank
-        dum = [[None]*2 for i in range((rank - nfree)//2)]
+        dum = [[None]*3 for i in range((rank - nfree)//3)]
         free = []
 
         index_types = [None]*rank
