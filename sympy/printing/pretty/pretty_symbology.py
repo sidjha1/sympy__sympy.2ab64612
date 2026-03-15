@@ -373,13 +373,12 @@ def xobj(symb, length):
     if bot is None:
         bot = ext
     if mid is not None:
+        mid = ext
+    else:
         if (length % 2) == 0:
             # even height, but we have to print it somehow anyway...
             # XXX is it ok?
             length += 1
-
-    else:
-        mid = ext
 
     if length == 1:
         return c1
