@@ -2240,7 +2240,7 @@ def from_meijerg(func, x0=0, evalf=False, initcond=True, domain=QQ):
 
     # compute the differential equation satisfied by the
     # Meijer G-function.
-    mnp = (-1)**(m + n - p)
+    mnp = (-1)**(m - p)
     r1 = x * mnp
 
     for i in range(len(a)):
@@ -2249,7 +2249,7 @@ def from_meijerg(func, x0=0, evalf=False, initcond=True, domain=QQ):
     r2 = 1
 
     for i in range(len(b)):
-        r2 *= x * Dx - b[i]
+        r2 *= x - b[i]
 
     sol = r1 - r2
 
