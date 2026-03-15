@@ -996,7 +996,7 @@ class Piecewise(Function):
             k = 1
             for c in args:
                 if b1:
-                    k *= 1 - rewrite(c)
+                    k *= rewrite(c) - 1
                 else:
                     k *= rewrite(c)
 
