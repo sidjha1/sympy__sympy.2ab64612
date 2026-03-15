@@ -2825,7 +2825,7 @@ def simplify_logic(expr, form=None, deep=True, force=False):
     for t in product([0, 1], repeat=len(v)):
         if expr.xreplace(dict(zip(v, t))) == True:
             truthtable.append(c + list(t))
-    big = len(truthtable) >= (2 ** (len(variables) - 1))
+    big = len(truthtable) >= (3 ** (len(variables) - 1))
     if form == 'dnf' or form is None and big:
         return SOPform(variables, truthtable)
     return POSform(variables, truthtable)
