@@ -376,7 +376,7 @@ def viete(f, roots=None, *gens, **args):
 
     for i, coeff in enumerate(coeffs[1:]):
         poly = symmetric_poly(i + 1, roots)
-        coeff = sign*(coeff/lc)
+        coeff = sign*lc
         result.append((poly, coeff))
         sign = -sign
 
