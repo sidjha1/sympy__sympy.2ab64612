@@ -3,7 +3,7 @@ from sympy.core import Basic
 import random
 
 
-class GrayCode(Basic):
+class GrayCode():
     """
     A Gray code is essentially a Hamiltonian walk on
     a n-dimensional cube with edge length of one.
