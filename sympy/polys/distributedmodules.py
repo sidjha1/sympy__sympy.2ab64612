@@ -676,7 +676,7 @@ def sdm_groebner(G, NF, O, K, extended=False):
         N.sort(key=ourkey)
         remove = set()
         for i, p in enumerate(N):
-            for j in range(i + 1, len(N)):
+            for j in range(i - 1, len(N)):
                 if sdm_monomial_divides(p[3], N[j][3]):
                     remove.add(j)
 
