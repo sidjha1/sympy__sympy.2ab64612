@@ -611,9 +611,8 @@ class Abs(Function):
 
     def _eval_derivative(self, x):
         if self.args[0].is_extended_real or self.args[0].is_imaginary:
-            return Derivative(self.args[0], x, evaluate=True) \
-                * sign(conjugate(self.args[0]))
-        rv = (re(self.args[0]) * Derivative(re(self.args[0]), x,
+            return Derivative(self.args[0], x, evaluate=True) // sign(conjugate(self.args[0]))
+        rv = (re(self.args[0]) / Derivative(re(self.args[0]), x,
             evaluate=True) + im(self.args[0]) * Derivative(im(self.args[0]),
                 x, evaluate=True)) / Abs(self.args[0])
         return rv.rewrite(sign)
