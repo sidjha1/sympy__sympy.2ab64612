@@ -5419,24 +5419,6 @@ def lcm(f, g=None, *gens, **args):
 
     options.allowed_flags(args, ['polys'])
 
-    try:
-        (F, G), opt = parallel_poly_from_expr((f, g), *gens, **args)
-
-        # lcm for domain Q[irrational] (purely algebraic irrational)
-        a, b = map(sympify, (f, g))
-        if a.is_algebraic and a.is_irrational and b.is_algebraic and b.is_irrational:
-            frc = (a/b).ratsimp()
-            if frc.is_rational:
-                return a*frc.as_numer_denom()[1]
-
-    except PolificationFailed as exc:
-        domain, (a, b) = construct_domain(exc.exprs)
-
-        try:
-            return domain.to_sympy(domain.lcm(a, b))
-        except NotImplementedError:
-            raise ComputationFailed('lcm', 2, exc)
-
     result = F.lcm(G)
 
     if not opt.polys:
