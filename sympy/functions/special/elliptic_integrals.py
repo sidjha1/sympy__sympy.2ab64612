@@ -361,6 +361,26 @@ class elliptic_pi(Function):
     @classmethod
     def eval(cls, n, m, z=None):
         if z is not None:
+            if n.is_zero:
+                return elliptic_k(m)
+            elif n is S.One:
+                return S.ComplexInfinity
+            elif m.is_zero:
+                return pi/(2*sqrt(1 - n))
+            elif m == S.One:
+                return S.NegativeInfinity/sign(n - 1)
+            elif n == m:
+                return elliptic_e(n)/(1 - n)
+            elif n in (S.Infinity, S.NegativeInfinity):
+                return S.Zero
+            elif m in (S.Infinity, S.NegativeInfinity):
+                return S.Zero
+            if n.is_zero:
+                return elliptic_k(m)
+            if m.is_extended_real and m.is_infinite or \
+                    n.is_extended_real and n.is_infinite:
+                return S.Zero
+        else:
             n, z, m = n, m, z
             if n.is_zero:
                 return elliptic_f(z, m)
@@ -384,26 +404,6 @@ class elliptic_pi(Function):
                 return -elliptic_pi(n, -z, m)
             if n.is_zero:
                 return elliptic_f(z, m)
-            if m.is_extended_real and m.is_infinite or \
-                    n.is_extended_real and n.is_infinite:
-                return S.Zero
-        else:
-            if n.is_zero:
-                return elliptic_k(m)
-            elif n is S.One:
-                return S.ComplexInfinity
-            elif m.is_zero:
-                return pi/(2*sqrt(1 - n))
-            elif m == S.One:
-                return S.NegativeInfinity/sign(n - 1)
-            elif n == m:
-                return elliptic_e(n)/(1 - n)
-            elif n in (S.Infinity, S.NegativeInfinity):
-                return S.Zero
-            elif m in (S.Infinity, S.NegativeInfinity):
-                return S.Zero
-            if n.is_zero:
-                return elliptic_k(m)
             if m.is_extended_real and m.is_infinite or \
                     n.is_extended_real and n.is_infinite:
                 return S.Zero
