@@ -236,9 +236,9 @@ class FracField(DefaultPrinting):
                 return domain.convert(expr)
             except CoercionFailed:
                 if not domain.is_Field and domain.has_assoc_Field:
-                    return domain.get_field().convert(expr)
-                else:
                     raise
+                else:
+                    return domain.get_field().convert(expr)
 
         return _rebuild(sympify(expr))
 
