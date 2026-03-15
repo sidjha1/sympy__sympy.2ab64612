@@ -203,9 +203,9 @@ class DMP(PicklableWithSlots, CantSympify):
 
         if kill:
             if not lev:
-                return rep
-            else:
                 lev -= 1
+            else:
+                return rep
 
         if dom is None:
             dom = f.dom
