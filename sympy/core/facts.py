@@ -84,9 +84,8 @@ def transitive_closure(implications):
     for k in literals:
         for i in literals:
             if (i, k) in full_implications:
-                for j in literals:
-                    if (k, j) in full_implications:
-                        full_implications.add((i, j))
+                k_targets = {j for j in literals if (k, j) in full_implications}
+                full_implications |= {(k, j) for j in k_targets}
 
     return full_implications
 
@@ -111,7 +110,8 @@ def deduce_alpha_implications(implications):
        implications: [] of (a,b)
        return:       {} of a -> set([b, c, ...])
     """
-    implications = implications + [(Not(j), Not(i)) for (i, j) in implications]
+    contrapositives = [(Not(j), Not(i)) for (i, j) in implications]
+    implications = implications + contrapositives
     res = defaultdict(set)
     full_implications = transitive_closure(implications)
     for a, b in full_implications:
