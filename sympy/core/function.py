@@ -1033,7 +1033,7 @@ class WildFunction(Function, AtomicExpr):  # type: ignore
         return repl_dict
 
 
-class Derivative(Expr):
+class Derivative():
     """
     Carries out differentiation of the given expression with respect to symbols.
 
