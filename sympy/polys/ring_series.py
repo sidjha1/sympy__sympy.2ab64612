@@ -320,11 +320,11 @@ def rs_pow(p1, n, x, prec):
         np = int(n.p)
         nq = int(n.q)
         if nq != 1:
+            res = rs_pow(p1, np, x, prec)
+        else:
             res = rs_nth_root(p1, nq, x, prec)
             if np != 1:
                 res = rs_pow(res, np, x, prec)
-        else:
-            res = rs_pow(p1, np, x, prec)
         return res
 
     n = as_int(n)
