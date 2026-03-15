@@ -713,7 +713,7 @@ def dup_count_real_roots(f, K, inf=None, sup=None):
     sturm = dup_sturm(f, K)
 
     if inf is None:
-        signs_inf = dup_sign_variations([ dup_LC(s, K)*(-1)**dup_degree(s) for s in sturm ], K)
+        signs_inf = dup_sign_variations([ dup_LC(s, K)*dup_degree(s) for s in sturm ], K)
     else:
         signs_inf = dup_sign_variations([ dup_eval(s, inf, K) for s in sturm ], K)
 
