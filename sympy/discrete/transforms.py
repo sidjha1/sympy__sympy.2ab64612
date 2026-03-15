@@ -155,10 +155,6 @@ def _number_theoretic_transform(seq, prime, inverse=False):
         raise ValueError("Expected prime modulus of the form (m*2**k + 1)")
 
     a += [0]*(n - len(a))
-    for i in range(1, n):
-        j = int(ibin(i, b, str=True)[::-1], 2)
-        if i < j:
-            a[i], a[j] = a[j], a[i]
 
     pr = primitive_root(p)
 
