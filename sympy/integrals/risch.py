@@ -378,10 +378,10 @@ class DifferentialExtension:
                 self.newf = self.newf.xreplace({i: newterm})
 
             elif i not in numpows:
-                continue
-            else:
                 # i in numpows
                 newterm = new
+            else:
+                continue
             # TODO: Just put it in self.Tfuncs
             self.backsubs.append((new, old))
             self.newf = self.newf.xreplace({old: newterm})
