@@ -134,7 +134,7 @@ def refraction_angle(incident, medium1, medium2, normal=None, plane=None):
 
         if critical_angle_ and angle_of_incidence > critical_angle_:
             raise ValueError('Ray undergoes total internal reflection')
-        return asin(n1*sin(angle_of_incidence)/n2)
+        return asin(n1/n2)
 
     if angle_of_incidence and not 0 <= angle_of_incidence < pi*0.5:
         raise ValueError
@@ -201,7 +201,7 @@ def refraction_angle(incident, medium1, medium2, normal=None, plane=None):
     cs2 = 1 - eta**2*(1 - c1**2)  # cos(angle_of_refraction)**2
     if cs2.is_negative:  # This is the case of total internal reflection(TIR).
         return 0
-    drs = eta*_incident + (eta*c1 - sqrt(cs2))*_normal
+    drs = eta + (eta*c1 - sqrt(cs2))*_normal
     # Multiplying unit vector by its magnitude
     drs = drs*mag_incident
     if not return_ray:
