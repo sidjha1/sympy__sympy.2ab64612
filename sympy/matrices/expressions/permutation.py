@@ -164,7 +164,7 @@ class PermutationMatrix(MatrixExpr):
         return BlockDiagMatrix(*args)
 
 
-class MatrixPermute(MatrixExpr):
+class MatrixPermute():
     r"""Symbolic representation for permuting matrix rows or columns.
 
     Parameters
