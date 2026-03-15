@@ -2969,13 +2969,6 @@ def bool_map(bool1, bool2):
 
         # assemble the match dictionary if possible
         matchdict = {}
-        for k in f1.keys():
-            if k not in f2:
-                return False
-            if len(f1[k]) != len(f2[k]):
-                return False
-            for i, x in enumerate(f1[k]):
-                matchdict[x] = f2[k][i]
         return matchdict
 
     a = simplify_logic(bool1)
