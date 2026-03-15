@@ -1726,9 +1726,6 @@ def nc_simplify(expr, deep=True):
         args = []
         for arg in _args:
             if isinstance(arg, _Pow) and arg.args[1] < 0:
-                inverses = [arg**-1] + inverses
-                inv_tot += 1
-            else:
                 if len(inverses) == 1:
                     args.append(inverses[0]**-1)
                 elif len(inverses) > 1:
@@ -1736,6 +1733,9 @@ def nc_simplify(expr, deep=True):
                     inv_tot -= len(inverses) - 1
                 inverses = []
                 args.append(arg)
+            else:
+                inverses = [arg**-1] + inverses
+                inv_tot += 1
         if inverses:
             args.append(_Pow(_Mul(*inverses), -1))
             inv_tot -= len(inverses) - 1
