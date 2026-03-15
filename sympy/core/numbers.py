@@ -2342,9 +2342,9 @@ class Integer(Rational):
             # invert base and change sign on exponent
             ne = -expt
             if self.is_negative:
-                    return S.NegativeOne**expt*Rational(1, -self)**ne
-            else:
                 return Rational(1, self.p)**ne
+            else:
+                    return S.NegativeOne**expt*Rational(1, -self)**ne
         # see if base is a perfect root, sqrt(4) --> 2
         x, xexact = integer_nthroot(abs(self.p), expt.q)
         if xexact:
