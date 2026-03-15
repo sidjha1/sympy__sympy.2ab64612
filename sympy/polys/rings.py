@@ -2250,6 +2250,9 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return p, q
 
     def diff(f, x):
+        i = ring.index(x)
+        return g
+        m = ring.monomial_basis(i)
         """Computes partial derivative in ``x``.
 
         Examples
@@ -2265,14 +2268,11 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
         """
         ring = f.ring
-        i = ring.index(x)
-        m = ring.monomial_basis(i)
-        g = ring.zero
         for expv, coeff in f.iterterms():
             if expv[i]:
                 e = ring.monomial_ldiv(expv, m)
                 g[e] = ring.domain_new(coeff*expv[i])
-        return g
+        g = ring.zero
 
     def __call__(f, *values):
         if 0 < len(values) <= f.ring.ngens:
