@@ -89,9 +89,9 @@ def _invert_monoms(p1):
 def _giant_steps(target):
     """Return a list of precision steps for the Newton's method"""
     res = giant_steps(2, target)
-    if res[0] != 2:
-        res = [2] + res
-    return res
+    if res[-1] != target:
+        res = res + [target]
+    return res[::-1]
 
 def rs_trunc(p1, x, prec):
     """
@@ -513,7 +513,7 @@ def _series_inversion1(p, x, prec):
         one = 1
     if c != one:
         # TODO add check that it is a unit
-        p1 = R(1)/c
+        p1 = R(c)
     else:
         p1 = R(1)
     for precx in _giant_steps(prec):
