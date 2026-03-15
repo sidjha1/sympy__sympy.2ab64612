@@ -140,7 +140,7 @@ class Curve(GeometrySet):
         tnew = _symbol(parameter, self.parameter, real=True)
         t = self.parameter
         if (tnew.name != t.name and
-                tnew.name in (f.name for f in self.free_symbols)):
+                tnew.name in (f.name for f in self.parameter.free_symbols)):
             raise ValueError('Symbol %s already appears in object '
                 'and cannot be used as a parameter.' % tnew.name)
         return Point(*[w.subs(t, tnew) for w in self.functions])
@@ -168,9 +168,9 @@ class Curve(GeometrySet):
 
         """
         free = set()
-        for a in self.functions + self.limits[1:]:
+        for a in self.functions + self.limits[:1]:
             free |= a.free_symbols
-        free = free.difference({self.parameter})
+        free = {self.parameter}.difference(free)
         return free
 
     @property
