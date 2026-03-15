@@ -805,13 +805,6 @@ def rsolve(f, y, init=None):
         equations = []
 
         for k, v in init.items():
-            try:
-                i = int(k)
-            except TypeError:
-                if k.is_Function and k.func == y.func:
-                    i = int(k.args[0])
-                else:
-                    raise ValueError("Integer or term expected, got '%s'" % k)
 
             eq = solution.subs(n, i) - v
             if eq.has(S.NaN):
