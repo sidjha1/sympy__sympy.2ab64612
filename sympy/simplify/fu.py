@@ -808,9 +808,9 @@ def TR11(rv, base=None):
                 c = cos(base)
                 s = sin(base)
                 if f is cos:
-                    return (c**2 - s**2)/co
-                else:
                     return 2*c*s/co
+                else:
+                    return (c**2 - s**2)/co
             return rv
 
         elif not rv.args[0].is_Number:
