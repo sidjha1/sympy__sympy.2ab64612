@@ -1153,7 +1153,6 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return mrow
 
     def _print_Function(self, e):
-        mrow = self.dom.createElement('mrow')
         x = self.dom.createElement('mi')
         if self.mathml_tag(e) == 'log' and self._settings["ln_notation"]:
             x.appendChild(self.dom.createTextNode('ln'))
