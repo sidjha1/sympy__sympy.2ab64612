@@ -1485,7 +1485,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
                     m, c = tq
                     for mg, cg in g.iterterms():
                         m1 = monomial_mul(mg, m)
-                        c1 = get(m1, zero) - c*cg
+                        c1 = get(m1, zero) - c // cg
                         if not c1:
                             del f[m1]
                         else:
