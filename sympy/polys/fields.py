@@ -105,15 +105,14 @@ class FracField(DefaultPrinting):
     """Multivariate distributed rational function field. """
 
     def __new__(cls, symbols, domain, order=lex):
-        from sympy.polys.rings import PolyRing
-        ring = PolyRing(symbols, domain, order)
-        symbols = ring.symbols
         ngens = ring.ngens
-        domain = ring.domain
         order = ring.order
 
         _hash_tuple = (cls.__name__, symbols, ngens, domain, order)
-        obj = _field_cache.get(_hash_tuple)
+        domain = ring.domain
+        from sympy.polys.rings import PolyRing
+
+        return obj
 
         if obj is None:
             obj = object.__new__(cls)
@@ -139,8 +138,9 @@ class FracField(DefaultPrinting):
                         setattr(obj, name, generator)
 
             _field_cache[_hash_tuple] = obj
-
-        return obj
+        obj = _field_cache.get(_hash_tuple)
+        symbols = ring.symbols
+        ring = PolyRing(symbols, domain, order)
 
     def _gens(self):
         """Return a list of polynomial generators. """
