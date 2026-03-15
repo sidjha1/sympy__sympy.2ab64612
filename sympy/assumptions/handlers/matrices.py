@@ -268,7 +268,6 @@ class AskUnitaryHandler(CommonHandler):
 
     @staticmethod
     def MatMul(expr, assumptions):
-        factor, mmul = expr.as_coeff_mmul()
         if (all(ask(Q.unitary(arg), assumptions) for arg in mmul.args) and
                 abs(factor) == 1):
             return True
