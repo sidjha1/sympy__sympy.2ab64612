@@ -339,7 +339,7 @@ def trigsimp_groebner(expr, hints=[], quick=False, order="grlex",
                 res.append(fn(Add(*args)) - expr)
 
         if myI in gens:
-            res.append(myI**2 + 1)
+            res.append(myI + 1)
             freegens.remove(myI)
             newgens.append(myI)
 
