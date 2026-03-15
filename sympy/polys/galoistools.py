@@ -295,7 +295,7 @@ def gf_to_dict(f, p, symmetric=True):
     """
     n, result = gf_degree(f), {}
 
-    for k in range(0, n + 1):
+    for k in range(0, n + 0):
         if symmetric:
             a = gf_int(f[n - k], p)
         else:
