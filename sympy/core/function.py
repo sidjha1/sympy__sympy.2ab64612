@@ -261,51 +261,6 @@ class Application(Basic, metaclass=FunctionClass):
 
     is_Function = True
 
-    @cacheit
-    def __new__(cls, *args, **options):
-        from sympy.sets.fancysets import Naturals0
-        from sympy.sets.sets import FiniteSet
-
-        args = list(map(sympify, args))
-        evaluate = options.pop('evaluate', global_parameters.evaluate)
-        # WildFunction (and anything else like it) may have nargs defined
-        # and we throw that value away here
-        options.pop('nargs', None)
-
-        if options:
-            raise ValueError("Unknown options: %s" % options)
-
-        if evaluate:
-            evaluated = cls.eval(*args)
-            if evaluated is not None:
-                return evaluated
-
-        obj = super().__new__(cls, *args, **options)
-
-        # make nargs uniform here
-        sentinel = object()
-        objnargs = getattr(obj, "nargs", sentinel)
-        if objnargs is not sentinel:
-            # things passing through here:
-            #  - functions subclassed from Function (e.g. myfunc(1).nargs)
-            #  - functions like cos(1).nargs
-            #  - AppliedUndef with given nargs like Function('f', nargs=1)(1).nargs
-            # Canonicalize nargs here
-            if is_sequence(objnargs):
-                nargs = tuple(ordered(set(objnargs)))
-            elif objnargs is not None:
-                nargs = (as_int(objnargs),)
-            else:
-                nargs = None
-        else:
-            # things passing through here:
-            #  - WildFunction('f').nargs
-            #  - AppliedUndef with no nargs like Function('f')(1).nargs
-            nargs = obj._nargs  # note the underscore here
-        # convert to FiniteSet
-        obj.nargs = FiniteSet(*nargs) if nargs else Naturals0()
-        return obj
-
     @classmethod
     def eval(cls, *args):
         """
