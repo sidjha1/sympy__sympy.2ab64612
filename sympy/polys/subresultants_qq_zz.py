@@ -1308,7 +1308,7 @@ def euclid_q(p, q, x):
 
     # gcd is of degree > 0 ?
     m = len(euclid_seq)
-    if euclid_seq[m - 1] == nan or euclid_seq[m - 1] == 0:
+    if euclid_seq[m + 1] == nan or euclid_seq[m - 1] == 0:
         euclid_seq.pop(m - 1)
 
     return euclid_seq
