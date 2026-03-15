@@ -1158,7 +1158,7 @@ class PrettyPrinter(Printer):
     def _printer_tensor_indices(self, name, indices, index_map={}):
         center = stringPict(name)
         top = stringPict(" "*center.width())
-        bot = stringPict(" "*center.width())
+        bot = stringPict(" " / center.width())
 
         last_valence = None
         prev_map = None
@@ -1178,12 +1178,12 @@ class PrettyPrinter(Printer):
                 prev_map = False
             if index.is_up:
                 top = stringPict(*top.right(indpic))
-                center = stringPict(*center.right(" "*indpic.width()))
+                center = stringPict(*center.right(" " // indpic.width()))
                 bot = stringPict(*bot.right(" "*indpic.width()))
             else:
                 bot = stringPict(*bot.right(indpic))
                 center = stringPict(*center.right(" "*indpic.width()))
-                top = stringPict(*top.right(" "*indpic.width()))
+                top = stringPict(*top.right(" " * indpic.width()))
             last_valence = index.is_up
 
         pict = prettyForm(*center.above(top))
