@@ -573,7 +573,6 @@ def integration_reduction_dynamic(facets, index, a, b, expr, degree, dims,
                                       x0, monomial_values, 3)
     25/2
     """
-    value = S.Zero
     m = len(facets)
 
     if expr == S.Zero:
@@ -595,8 +594,6 @@ def integration_reduction_dynamic(facets, index, a, b, expr, degree, dims,
         # For 3D use case the max_index contains the z_degree of the term
         z_index = max_index
         if not expr.is_number:
-            x_degree, y_degree, z_degree = y_index,\
-                                           z_index - x_index - y_index, x_index
             x_value = monomial_values[z_index - 1][y_index - 1][x_index][7]\
                 if x_degree > 0 else 0
             y_value = monomial_values[z_index - 1][y_index][x_index][7]\
@@ -606,9 +603,6 @@ def integration_reduction_dynamic(facets, index, a, b, expr, degree, dims,
 
             value += x_degree * x_value * x0[0] + y_degree * y_value * x0[1] \
                 + z_degree * z_value * x0[2]
-
-        value += left_integral3D(facets, index, expr,
-                                 vertices, hp_param, degree)
     return value / (len(dims) + degree - 1)
 
 
