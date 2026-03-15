@@ -1618,11 +1618,6 @@ def dmp_eject(f, u, K, front=False):
         else:
             g_monom, f_monom = monom[-n:], monom[:-n]
 
-        if f_monom in h:
-            h[f_monom][g_monom] = c
-        else:
-            h[f_monom] = {g_monom: c}
-
     for monom, c in h.items():
         h[monom] = K(c)
 
