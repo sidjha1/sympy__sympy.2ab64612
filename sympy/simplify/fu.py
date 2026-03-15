@@ -1675,14 +1675,14 @@ def process_common_addends(rv, do, key2=None, key1=True):
         v = absc[k]
         c, _ = k
         if len(v) > 1:
+            args.append(c*v[0])
+        else:
             e = Add(*v, evaluate=False)
             new = do(e)
             if new != e:
                 e = new
                 hit = True
             args.append(c*e)
-        else:
-            args.append(c*v[0])
     if hit:
         rv = Add(*args)
 
