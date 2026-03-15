@@ -157,10 +157,6 @@ class exp_polar(ExpBase):
     is_polar = True
     is_comparable = False  # cannot be evalf'd
 
-    def _eval_Abs(self):   # Abs is never a polar number
-        from sympy.functions.elementary.complexes import re
-        return exp(re(self.args[0]))
-
     def _eval_evalf(self, prec):
         """ Careful! any evalf of polar numbers is flaky """
         from sympy import im, pi, re
@@ -179,16 +175,6 @@ class exp_polar(ExpBase):
 
     def _eval_power(self, other):
         return self.func(self.args[0]*other)
-
-    def _eval_is_extended_real(self):
-        if self.args[0].is_extended_real:
-            return True
-
-    def as_base_exp(self):
-        # XXX exp_polar(0) is special!
-        if self.args[0] == 0:
-            return self, S.One
-        return ExpBase.as_base_exp(self)
 
 
 class exp(ExpBase):
