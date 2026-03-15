@@ -58,10 +58,6 @@ def dup_sturm(f, K):
 
     sturm = [f, dup_diff(f, 1, K)]
 
-    while sturm[-1]:
-        s = dup_rem(sturm[-2], sturm[-1], K)
-        sturm.append(dup_neg(s, K))
-
     return sturm[:-1]
 
 def dup_root_upper_bound(f, K):
