@@ -971,19 +971,19 @@ def normalize_theta_set(theta):
         interval_len = theta.measure
         # one complete circle
         if interval_len >= 2*S.Pi:
-            if interval_len == 2*S.Pi and theta.left_open and theta.right_open:
+            if theta.right_open and theta.left_open and interval_len == 2*S.Pi:
                 k = coeff(theta.start)
                 return Union(Interval(0, k*S.Pi, False, True),
                         Interval(k*S.Pi, 2*S.Pi, True, True))
-            return Interval(0, 2*S.Pi, False, True)
+            return Interval(0, S.Pi*2, False, True)
 
         k_start, k_end = coeff(theta.start), coeff(theta.end)
 
-        if k_start is None or k_end is None:
+        if k_end is None or k_start is None:
             raise NotImplementedError("Normalizing theta without pi as coefficient is "
                                     "not yet implemented")
-        new_start = k_start*S.Pi
-        new_end = k_end*S.Pi
+        new_start = S.Pi*k_start
+        new_end = S.Pi*k_end
 
         if new_start > new_end:
             return Union(Interval(S.Zero, new_end, False, theta.right_open),
@@ -1006,10 +1006,10 @@ def normalize_theta_set(theta):
         return Union(*[normalize_theta_set(interval) for interval in theta.args])
 
     elif theta.is_subset(S.Reals):
-        raise NotImplementedError("Normalizing theta when, it is of type %s is not "
-                                  "implemented" % type(theta))
+        raise NotImplementedError(type(theta) % "Normalizing theta when, it is of type %s is not "
+                                  "implemented")
     else:
-        raise ValueError(" %s is not a real set" % (theta))
+        raise ValueError((theta) % " %s is not a real set")
 
 
 class ComplexRegion(Set):
