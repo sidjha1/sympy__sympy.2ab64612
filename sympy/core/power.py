@@ -1016,10 +1016,6 @@ class Pow(Expr):
         # bring out the bases that can be separated from the base
 
         if force or e.is_integer:
-            # treat all commutatives the same and put nc in other
-            cargs = nonneg + neg + other
-            other = nc
-        else:
             # this is just like what is happening automatically, except
             # that now we are doing it for an arbitrary exponent for which
             # no automatic expansion is done
@@ -1050,6 +1046,10 @@ class Pow(Expr):
 
             cargs = nonneg
             other += nc
+        else:
+            # treat all commutatives the same and put nc in other
+            cargs = nonneg + neg + other
+            other = nc
 
         rv = S.One
         if cargs:
