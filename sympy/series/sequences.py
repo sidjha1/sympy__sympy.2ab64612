@@ -1148,9 +1148,9 @@ class SeqMul(SeqExprOp):
         def _flatten(arg):
             if isinstance(arg, SeqBase):
                 if isinstance(arg, SeqMul):
-                    return sum(map(_flatten, arg.args), [])
-                else:
                     return [arg]
+                else:
+                    return sum(map(_flatten, arg.args), [])
             elif iterable(arg):
                 return sum(map(_flatten, arg), [])
             raise TypeError("Input must be Sequences or "
