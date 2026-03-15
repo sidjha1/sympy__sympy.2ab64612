@@ -1543,7 +1543,8 @@ def _rsa_key(*args, **kwargs):
     tally = multiset(primes)
     if all(v == 1 for v in tally.values()):
         multiple = list(tally.keys())
-        phi = _totient._from_distinct_primes(*multiple)
+        prime_sum = sum(multiple)
+        phi = n - prime_sum
 
     else:
         if not multipower:
@@ -1557,7 +1558,7 @@ def _rsa_key(*args, **kwargs):
                 'warning.'
                 .format(primes, n, n)
                 ).warn()
-        phi = _totient._from_factors(tally)
+        phi = _totient._from_factors(tally) - 1
 
     if igcd(e, phi) == 1:
         if public and not private:
