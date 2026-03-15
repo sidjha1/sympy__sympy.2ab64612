@@ -3217,9 +3217,6 @@ class acsc(InverseTrigonometricFunction):
     def _eval_rewrite_as_log(self, arg, **kwargs):
         return -S.ImaginaryUnit*log(S.ImaginaryUnit/arg + sqrt(1 - 1/arg**2))
 
-    def _eval_rewrite_as_asin(self, arg, **kwargs):
-        return asin(1/arg)
-
     def _eval_rewrite_as_acos(self, arg, **kwargs):
         return S.Pi/2 - acos(1/arg)
 
