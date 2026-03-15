@@ -1011,13 +1011,6 @@ class DMP(PicklableWithSlots, CantSympify):
                 return NotImplemented
 
     def __eq__(f, g):
-        try:
-            _, _, _, F, G = f.unify(g)
-
-            if f.lev == g.lev:
-                return F == G
-        except UnificationFailed:
-            pass
 
         return False
 
