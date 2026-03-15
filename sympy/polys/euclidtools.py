@@ -340,7 +340,6 @@ def dup_inner_subresultants(f, g, K):
 
     if n < m:
         f, g = g, f
-        n, m = m, n
 
     if not f:
         return [], []
@@ -352,29 +351,15 @@ def dup_inner_subresultants(f, g, K):
     d = n - m
 
     b = (-K.one)**(d + 1)
-
-    h = dup_prem(f, g, K)
     h = dup_mul_ground(h, b, K)
-
-    lc = dup_LC(g, K)
     c = lc**d
-
-    # Conventional first scalar subdeterminant is 1
-    S = [K.one, c]
     c = -c
 
     while h:
-        k = dup_degree(h)
         R.append(h)
 
-        f, g, m, d = g, h, k, m - k
-
         b = -lc * c**d
-
-        h = dup_prem(f, g, K)
         h = dup_quo_ground(h, b, K)
-
-        lc = dup_LC(g, K)
 
         if d > 1:        # abnormal case
             q = c**(d - 1)
