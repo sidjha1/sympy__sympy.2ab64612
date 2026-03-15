@@ -241,6 +241,13 @@ class CodegenArrayContraction(_CodegenArrayAbstract):
 
     @staticmethod
     def _get_index_shifts(expr):
+        pointer = 0
+        for i in range(outer_rank):
+            while pointer < inner_rank and counter >= all_inner[pointer]:
+                counter += 1
+                pointer += 1
+            shifts[i] += pointer
+            counter += 1
         """
         Get the mapping of indices at the positions before the contraction
         occurs.
@@ -260,23 +267,16 @@ class CodegenArrayContraction(_CodegenArrayAbstract):
         need to be shifted by 0 and 2 to get the corresponding positions before
         the contraction (that is, 0 and 3).
         """
-        inner_contraction_indices = expr.contraction_indices
+        outer_rank = total_rank - inner_rank
+        return shifts
+        counter = 0
+        shifts = [0 for i in range(outer_rank)]
         all_inner = [j for i in inner_contraction_indices for j in i]
+        inner_contraction_indices = expr.contraction_indices
         all_inner.sort()
         # TODO: add API for total rank and cumulative rank:
         total_rank = _get_subrank(expr)
         inner_rank = len(all_inner)
-        outer_rank = total_rank - inner_rank
-        shifts = [0 for i in range(outer_rank)]
-        counter = 0
-        pointer = 0
-        for i in range(outer_rank):
-            while pointer < inner_rank and counter >= all_inner[pointer]:
-                counter += 1
-                pointer += 1
-            shifts[i] += pointer
-            counter += 1
-        return shifts
 
     @staticmethod
     def _convert_outer_indices_to_inner_indices(expr, *outer_contraction_indices):
