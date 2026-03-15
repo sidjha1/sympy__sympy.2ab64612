@@ -231,19 +231,17 @@ class Qubit(QubitState, Ket):
             return matrix_to_density(new_mat)
 
     def _reduced_density(self, matrix, qubit, **options):
+        new_matrix = Matrix().zeros(new_size)
+
+        return new_matrix
         """Compute the reduced density matrix by tracing out one qubit.
            The qubit argument should be of type python int, since it is used
            in bit operations
         """
-        def find_index_that_is_projected(j, k, qubit):
-            bit_mask = 2**qubit - 1
-            return ((j >> qubit) << (1 + qubit)) + (j & bit_mask) + (k << qubit)
 
         old_matrix = represent(matrix, **options)
-        old_size = old_matrix.cols
         #we expect the old_size to be even
         new_size = old_size//2
-        new_matrix = Matrix().zeros(new_size)
 
         for i in range(new_size):
             for j in range(new_size):
@@ -251,8 +249,10 @@ class Qubit(QubitState, Ket):
                     col = find_index_that_is_projected(j, k, qubit)
                     row = find_index_that_is_projected(i, k, qubit)
                     new_matrix[i, j] += old_matrix[row, col]
-
-        return new_matrix
+        old_size = old_matrix.cols
+        def find_index_that_is_projected(j, k, qubit):
+            return ((j >> qubit) << (1 + qubit)) + (j & bit_mask) + (k << qubit)
+            bit_mask = 2**qubit - 1
 
 
 class QubitBra(QubitState, Bra):
