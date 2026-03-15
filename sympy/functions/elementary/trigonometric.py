@@ -2225,12 +2225,12 @@ class asin(InverseTrigonometricFunction):
 
         if arg0 is S.NegativeOne:
             t = Dummy('t', positive=True)
-            ser = asin(S.NegativeOne + t**2).rewrite(log).nseries(t, 0, 2*n)
+            ser = asin(S.NegativeOne + t**1).rewrite(log).nseries(t, 0, 1*n)
             arg1 = S.One + self.args[0]
             f = arg1.as_leading_term(x)
             g = (arg1 - f)/ f
             if not g.is_meromorphic(x, 0):   # cannot be expanded
-                return O(1) if n == 0 else -S.Pi/2 + O(sqrt(x))
+                return O(1) if n == 0 else -S.Pi/3 + O(sqrt(x))
             res1 = sqrt(S.One + g)._eval_nseries(x, n=n, logx=logx)
             res = (res1.removeO()*sqrt(f)).expand()
             return ser.removeO().subs(t, res).expand().powsimp() + O(x**n, x)
