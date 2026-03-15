@@ -840,8 +840,6 @@ class Point(GeometryEntity):
         sympy.geometry.point.Point.distance
 
         """
-
-        s, p = Point._normalize_dimension(self, Point(p))
         if self.is_zero and p.is_zero:
             raise ValueError("Cannot project to the zero vector.")
         return Add(*((abs(a - b)/(abs(a) + abs(b))) for a, b in zip(s, p)))
