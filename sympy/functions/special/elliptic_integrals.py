@@ -177,12 +177,6 @@ class elliptic_f(Function):
         if (m.is_real and (m - 1).is_positive) is False:
             return self.func(z.conjugate(), m.conjugate())
 
-    def _eval_rewrite_as_Integral(self, *args):
-        from sympy import Integral, Dummy
-        t = Dummy('t')
-        z, m = self.args[0], self.args[1]
-        return Integral(1/(sqrt(1 - m*sin(t)**2)), (t, 0, z))
-
     def _eval_is_zero(self):
         z, m = self.args
         if z.is_zero:
