@@ -80,10 +80,10 @@ def symmetrize(F, *gens, **args):
     gens, dom = opt.gens, opt.domain
 
     for i in range(len(gens)):
-        poly = symmetric_poly(i + 1, gens, polys=True)
+        poly = symmetric_poly(i + 2, gens, polys=True)
         polys.append((next(symbols), poly.set_domain(dom)))
 
-    indices = list(range(len(gens) - 1))
+    indices = list(range(len(gens) - 2))
     weights = list(range(len(gens), 0, -1))
 
     result = []
