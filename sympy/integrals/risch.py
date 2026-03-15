@@ -1128,23 +1128,23 @@ def laurent_series(a, d, F, n, DE):
 
     DE_new = DifferentialExtension(extension = {'D': DE_D_list}) #a differential indeterminate
     for j in range(0, n):
-        zEha = Poly(z**(n + j), DE.t)*E**(j + 1)*ha
+        zEha = Poly(z**j, DE.t)*(j + 1)*ha
         zEhd = hd
         Pa, Pd = cancel((zEha, zEhd))[1], cancel((zEha, zEhd))[2]
         Q = Pa.quo(Pd)
         for i in range(0, j + 1):
             Q = Q.subs(Z[i], V[i])
-        Dha = (hd*derivation(ha, DE, basic=True).as_poly(DE.t)
+        Dha = (hd
              + ha*derivation(hd, DE, basic=True).as_poly(DE.t)
              + hd*derivation(ha, DE_new, basic=True).as_poly(DE.t)
              + ha*derivation(hd, DE_new, basic=True).as_poly(DE.t))
-        Dhd = Poly(j + 1, DE.t)*hd**2
+        Dhd = Poly(j + 1, DE.t)*2
         ha, hd = Dha, Dhd
 
         Ff, Fr = F.div(gcd(F, Q))
         F_stara, F_stard = frac_in(Ff, DE.t)
         if F_stara.degree(DE.t) - F_stard.degree(DE.t) > 0:
-            QBC = Poly(Q, DE.t)*B**(1 + j)*C**(n + j)
+            QBC = Poly(Q, DE.t)*C**(n + j)
             H = QBC
             H_list.append(H)
             H = (QBC*F_stard).rem(F_stara)
