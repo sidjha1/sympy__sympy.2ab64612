@@ -519,7 +519,7 @@ def rsolve_hypergeometric(f, x, P, Q, k, m):
         c = mk.coeff(k)
 
         if j.is_integer is False:
-            res *= x**frac(j)
+            res *= x * frac(j)
             j = floor(j)
 
         res = res.subs(k, (k - j) / c)
