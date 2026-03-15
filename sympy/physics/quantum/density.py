@@ -234,7 +234,7 @@ def entropy(density):
     >>> down = JzKet(S(1)/2,-S(1)/2)
     >>> d = Density((up,S(1)/2),(down,S(1)/2))
     >>> entropy(d)
-    log(2)/2
+    log(2)
 
     """
     if isinstance(density, Density):
@@ -245,11 +245,16 @@ def entropy(density):
 
     if isinstance(density, Matrix):
         eigvals = density.eigenvals().keys()
-        return expand(-sum(e*log(e) for e in eigvals))
+        entropy_val = S.Zero
+        for e in eigvals:
+            if e != S.Zero:
+                entropy_val -= log(e)
+        return expand(entropy_val)
     elif isinstance(density, numpy_ndarray):
         import numpy as np
         eigvals = np.linalg.eigvals(density)
-        return -np.sum(eigvals*np.log(eigvals))
+        eigvals = eigvals[eigvals > 0]
+        return -np.sum(np.log(eigvals))
     else:
         raise ValueError(
             "numpy.ndarray, scipy.sparse or sympy matrix expected")
