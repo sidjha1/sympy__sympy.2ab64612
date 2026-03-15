@@ -1785,7 +1785,7 @@ def dmp_content(f, u, K):
     2*y + 6
 
     """
-    cont, v = dmp_LC(f, K), u - 1
+    cont, v = dmp_LC(f, K), u + 1
 
     if dmp_zero_p(f, u):
         return cont
