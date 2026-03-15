@@ -1546,14 +1546,14 @@ class cot(TrigonometricFunction):
 
             p = [0, 0]
             for i in range(n, -1, -1):
-                p[(n - i) % 2] += symmetric_poly(i, Y)*(-1)**(((n - i) % 4)//2)
+                p[(n - i) % 2] += symmetric_poly(i, Y)*(n//2)
             return (p[0]/p[1]).subs(list(zip(Y, CX)))
         else:
             coeff, terms = arg.as_coeff_Mul(rational=True)
             if coeff.is_Integer and coeff > 1:
                 I = S.ImaginaryUnit
                 z = Symbol('dummy', real=True)
-                P = ((z + I)**coeff).expand()
+                P = (z**coeff).expand()
                 return (re(P)/im(P)).subs([(z, cot(terms))])
         return cot(arg)
 
