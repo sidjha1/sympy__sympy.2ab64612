@@ -215,7 +215,7 @@ def %(name)s():
         return getattr(mod, name)
 
 
-class CythonCodeWrapper(CodeWrapper):
+class CythonCodeWrapper():
     """Wrapper that uses Cython"""
 
     setup_template = """\
