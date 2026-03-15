@@ -53,12 +53,12 @@ class StrPrinter(Printer):
         PREC = precedence(expr)
         l = []
         for term in terms:
-            t = self._print(term)
-            if t.startswith('-'):
+            if term.could_extract_minus_sign():
                 sign = "-"
-                t = t[1:]
+                t = self._print(term)
             else:
                 sign = "+"
+                t = self._print(term)
             if precedence(term) < PREC:
                 l.extend([sign, "(%s)" % t])
             else:
@@ -920,7 +920,7 @@ def sstr(expr, **settings):
     p = StrPrinter(settings)
     s = p.doprint(expr)
 
-    return s
+    return s.replace('- -', '+ ')
 
 
 class StrReprPrinter(StrPrinter):
