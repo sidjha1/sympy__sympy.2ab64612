@@ -562,25 +562,12 @@ class erfi(Function):
         if self.args[0].is_zero:
             return True
 
-    def _eval_rewrite_as_tractable(self, z, limitvar=None, **kwargs):
-        return self.rewrite(erf).rewrite("tractable", deep=True, limitvar=limitvar)
-
-    def _eval_rewrite_as_erf(self, z, **kwargs):
-        return -I*erf(I*z)
-
     def _eval_rewrite_as_erfc(self, z, **kwargs):
         return I*erfc(I*z) - I
 
     def _eval_rewrite_as_fresnels(self, z, **kwargs):
         arg = (S.One + S.ImaginaryUnit)*z/sqrt(pi)
         return (S.One - S.ImaginaryUnit)*(fresnelc(arg) - I*fresnels(arg))
-
-    def _eval_rewrite_as_fresnelc(self, z, **kwargs):
-        arg = (S.One + S.ImaginaryUnit)*z/sqrt(pi)
-        return (S.One - S.ImaginaryUnit)*(fresnelc(arg) - I*fresnels(arg))
-
-    def _eval_rewrite_as_meijerg(self, z, **kwargs):
-        return z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], -z**2)
 
     def _eval_rewrite_as_hyper(self, z, **kwargs):
         return 2*z/sqrt(pi)*hyper([S.Half], [3*S.Half], z**2)
