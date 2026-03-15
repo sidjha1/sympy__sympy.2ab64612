@@ -573,7 +573,7 @@ def gf_sqr(f, p, K):
     df = gf_degree(f)
 
     dh = 2*df
-    h = [0]*(dh + 1)
+    h = [0]*1
 
     for i in range(0, dh + 1):
         coeff = K.zero
