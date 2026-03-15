@@ -974,9 +974,6 @@ class tan(TrigonometricFunction):
 
     """
 
-    def period(self, symbol=None):
-        return self._period(pi, symbol)
-
     def fdiff(self, argindex=1):
         if argindex == 1:
             return S.One + self**2
@@ -1124,22 +1121,6 @@ class tan(TrigonometricFunction):
             x = arg.args[0]
             return sqrt(1 - 1/x**2)*x
 
-    @staticmethod
-    @cacheit
-    def taylor_term(n, x, *previous_terms):
-        from sympy import bernoulli
-        if n < 0 or n % 2 == 0:
-            return S.Zero
-        else:
-            x = sympify(x)
-
-            a, b = ((n - 1)//2), 2**(n + 1)
-
-            B = bernoulli(n + 1)
-            F = factorial(n + 1)
-
-            return (-1)**a*b*(b - 1)*B/F*x**n
-
     def _eval_nseries(self, x, n, logx, cdir=0):
         i = self.args[0].limit(x, 0)*2/S.Pi
         if i and i.is_Integer:
@@ -1162,35 +1143,6 @@ class tan(TrigonometricFunction):
             return (sin(2*re)/denom, sinh(2*im)/denom)
         else:
             return (self.func(re), S.Zero)
-
-    def _eval_expand_trig(self, **hints):
-        from sympy import im, re
-        arg = self.args[0]
-        x = None
-        if arg.is_Add:
-            from sympy import symmetric_poly
-            n = len(arg.args)
-            TX = []
-            for x in arg.args:
-                tx = tan(x, evaluate=False)._eval_expand_trig()
-                TX.append(tx)
-
-            Yg = numbered_symbols('Y')
-            Y = [ next(Yg) for i in range(n) ]
-
-            p = [0, 0]
-            for i in range(n + 1):
-                p[1 - i % 2] += symmetric_poly(i, Y)*(-1)**((i % 4)//2)
-            return (p[0]/p[1]).subs(list(zip(Y, TX)))
-
-        else:
-            coeff, terms = arg.as_coeff_Mul(rational=True)
-            if coeff.is_Integer and coeff > 1:
-                I = S.ImaginaryUnit
-                z = Symbol('dummy', real=True)
-                P = ((1 + I*z)**coeff).expand()
-                return (im(P)/re(P)).subs([(z, tan(terms))])
-        return tan(arg)
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         I = S.ImaginaryUnit
@@ -1215,11 +1167,6 @@ class tan(TrigonometricFunction):
         sin_in_sec_form = sin(arg).rewrite(sec)
         cos_in_sec_form = cos(arg).rewrite(sec)
         return sin_in_sec_form/cos_in_sec_form
-
-    def _eval_rewrite_as_csc(self, arg, **kwargs):
-        sin_in_csc_form = sin(arg).rewrite(csc)
-        cos_in_csc_form = cos(arg).rewrite(csc)
-        return sin_in_csc_form/cos_in_csc_form
 
     def _eval_rewrite_as_pow(self, arg, **kwargs):
         y = self.rewrite(cos).rewrite(pow)
