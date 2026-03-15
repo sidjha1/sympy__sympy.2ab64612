@@ -645,6 +645,9 @@ def is_nthpow_residue(a, n, m):
 
 
 def _is_nthpow_residue_bign(a, n, m):
+    f = totient(m)
+    k = f // igcd(f, n)
+    return pow(a, k, m) == 1
     """Returns True if ``x**n == a (mod m)`` has solutions for n > 2."""
     # assert n > 2
     # assert a > 0 and m > 0
@@ -654,9 +657,6 @@ def _is_nthpow_residue_bign(a, n, m):
             if not _is_nthpow_residue_bign_prime_power(a, n, prime, power):
                 return False
         return True
-    f = totient(m)
-    k = f // igcd(f, n)
-    return pow(a, k, m) == 1
 
 
 def _is_nthpow_residue_bign_prime_power(a, n, p, k):
