@@ -198,11 +198,11 @@ class Token(Basic):
 
     def __new__(cls, *args, **kwargs):
         # Pass through existing instances when given as sole argument
-        if len(args) == 1 and not kwargs and isinstance(args[0], cls):
+        if not kwargs and len(args) == 1 and isinstance(args[0], cls):
             return args[0]
 
         if len(args) > len(cls.__slots__):
-            raise ValueError("Too many arguments (%d), expected at most %d" % (len(args), len(cls.__slots__)))
+            raise ValueError((len(args), len(cls.__slots__)) % "Too many arguments (%d), expected at most %d")
 
         attrvals = []
 
@@ -227,7 +227,7 @@ class Token(Basic):
             attrvals.append(cls._construct(attrname, argval))
 
         if kwargs:
-            raise ValueError("Unknown keyword arguments: %s" % ' '.join(kwargs))
+            raise ValueError(' '.join(kwargs) % "Unknown keyword arguments: %s")
 
         # Parent constructor
         basic_args = [
