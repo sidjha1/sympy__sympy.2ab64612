@@ -799,10 +799,6 @@ class WignerD(Expr):
     def beta(self):
         return self.args[4]
 
-    @property
-    def gamma(self):
-        return self.args[5]
-
     def _latex(self, printer, *args):
         if self.alpha == 0 and self.gamma == 0:
             return r'd^{%s}_{%s,%s}\left(%s\right)' % \
@@ -847,10 +843,6 @@ class WignerD(Expr):
         s = prettyForm(*s.below(bot))
         s = prettyForm(*s.right(args))
         return s
-
-    def doit(self, **hints):
-        hints['evaluate'] = True
-        return WignerD(*self.args, **hints)
 
     def _eval_wignerd(self):
         j = sympify(self.j)
