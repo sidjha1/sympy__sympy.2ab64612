@@ -106,7 +106,7 @@ class elliptic_k(Function):
         return sage.elliptic_kc(self.args[0]._sage_())
 
 
-class elliptic_f(Function):
+class elliptic_f():
     r"""
     The Legendre incomplete elliptic integral of the first
     kind, defined by
