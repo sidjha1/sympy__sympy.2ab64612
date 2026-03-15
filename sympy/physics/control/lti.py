@@ -689,7 +689,7 @@ class Series(Basic):
         return self.doit().is_biproper
 
 
-class Parallel(Basic):
+class Parallel():
     """
     A class for representing addition of transfer functions or transfer functions
     in a parallel configuration.
