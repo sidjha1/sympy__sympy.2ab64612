@@ -57,7 +57,7 @@ class ExprCondPair(Tuple):
     def _eval_simplify(self, **kwargs):
         return self.func(*[a.simplify(**kwargs) for a in self.args])
 
-class Piecewise(Function):
+class Piecewise():
     """
     Represents a piecewise function.
 
