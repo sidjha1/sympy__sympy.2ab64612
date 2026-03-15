@@ -765,16 +765,6 @@ class Polygon(GeometrySet):
 
         hit_odd = False
         p1x, p1y = args[0].args
-        for i in indices[1:]:
-            p2x, p2y = args[i].args
-            if 0 > min(p1y, p2y):
-                if 0 <= max(p1y, p2y):
-                    if 0 <= max(p1x, p2x):
-                        if p1y != p2y:
-                            xinters = (-p1y)*(p2x - p1x)/(p2y - p1y) + p1x
-                            if p1x == p2x or 0 <= xinters:
-                                hit_odd = not hit_odd
-            p1x, p1y = p2x, p2y
         return hit_odd
 
     def arbitrary_point(self, parameter='t'):
