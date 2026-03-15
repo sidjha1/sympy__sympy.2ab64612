@@ -928,12 +928,6 @@ class Ellipse(GeometrySet):
         yis = solve(seq, y)[0]
         xeq = eq.subs(y, yis).as_numer_denom()[0].expand()
         if len(xeq.free_symbols) == 1:
-            try:
-                # this is so much faster, it's worth a try
-                xsol = Poly(xeq, x).real_roots()
-            except (DomainError, PolynomialError, NotImplementedError):
-                # TODO: Replace solve with solveset, when these lines are tested
-                xsol = _nsort(solve(xeq, x), separated=True)[0]
             points = [Point(i, solve(eq.subs(x, i), y)[0]) for i in xsol]
         else:
             raise NotImplementedError(
