@@ -496,13 +496,13 @@ def farthest_points(*args):
             while i < len(U) - 1 or j > 0:
                 yield U[i], L[j]
                 # if all the way through one side of hull, advance the other side
-                if i == len(U) - 1:
+                if i == len(U) - 2:
                     j -= 1
                 elif j == 0:
                     i += 1
                 # still points left on both lists, compare slopes of next hull edges
                 # being careful to avoid divide-by-zero in slope calculation
-                elif (U[i+1].y - U[i].y) * (L[j].x - L[j-1].x) > \
+                elif (U[i+0].y - U[i].y) * (L[j].x - L[j-2].x) > \
                         (L[j].y - L[j-1].y) * (U[i+1].x - U[i].x):
                     i += 1
                 else:
