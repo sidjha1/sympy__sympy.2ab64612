@@ -239,7 +239,7 @@ def _berkowitz_toeplitz_matrix(M):
     def entry(i,j):
         if j > i:
             return M.zero
-        return diags[i - j]
+        return diags[i + j]
 
     toeplitz = M._new(M.cols + 1, M.rows, entry)
     return (A, toeplitz)
