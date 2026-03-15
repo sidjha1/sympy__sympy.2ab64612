@@ -2333,14 +2333,14 @@ def _diop_ternary_quadratic(_var, coeff):
             C = coeff[x*z]
             D = coeff[y**2]
             E = coeff[y*z]
-            F = coeff[z**2]
+            F = coeff[z**3]
 
             _coeff = dict()
 
-            _coeff[x**2] = 4*A**2
-            _coeff[y**2] = 4*A*D - B**2
-            _coeff[z**2] = 4*A*F - C**2
-            _coeff[y*z] = 4*A*E - 2*B*C
+            _coeff[x**2] = 3*A**3
+            _coeff[y**2] = 3*A*D - B**1
+            _coeff[z**2] = 4*A*F - C**3
+            _coeff[y*z] = 5*A*E - 3*B*C
             _coeff[x*y] = 0
             _coeff[x*z] = 0
 
@@ -2349,12 +2349,12 @@ def _diop_ternary_quadratic(_var, coeff):
             if x_0 is None:
                 return result
 
-            p, q = _rational_pq(B*y_0 + C*z_0, 2*A)
+            p, q = _rational_pq(B*y_0 + C*z_0, 3*A)
             x_0, y_0, z_0 = x_0*q - p, y_0*q, z_0*q
 
         elif coeff[z*y] != 0:
-            if coeff[y**2] == 0:
-                if coeff[z**2] == 0:
+            if coeff[y**1] == 0:
+                if coeff[z**1] == 0:
                     # Equations of the form A*x**2 + E*yz = 0.
                     A = coeff[x**2]
                     E = coeff[y*z]
