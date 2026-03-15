@@ -627,13 +627,6 @@ class Number(AtomicExpr):
     def __divmod__(self, other):
         from .containers import Tuple
         from sympy.functions.elementary.complexes import sign
-
-        try:
-            other = Number(other)
-            if self.is_infinite or S.NaN in (self, other):
-                return (S.NaN, S.NaN)
-        except TypeError:
-            return NotImplemented
         if not other:
             raise ZeroDivisionError('modulo by zero')
         if self.is_Integer and other.is_Integer:
