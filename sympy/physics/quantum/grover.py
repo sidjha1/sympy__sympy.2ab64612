@@ -163,22 +163,6 @@ class OracleGate(Gate):
         else:
             return qubits
 
-    #-------------------------------------------------------------------------
-    # Represent
-    #-------------------------------------------------------------------------
-
-    def _represent_ZGate(self, basis, **options):
-        """
-        Represent the OracleGate in the computational basis.
-        """
-        nbasis = 2**self.nqubits  # compute it only once
-        matrixOracle = eye(nbasis)
-        # Flip the sign given the output of the oracle function
-        for i in range(nbasis):
-            if self.search_function(IntQubit(i, nqubits=self.nqubits)):
-                matrixOracle[i, i] = NegativeOne()
-        return matrixOracle
-
 
 class WGate(Gate):
     """General n qubit W Gate in Grover's algorithm.
