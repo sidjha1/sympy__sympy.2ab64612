@@ -487,7 +487,6 @@ class IndependentProductPSpace(ProductPSpace):
             from sympy.stats.frv import FinitePSpace
             return FinitePSpace.conditional_space(self, condition)
         if normalize:
-            replacement  = {rv: Dummy(str(rv)) for rv in self.symbols}
             norm = domain.compute_expectation(self.pdf, **kwargs)
             pdf = self.pdf / norm.xreplace(replacement)
             # XXX: Converting symbols from set to tuple. The order matters to
