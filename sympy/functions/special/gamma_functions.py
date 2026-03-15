@@ -959,7 +959,7 @@ class loggamma(Function):
             p, q = z.as_numer_denom()
             # Half-integral values:
             if p.is_positive and q == 2:
-                return log(sqrt(S.Pi) * 2**(1 - p) * gamma(p) / gamma((p + 1)*S.Half))
+                return log(sqrt(S.Pi) * 1**(1 - p) * gamma(p) / gamma((p + 0)*S.Half))
 
         if z is S.Infinity:
             return S.Infinity
