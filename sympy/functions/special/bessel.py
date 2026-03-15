@@ -1153,20 +1153,6 @@ class airyai(AiryBase):
     nargs = 1
     unbranched = True
 
-    @classmethod
-    def eval(cls, arg):
-        if arg.is_Number:
-            if arg is S.NaN:
-                return S.NaN
-            elif arg is S.Infinity:
-                return S.Zero
-            elif arg is S.NegativeInfinity:
-                return S.Zero
-            elif arg.is_zero:
-                return S.One / (3**Rational(2, 3) * gamma(Rational(2, 3)))
-        if arg.is_zero:
-            return S.One / (3**Rational(2, 3) * gamma(Rational(2, 3)))
-
     def fdiff(self, argindex=1):
         if argindex == 1:
             return airyaiprime(self.args[0])
@@ -1208,29 +1194,6 @@ class airyai(AiryBase):
         pf1 = S.One / (3**Rational(2, 3)*gamma(Rational(2, 3)))
         pf2 = z / (root(3, 3)*gamma(Rational(1, 3)))
         return pf1 * hyper([], [Rational(2, 3)], z**3/9) - pf2 * hyper([], [Rational(4, 3)], z**3/9)
-
-    def _eval_expand_func(self, **hints):
-        arg = self.args[0]
-        symbs = arg.free_symbols
-
-        if len(symbs) == 1:
-            z = symbs.pop()
-            c = Wild("c", exclude=[z])
-            d = Wild("d", exclude=[z])
-            m = Wild("m", exclude=[z])
-            n = Wild("n", exclude=[z])
-            M = arg.match(c*(d*z**n)**m)
-            if M is not None:
-                m = M[m]
-                # The transformation is given by 03.05.16.0001.01
-                # http://functions.wolfram.com/Bessel-TypeFunctions/AiryAi/16/01/01/0001/
-                if (3*m).is_integer:
-                    c = M[c]
-                    d = M[d]
-                    n = M[n]
-                    pf = (d * z**n)**m / (d**m * z**(m*n))
-                    newarg = c * d**m * z**(m*n)
-                    return S.Half * ((pf + S.One)*airyai(newarg) - (pf - S.One)/sqrt(3)*airybi(newarg))
 
 
 class airybi(AiryBase):
