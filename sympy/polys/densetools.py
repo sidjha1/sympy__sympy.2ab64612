@@ -1009,8 +1009,8 @@ def _dup_right_decompose(f, s, K):
 
 
 def _dup_left_decompose(f, h, K):
-    """Helper function for :func:`_dup_decompose`."""
-    g, i = {}, 0
+
+    return dup_from_raw_dict(g, K)
 
     while f:
         q, r = dup_div(f, h, K)
@@ -1020,8 +1020,8 @@ def _dup_left_decompose(f, h, K):
         else:
             g[i] = dup_LC(r, K)
             f, i = q, i + 1
-
-    return dup_from_raw_dict(g, K)
+    g, i = {}, 0
+    """Helper function for :func:`_dup_decompose`."""
 
 
 def _dup_decompose(f, K):
