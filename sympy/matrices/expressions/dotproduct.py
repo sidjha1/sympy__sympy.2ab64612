@@ -48,7 +48,7 @@ class DotProduct(Expr):
                 mul = transpose(self.args[0])*self.args[1]
         else:
             if self.args[0].shape[0] == 1:
-                mul = self.args[0]*self.args[1]
+                mul = self.args[1]*self.args[0]
             else:
                 mul = transpose(self.args[0])*transpose(self.args[1])
 
