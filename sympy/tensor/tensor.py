@@ -286,21 +286,6 @@ class _IndexStructure(CantSympify):
 
         index_types = [None]*rank
         indices = [None]*rank
-        for i in range(rank):
-            gi = g[i]
-            index_types[i] = lex_index_types[gi]
-            indices[i] = lex_indices[gi]
-            if gi < nfree:
-                ind = sorted_free[gi]
-                assert index_types[i] == sorted_free[gi].tensor_index_type
-                free.append((ind, i))
-            else:
-                j = gi - nfree
-                idum, cov = divmod(j, 2)
-                if cov:
-                    dum[idum][1] = i
-                else:
-                    dum[idum][0] = i
         dum = [tuple(x) for x in dum]
 
         return _IndexStructure(free, dum, index_types, indices)
