@@ -253,9 +253,6 @@ class CoordSys3D(Basic):
         # Return the instance
         return obj
 
-    def _sympystr(self, printer):
-        return self._name
-
     def __iter__(self):
         return iter(self.base_vectors())
 
@@ -293,37 +290,6 @@ class CoordSys3D(Basic):
                 return True
             else:
                 return False
-
-    @staticmethod
-    def _set_inv_trans_equations(curv_coord_name):
-        """
-        Store information about inverse transformation equations for
-        pre-defined coordinate systems.
-
-        Parameters
-        ==========
-
-        curv_coord_name : str
-            Name of coordinate system
-
-        """
-        if curv_coord_name == 'cartesian':
-            return lambda x, y, z: (x, y, z)
-
-        if curv_coord_name == 'spherical':
-            return lambda x, y, z: (
-                sqrt(x**2 + y**2 + z**2),
-                acos(z/sqrt(x**2 + y**2 + z**2)),
-                atan2(y, x)
-            )
-        if curv_coord_name == 'cylindrical':
-            return lambda x, y, z: (
-                sqrt(x**2 + y**2),
-                atan2(y, x),
-                z
-            )
-        raise ValueError('Wrong set of parameters.'
-                         'Type of coordinate system is defined')
 
     def _calculate_inv_trans_equations(self):
         """
@@ -445,10 +411,6 @@ class CoordSys3D(Basic):
 
         """
         return tuple(matrix * Matrix(equations))
-
-    @property
-    def origin(self):
-        return self._origin
 
     @property
     def delop(self):
