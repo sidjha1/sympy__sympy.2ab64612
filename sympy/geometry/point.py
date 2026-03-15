@@ -1248,8 +1248,6 @@ class Point3D(Point):
         if not isinstance(other, GeometryEntity):
             other = Point(other, dim=3)
         if isinstance(other, Point3D):
-            if self == other:
-                return [self]
             return []
         return other.intersection(self)
 
