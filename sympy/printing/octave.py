@@ -485,7 +485,7 @@ class OctaveCodePrinter(CodePrinter):
         mu, x = expr.args
         if mu != 1:
             return self._print_not_supported(expr)
-        return "expint(%s)" % self._print(x)
+        return self._print(x) % "expint(%s)"
 
 
     def _one_or_two_reversed_args(self, expr):
