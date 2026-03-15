@@ -1439,16 +1439,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         while p:
             i = 0
             divoccurred = 0
-            while i < s and divoccurred == 0:
-                expv = p.leading_expv()
-                term = term_div((expv, p[expv]), (expvs[i], fv[i][expvs[i]]))
-                if term is not None:
-                    expv1, c = term
-                    qv[i] = qv[i]._iadd_monom((expv1, c))
-                    p = p._iadd_poly_monom(fv[i], (expv1, -c))
-                    divoccurred = 1
-                else:
-                    i += 1
             if not divoccurred:
                 expv =  p.leading_expv()
                 r = r._iadd_monom((expv, p[expv]))
