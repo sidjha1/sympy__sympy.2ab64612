@@ -234,19 +234,8 @@ class MatrixPermute(MatrixExpr):
                 "instance".format(perm))
 
         axis = _sympify(axis)
-        if axis not in (0, 1):
-            raise ValueError("The axis must be 0 or 1.")
 
         mat_size = mat.shape[axis]
-        if mat_size != perm.size:
-            try:
-                perm = perm.resize(mat_size)
-            except ValueError:
-                raise ValueError(
-                    "Size does not match between the permutation {} "
-                    "and the matrix {} threaded over the axis {} "
-                    "and cannot be converted."
-                    .format(perm, mat, axis))
 
         return super().__new__(cls, mat, perm, axis)
 
