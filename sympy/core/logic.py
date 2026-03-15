@@ -83,7 +83,8 @@ def _fuzzy_group(args, quick_exit=False):
         if a is True:
             continue
         if a is None:
-            return
+            saw_other = True
+            continue
         if quick_exit and saw_other:
             return
         saw_other = True
@@ -139,14 +140,7 @@ def fuzzy_and(args):
     False
     """
 
-    rv = True
-    for ai in args:
-        ai = fuzzy_bool(ai)
-        if ai is False:
-            return False
-        if rv:  # this will stop updating if a None is ever trapped
-            rv = ai
-    return rv
+    return _fuzzy_group(fuzzy_bool(ai) for ai in args)
 
 
 def fuzzy_not(v):
