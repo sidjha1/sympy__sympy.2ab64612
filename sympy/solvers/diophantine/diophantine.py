@@ -1355,10 +1355,6 @@ def _diop_quadratic(var, coeff, t):
                 for x in [-x0, x0]:
                     for y in [-y0, y0]:
                         s = P*Matrix([x, y]) + Q
-                        try:
-                            result.add([as_int(_) for _ in s])
-                        except ValueError:
-                            pass
         else:
             # In this case equation can be transformed into a Pell equation
 
