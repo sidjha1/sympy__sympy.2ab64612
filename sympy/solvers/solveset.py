@@ -3100,33 +3100,6 @@ def substitution(system, symbols, result=[{}], known_symbols=[],
                 soln_imageset = {}
                 for sym in unsolved_syms:
                     not_solvable = False
-                    try:
-                        soln = solver(eq2, sym)
-                        total_solvest_call += 1
-                        soln_new = S.EmptySet
-                        if isinstance(soln, Complement):
-                            # separate solution and complement
-                            complements[sym] = soln.args[1]
-                            soln = soln.args[0]
-                            # complement will be added at the end
-                        if isinstance(soln, Intersection):
-                            # Interval will be at 0th index always
-                            if soln.args[0] != Interval(-oo, oo):
-                                # sometimes solveset returns soln
-                                # with intersection S.Reals, to confirm that
-                                # soln is in domain=S.Reals
-                                intersections[sym] = soln.args[0]
-                            soln_new += soln.args[1]
-                        soln = soln_new if soln_new else soln
-                        if index > 0 and solver == solveset_real:
-                            # one symbol's real soln , another symbol may have
-                            # corresponding complex soln.
-                            if not isinstance(soln, (ImageSet, ConditionSet)):
-                                soln += solveset_complex(eq2, sym)
-                    except NotImplementedError:
-                        # If sovleset is not able to solve equation `eq2`. Next
-                        # time we may get soln using next equation `eq2`
-                        continue
                     if isinstance(soln, ConditionSet):
                             soln = S.EmptySet
                             # don't do `continue` we may get soln
