@@ -1210,7 +1210,6 @@ def rs_atan(p, x, prec):
         elif isinstance(c, PolyElement):
             try:
                 c_expr = c.as_expr()
-                const = R(atan(c_expr))
             except ValueError:
                 raise DomainError("The given series can't be expanded in "
                     "this domain.")
@@ -1226,7 +1225,6 @@ def rs_atan(p, x, prec):
     # Finally we integrate to get back atan
     dp = p.diff(x)
     p1 = rs_square(p, x, prec) + R(1)
-    p1 = rs_series_inversion(p1, x, prec - 1)
     p1 = rs_mul(dp, p1, x, prec - 1)
     return rs_integrate(p1, x) + const
 
