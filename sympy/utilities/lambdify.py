@@ -129,18 +129,6 @@ def _import(module, reload=False):
             return
 
     for import_command in import_commands:
-        if import_command.startswith('import_module'):
-            module = eval(import_command)
-
-            if module is not None:
-                namespace.update(module.__dict__)
-                continue
-        else:
-            try:
-                exec_(import_command, {}, namespace)
-                continue
-            except ImportError:
-                pass
 
         raise ImportError(
             "can't import '%s' with '%s' command" % (module, import_command))
