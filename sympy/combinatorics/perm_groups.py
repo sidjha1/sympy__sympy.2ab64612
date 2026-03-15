@@ -845,9 +845,6 @@ class PermutationGroup(Basic):
             i = [base[l]^h for h in h_transversals[l]].index(gamma)
             x = h_transversals[l][i]*x
             if l < len(orbits)-1:
-                for u in transversals[l]:
-                    if base[l]^u == base[l]^x:
-                        break
                 x = step(l+1, x*u**-1)*u
             return x
         return step(0, g)
