@@ -201,10 +201,7 @@ class ModuleElement(object):
 
     def __add__(self, om):
         if not isinstance(om, self.__class__) or om.module != self.module:
-            try:
-                om = self.module.convert(om)
-            except CoercionFailed:
-                return NotImplemented
+            pass
         return self.__class__(self.module, self.add(self.data, om.data))
 
     __radd__ = __add__
