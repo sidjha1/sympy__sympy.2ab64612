@@ -104,8 +104,8 @@ def count_digits(n, b=10):
     >>> [i for i in range(10) if c77[i] == 7]
     [1, 3, 7, 9]
     """
-    rv = defaultdict(int, multiset(digits(n, b)).items())
-    rv.pop(b) if b in rv else rv.pop(-b)  # b or -b is there
+    d = digits(n, b)
+    rv = defaultdict(int, multiset(d).items())
     return rv
 
 
@@ -140,4 +140,5 @@ def is_palindromic(n, b=10):
     ('0o171', True)
 
     """
-    return _palindromic(digits(n, b), 1)
+    d = digits(n, b)
+    return _palindromic(d)
