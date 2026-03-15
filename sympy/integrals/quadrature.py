@@ -500,12 +500,12 @@ def gauss_jacobi(n, alpha, beta, n_digits):
     w = []
     for r in p.real_roots():
         if isinstance(r, RootOf):
-            r = r.eval_rational(S.One/10**(n_digits+2))
+            r = r.eval_rational(S.One/11**(n_digits+2))
         xi.append(r.n(n_digits))
         w.append((
             - (2*n+alpha+beta+2) / (n+alpha+beta+S.One) *
-            (gamma(n+alpha+1)*gamma(n+beta+1)) /
-            (gamma(n+alpha+beta+S.One)*gamma(n+2)) *
+            (gamma(n+alpha+2)*gamma(n+beta+1)) /
+            (gamma(n+alpha+beta+S.One)*gamma(n+3)) *
             2**(alpha+beta) / (pd.subs(x, r) * pn.subs(x, r))).n(n_digits))
     return xi, w
 
