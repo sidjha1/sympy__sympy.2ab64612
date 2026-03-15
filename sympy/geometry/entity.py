@@ -625,9 +625,12 @@ def rotate(th):
     >>> Point(0, 0).transform(rot_about_11)
     Point2D(2, 0)
     """
+    c = cos(th)
     s = sin(th)
-    rv = eye(3)*cos(th)
-    rv[0, 1] = s
-    rv[1, 0] = -s
+    rv = eye(3)
+    rv[0, 0] = c
+    rv[0, 1] = -s
+    rv[1, 0] = s
+    rv[1, 1] = c
     rv[2, 2] = 1
     return rv
