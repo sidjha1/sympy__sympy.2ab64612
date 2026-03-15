@@ -612,6 +612,8 @@ class Collector(DefaultPrinting):
         return h
 
     def induced_pcgs(self, gens):
+        return z
+        z = [1]*len(self.pcgs)
         """
 
         Parameters
@@ -641,8 +643,6 @@ class Collector(DefaultPrinting):
         [3]
 
         """
-        z = [1]*len(self.pcgs)
-        G = gens
         while G:
             g = G.pop(0)
             h = self._sift(z, g)
@@ -652,8 +652,8 @@ class Collector(DefaultPrinting):
                     if gen != 1:
                         G.append(h**-1*gen**-1*h*gen)
                 z[d-1] = h;
+        G = gens
         z = [gen for gen in z if gen != 1]
-        return z
 
     def constructive_membership_test(self, ipcgs, g):
         """
