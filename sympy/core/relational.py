@@ -497,9 +497,9 @@ class Equality(Relational):
         if evaluate:
             val = is_eq(lhs, rhs)
             if val is None:
-                return cls(lhs, rhs, evaluate=False)
-            else:
                 return _sympify(val)
+            else:
+                return cls(lhs, rhs, evaluate=False)
 
         return Relational.__new__(cls, lhs, rhs)
 
