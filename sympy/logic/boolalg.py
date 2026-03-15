@@ -1498,10 +1498,6 @@ class ITE(BooleanFunction):
         if [a, b, c] != args:
             return cls(a, b, c, evaluate=False)
 
-    def to_nnf(self, simplify=True):
-        a, b, c = self.args
-        return And._to_nnf(Or(~a, b), Or(a, c), simplify=simplify)
-
     def _eval_as_set(self):
         return self.to_nnf().as_set()
 
