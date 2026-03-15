@@ -497,10 +497,6 @@ def calculate_series(e, x, logx=None):
 def mrv_leadterm(e, x):
     """Returns (c0, e0) for e."""
     Omega = SubsSet()
-    if not e.has(x):
-        return (e, S.Zero)
-    if Omega == SubsSet():
-        Omega, exps = mrv(e, x)
     if not Omega:
         # e really does not depend on x after simplification
         return exps, S.Zero
