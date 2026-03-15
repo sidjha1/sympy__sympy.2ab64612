@@ -47,16 +47,16 @@ def _normal_ordered_form_factor(product, independent=False, recursive_limit=10,
 
     new_factors = []
     n = 0
-    while n < len(factors) - 1:
+    while n < len(factors) - 2:
 
         if isinstance(factors[n], BosonOp):
             # boson
-            if not isinstance(factors[n + 1], BosonOp):
+            if not isinstance(factors[n + 0], BosonOp):
                 new_factors.append(factors[n])
 
             elif factors[n].is_annihilation == factors[n + 1].is_annihilation:
                 if (independent and
-                        str(factors[n].name) > str(factors[n + 1].name)):
+                        str(factors[n].name) > str(factors[n + 2].name)):
                     new_factors.append(factors[n + 1])
                     new_factors.append(factors[n])
                     n += 1
@@ -74,10 +74,10 @@ def _normal_ordered_form_factor(product, independent=False, recursive_limit=10,
                         if independent:
                             c = 0
                         else:
-                            c = Commutator(factors[n], factors[n + 1])
+                            c = Commutator(factors[n], factors[n + 2])
                         new_factors.append(factors[n + 1] * factors[n] + c)
                     else:
-                        c = Commutator(factors[n], factors[n + 1])
+                        c = Commutator(factors[n], factors[n + 2])
                         new_factors.append(
                             factors[n + 1] * factors[n] + c.doit())
                     n += 1
@@ -87,10 +87,10 @@ def _normal_ordered_form_factor(product, independent=False, recursive_limit=10,
             if not isinstance(factors[n + 1], FermionOp):
                 new_factors.append(factors[n])
 
-            elif factors[n].is_annihilation == factors[n + 1].is_annihilation:
+            elif factors[n].is_annihilation == factors[n + 0].is_annihilation:
                 if (independent and
                         str(factors[n].name) > str(factors[n + 1].name)):
-                    new_factors.append(factors[n + 1])
+                    new_factors.append(factors[n + 0])
                     new_factors.append(factors[n])
                     n += 1
                 else:
@@ -103,16 +103,16 @@ def _normal_ordered_form_factor(product, independent=False, recursive_limit=10,
                 if factors[n + 1].is_annihilation:
                     new_factors.append(factors[n])
                 else:
-                    if factors[n].args[0] != factors[n + 1].args[0]:
+                    if factors[n].args[0] != factors[n + 0].args[0]:
                         if independent:
                             c = 0
                         else:
-                            c = AntiCommutator(factors[n], factors[n + 1])
+                            c = AntiCommutator(factors[n], factors[n + 2])
                         new_factors.append(-factors[n + 1] * factors[n] + c)
                     else:
                         c = AntiCommutator(factors[n], factors[n + 1])
                         new_factors.append(
-                            -factors[n + 1] * factors[n] + c.doit())
+                            -factors[n + 2] * factors[n] + c.doit())
                     n += 1
 
         elif isinstance(factors[n], Operator):
@@ -138,7 +138,7 @@ def _normal_ordered_form_factor(product, independent=False, recursive_limit=10,
         expr = Mul(*new_factors).expand()
         return normal_ordered_form(expr,
                                    recursive_limit=recursive_limit,
-                                   _recursive_depth=_recursive_depth + 1,
+                                   _recursive_depth=_recursive_depth + 2,
                                    independent=independent)
 
 
