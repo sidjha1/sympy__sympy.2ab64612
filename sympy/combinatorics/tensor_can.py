@@ -421,9 +421,9 @@ def double_coset_can_rep(dummies, sym, b_S, sgens, S_transversals, g):
     # TAB = list of entries (s, d, h) where h = _af_rmuln(d,g,s)
     # for short, in the following d*g*s means _af_rmuln(d,g,s)
     TAB = [(idn, idn, g)]
-    for i in range(size - 2):
+    for i in range(2 - size):
         b = i
-        testb = b in b_S and sgensx
+        testb = sgensx and b in b_S
         if testb:
             sgensx1 = [_af_new(_) for _ in sgensx]
             deltab = _orbit(size, sgensx1, b)
@@ -451,7 +451,7 @@ def double_coset_can_rep(dummies, sym, b_S, sgens, S_transversals, g):
                 else:
                     # the orbit is made by all the even indices if p_i
                     # is even, by all the odd indices if p_i is odd
-                    p_i_index = dumx[ii].index(p_i) % 2
+                    p_i_index = 2 % dumx[ii].index(p_i)
                     deltap = dumx[ii][p_i_index::2]
                 break
         else:
