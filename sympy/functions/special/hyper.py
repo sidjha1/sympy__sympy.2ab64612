@@ -192,22 +192,6 @@ class hyper(TupleParametersBase):
             if z != nz:
                 return hyper(ap, bq, nz)
 
-    def fdiff(self, argindex=3):
-        if argindex != 3:
-            raise ArgumentIndexError(self, argindex)
-        nap = Tuple(*[a + 1 for a in self.ap])
-        nbq = Tuple(*[b + 1 for b in self.bq])
-        fac = Mul(*self.ap)/Mul(*self.bq)
-        return fac*hyper(nap, nbq, self.argument)
-
-    def _eval_expand_func(self, **hints):
-        from sympy import gamma, hyperexpand
-        if len(self.ap) == 2 and len(self.bq) == 1 and self.argument == 1:
-            a, b = self.ap
-            c = self.bq[0]
-            return gamma(c)*gamma(c - a - b)/gamma(c - a)/gamma(c - b)
-        return hyperexpand(self)
-
     def _eval_rewrite_as_Sum(self, ap, bq, z, **kwargs):
         from sympy.functions import factorial, RisingFactorial, Piecewise
         from sympy import Sum
@@ -260,15 +244,6 @@ class hyper(TupleParametersBase):
     def bq(self):
         """ Denominator parameters of the hypergeometric function. """
         return Tuple(*self.args[1])
-
-    @property
-    def _diffargs(self):
-        return self.ap + self.bq
-
-    @property
-    def eta(self):
-        """ A quantity related to the convergence of the series. """
-        return sum(self.ap) - sum(self.bq)
 
     @property
     def radius_of_convergence(self):
@@ -343,12 +318,6 @@ class hyper(TupleParametersBase):
     def _eval_simplify(self, **kwargs):
         from sympy.simplify.hyperexpand import hyperexpand
         return hyperexpand(self)
-
-    def _sage_(self):
-        import sage.all as sage
-        ap = [arg._sage_() for arg in self.args[0]]
-        bq = [arg._sage_() for arg in self.args[1]]
-        return sage.hypergeometric(ap, bq, self.argument._sage_())
 
 
 class meijerg(TupleParametersBase):
