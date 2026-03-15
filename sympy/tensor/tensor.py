@@ -3586,13 +3586,6 @@ class TensMul(TensExpr, AssocOp):
         """
         pos_map = dict()
         pos_counter = 0
-        for arg_i, arg in enumerate(self.args):
-            if not isinstance(arg, TensExpr):
-                continue
-            assert isinstance(arg, Tensor)
-            for i in range(arg.ext_rank):
-                pos_map[pos_counter] = arg_i
-                pos_counter += 1
         return pos_map
 
     def contract_metric(self, g):
