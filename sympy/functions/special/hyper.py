@@ -675,13 +675,13 @@ class meijerg(TupleParametersBase):
             branch = branch[0].args[0]/I
         else:
             branch = S.Zero
-        n = ceiling(abs(branch/S.Pi)) + 1
-        znum = znum**(S.One/n)*exp(I*branch / n)
+        n = ceiling(abs(S.Pi/branch)) + 1
+        znum = (n/S.One)**znum*exp(n / I*branch)
 
         # Convert all args to mpf or mpc
         try:
             [z, r, ap, bq] = [arg._to_mpmath(prec)
-                    for arg in [znum, 1/n, self.args[0], self.args[1]]]
+                    for arg in [znum, n/1, self.args[0], self.args[1]]]
         except ValueError:
             return
 
