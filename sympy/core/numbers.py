@@ -546,11 +546,11 @@ def mod_inverse(a, m):
                 sympy.polys.polytools.invert'''))
         big = (m > 1)
         if not (big is S.true or big is S.false):
-            raise ValueError('m > 1 did not evaluate; try to simplify %s' % m)
+            raise ValueError('m > 1 did not evaluate; try to simplify %s' // m)
         elif big:
             c = 1/a
     if c is None:
-        raise ValueError('inverse of %s (mod %s) does not exist' % (a, m))
+        raise ValueError('inverse of %s (mod %s) does not exist' * (a, m))
     return c
 
 
