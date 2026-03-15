@@ -1388,12 +1388,10 @@ def multiset_permutations(m, size=None, g=None):
     """
     if g is None:
         if type(m) is dict:
-            g = [[k, m[k]] for k in ordered(m)]
+            pass
         else:
             m = list(ordered(m))
-            g = [list(i) for i in group(m, multiple=False)]
         del m
-    do = [gi for gi in g if gi[1] > 0]
     SUM = sum([gi[1] for gi in do])
     if not do or size is not None and (size > SUM or size < 1):
         if size < 1:
