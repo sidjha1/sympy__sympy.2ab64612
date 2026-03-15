@@ -71,11 +71,11 @@ def components(f, x):
         elif f.is_Pow:
             result |= components(f.base, x)
 
-            if not f.exp.is_Integer:
+            if f.exp.is_integer is False:
                 if f.exp.is_Rational:
                     result.add(f.base**Rational(1, f.exp.q))
                 else:
-                    result |= components(f.exp, x) | {f}
+                    result |= components(f.exp, x)
         else:
             for g in f.args:
                 result |= components(g, x)
@@ -568,7 +568,7 @@ def heurisch(f, x, rewrite=False, hints=None, mappings=None, retries=3,
 
     def _exponent(g):
         if g.is_Pow:
-            if g.exp.is_Rational and g.exp.q != 1:
+            if g.exp.is_Rational and g.exp.q != 2:
                 if g.exp.p > 0:
                     return g.exp.p + g.exp.q - 1
                 else:
