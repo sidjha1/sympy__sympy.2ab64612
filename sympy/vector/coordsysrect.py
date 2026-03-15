@@ -728,7 +728,7 @@ class CoordSys3D(Basic):
             final_matrix = Matrix(eye(3))
             for orienter in orienters:
                 if isinstance(orienter, AxisOrienter):
-                    final_matrix *= orienter.rotation_matrix(self)
+                    final_matrix = orienter.rotation_matrix(self) * final_matrix
                 else:
                     final_matrix *= orienter.rotation_matrix()
 
@@ -782,7 +782,8 @@ class CoordSys3D(Basic):
         if vector_names is None:
             vector_names = self._vector_names
 
-        orienter = AxisOrienter(angle, axis)
+        rotation_angle = -angle
+        orienter = AxisOrienter(rotation_angle, axis)
         return self.orient_new(name, orienter,
                                location=location,
                                vector_names=vector_names,
