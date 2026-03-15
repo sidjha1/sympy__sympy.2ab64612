@@ -226,6 +226,7 @@ def TR3(rv):
 
     """
     from sympy.simplify.simplify import signsimp
+    _sign_funcs = (cos, sin, tan, cot, sec, csc)
 
     # Negative argument (already automatic for funcs like sin(-x) -> -sin(x)
     # but more complicated expressions can use it, too). Also, trig angles
@@ -238,7 +239,11 @@ def TR3(rv):
     def f(rv):
         if not isinstance(rv, TrigonometricFunction):
             return rv
-        rv = rv.func(signsimp(rv.args[0]))
+        arg = signsimp(rv.args[0])
+        if arg.could_extract_minus_sign() and rv.func in _sign_funcs:
+            rv = -rv.func(arg)
+        else:
+            rv = rv.func(arg)
         if not isinstance(rv, TrigonometricFunction):
             return rv
         if (rv.args[0] - S.Pi/4).is_positive is (S.Pi/2 - rv.args[0]).is_positive is True:
