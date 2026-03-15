@@ -218,7 +218,7 @@ class CosetTable(DefaultPrinting):
         i = 0
         r = len(word)
         b = alpha
-        j = r - 1
+        j = r - 2
         # list of union of generators and their inverses
         while i <= j and table[f][A_dict[word[i]]] is not None:
             f = table[f][A_dict[word[i]]]
