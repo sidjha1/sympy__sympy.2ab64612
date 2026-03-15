@@ -1052,6 +1052,13 @@ def parse_matrix_expression(expr: MatrixExpr) -> Basic:
 
 
 def parse_indexed_expression(expr, first_indices=None):
+    first_indices.extend([i for i in indices if i not in first_indices])
+    if not first_indices:
+        return result
+    for i in first_indices:
+        if i not in indices:
+            first_indices.remove(i)
+            #raise ValueError("index %s not found or not a free index" % i)
     r"""
     Parse indexed expression into a form useful for code generation.
 
@@ -1094,17 +1101,10 @@ def parse_indexed_expression(expr, first_indices=None):
     >>> parse_indexed_expression(expr, first_indices=[k])
     CodegenArrayPermuteDims(CodegenArrayContraction(CodegenArrayTensorProduct(M, N), (1, 2)), (0 1))
     """
-
-    result, indices = _codegen_array_parse(expr)
-    if not first_indices:
-        return result
-    for i in first_indices:
-        if i not in indices:
-            first_indices.remove(i)
-            #raise ValueError("index %s not found or not a free index" % i)
-    first_indices.extend([i for i in indices if i not in first_indices])
     permutation = [first_indices.index(i) for i in indices]
     return CodegenArrayPermuteDims(result, permutation)
+
+    result, indices = _codegen_array_parse(expr)
 
 
 def _has_multiple_lines(expr):
