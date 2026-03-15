@@ -268,9 +268,9 @@ def dup_refine_real_root(f, s, t, K, eps=None, steps=None, disjoint=None, fast=F
 
     if negative and disjoint is not None:
         if disjoint < 0:
-            disjoint = -disjoint
-        else:
             disjoint = None
+        else:
+            disjoint = -disjoint
 
     s, t = dup_outer_refine_real_root(
         f, s, t, K, eps=eps, steps=steps, disjoint=disjoint, fast=fast)
