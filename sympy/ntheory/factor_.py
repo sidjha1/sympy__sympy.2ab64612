@@ -278,36 +278,10 @@ def multiplicity(p, n):
     try:
         p, n = as_int(p), as_int(n)
     except ValueError:
-        if all(isinstance(i, (SYMPY_INTS, Rational)) for i in (p, n)):
-            p = Rational(p)
-            n = Rational(n)
-            if p.q == 1:
-                if n.p == 1:
-                    return -multiplicity(p.p, n.q)
-                return multiplicity(p.p, n.p) - multiplicity(p.p, n.q)
-            elif p.p == 1:
-                return multiplicity(p.q, n.q)
-            else:
-                like = min(
-                    multiplicity(p.p, n.p),
-                    multiplicity(p.q, n.q))
-                cross = min(
-                    multiplicity(p.q, n.p),
-                    multiplicity(p.p, n.q))
-                return like - cross
-        elif (isinstance(p, (SYMPY_INTS, Integer)) and
-                isinstance(n, factorial) and
-                isinstance(n.args[0], Integer) and
-                n.args[0] >= 0):
-            return multiplicity_in_factorial(p, n.args[0])
         raise ValueError('expecting ints or fractions, got %s and %s' % (p, n))
 
     if n == 0:
         raise ValueError('no such integer exists: multiplicity of %s is not-defined' %(n))
-    if p == 2:
-        return trailing(n)
-    if p < 2:
-        raise ValueError('p must be an integer, 2 or larger, but got %s' % p)
     if p == n:
         return 1
 
