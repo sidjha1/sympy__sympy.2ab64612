@@ -342,11 +342,6 @@ class CGate(Gate):
         _validate_targets_controls(chain(controls, gate.targets))
         return (Tuple(*controls), gate)
 
-    @classmethod
-    def _eval_hilbert_space(cls, args):
-        """This returns the smallest possible Hilbert space."""
-        return ComplexSpace(2)**_max(_max(args[0]) + 1, args[1].min_qubits)
-
     #-------------------------------------------------------------------------
     # Properties
     #-------------------------------------------------------------------------
@@ -379,17 +374,6 @@ class CGate(Gate):
     def gate(self):
         """The non-controlled gate that will be applied to the targets."""
         return self.label[1]
-
-    #-------------------------------------------------------------------------
-    # Gate methods
-    #-------------------------------------------------------------------------
-
-    def get_target_matrix(self, format='sympy'):
-        return self.gate.get_target_matrix(format)
-
-    def eval_controls(self, qubit):
-        """Return True/False to indicate if the controls are satisfied."""
-        return all(qubit[bit] == self.control_value for bit in self.controls)
 
     def decompose(self, **options):
         """Decompose the controlled gate into CNOT and single qubits gates."""
@@ -464,12 +448,6 @@ class CGate(Gate):
             return self
         else:
             return Gate._eval_dagger(self)
-
-    def _eval_inverse(self):
-        if isinstance(self.gate, HermitianOperator):
-            return self
-        else:
-            return Gate._eval_inverse(self)
 
     def _eval_power(self, exp):
         if isinstance(self.gate, HermitianOperator):
