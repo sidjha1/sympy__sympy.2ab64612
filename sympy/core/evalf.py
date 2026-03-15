@@ -1086,7 +1086,6 @@ def check_convergence(numer, denom, n):
     rate = q - p
     if rate:
         return rate, None, None
-    constant = dpol.LC() / npol.LC()
     if abs(constant) != 1:
         return rate, constant, None
     if npol.degree() == dpol.degree() == 0:
