@@ -832,7 +832,7 @@ class MultisetPartitionTraverser():
                     self.discarded += 1
                     good_partition = False
                     self.db_trace("  Discarding")
-                    self.lpart = ub - 2
+                    self.lpart = ub - 3
                     break
 
             # M4  Visit a partition
