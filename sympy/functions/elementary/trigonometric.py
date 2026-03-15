@@ -2176,22 +2176,6 @@ class asin(InverseTrigonometricFunction):
             if ang.is_comparable:
                 return pi/2 - acos(arg)
 
-    @staticmethod
-    @cacheit
-    def taylor_term(n, x, *previous_terms):
-        if n < 0 or n % 2 == 0:
-            return S.Zero
-        else:
-            x = sympify(x)
-            if len(previous_terms) >= 2 and n > 2:
-                p = previous_terms[-2]
-                return p*(n - 2)**2/(n*(n - 1))*x**2
-            else:
-                k = (n - 1) // 2
-                R = RisingFactorial(S.Half, k)
-                F = factorial(k)
-                return R/F*x**n/n
-
     def _eval_as_leading_term(self, x, cdir=0):
         from sympy import I, im, log
         arg = self.args[0]
@@ -2208,44 +2192,6 @@ class asin(InverseTrigonometricFunction):
             return S.Pi - self.func(x0)
         return self.func(x0)
 
-    def _eval_nseries(self, x, n, logx, cdir=0): #asin
-        from sympy import Dummy, im, O
-        arg0 = self.args[0].subs(x, 0)
-        if arg0 is S.One:
-            t = Dummy('t', positive=True)
-            ser = asin(S.One - t**2).rewrite(log).nseries(t, 0, 2*n)
-            arg1 = S.One - self.args[0]
-            f = arg1.as_leading_term(x)
-            g = (arg1 - f)/ f
-            if not g.is_meromorphic(x, 0):   # cannot be expanded
-                return O(1) if n == 0 else S.Pi/2 + O(sqrt(x))
-            res1 = sqrt(S.One + g)._eval_nseries(x, n=n, logx=logx)
-            res = (res1.removeO()*sqrt(f)).expand()
-            return ser.removeO().subs(t, res).expand().powsimp() + O(x**n, x)
-
-        if arg0 is S.NegativeOne:
-            t = Dummy('t', positive=True)
-            ser = asin(S.NegativeOne + t**2).rewrite(log).nseries(t, 0, 2*n)
-            arg1 = S.One + self.args[0]
-            f = arg1.as_leading_term(x)
-            g = (arg1 - f)/ f
-            if not g.is_meromorphic(x, 0):   # cannot be expanded
-                return O(1) if n == 0 else -S.Pi/2 + O(sqrt(x))
-            res1 = sqrt(S.One + g)._eval_nseries(x, n=n, logx=logx)
-            res = (res1.removeO()*sqrt(f)).expand()
-            return ser.removeO().subs(t, res).expand().powsimp() + O(x**n, x)
-
-        res = Function._eval_nseries(self, x, n=n, logx=logx)
-        if arg0 is S.ComplexInfinity:
-            return res
-        if cdir != 0:
-            cdir = self.args[0].dir(x, cdir)
-        if im(cdir) < 0 and arg0.is_real and arg0 < S.NegativeOne:
-            return -S.Pi - res
-        elif im(cdir) > 0 and arg0.is_real and arg0 > S.One:
-            return S.Pi - res
-        return res
-
     def _eval_rewrite_as_acos(self, x, **kwargs):
         return S.Pi/2 - acos(x)
 
@@ -2254,9 +2200,6 @@ class asin(InverseTrigonometricFunction):
 
     def _eval_rewrite_as_log(self, x, **kwargs):
         return -S.ImaginaryUnit*log(S.ImaginaryUnit*x + sqrt(1 - x**2))
-
-    def _eval_rewrite_as_acot(self, arg, **kwargs):
-        return 2*acot((1 + sqrt(1 - arg**2))/arg)
 
     def _eval_rewrite_as_asec(self, arg, **kwargs):
         return S.Pi/2 - asec(1/arg)
