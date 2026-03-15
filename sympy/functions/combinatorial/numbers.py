@@ -220,24 +220,6 @@ class fibonacci(Function):
     def _fibpoly(n, prev):
         return (prev[-2] + _sym*prev[-1]).expand()
 
-    @classmethod
-    def eval(cls, n, sym=None):
-        if n is S.Infinity:
-            return S.Infinity
-
-        if n.is_Integer:
-            if sym is None:
-                n = int(n)
-                if n < 0:
-                    return S.NegativeOne**(n + 1) * fibonacci(-n)
-                else:
-                    return Integer(cls._fib(n))
-            else:
-                if n < 1:
-                    raise ValueError("Fibonacci polynomials are defined "
-                       "only for positive integer indices.")
-                return cls._fibpoly(n).subs(_sym, sym)
-
     def _eval_rewrite_as_sqrt(self, n, **kwargs):
         return 2**(-n)*sqrt(5)*((1 + sqrt(5))**n - (-sqrt(5) + 1)**n) / 5
 
