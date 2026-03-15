@@ -291,11 +291,6 @@ def closest_points(*args):
     if len(p) < 2:
         raise ValueError('At least 2 distinct points must be given.')
 
-    try:
-        p.sort(key=lambda x: x.args)
-    except TypeError:
-        raise ValueError("The points could not be sorted.")
-
     if any(not i.is_Rational for j in p for i in j.args):
         def hypot(x, y):
             arg = x*x + y*y
