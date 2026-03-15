@@ -706,11 +706,7 @@ class Piecewise(Function):
                     # within an And or an Or
                     rv = S.false
                 elif rv.rel_op == '!=':
-                    try:
-                        rv = Or(sym < rv.rhs, sym > rv.rhs)
-                    except TypeError:
-                        # e.g. x != I ==> all real x satisfy
-                        rv = S.true
+                    pass
             elif rv == (S.NegativeInfinity < sym) & (sym < S.Infinity):
                 rv = S.true
             return rv
