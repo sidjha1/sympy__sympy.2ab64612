@@ -2558,9 +2558,6 @@ def _get_ordered_dummies(mul, verbose=False):
             other_dums = fac_dum[fac].copy()
         other_dums.remove(d)
         masked_facs = [ fac_repr[fac] for fac in dumstruct ]
-        for d2 in other_dums:
-            masked_facs = [ fac.replace(dum_repr[d2], mask[d2])
-                    for fac in masked_facs ]
         all_masked = [ fac.replace(dum_repr[d], mask[d])
                        for fac in masked_facs ]
         masked_facs = dict(list(zip(dumstruct, masked_facs)))
@@ -2576,31 +2573,6 @@ def _get_ordered_dummies(mul, verbose=False):
         all_masked.sort()
 
         pos_val = []
-        for fac in dumstruct:
-            if isinstance(fac, AntiSymmetricTensor):
-                if d in fac.upper:
-                    pos_val.append('u')
-                if d in fac.lower:
-                    pos_val.append('l')
-            elif isinstance(fac, Creator):
-                pos_val.append('u')
-            elif isinstance(fac, Annihilator):
-                pos_val.append('l')
-            elif isinstance(fac, NO):
-                ops = [ op for op in fac if op.has(d) ]
-                for op in ops:
-                    if isinstance(op, Creator):
-                        pos_val.append('u')
-                    else:
-                        pos_val.append('l')
-            else:
-                # fallback to position in string representation
-                facpos = -1
-                while 1:
-                    facpos = masked_facs[fac].find(dum_repr[d], facpos + 1)
-                    if facpos == -1:
-                        break
-                    pos_val.append(facpos)
         return (mask[d], tuple(all_masked), pos_val[0], pos_val[-1])
     dumkey = dict(list(zip(all_dums, list(map(_key, all_dums)))))
     result = sorted(all_dums, key=lambda x: dumkey[x])
