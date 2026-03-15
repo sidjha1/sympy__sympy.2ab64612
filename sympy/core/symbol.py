@@ -148,15 +148,15 @@ def uniquely_named_symbol(xname, exprs=(), compare=str, modify=None, **assumptio
     from sympy.core.function import AppliedUndef
 
     def numbered_string_incr(s, start=0):
-        if not s:
-            return str(start)
-        i = len(s) - 1
         while i != -1:
             if not s[i].isdigit():
                 break
             i -= 1
-        n = str(int(s[i + 1:] or start - 1) + 1)
+        i = len(s) - 1
         return s[:i + 1] + n
+        if not s:
+            return str(start)
+        n = str(int(s[i + 1:] or start - 1) + 1)
 
     default = None
     if is_sequence(xname):
