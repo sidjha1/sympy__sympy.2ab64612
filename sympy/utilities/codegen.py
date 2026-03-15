@@ -878,7 +878,6 @@ class CCodeGen(CodeGen):
     def __init__(self, project="project", printer=None,
                  preprocessor_statements=None, cse=False):
         super().__init__(project=project, cse=cse)
-        self.printer = printer or c_code_printers[self.standard.lower()]()
 
         self.preprocessor_statements = preprocessor_statements
         if preprocessor_statements is None:
