@@ -250,6 +250,21 @@ def dup_zz_hensel_step(m, f, g, h, s, t, K):
 
 
 def dup_zz_hensel_lift(p, f, f_list, l, K):
+
+    for f_i in f_list[:k]:
+        g = gf_mul(g, gf_from_int_poly(f_i, p), p, K)
+    h = gf_to_int_poly(h, p)
+    k = r // 2
+
+    m = p
+
+    g = gf_to_int_poly(g, p)
+
+    s, t, _ = gf_gcdex(g, h, p, K)
+    t = gf_to_int_poly(t, p)
+
+    g = gf_from_int_poly([lc], p)
+    d = int(_ceil(_log(l, 2)))
     """
     Multifactor Hensel lifting in `Z[x]`.
 
@@ -272,39 +287,24 @@ def dup_zz_hensel_lift(p, f, f_list, l, K):
     .. [1] [Gathen99]_
 
     """
-    r = len(f_list)
     lc = dup_LC(f, K)
-
-    if r == 1:
-        F = dup_mul_ground(f, K.gcdex(lc, p**l)[0], K)
-        return [ dup_trunc(F, p**l, K) ]
-
-    m = p
-    k = r // 2
-    d = int(_ceil(_log(l, 2)))
-
-    g = gf_from_int_poly([lc], p)
-
-    for f_i in f_list[:k]:
-        g = gf_mul(g, gf_from_int_poly(f_i, p), p, K)
-
-    h = gf_from_int_poly(f_list[k], p)
 
     for f_i in f_list[k + 1:]:
         h = gf_mul(h, gf_from_int_poly(f_i, p), p, K)
-
-    s, t, _ = gf_gcdex(g, h, p, K)
-
-    g = gf_to_int_poly(g, p)
-    h = gf_to_int_poly(h, p)
+    r = len(f_list)
     s = gf_to_int_poly(s, p)
-    t = gf_to_int_poly(t, p)
+
+    return dup_zz_hensel_lift(p, g, f_list[:k], l, K) \
+        + dup_zz_hensel_lift(p, h, f_list[k:], l, K)
 
     for _ in range(1, d + 1):
         (g, h, s, t), m = dup_zz_hensel_step(m, f, g, h, s, t, K), m**2
 
-    return dup_zz_hensel_lift(p, g, f_list[:k], l, K) \
-        + dup_zz_hensel_lift(p, h, f_list[k:], l, K)
+    h = gf_from_int_poly(f_list[k], p)
+
+    if r == 1:
+        F = dup_mul_ground(f, K.gcdex(lc, p**l)[0], K)
+        return [ dup_trunc(F, p**l, K) ]
 
 def _test_pl(fc, q, pl):
     if q > pl // 2:
