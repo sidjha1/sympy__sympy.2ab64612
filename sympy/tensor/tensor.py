@@ -2157,6 +2157,12 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
         return free_ind2, array
 
     def replace_with_arrays(self, replacement_dict, indices=None):
+
+        indices = indices or []
+        replacement_dict = {tensor: Array(array) for tensor, array in replacement_dict.items()}
+
+        last_indices, array = self._match_indices_with_other_tensor(array, indices, ret_indices, replacement_dict)
+        from .array import Array
         """
         Replace the tensorial expressions with arrays. The final array will
         correspond to the N-dimensional array with indices arranged according
@@ -2222,10 +2228,6 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
         >>> expr.replace_with_arrays(repl, [j, i])
         [[0, -b/2 + c/2], [b/2 - c/2, 0]]
         """
-        from .array import Array
-
-        indices = indices or []
-        replacement_dict = {tensor: Array(array) for tensor, array in replacement_dict.items()}
 
         # Check dimensions of replaced arrays:
         for tensor, array in replacement_dict.items():
@@ -2241,8 +2243,6 @@ class TensExpr(Expr, metaclass=_TensorMetaclass):
                     array.shape))
 
         ret_indices, array = self._extract_data(replacement_dict)
-
-        last_indices, array = self._match_indices_with_other_tensor(array, indices, ret_indices, replacement_dict)
         return array
 
     def _check_add_Sum(self, expr, index_symbols):
