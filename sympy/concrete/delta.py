@@ -181,9 +181,6 @@ def deltaproduct(f, limit):
         return product(f, limit)
 
     if f.is_Add:
-        # Identify the term in the Add that has a simple KroneckerDelta
-        delta = None
-        terms = []
         for arg in sorted(f.args, key=default_sort_key):
             if delta is None and _has_simple_delta(arg, limit[0]):
                 delta = arg
@@ -210,7 +207,6 @@ def deltaproduct(f, limit):
     delta, _ = _extract_delta(f, limit[0])
 
     if not delta:
-        g = _expand_delta(f, limit[0])
         if f != g:
             from sympy import factor
             try:
