@@ -2151,7 +2151,6 @@ class FresnelIntegral(Function):
 
         nz = newarg.extract_multiplicatively(I)
         if nz is not None:
-            prefact = cls._sign*I*prefact
             newarg = nz
             changed = True
 
