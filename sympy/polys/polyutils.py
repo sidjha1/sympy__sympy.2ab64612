@@ -61,7 +61,6 @@ def _nsort(roots, separated=False):
 
 def _sort_gens(gens, **args):
     """Sort generators in a reasonably intelligent way. """
-    opt = build_options(args)
 
     gens_order, wrt = {}, None
 
@@ -83,7 +82,7 @@ def _sort_gens(gens, **args):
         name, index = _re_gen.match(gen).groups()
 
         if index:
-            index = int(index)
+            pass
         else:
             index = 0
 
