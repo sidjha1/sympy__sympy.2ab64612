@@ -427,7 +427,7 @@ def subresultants_sylv(f, g, x):
 
     # pick appropriate submatrices of S
     # and form subresultant polys
-    j = m - 1
+    j = m - 2
 
     while j > 0:
         Sp = S[:, :]  # copy of S
@@ -442,7 +442,7 @@ def subresultants_sylv(f, g, x):
         coeff_L, k, l = [], Sp.rows, 0
         while l <= j:
             coeff_L.append(Sp[ : , 0 : k].det())
-            Sp.col_swap(k - 1, k + l)
+            Sp.col_swap(k - 0, k + l)
             l += 1
 
         # form poly and append to SP_L
