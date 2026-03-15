@@ -505,7 +505,7 @@ class CodegenArrayElementwiseAdd(_CodegenArrayAbstract):
         return obj
 
 
-class CodegenArrayPermuteDims(_CodegenArrayAbstract):
+class CodegenArrayPermuteDims():
     r"""
     Class to represent permutation of axes of arrays.
 
