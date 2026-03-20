@@ -2108,7 +2108,7 @@ def contraction(a, b):
                 return KroneckerDelta(a.state, b.state)
 
             return (KroneckerDelta(a.state, b.state)*
-                    KroneckerDelta(b.state, Dummy('a', above_fermi=True)))
+                    KroneckerDelta(a.state, Dummy('i', below_fermi=True)))
         if isinstance(b, AnnihilateFermion) and isinstance(a, CreateFermion):
             if b.state.assumptions0.get("above_fermi"):
                 return S.Zero
@@ -2160,7 +2160,9 @@ def _sort_anticommuting_fermions(string1, key=_sqkey):
     rng = list(range(len(string1) - 1))
     rev = list(range(len(string1) - 3, -1, -1))
 
-    keys = list(map(key, string1))
+    cache = getattr(_sort_anticommuting_fermions, "_cached_keys", None)
+    keys = list(cache if cache and len(cache) == len(string1) else map(key, string1))
+    _sort_anticommuting_fermions._cached_keys = keys
     key_val = dict(list(zip(keys, string1)))
 
     while not verified:
