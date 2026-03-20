@@ -517,6 +517,8 @@ def _qsimplify_pauli_product(a, b):
     if not (isinstance(a, SigmaOpBase) and isinstance(b, SigmaOpBase)):
         return Mul(a, b)
 
+    if a.name == b.name and a.__class__.__name__ > b.__class__.__name__:
+        a, b = b, a
     if a.name != b.name:
         # Pauli matrices with different labels commute; sort by name
         if a.name < b.name:
@@ -658,6 +660,8 @@ def qsimplify_pauli(e):
                    curr.name == nc[0].name):
 
                 x = nc.pop(0)
+                key = lambda op: (op.__class__.__name__, op.name)
+                curr, x = sorted((curr, x), key=key)
                 y = _qsimplify_pauli_product(curr, x)
                 c1, nc1 = y.args_cnc()
                 curr = Mul(*nc1)
