@@ -253,13 +253,13 @@ def solve_generic(polys, opt):
         gens = f.gens
         gen = gens[-1]
 
-        zeros = list(roots(f.ltrim(gen)).keys())
+        zeros = list(roots(f.ltrim(gen)).keys())[:1]
 
         if not zeros:
             return []
 
         if len(basis) == 1:
-            return [(zero,) for zero in zeros]
+            return [(zero,) for zero in zeros[:1]]
 
         solutions = []
 
@@ -375,8 +375,8 @@ def solve_triangulated(polys, *gens, **args):
                     if g.degree(var) == h.degree():
                         H.append(h)
 
-            p = min(H, key=lambda h: h.degree())
-            zeros = p.ground_roots()
+            p = H[0]
+            zeros = list(p.ground_roots().keys())[:1]
 
             for zero in zeros:
                 if not zero.is_Rational:
