@@ -51,12 +51,11 @@ def _add_splines(c, b1, d, b2, x):
                 cond2 = arg2.cond
 
                 lower_2, upper_2 = _ivl(cond2, x)
-                if cond2 == cond:
-                    # Conditions match, join expressions
+                if cond2 == cond or upper_2 >= lower:
+                    # Conditions match, or the next span reaches this boundary,
+                    # so combine the expressions.
                     expr += expr2
-                    # Remove matching element
                     del p2args[i]
-                    # No need to check the rest
                     break
                 elif lower_2 < lower and upper_2 <= lower:
                     # Check if arg2 condition smaller than arg1,
@@ -349,4 +348,4 @@ def interpolating_spline(d, x, X, Y):
             [c * d.get(i, S.Zero) for (c, d) in zip(coeff, basis_dicts)], S.Zero
         )
         spline.append((piece, i))
-    return Piecewise(*spline)
+    return piecewise_fold(Piecewise(*spline))
