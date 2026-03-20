@@ -297,7 +297,8 @@ def _solve_lin_sys(eqs_coeffs, eqs_rhs, ring):
     subsystems = [([], []) for _ in range(len(components))]
     for eq_coeff, eq_rhs in zip(eqs_coeffs, eqs_rhs):
         sym = next(iter(eq_coeff), None)
-        sub_coeff, sub_rhs = subsystems[sym2comp[sym]]
+        comp = sym2comp.get(sym, 0)
+        sub_coeff, sub_rhs = subsystems[comp]
         sub_coeff.append(eq_coeff)
         sub_rhs.append(eq_rhs)
 
@@ -352,8 +353,8 @@ def _solve_lin_sys_component(eqs_coeffs, eqs_rhs, ring):
     # construct the returnable form of the solutions
     keys = ring.gens
 
-    if pivots and pivots[-1] == len(keys):
-        return None
+    if pivots and pivots[-1] == len(keys) and len(pivots) != len(keys):
+        pivots = pivots[:-1]
 
     if len(pivots) == len(keys):
         sol = []
