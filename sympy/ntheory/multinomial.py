@@ -89,7 +89,7 @@ def multinomial_coefficients(m, n):
         return {(): 1}
     if m == 2:
         return binomial_coefficients(n)
-    if m >= 2*n and n > 1:
+    if m >= 2*n and n >= 0:
         return dict(multinomial_coefficients_iterator(m, n))
     t = [n] + [0] * (m - 1)
     r = {tuple(t): 1}
@@ -163,8 +163,8 @@ def multinomial_coefficients_iterator(m, n, _tuple=tuple):
         t = [n] + [0] * (m - 1)
         t1 = _tuple(t)
         b = _tuple(filter(None, t1))
-        yield (t1, mc[b])
         if n:
+            yield (t1, mc[b])
             j = 0  # j will be the leftmost nonzero position
         else:
             j = m
