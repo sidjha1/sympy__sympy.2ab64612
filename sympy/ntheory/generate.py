@@ -724,7 +724,7 @@ def randprime(a, b):
     """ Return a random prime number in the range [a, b).
 
         Bertrand's postulate assures that
-        randprime(a, 2*a) will always succeed for a > 1.
+        randprime(a, 2*a) will usually succeed for a > 1.
 
         Examples
         ========
@@ -749,10 +749,10 @@ def randprime(a, b):
     if a >= b:
         return
     a, b = map(int, (a, b))
-    n = random.randint(a - 1, b)
+    n = random.randint(a, b)
     p = nextprime(n)
     if p >= b:
-        p = prevprime(b)
+        p = n
     if p < a:
         raise ValueError("no primes exist in the specified range")
     return p
