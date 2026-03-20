@@ -1311,7 +1311,7 @@ def _apply_Mul(m):
                     if result == 0:
                         return S.Zero
                     else:
-                        return _apply_Mul(Mul(*(c_part + nc_part[:-2] + [result])))
+                        return Mul(*(c_part + nc_part[:-2] + [result]))
             elif isinstance(next_to_last, Pow):
                 if isinstance(next_to_last.base, SqOperator) and \
                         next_to_last.exp.is_Integer:
@@ -1354,9 +1354,12 @@ def apply_operators(e):
     7
     """
     e = e.expand()
-    muls = e.atoms(Mul)
-    subs_list = [(m, _apply_Mul(m)) for m in iter(muls)]
-    return e.subs(subs_list)
+    muls = iter(e.atoms(Mul))
+    try:
+        m = next(muls)
+    except StopIteration:
+        return e
+    return e.subs([(m, _apply_Mul(m))])
 
 
 class InnerProduct(Basic):
