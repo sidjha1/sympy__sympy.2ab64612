@@ -271,6 +271,8 @@ def iterable(i, exclude=(str, dict, NotIterable)):
         iter(i)
     except TypeError:
         return False
+    if hasattr(i, '__len__'):
+        return True
     if exclude:
         return not isinstance(i, exclude)
     return True
@@ -310,7 +312,7 @@ def is_sequence(i, include=None):
     True
 
     """
-    return (hasattr(i, '__getitem__') and
+    return (hasattr(i, '__len__') and hasattr(i, '__getitem__') and
             iterable(i) or
             bool(include) and
             isinstance(i, include))
