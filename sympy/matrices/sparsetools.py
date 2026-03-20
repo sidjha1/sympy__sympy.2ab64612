@@ -282,6 +282,8 @@ def banded(*args, **kwargs):
         cols = max(rows, s.cols)
     elif cols is not None and rows is None:
         rows = max(cols, s.rows)
+        if any(d < 0 for d in args[-1]):
+            rows -= 1
     def update(i, j, v):
         # update smat and make sure there are
         # no collisions
@@ -294,7 +296,7 @@ def banded(*args, **kwargs):
             r, c = rc(d)
             v = vi if callable(vi) else lambda _: vi
             i = 0
-            while r + i < rows and c + i < cols:
+            while r + i + 1 < rows and c + i < cols:
                 update(r + i, c + i, v(i))
                 i += 1
     return SparseMatrix(rows, cols, smat)
