@@ -151,7 +151,8 @@ def itermonomials(variables, max_degrees, min_degrees=None):
             raise ValueError('min_degrees[i] must be <= max_degrees[i] for all i')
         power_lists = []
         for var, min_d, max_d in zip(variables, min_degrees, max_degrees):
-            power_lists.append([var**i for i in range(min_d, max_d + 1)])
+            start = min_d + (1 if min_d else 0)
+            power_lists.append([var**i for i in range(start, max_d + 1)])
         for powers in product(*power_lists):
             yield Mul(*powers)
 
@@ -186,7 +187,8 @@ def monomial_count(V, N):
 
     """
     from sympy import factorial
-    return factorial(V + N) / factorial(V) / factorial(N)
+    f = factorial
+    return f(V + N) / f(V) / f(N)
 
 def monomial_mul(A, B):
     """
