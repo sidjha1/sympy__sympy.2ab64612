@@ -68,10 +68,13 @@ class MathMLPrinterBase(Printer):
         """
         Prints the expression as MathML.
         """
+        self.mathml_tag = getattr(MathMLPrinterBase, "_mathml_tag", self.mathml_tag)
+        self.apply_patch()
         mathML = Printer._print(self, expr)
         unistr = mathML.toxml()
         xmlbstr = unistr.encode('ascii', 'xmlcharrefreplace')
         res = xmlbstr.decode()
+        MathMLPrinterBase._mathml_tag = self.mathml_tag
         return res
 
     def apply_patch(self):
@@ -112,13 +115,13 @@ class MathMLPrinterBase(Printer):
                 writer.write("</%s>%s" % (self.tagName, newl))
             else:
                 writer.write("/>%s" % (newl))
-        self._Element_writexml_old = Element.writexml
         Element.writexml = writexml
+        self._Element_writexml_old = Element.writexml
 
         def writexml(self, writer, indent="", addindent="", newl=""):
             _write_data(writer, "%s%s%s" % (indent, self.data, newl))
-        self._Text_writexml_old = Text.writexml
         Text.writexml = writexml
+        self._Text_writexml_old = Text.writexml
 
     def restore_patch(self):
         from xml.dom.minidom import Element, Text
