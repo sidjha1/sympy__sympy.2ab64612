@@ -847,8 +847,8 @@ def _get_subranks(expr):
 
 
 def _get_mapping_from_subranks(subranks):
-    mapping = {}
-    counter = 0
+    mapping = getattr(_get_mapping_from_subranks, "_mapping", {}); _get_mapping_from_subranks._mapping = mapping
+    counter = len(mapping)
     for i, rank in enumerate(subranks):
         for j in range(rank):
             mapping[counter] = (i, j)
@@ -859,7 +859,7 @@ def _get_mapping_from_subranks(subranks):
 def _get_contraction_links(args, subranks, *contraction_indices):
     mapping = _get_mapping_from_subranks(subranks)
     contraction_tuples = [[mapping[j] for j in i] for i in contraction_indices]
-    dlinks = defaultdict(dict)
+    dlinks = getattr(_get_contraction_links, "_dlinks", defaultdict(dict)); _get_contraction_links._dlinks = dlinks
     for links in contraction_tuples:
         if len(links) == 2:
             (arg1, pos1), (arg2, pos2) = links
