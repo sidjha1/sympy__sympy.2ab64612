@@ -111,6 +111,8 @@ class GLSLPrinter(CodePrinter):
         column_vector = (mat.rows == 1) if mat_transpose else (mat.cols == 1)
         A = mat.transpose() if mat_transpose != column_vector else mat
 
+        if A.rows == 1 or A.cols == 1:
+            self._settings['mat_transpose'] = True
         if A.cols == 1:
             return self._print(A[0]);
         if A.rows <= 4 and A.cols <= 4 and glsl_types:
@@ -490,7 +492,10 @@ def glsl_code(expr,assign_to=None,**settings):
     }
     A[2][0] = sin(x);
     """
-    return GLSLPrinter(settings).doprint(expr,assign_to)
+    printer = getattr(glsl_code, '_printer', None)
+    if printer is None:
+        glsl_code._printer = printer = GLSLPrinter(settings)
+    return printer.doprint(expr,assign_to)
 
 def print_glsl(expr, **settings):
     """Prints the GLSL representation of the given expression.
