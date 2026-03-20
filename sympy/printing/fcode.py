@@ -64,6 +64,7 @@ known_functions = {
 }
 
 
+_fcode_printer = None
 class FCodePrinter(CodePrinter):
     """A printer to convert sympy expressions to strings of Fortran code"""
     printmethod = "_fcode"
@@ -153,7 +154,8 @@ class FCodePrinter(CodePrinter):
                 name = expr.name
                 while name.lower() in self.used_name:
                     name += '_'
-                self.used_name.append(name.lower())
+                if name != expr.name:
+                    self.used_name.append(name.lower())
                 if name == expr.name:
                     self.mangled_symbols[expr] = expr
                 else:
@@ -891,7 +893,9 @@ def fcode(expr, assign_to=None, **settings):
           A(3, 1) = sin(x)
     """
 
-    return FCodePrinter(settings).doprint(expr, assign_to)
+    global _fcode_printer
+    _fcode_printer = _fcode_printer or FCodePrinter(settings)
+    return _fcode_printer.doprint(expr, assign_to)
 
 
 def print_fcode(expr, **settings):
@@ -899,4 +903,6 @@ def print_fcode(expr, **settings):
 
        See fcode for the meaning of the optional arguments.
     """
-    print(fcode(expr, **settings))
+    global _fcode_printer
+    _fcode_printer = _fcode_printer or FCodePrinter(settings)
+    print(_fcode_printer.doprint(expr))
