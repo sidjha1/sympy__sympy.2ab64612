@@ -65,7 +65,7 @@ def digits(n, b=10, digits=None):
                 raise ValueError(
                     "For %s, at least %s digits are needed." % (n, ndig))
             elif ndig < digits:
-                y[1:1] = [0]*(digits - ndig)
+                y.extend([0] * (digits - ndig))
         return y
 
 
@@ -121,7 +121,7 @@ def is_palindromic(n, b=10):
     >>> all(is_palindromic(i) for i in (-11, 1, 22, 121))
     True
 
-    The second argument allows you to test numbers in other
+    The second argument also lets you test numbers in other
     bases. For example, 88 is palindromic in base-10 but not
     in base-8:
 
@@ -140,4 +140,5 @@ def is_palindromic(n, b=10):
     ('0o171', True)
 
     """
+    n = abs(n)
     return _palindromic(digits(n, b), 1)
