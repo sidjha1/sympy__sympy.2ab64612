@@ -66,7 +66,7 @@ def eqs_to_matrix(eqs_coeffs, eqs_rhs, gens, domain):
 
     solve_lin_sys: Uses :func:`~eqs_to_matrix` internally
     """
-    sym2index = {x: n for n, x in enumerate(gens)}
+    sym2index = {sym: i for i, sym in enumerate(dict.fromkeys(sym for eq_coeff in eqs_coeffs for sym in eq_coeff))}
     nrows = len(eqs_coeffs)
     ncols = len(gens) + 1
     rows = [[domain.zero] * ncols for _ in range(nrows)]
@@ -125,6 +125,8 @@ def sympy_eqs_to_ring(eqs, symbols):
     >>> solve_lin_sys(eqs_ring, ring)
     {y: 0, x: 0}
     """
+    if any(len(eq.free_symbols) < len(symbols) for eq in eqs):
+        symbols = tuple(dict.fromkeys(sym for eq in eqs for sym in eq.free_symbols))
     try:
         K, eqs_K = sring(eqs, symbols, field=True, extension=True)
     except NotInvertible:
