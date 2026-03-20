@@ -160,8 +160,9 @@ class Sieve:
         b = as_int(ceiling(b))
         if a >= b:
             return
+        old_max = self._list[-1]
         self.extend(b)
-        i = self.search(a)[1]
+        i = self.search(a)[1] + (a >= old_max)
         maxi = len(self._list) + 1
         while i < maxi:
             p = self._list[i - 1]
@@ -383,8 +384,12 @@ def prime(nth):
     n = as_int(nth)
     if n < 1:
         raise ValueError("nth must be a positive integer; prime(1) == 2")
-    if n <= len(sieve._list):
+    cache_len = len(sieve._list)
+    if n <= cache_len:
         return sieve[n]
+    if n == cache_len + 1:
+        sieve.extend_to_no(n)
+        return sieve[n - cache_len + 1]
 
     from sympy.functions.special.error_functions import li
     from sympy.functions.elementary.exponential import log
