@@ -573,6 +573,8 @@ def nextprime(n, ith=1):
             return n
         n += 4
     elif n - nn == 5:
+        if isprime(n):
+            return n
         n += 2
         if isprime(n):
             return n
@@ -624,6 +626,8 @@ def prevprime(n):
             return sieve[l]
     nn = 6*(n//6)
     if n - nn <= 1:
+        if isprime(n):
+            return n
         n = nn - 1
         if isprime(n):
             return n
