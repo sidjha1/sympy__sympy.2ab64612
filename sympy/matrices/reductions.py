@@ -68,6 +68,9 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
         assumed_nonzero, newly_determined = _find_reasonable_pivot(
                 get_col(piv_col)[piv_row:], iszerofunc, simpfunc)
 
+        if assumed_nonzero:
+            pivot_cols.append(piv_col)
+
         # _find_reasonable_pivot may have simplified some things
         # in the process.  Let's not let them go to waste
         for (offset, val) in newly_determined:
@@ -78,10 +81,11 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
             piv_col += 1
             continue
 
-        pivot_cols.append(piv_col)
         if pivot_offset != 0:
             row_swap(piv_row, pivot_offset + piv_row)
             swaps.append((piv_row, pivot_offset + piv_row))
+
+        pivot_cols.append(piv_col)
 
         # if we aren't normalizing last, we normalize
         # before we zero the other rows
@@ -235,7 +239,7 @@ def _rank(M, iszerofunc=_iszero, simplify=False):
 
         if iszerofunc(d) and False in zeros:
             return 1
-        if iszerofunc(d) is False:
+        if iszerofunc(d) is not True:
             return 2
 
     mat, _       = _permute_complexity_right(M, iszerofunc=iszerofunc)
