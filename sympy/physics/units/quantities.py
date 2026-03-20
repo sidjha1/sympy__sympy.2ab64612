@@ -93,7 +93,8 @@ class Quantity(AtomicExpr):
         ).warn()
         from sympy.physics.units import UnitSystem
         unit_system = UnitSystem.get_unit_system(unit_system)
-        unit_system.set_quantity_scale_factor(self, scale_factor)
+        if self not in unit_system._quantity_scale_factors:
+            unit_system.set_quantity_scale_factor(self, scale_factor)
 
     def set_global_dimension(self, dimension):
         _QuantityMapper._quantity_dimension_global[self] = dimension
@@ -110,8 +111,9 @@ class Quantity(AtomicExpr):
             lambda x: x.scale_factor
         )
         scale_factor = sympify(scale_factor)
-        UnitSystem._quantity_scale_factors_global[self] = (scale_factor, reference_quantity)
-        UnitSystem._quantity_dimensional_equivalence_map_global[self] = reference_quantity
+        if self not in UnitSystem._quantity_scale_factors_global:
+            UnitSystem._quantity_scale_factors_global[self] = (scale_factor, reference_quantity)
+            UnitSystem._quantity_dimensional_equivalence_map_global[self] = reference_quantity
 
     @property
     def name(self):
