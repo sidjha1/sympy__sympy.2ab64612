@@ -70,6 +70,8 @@ class ModularInteger(PicklableWithSlots, DomainElement):
         val = self._get_val(other)
 
         if val is not None:
+            if isinstance(other, int):
+                return self._raw_add(self.val + val)
             return self.__class__(self.val + val)
         else:
             return NotImplemented
@@ -177,6 +179,12 @@ class ModularInteger(PicklableWithSlots, DomainElement):
 
     def invert(self):
         return self.__class__(self._invert(self.val))
+
+    def _raw_add(self, value):
+        result = self.__class__.__new__(self.__class__)
+        result.val = value
+        return result
+
 
 _modular_integer_cache = {}  ## type: Dict[Tuple[Any, Any, Any], Type[ModularInteger]]
 
