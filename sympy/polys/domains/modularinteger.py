@@ -43,7 +43,8 @@ class ModularInteger(PicklableWithSlots, DomainElement):
 
     def to_int(self):
         if self.sym:
-            if self.val <= self.mod // 2:
+            limit = self.mod // 2
+            if self.val < limit:
                 return self.val
             else:
                 return self.val - self.mod
@@ -59,7 +60,7 @@ class ModularInteger(PicklableWithSlots, DomainElement):
     @classmethod
     def _get_val(cls, other):
         if isinstance(other, cls):
-            return other.val
+            return other.to_int()
         else:
             try:
                 return cls.dom.convert(other)
