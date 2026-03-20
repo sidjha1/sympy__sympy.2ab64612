@@ -353,6 +353,8 @@ def solve_triangulated(polys, *gens, **args):
 
     zeros = f.ground_roots()
     solutions = set([])
+    p = None
+
 
     for zero in zeros:
         solutions.add(((zero,), dom))
@@ -375,7 +377,11 @@ def solve_triangulated(polys, *gens, **args):
                     if g.degree(var) == h.degree():
                         H.append(h)
 
-            p = min(H, key=lambda h: h.degree())
+            if p is None:
+                if H:
+                    p = min(H, key=lambda h: h.degree())
+                else:
+                    p = f
             zeros = p.ground_roots()
 
             for zero in zeros:
