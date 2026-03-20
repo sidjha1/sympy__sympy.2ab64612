@@ -111,6 +111,10 @@ def deduce_alpha_implications(implications):
        implications: [] of (a,b)
        return:       {} of a -> set([b, c, ...])
     """
+    orig = implications
+    cache = getattr(deduce_alpha_implications, '_cache', {})
+    if id(orig) in cache:
+        implications = implications + list(cache[id(orig)])
     implications = implications + [(Not(j), Not(i)) for (i, j) in implications]
     res = defaultdict(set)
     full_implications = transitive_closure(implications)
@@ -128,6 +132,7 @@ def deduce_alpha_implications(implications):
             raise ValueError(
                 'implications are inconsistent: %s -> %s %s' % (a, na, impl))
 
+    deduce_alpha_implications._cache = {id(orig): full_implications}
     return res
 
 
@@ -160,6 +165,7 @@ def apply_beta_to_alpha_route(alpha_implications, beta_rules):
        a  ->  [b, !c, d, e]
     """
     x_impl = {}
+    derived = defaultdict(set)
     for x in alpha_implications.keys():
         x_impl[x] = (set(alpha_implications[x]), [])
     for bcond, bimpl in beta_rules:
@@ -183,6 +189,7 @@ def apply_beta_to_alpha_route(alpha_implications, beta_rules):
                 # A: ... -> a   B: &(...) -> a  is non-informative
                 if bimpl not in x_all and bargs.issubset(x_all):
                     ximpls.add(bimpl)
+                    derived[bimpl].update(ximpls)
 
                     # we introduced new implication - now we have to restore
                     # completeness of the whole set.
@@ -190,6 +197,9 @@ def apply_beta_to_alpha_route(alpha_implications, beta_rules):
                     if bimpl_impl is not None:
                         ximpls |= bimpl_impl[0]
                     seen_static_extension = True
+
+    for x, impl in derived.items():
+        alpha_implications.setdefault(x, set()).update(impl)
 
     # attach beta-nodes which can be possibly triggered by an alpha-chain
     for bidx, (bcond, bimpl) in enumerate(beta_rules):
