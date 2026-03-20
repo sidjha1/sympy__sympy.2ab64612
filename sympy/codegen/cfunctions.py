@@ -114,6 +114,8 @@ class log1p(Function):
         Returns the first derivative of this function.
         """
         if argindex == 1:
+            if self.args[0].is_nonpositive:
+                return S.One/self.args[0]
             return S.One/(self.args[0] + S.One)
         else:
             raise ArgumentIndexError(self, argindex)
@@ -129,12 +131,8 @@ class log1p(Function):
 
     @classmethod
     def eval(cls, arg):
-        if arg.is_Rational:
+        if arg.is_number:
             return log(arg + S.One)
-        elif not arg.is_Float:  # not safe to add 1 to Float
-            return log.eval(arg + S.One)
-        elif arg.is_number:
-            return log(Rational(arg) + S.One)
 
     def _eval_is_real(self):
         return (self.args[0] + S.One).is_nonnegative
